@@ -1,6 +1,8 @@
 // nocostpdfedit – small script for every page: menu behavior and "open this file in the editor".
 // Files never leave the browser. The hand-off to the editor goes through IndexedDB on this device.
 
+const I = window.I18N || { base: "", js: {} };
+const t = k => I.js[k] || k;
 const isPdf = f => f && (f.type === "application/pdf" || /\.pdf$/i.test(f.name));
 
 function saveHandoff(file) {
@@ -26,11 +28,11 @@ document.querySelectorAll("[data-handoff]").forEach(zone => {
   const msg = zone.querySelector("[data-msg]");
   const say = t => { if (msg) { msg.textContent = t; msg.hidden = !t; } };
   const go = async file => {
-    if (!isPdf(file)) return say("That file is not a PDF. Choose a file that ends in .pdf.");
-    say("Opening the editor…");
+    if (!isPdf(file)) return say(t("handoff.notPdf"));
+    say(t("handoff.opening"));
     const tool = zone.dataset.handoff;
     try { await saveHandoff(file); } catch { /* private mode can block storage: the editor then asks for the file again */ }
-    location.href = "/editor/" + (tool ? "?tool=" + encodeURIComponent(tool) : "");
+    location.href = I.base + "/editor/" + (tool ? "?tool=" + encodeURIComponent(tool) : "");
   };
   zone.querySelector("[data-pick]").addEventListener("click", () => input.click());
   input.addEventListener("change", () => { if (input.files[0]) go(input.files[0]); });
@@ -41,9 +43,7 @@ document.querySelectorAll("[data-handoff]").forEach(zone => {
   zone.addEventListener("drop", e => { e.preventDefault(); depth = 0; zone.classList.remove("over"); go(e.dataTransfer.files[0]); });
 });
 
-// "All tools" menu: close on outside click and on Escape.
-const all = document.querySelector("details.all");
-if (all) {
-  document.addEventListener("click", e => { if (all.open && !all.contains(e.target)) all.open = false; });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && all.open) { all.open = false; all.querySelector("summary").focus(); } });
-}
+// Header menus ("All tools", language): close on outside click and on Escape.
+const menus = [...document.querySelectorAll("details.all, details.lang")];
+document.addEventListener("click", e => { for (const d of menus) if (d.open && !d.contains(e.target)) d.open = false; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") for (const d of menus) if (d.open) { d.open = false; d.querySelector("summary").focus(); } });

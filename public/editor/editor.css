@@ -188,3 +188,24 @@ html.no-ads #adrail, html.no-ads #adfoot{display:none}
   .card{padding:28px 22px}
 }
 @media (prefers-reduced-motion:reduce){#toast,#busy{transition:none}}
+
+/* top bar: buttons keep their size on narrow windows; the search box gives way first */
+#top .btn,#top .logo{flex:none}
+.search{flex:0 1 230px;min-width:90px}
+.search input{width:100%;min-width:0}
+
+/* tool labels in long languages: wider buttons, and a label never spills out of its button */
+#rail{width:88px}
+#rail .tool{width:78px;padding:0 3px}
+#rail .tool .tl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:820px){
+  #rail{width:auto}
+  #rail .tool{width:auto;min-width:62px;max-width:92px;padding:0 6px}
+}
+
+/* phone: a long word on the Save button (Speichern, Enregistrer, Сохранить) must fit */
+@media (max-width:820px){
+  .btn{min-width:40px}
+  #bSave{padding:7px 12px;margin-left:4px}
+  #bSave svg{display:none}
+}

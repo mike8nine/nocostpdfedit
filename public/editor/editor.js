@@ -3,6 +3,19 @@
 import * as pdfjsLib from "/vendor/pdf.min.mjs";
 import { PDFDocument, rgb, degrees, BlendMode, LineCapStyle, PDFName, PDFHexString, PDFNumber, PDFArray } from "/vendor/pdf-lib.esm.min.js";
 
+const I = window.I18N || {lang: "en", base: "", editor: {}};
+const T = (k, v) => { let s = I.editor[k] ?? k; if (v) for (const [a, b] of Object.entries(v)) s = s.replaceAll("{" + a + "}", String(b)); return s; };
+// Apply the translations to the static markup (runs once, before anything reads the DOM text).
+(function applyI18n() {
+  document.documentElement.lang = I.lang;
+  const each = (attr, fn) => document.querySelectorAll(`[${attr}]`).forEach(el => { const k = el.getAttribute(attr); if (k in I.editor) fn(el, T(k)); });
+  each("data-i18n", (el, s) => { el.textContent = s; });
+  each("data-i18n-title", (el, s) => { el.title = s; });
+  each("data-i18n-placeholder", (el, s) => { el.placeholder = s; });
+  each("data-i18n-aria-label", (el, s) => { el.setAttribute("aria-label", s); });
+  document.querySelectorAll("[data-base-href]").forEach(el => { el.setAttribute("href", I.base + el.getAttribute("data-base-href")); });
+})();
+
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("/vendor/pdf.worker.min.mjs", location.origin).href;
 const PDFJS_OPTS = {
   cMapUrl: new URL("/vendor/cmaps/", location.origin).href, cMapPacked: true,
@@ -17,22 +30,22 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "
 const clone = o => JSON.parse(JSON.stringify(o));
 
 const TOOLS = [
-  ["select", "select", "Select", "V", "Click an item to select it. Drag to move it. Double-click text to edit it. Press Delete to remove it."],
-  ["hand", "hand", "Pan", "H", "Drag to move around the document."],
+  ["select", "select", T("tool.select.name"), "V", T("tool.select.hint")],
+  ["hand", "hand", T("tool.hand.name"), "H", T("tool.hand.hint")],
   "-",
-  ["text", "text", "Add text", "T", "Click (or drag a box) where you want to type."],
-  ["highlight", "highlight", "Highlight", "L", "Drag across the text you want to highlight."],
-  ["underline", "underline", "Underline", "U", "Drag across the text you want to underline."],
-  ["strike", "strike", "Strike through", "K", "Drag across the text you want to strike through."],
+  ["text", "text", T("tool.text.name"), "T", T("tool.text.hint")],
+  ["highlight", "highlight", T("tool.highlight.name"), "L", T("tool.highlight.hint")],
+  ["underline", "underline", T("tool.underline.name"), "U", T("tool.underline.hint")],
+  ["strike", "strike", T("tool.strike.name"), "K", T("tool.strike.hint")],
   "-",
-  ["draw", "draw", "Draw or sign", "D", "Draw on the page. Works for signatures too."],
-  ["rect", "rect", "Rectangle", "R", "Drag to draw a rectangle."],
-  ["ellipse", "ellipse", "Ellipse", "E", "Drag to draw an ellipse."],
+  ["draw", "draw", T("tool.draw.name"), "D", T("tool.draw.hint")],
+  ["rect", "rect", T("tool.rect.name"), "R", T("tool.rect.hint")],
+  ["ellipse", "ellipse", T("tool.ellipse.name"), "E", T("tool.ellipse.hint")],
   "-",
-  ["note", "note", "Note", "N", "Click where you want to add a note."],
-  ["image", "image", "Image", "I", "Choose an image, then click or drag a box on the page."],
+  ["note", "note", T("tool.note.name"), "N", T("tool.note.hint")],
+  ["image", "image", T("tool.image.name"), "I", T("tool.image.hint")],
   "-",
-  ["redact", "redact", "Redact", "X", "Drag over the content. When you save, everything under the box is removed for good (the page is saved as an image)."],
+  ["redact", "redact", T("tool.redact.name"), "X", T("tool.redact.hint")],
 ];
 const COLORS = {text: "#000000", highlight: "#ffeb3b", underline: "#2667ff", strike: "#e62626", draw: "#1a40bf", rect: "#e62626", ellipse: "#e62626", note: "#ffcc1a"};
 const FONTS = {
@@ -41,7 +54,7 @@ const FONTS = {
   mono: {css: "FolioMono", file: "/fonts/DejaVuSansMono.ttf"},
 };
 const ASC = 0.93, LINE = 1.2, DESC = 0.24, NOTE = 18;
-const ITEM_NAMES = {text: "Text", hl: "Highlight", ul: "Underline", st: "Strikethrough", ink: "Drawing", rect: "Rectangle", ell: "Ellipse", note: "Note", img: "Image", redact: "Redaction"};
+const ITEM_NAMES = {text: T("item.text"), hl: T("item.highlight"), ul: T("item.underline"), st: T("item.strikethrough"), ink: T("item.drawing"), rect: T("item.rectangle"), ell: T("item.ellipse"), note: T("item.note"), img: T("item.image"), redact: T("item.redaction")};
 
 /* ================================================================== state */
 // D = the open document. pages[] describes the page order and every edit on each page.
@@ -64,11 +77,11 @@ function toast(msg, err = false) {
   const t = $("#toast"); t.textContent = msg; t.classList.toggle("err", err); t.classList.add("on");
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), err ? 5000 : 3000);
 }
-function modal(title, bodyHTML, {ok = "OK", cancel = "Cancel", danger = false, init} = {}) {
+function modal(title, bodyHTML, {ok = T("ui.ok"), cancel = T("ui.cancel"), danger = false, init} = {}) {
   return new Promise(res => {
     const bd = document.createElement("div"); bd.className = "backdrop";
     bd.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><h3></h3><div class="mb">${bodyHTML}</div>
-      <div class="acts">${cancel ? `<button class="c">${cancel}</button>` : ""}<button class="${danger ? "danger" : "ok"}">${ok}</button></div></div>`;
+      <div class="acts">${cancel ? `<button class="c">${esc(cancel)}</button>` : ""}<button class="${danger ? "danger" : "ok"}">${esc(ok)}</button></div></div>`;
     bd.querySelector("h3").textContent = title;
     document.body.appendChild(bd);
     const m = bd.querySelector(".modal");
@@ -86,7 +99,7 @@ function modal(title, bodyHTML, {ok = "OK", cancel = "Cancel", danger = false, i
     const f = m.querySelector("textarea,input"); if (f) setTimeout(() => { f.focus(); if (f.select) f.select(); }, 30);
   });
 }
-const confirmBox = (title, text, ok = "Yes", danger = false) => modal(title, `<p class="muted" style="margin:0">${esc(text)}</p>`, {ok, danger});
+const confirmBox = (title, text, ok = T("ui.yes"), danger = false) => modal(title, `<p class="muted" style="margin:0">${esc(text)}</p>`, {ok, danger});
 async function promptBox(title, label, value = "", type = "text") {
   const r = await modal(title, `<label style="display:block;margin:0 0 8px">${esc(label)}</label><input class="field wide" name="v" type="${type}" value="${esc(value)}">`);
   return r ? r.v : null;
@@ -170,15 +183,15 @@ async function loadSource(bytes, name) {
   const task = pdfjsLib.getDocument({...PDFJS_OPTS, data: bytes.slice()});
   let cancelled = false;
   task.onPassword = async (update, reason) => {
-    const p = await promptBox("Password required", reason === pdfjsLib.PasswordResponses.INCORRECT_PASSWORD
-      ? "Wrong password. Try again:" : `${name} is password-protected. Enter the password:`, "", "password");
+    const p = await promptBox(T("modal.password.title"), reason === pdfjsLib.PasswordResponses.INCORRECT_PASSWORD
+      ? T("modal.password.wrong") : T("modal.password.body", {name}), "", "password");
     if (p == null) { cancelled = true; task.destroy(); } else update(p);
   };
   try {
     const doc = await task.promise;
     return {doc, bytes, n: doc.numPages, name};
   } catch (e) {
-    if (!cancelled) toast("Can't open this file. Is it a PDF?", true);
+    if (!cancelled) toast(T("toast.cantopen"), true);
     return null;
   }
 }
@@ -244,7 +257,7 @@ function newDoc() {
   guardUnsaved().then(ok => {
     if (!ok) return;
     resetCaches();
-    D = newState("new-document.pdf");
+    D = newState(T("ui.newdoc.filename"));
     D.pages = [blankPage()];
     afterOpen();
     setDirty(true);
@@ -270,7 +283,7 @@ async function closeDoc() {
 }
 async function guardUnsaved() {
   if (!D || !D.dirty) return true;
-  return !!(await confirmBox("Unsaved changes", "This document has unsaved changes. Continue and discard them?", "Discard changes", true));
+  return !!(await confirmBox(T("modal.unsaved.title"), T("modal.unsaved.body"), T("modal.unsaved.ok"), true));
 }
 function setDirty(v = true) { if (D) { D.dirty = v; updateChrome(); } }
 
@@ -460,11 +473,11 @@ function updateChrome() {
   for (const id of ["#bSave", "#bZout", "#bZin", "#bFit", "#pageIn", "#searchIn"]) $(id).disabled = !o;
   $("#bUndo").disabled = !(o && D.undo.length); $("#bRedo").disabled = !(o && D.redo.length);
   $("#pageTotal").textContent = "/ " + (o ? D.pages.length : 0);
-  document.title = o ? `${D.dirty ? "• " : ""}${D.name} — nocostpdfedit` : "nocostpdfedit";
+  document.title = o ? (D.dirty ? "• " : "") + T("ui.title.doc", {name: D.name}) : T("ui.title.app");
 }
 
 /* ================================================================== tools UI */
-const SHORT = {select: "Select", hand: "Pan", text: "Text", highlight: "Highlight", underline: "Underline", strike: "Strike", draw: "Draw", rect: "Box", ellipse: "Ellipse", note: "Note", image: "Image", redact: "Redact"};
+const SHORT = {select: T("short.select"), hand: T("short.hand"), text: T("short.text"), highlight: T("short.highlight"), underline: T("short.underline"), strike: T("short.strike"), draw: T("short.draw"), rect: T("short.rect"), ellipse: T("short.ellipse"), note: T("short.note"), image: T("short.image"), redact: T("short.redact")};
 const isPhone = () => matchMedia("(max-width:820px)").matches;
 function buildRail() {
   const rail = $("#rail");
@@ -473,13 +486,13 @@ function buildRail() {
     const [key, ic, name, sc] = t;
     const b = document.createElement("button");
     b.className = "tool"; b.dataset.tool = key; b.title = `${name} (${sc})`; b.setAttribute("aria-label", name);
-    b.innerHTML = icon(ic) + `<span class="tl">${SHORT[key] || name}</span>`;
+    b.innerHTML = icon(ic) + `<span class="tl">${esc(SHORT[key] || name)}</span>`;
     b.onclick = () => { $("#app").classList.remove("pages-open"); setTool(key); };
     rail.appendChild(b);
   }
   const g = document.createElement("div"); g.className = "grow"; rail.appendChild(g);
-  const p = document.createElement("button"); p.className = "tool pages-btn"; p.title = "Show or hide the pages"; p.setAttribute("aria-label", "Pages");
-  p.innerHTML = icon("panel") + '<span class="tl">Pages</span>';
+  const p = document.createElement("button"); p.className = "tool pages-btn"; p.title = T("ui.pages.toggle"); p.setAttribute("aria-label", T("ui.pages"));
+  p.innerHTML = icon("panel") + `<span class="tl">${esc(T("short.pages"))}</span>`;
   // Desktop: the pages panel is a column. Phone: it is a sheet that slides up over the document.
   p.onclick = () => { if (isPhone()) $("#app").classList.toggle("pages-open"); else $("#side").classList.toggle("hidden"); };
   rail.appendChild(p);
@@ -515,7 +528,7 @@ function select(i, id) {
   const b = bbox(it), el = svgEl("rect", {class: "sel"}, S.els[i]._fx);
   setRect(el, [b[0] - 3, b[1] - 3, b[2] + 3, b[3] + 3]);
   S.sel = {i, id, el, b};
-  $("#hint").textContent = `Selected: ${ITEM_NAMES[it.t]}. Drag to move. ${["text", "note"].includes(it.t) ? "Double-click to edit. " : ""}Press Delete to remove.`;
+  $("#hint").textContent = ["text", "note"].includes(it.t) ? T("hint.selected.editable", {item: ITEM_NAMES[it.t]}) : T("hint.selected", {item: ITEM_NAMES[it.t]});
 }
 function setRect(el, r) { el.setAttribute("x", r[0]); el.setAttribute("y", r[1]); el.setAttribute("width", Math.max(0, r[2] - r[0])); el.setAttribute("height", Math.max(0, r[3] - r[1])); }
 function hitItem(m, p) {
@@ -560,20 +573,20 @@ async function markup(i, kind, r, click) {
   }
   if (!rects.length) {
     if (kind === "hl" && !small && r[3] - r[1] > 4) rects.push(r);
-    else return toast("No text here. Drag across the words.");
+    else return toast(T("toast.notext"));
   }
   addItem(i, {t: kind, rects, color: S.colors[{hl: "highlight", ul: "underline", st: "strike"}[kind]]});
 }
 async function textDialog(title, text, size, font, color) {
   await document.fonts.load(`16px ${FONTS[font].css}`).catch(() => {});
   return modal(title, `
-    <textarea class="field" name="t" placeholder="Type your text…" style="font-family:${FONTS[font].css}">${esc(text)}</textarea>
-    <label>Font <select class="field" name="font">
-      <option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Monospace</option></select></label>
-    <label>Size <input class="field" type="number" name="size" min="4" max="144" value="${size}" style="width:80px"></label>
-    <label>Color <input type="color" class="swatch" name="color" value="${color}"></label>
-    <p class="note">Press Ctrl+Enter to confirm</p>`,
-    {ok: "Done", init: m => {
+    <textarea class="field" name="t" placeholder="${esc(T("modal.text.placeholder"))}" style="font-family:${FONTS[font].css}">${esc(text)}</textarea>
+    <label>${esc(T("ui.font"))} <select class="field" name="font">
+      <option value="sans">${esc(T("font.sans"))}</option><option value="serif">${esc(T("font.serif"))}</option><option value="mono">${esc(T("font.mono"))}</option></select></label>
+    <label>${esc(T("ui.size"))} <input class="field" type="number" name="size" min="4" max="144" value="${size}" style="width:80px"></label>
+    <label>${esc(T("ui.color"))} <input type="color" class="swatch" name="color" value="${color}"></label>
+    <p class="note">${esc(T("modal.text.confirmhint"))}</p>`,
+    {ok: T("modal.text.ok"), init: m => {
       const f = m.querySelector("[name=font]"); f.value = font;
       f.onchange = () => m.querySelector("textarea").style.fontFamily = FONTS[f.value].css;
     }});
@@ -593,12 +606,12 @@ async function deleteSelected() {
 }
 async function editItem(i, it) {
   if (it.t === "text") {
-    const v = await textDialog("Edit text", it.text, it.size, it.font, it.color);
+    const v = await textDialog(T("modal.edittext.title"),it.text, it.size, it.font, it.color);
     if (!v || !v.t.trim()) return;
     const n = await makeText(v);
     checkpoint(); Object.assign(it, n); refreshItems(i); select(i, it.id);
   } else if (it.t === "note") {
-    const r = await modal("Edit note", `<textarea class="field" name="t">${esc(it.text)}</textarea>`, {ok: "Save"});
+    const r = await modal(T("modal.editnote.title"), `<textarea class="field" name="t">${esc(it.text)}</textarea>`, {ok: T("modal.editnote.ok")});
     if (r) { checkpoint(); it.text = r.t; refreshItems(i); }
   }
 }
@@ -634,7 +647,7 @@ async function onDown(e, i) {
     return;
   }
   if (S.tool === "note") {
-    const r = await modal("New note", `<textarea class="field" name="t" placeholder="Note text…"></textarea>`, {ok: "Add note"});
+    const r = await modal(T("modal.newnote.title"), `<textarea class="field" name="t" placeholder="${esc(T("modal.newnote.placeholder"))}"></textarea>`, {ok: T("modal.newnote.ok")});
     if (r && r.t.trim()) { const [x, y] = unPt(i, p); addItem(i, {t: "note", x, y, text: r.t, color: S.colors.note}); }
     return;
   }
@@ -692,7 +705,7 @@ window.addEventListener("pointerup", async e => {
   const dr = norm(d.start, p), small = dr[2] - dr[0] < 4 && dr[3] - dr[1] < 4;
   const r = unRect(i, d.start, p), t = S.tool;
   if (t === "text") {
-    const v = await textDialog("Add text","", S.size, S.font, S.colors.text);
+    const v = await textDialog(T("modal.addtext.title"), "",S.size, S.font, S.colors.text);
     if (!v || !v.t.trim()) return;
     S.size = +v.size; S.font = v.font; S.colors.text = v.color;
     $("#sizeIn").value = v.size; $("#fontIn").value = v.font; $("#colorIn").value = v.color;
@@ -706,7 +719,7 @@ window.addEventListener("pointerup", async e => {
   else if (t === "redact") {
     if (small) return;
     addItem(i, {t: "redact", r});
-    if (!S.redactTold) { S.redactTold = true; toast("When you save, everything under the black box is removed for good."); }
+    if (!S.redactTold) { S.redactTold = true; toast(T("toast.redactinfo")); }
   } else if (t === "image" && S.pendingImage) {
     const im = D.images[S.pendingImage];
     let rr = r;
@@ -743,8 +756,8 @@ $("#imgIn").onchange = async e => {
     const id = uid();
     D.images[id] = {data, type, w: im.naturalWidth, h: im.naturalHeight};
     S.pendingImage = id;
-    $("#hint").textContent = "Now click or drag a box on the page to place the image.";
-  } catch { toast("Can't load this image.", true); }
+    $("#hint").textContent = T("hint.placeimage");
+  } catch { toast(T("toast.cantloadimage"), true); }
 };
 
 /* ================================================================== building the output PDF */
@@ -772,7 +785,7 @@ async function buildPdf(pages) {
         const d = await PDFDocument.load(D.srcs[s].bytes, {ignoreEncryption: true, updateMetadata: false});
         libs[s] = d.isEncrypted ? null : d;
       } catch { libs[s] = null; }
-      if (!libs[s]) toast("This PDF is protected. Its pages will be saved as images.");
+      if (!libs[s]) toast(T("toast.protected"));
     }
     return libs[s];
   };
@@ -848,12 +861,12 @@ function download(blob, name) {
 async function makeBlob(pages = D.pages) {
   busy(true);
   try { return new Blob([await buildPdf(pages)], {type: "application/pdf"}); }
-  catch (e) { console.error(e); toast("Couldn't save: " + (e.message || e), true); return null; }
+  catch (e) { console.error(e); toast(T("toast.savefailed", {error: e.message || e}), true); return null; }
   finally { busy(false); }
 }
 async function writeTo(handle, blob) {
   const w = await handle.createWritable(); await w.write(blob); await w.close();
-  D.name = handle.name; setDirty(false); toast(`Saved: ${handle.name}`);
+  D.name = handle.name; setDirty(false); toast(T("toast.saved", {name: handle.name}));
 }
 async function save() {
   if (!D) return;
@@ -872,11 +885,11 @@ async function saveAs() {
   }
   const blob = await makeBlob(); if (!blob) return;
   if (handle) { D.handle = handle; return writeTo(handle, blob); }
-  download(blob, D.name); setDirty(false); toast("The file is downloading to your Downloads folder.");
+  download(blob, D.name); setDirty(false); toast(T("toast.downloading"));
 }
 async function extractPages() {
   const n = D.pages.length;
-  const v = await promptBox("Extract pages", `Which pages should go into the new PDF? (1–${n}, for example 1-3, 5)`, String(S.cur + 1));
+  const v = await promptBox(T("modal.extract.title"), T("modal.extract.body", {n}),String(S.cur + 1));
   if (!v) return;
   const idx = [];
   for (const part of v.replace(/\s/g, "").split(",")) {
@@ -885,7 +898,7 @@ async function extractPages() {
     if (isNaN(a)) continue;
     for (let k = a; k <= (isNaN(b) ? a : b); k++) if (k >= 1 && k <= n) idx.push(k - 1);
   }
-  if (!idx.length) return toast("Those page numbers aren't valid.", true);
+  if (!idx.length) return toast(T("toast.badpages"), true);
   const blob = await makeBlob(idx.map(k => D.pages[k]));
   if (blob) download(blob, "selected-pages.pdf");
 }
@@ -908,8 +921,8 @@ function pageOp(fn) { if (!D) return; checkpoint(); clearSel(); const go = fn(S.
 const rotatePage = deg => pageOp(i => { const m = D.pages[i]; m.rot = ((m.rot + deg) % 360 + 360) % 360; return i; });
 async function deletePage() {
   if (!D) return;
-  if (D.pages.length === 1) return toast("A PDF needs at least one page.", true);
-  if (await confirmBox("Delete page", `Delete page ${S.cur + 1}?`, "Delete page", true))
+  if (D.pages.length === 1) return toast(T("toast.lastpage"), true);
+  if (await confirmBox(T("modal.deletepage.title"), T("modal.deletepage.body", {n: S.cur + 1}), T("modal.deletepage.ok"), true))
     pageOp(i => { D.pages.splice(i, 1); return Math.min(i, D.pages.length - 1); });
 }
 const insertBlank = () => pageOp(i => { const m = D.pages[i]; D.pages.splice(i + 1, 0, blankPage(m.W, m.H)); return i + 1; });
@@ -931,21 +944,21 @@ async function mergeFiles(files) {
     D.pages.push(...add);
   }
   rebuild();
-  if (files.length) toast("PDF added to the end of the document.");
+  if (files.length) toast(T("toast.merged"));
 }
 function pageMenu(anchor, at) {
   menu(anchor, [
-    {icon: "rotate", label: "Rotate right", run: () => rotatePage(90)},
-    {icon: "rotl", label: "Rotate left", run: () => rotatePage(-90)},
+    {icon: "rotate", label: T("page.rotateright"), run: () => rotatePage(90)},
+    {icon: "rotl", label: T("page.rotateleft"), run: () => rotatePage(-90)},
     "-",
-    {icon: "up", label: "Move up", disabled: S.cur === 0, run: () => movePage(-1)},
-    {icon: "down", label: "Move down", disabled: S.cur >= D.pages.length - 1, run: () => movePage(1)},
+    {icon: "up", label: T("page.moveup"), disabled: S.cur === 0, run: () => movePage(-1)},
+    {icon: "down", label: T("page.movedown"), disabled: S.cur >= D.pages.length - 1, run: () => movePage(1)},
     "-",
-    {icon: "file-plus", label: "Insert blank page after", run: insertBlank},
-    {icon: "copy", label: "Duplicate page", run: duplicatePage},
-    {icon: "png", label: "Save page as image", run: exportPng},
+    {icon: "file-plus", label: T("page.insertblank"), run: insertBlank},
+    {icon: "copy", label: T("page.duplicate"), run: duplicatePage},
+    {icon: "png", label: T("page.saveimage"), run: exportPng},
     "-",
-    {icon: "trash", label: "Delete page", run: deletePage},
+    {icon: "trash", label: T("page.delete"), run: deletePage},
   ], at);
 }
 
@@ -966,8 +979,8 @@ async function findNext(back = false) {
       }
     } finally { busy(false); }
   } else if (S.hits.length) S.hitIdx = (S.hitIdx + (back ? -1 : 1) + S.hits.length) % S.hits.length;
-  if (!S.hits.length) { $("#searchLbl").textContent = "No results"; drawHits(); return; }
-  $("#searchLbl").textContent = `${S.hitIdx + 1} of ${S.hits.length}`;
+  if (!S.hits.length) { $("#searchLbl").textContent = T("search.none"); drawHits(); return; }
+  $("#searchLbl").textContent = T("search.count", {n: S.hitIdx + 1, total: S.hits.length});
   drawHits();
   const h = S.hits[S.hitIdx], el = S.els[h.i], v = $("#viewer"), node = el._fx.querySelector(".hit.cur");
   if (node) {
@@ -994,17 +1007,17 @@ $("#mergeIn").onchange = e => { const f = [...e.target.files]; e.target.value = 
 function mainMenu(anchor) {
   const o = !!D;
   menu(anchor, [
-    {icon: "file-plus", label: "New blank PDF", run: newDoc},
-    {icon: "open", label: "Open…", kbd: "Ctrl+O", run: openDialog},
+    {icon: "file-plus", label: T("menu.new"), run: newDoc},
+    {icon: "open", label: T("menu.open"), kbd: "Ctrl+O", run: openDialog},
     "-",
-    {icon: "save", label: "Save", kbd: "Ctrl+S", disabled: !o, run: save},
-    {icon: "saveas", label: "Save as…", kbd: "Ctrl+Shift+S", disabled: !o, run: saveAs},
+    {icon: "save", label: T("menu.save"), kbd: "Ctrl+S", disabled: !o, run: save},
+    {icon: "saveas", label: T("menu.saveas"), kbd: "Ctrl+Shift+S", disabled: !o, run: saveAs},
     "-",
-    {icon: "merge", label: "Add another PDF to the end…", disabled: !o, run: () => $("#mergeIn").click()},
-    {icon: "scissors", label: "Extract pages to a new PDF…", disabled: !o, run: extractPages},
-    {icon: "png", label: "Save page as image", disabled: !o, run: exportPng},
+    {icon: "merge", label: T("menu.merge"), disabled: !o, run: () => $("#mergeIn").click()},
+    {icon: "scissors", label: T("menu.extract"), disabled: !o, run: extractPages},
+    {icon: "png", label: T("page.saveimage"), disabled: !o, run: exportPng},
     "-",
-    {icon: "x", label: "Close document", disabled: !o, run: closeDoc},
+    {icon: "x", label: T("menu.close"), disabled: !o, run: closeDoc},
   ]);
 }
 $("#bMenu").onclick = e => mainMenu(e.currentTarget);
@@ -1046,7 +1059,7 @@ window.addEventListener("dragover", e => e.preventDefault());
 window.addEventListener("drop", e => {
   e.preventDefault(); dragDepth = 0; $("#drop").classList.remove("on");
   const f = [...e.dataTransfer.files].find(f => /\.pdf$/i.test(f.name) || f.type === "application/pdf");
-  if (f) openFile(f); else if (e.dataTransfer.files.length) toast("Drop a PDF file.", true);
+  if (f) openFile(f); else if (e.dataTransfer.files.length) toast(T("toast.dropnotpdf"), true);
 });
 window.addEventListener("beforeunload", e => { if (D && D.dirty) { e.preventDefault(); e.returnValue = ""; } });
 window.addEventListener("resize", () => { if (D) S.els.forEach(el => { el._key = null; if (el._vis) renderPage(el._i); }); });

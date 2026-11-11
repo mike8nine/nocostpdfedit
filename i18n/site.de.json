@@ -1,0 +1,1395 @@
+{
+  "meta": {
+    "code": "de",
+    "name": "Deutsch",
+    "htmlLang": "de"
+  },
+  "ui": {
+    "skip": "Zum Inhalt springen",
+    "navLabel": "Tools",
+    "nav": {
+      "edit-pdf": "Bearbeiten",
+      "merge-pdf": "Zusammenfügen",
+      "split-pdf": "Teilen",
+      "compress-pdf": "Komprimieren"
+    },
+    "allTools": "Alle Tools",
+    "pill": "Dateien bleiben auf diesem Gerät",
+    "pillTitle": "Deine Dateien werden in diesem Browser-Tab geöffnet und bearbeitet. Sie werden nie hochgeladen.",
+    "themeToggle": "Zwischen hellem und dunklem Modus wechseln",
+    "language": "Sprache",
+    "tag": {
+      "editor": "Editor",
+      "pages": "Seiten",
+      "convert": "Umwandeln",
+      "finish": "Feinschliff"
+    },
+    "footText": "Kostenlose PDF-Tools, die in deinem Browser arbeiten. Ohne Konto. Deine Dateien werden nie hochgeladen. Die Seite finanziert sich über Werbung.",
+    "footEdit": "Bearbeiten",
+    "footPages": "Seiten und Dateien",
+    "footMore": "Mehr",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "popularJobs": "Häufige Aufgaben",
+    "advertisement": "Anzeige",
+    "keep": "Deine Datei bleibt auf diesem Gerät. Nichts wird hochgeladen.",
+    "choosePdf": "PDF auswählen",
+    "orDropIt": "oder hierher ziehen",
+    "noFile": "Keine Datei zur Hand? {a}Öffne den Editor{/a} und beginne mit einer leeren Seite.",
+    "questions": "Fragen und Antworten",
+    "moreTools": "Weitere Tools",
+    "relatedTools": "Ähnliche Tools",
+    "youAreHere": "Du bist hier",
+    "home": "Startseite",
+    "homeAria": "Startseite von {name}"
+  },
+  "home": {
+    "title": "Kostenloser PDF-Editor ohne Upload | {name}",
+    "desc": "PDF bearbeiten, unterschreiben, schwärzen, zusammenfügen, teilen und komprimieren – im Browser. Kostenlos, ohne Upload, ohne Konto, ohne Wasserzeichen.",
+    "tag": "läuft in deinem Browser-Tab",
+    "h1": "Kostenloser PDF-Editor, der deine Datei nie hochlädt",
+    "lead": "Andere PDF-Seiten schicken deine Datei auf ihre Server. {name} erledigt die Arbeit auf diesem Gerät. Verträge, Bankunterlagen und Ausweise bleiben also bei dir.",
+    "seeAll": "Alle {n} Tools ansehen",
+    "hint": "Oder zieh ein PDF hierher. Es öffnet sich im Editor.",
+    "facts": [
+      "ohne Upload",
+      "ohne Konto",
+      "ohne Wasserzeichen",
+      "kostenlos"
+    ],
+    "mockFile": "vertrag.pdf",
+    "mockPage": "Seite 1 / 3",
+    "mockTitle": "Dienstleistungsvertrag",
+    "mockSign": "Unterschrift",
+    "toolsLabel": "Alle Tools",
+    "pickTool": "Wähle ein Tool",
+    "toolsCount": "{n} Tools. Alle funktionieren ohne Upload.",
+    "proofH": "So bleibt deine Datei privat",
+    "proofP": "Dein Browser liest die Datei von deiner Festplatte in diesen Tab. Die Tools bearbeiten sie im Arbeitsspeicher deines Computers und geben sie dir als Download zurück. Bei keinem Schritt geht sie ins Internet. Zum Nachprüfen: Drück F12 und beobachte den Tab „Netzwerk“, während du arbeitest.",
+    "netlogTitle": "Netzwerkprotokoll beim Bearbeiten",
+    "netlogFile": "deine-datei.pdf",
+    "netlogNever": "nie gesendet",
+    "sections": [
+      [
+        "Ohne Wasserzeichen, ohne Anmeldung, ohne Limit",
+        "Viele kostenlose PDF-Seiten begrenzen die Zahl der Dateien pro Tag, verlangen ein Konto oder setzen ein Wasserzeichen auf das Ergebnis. Hier gibt es kein Bezahl-Abo, zu dem wir dich drängen müssten. Dein eigenes Gerät erledigt die Arbeit. Jede Datei kostet uns also nichts, und wir haben keinen Grund, deine Dateien zu zählen."
+      ],
+      [
+        "Wie sich die Seite finanziert",
+        "Die Tools sind kostenlos, weil auf den Seiten Werbung läuft. Die Werbeflächen sind von den Tools getrennt und mit „Anzeige“ gekennzeichnet. Werbefirmen können Cookies einsetzen, aber deine Dateien sehen sie nie. Die Einzelheiten stehen auf der [Datenschutzseite](/privacy)."
+      ],
+      [
+        "Ist ein Online-PDF-Tool sicher für private Unterlagen?",
+        "Das hängt davon ab, ob das Tool deine Datei hochlädt. Unser Ratgeber [Sind Online-PDF-Tools sicher?](/are-online-pdf-tools-safe) erklärt, was auf einer Seite mit Upload mit deiner Datei passiert und wie du jede Seite in einer Minute testest."
+      ]
+    ],
+    "faq": [
+      [
+        "Ist es sicher, ein PDF online zu bearbeiten?",
+        "Auf dieser Seite ja: Deine Datei wird nicht hochgeladen. Sie wird in deinem Browser geöffnet, bearbeitet und gespeichert. Zu Seiten mit Upload lies [Sind Online-PDF-Tools sicher?](/are-online-pdf-tools-safe)"
+      ],
+      [
+        "Ist dieser PDF-Editor wirklich kostenlos und ohne Wasserzeichen?",
+        "Ja. Jedes Tool ist kostenlos und fügt deiner Datei nichts hinzu. Die Seite finanziert sich über Werbung neben den Tools."
+      ],
+      [
+        "Brauche ich ein Konto oder eine E-Mail-Adresse?",
+        "Nein. Es gibt keine Konten. Wir fragen weder nach deinem Namen noch nach deiner E-Mail-Adresse."
+      ],
+      [
+        "Gibt es ein Limit für die Dateigröße oder pro Tag?",
+        "Wir setzen kein Limit. Die Arbeit läuft im Arbeitsspeicher deines Computers. Sehr große Dateien brauchen deshalb ein Gerät mit genug freiem Speicher."
+      ],
+      [
+        "Wie prüfe ich, dass meine Datei nicht hochgeladen wird?",
+        "Drück F12 und öffne den Tab „Netzwerk“. Benutze dann ein Tool. Du siehst keine Anfrage, die deine Datei überträgt."
+      ],
+      [
+        "Funktioniert das auf dem Handy?",
+        "Ja. Alle Tools funktionieren auf dem Handy. Der Editor hat eine eigene Handy-Ansicht mit den Werkzeugen am unteren Rand."
+      ]
+    ],
+    "glanceH": "nocostpdfedit auf einen Blick",
+    "glance": [
+      [
+        "Was es ist",
+        "Eine kostenlose Website mit PDF-Tools und einem PDF-Editor, die in deinem Browser laufen."
+      ],
+      [
+        "Preis",
+        "Kostenlos. Es gibt kein Bezahl-Abo."
+      ],
+      [
+        "Konto",
+        "Keins. Du meldest dich nicht an und gibst keine E-Mail-Adresse an."
+      ],
+      [
+        "Wohin deine Datei geht",
+        "Nirgendwohin. Die Datei wird auf deinem eigenen Gerät geöffnet, bearbeitet und gespeichert. Sie wird nie auf einen Server hochgeladen."
+      ],
+      [
+        "Wasserzeichen",
+        "Keins. Die Tools fügen deiner Datei nichts hinzu."
+      ],
+      [
+        "Limits",
+        "Kein Tageslimit und keine Grenze für die Dateigröße von unserer Seite. Sehr große Dateien brauchen ein Gerät mit genug freiem Arbeitsspeicher."
+      ],
+      [
+        "Tools",
+        "Bearbeiten, unterschreiben, schwärzen, zusammenfügen, teilen, Seiten ordnen, drehen und löschen, komprimieren, PDF in JPG oder PNG, JPG oder PNG in PDF, Wasserzeichen, Seitenzahlen."
+      ],
+      [
+        "Läuft auf",
+        "Aktuellen Versionen von Chrome, Edge, Firefox und Safari, auf Computer und Handy. Du musst nichts installieren."
+      ],
+      [
+        "Geht noch nicht",
+        "Text ändern, der schon im PDF steht, Texterkennung (OCR), Passwörter und die Umwandlung von oder in Word und Excel."
+      ],
+      [
+        "Wer das bezahlt",
+        "Werbung auf den Seiten. Der Werbecode kann deine Dateien nicht lesen."
+      ]
+    ],
+    "docsH": "Private Unterlagen",
+    "docsP": "Kontoauszüge, Rechnungen, Verträge, Gehaltsabrechnungen, Arztbriefe und Ausweiskopien sind Dateien, die nicht auf einem fremden Server liegen sollten. Diese Seiten zeigen, wie du jede davon ohne Upload bearbeitest."
+  },
+  "tools": {
+    "edit-pdf": {
+      "name": "PDF bearbeiten",
+      "short": "Text, Bilder, Formen und Notizen einfügen.",
+      "title": "PDF bearbeiten kostenlos – ohne Upload, ohne Wasserzeichen",
+      "desc": "Text, Markierungen, Zeichnungen und Bilder in ein PDF einfügen. Kostenlos, ohne Anmeldung, ohne Wasserzeichen. Die Datei wird nie hochgeladen.",
+      "h1": "PDF kostenlos im Browser bearbeiten, ohne Upload",
+      "lead": "Schreib auf die Seite, heb Zeilen hervor, zeichne, füg Bilder ein und ordne die Seiten neu. Die Datei wird auf diesem Gerät geöffnet und bleibt hier.",
+      "how": "So bearbeitest du ein PDF",
+      "steps": [
+        "Wähle dein PDF aus. Es öffnet sich im Editor.",
+        "Wähle ein Werkzeug und klicke oder ziehe dann auf der Seite.",
+        "Klicke auf „Speichern“. Das bearbeitete PDF landet in deinem Download-Ordner."
+      ],
+      "more": [
+        [
+          "Warum es beim Bearbeiten auf „ohne Upload“ ankommt",
+          "PDFs, die man ändern muss, sind oft privat: Verträge, Gehaltsabrechnungen, Formulare mit Adresse oder Ausweisnummer. Hier wird die Datei von deiner Festplatte in den Browser-Tab gelesen und im Arbeitsspeicher deines Computers bearbeitet. Sie geht an keinen Server. Es gibt also nirgendwo sonst eine Kopie."
+        ],
+        [
+          "Was der Editor kann und was nicht",
+          "Du kannst Text einfügen, hervorheben, unterstreichen, durchstreichen, zeichnen, Rechtecke und Ellipsen einfügen, Notizen anbringen, Bilder platzieren, Inhalte schwärzen sowie Seiten neu ordnen, drehen oder löschen. Den Text, der schon im PDF steht, kannst du nicht ändern. Um ein Wort zu ersetzen, deckst du es ab und schreibst das neue Wort darüber."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie kann ich ein PDF ohne Adobe Acrobat bearbeiten?",
+          "Öffne das PDF hier. Der Editor läuft in Chrome, Edge, Firefox und Safari. Du musst nichts installieren. Mach deine Änderungen und klicke auf „Speichern“."
+        ],
+        [
+          "Kann ich den Text ändern, der schon im PDF steht?",
+          "Noch nicht. Du kannst alten Text mit einem Schwärzungsfeld abdecken und mit dem Werkzeug „Text“ neuen Text darüber schreiben. Neuen Text kannst du so viel einfügen, wie du willst."
+        ],
+        [
+          "Setzt der Editor ein Wasserzeichen auf meine Datei?",
+          "Nein. In deine Datei kommen nur die Änderungen, die du selbst machst."
+        ],
+        [
+          "Wie schreibe ich in ein PDF?",
+          "Wähle das Werkzeug „Text“, klicke auf die Stelle, an der der Text stehen soll, und tippe. Schriftart, Größe und Farbe kannst du einstellen. Siehe auch [Text in PDF einfügen](/add-text-to-pdf)."
+        ],
+        [
+          "Ist es sicher, ein PDF online zu bearbeiten?",
+          "Das hängt davon ab, wohin die Datei geht. Die meisten Seiten laden sie auf ihre Server. Diese Seite nicht: Die Arbeit läuft in deinem Browser. Mehr dazu in [Sind Online-PDF-Tools sicher?](/are-online-pdf-tools-safe)"
+        ]
+      ]
+    },
+    "sign-pdf": {
+      "name": "PDF unterschreiben",
+      "short": "Unterschrift direkt auf die Seite zeichnen.",
+      "title": "PDF unterschreiben kostenlos – ohne Upload, ohne Konto",
+      "desc": "Unterschrift zeichnen oder als Foto einfügen und im PDF platzieren. Kostenlos, ohne Konto, ohne Wasserzeichen. Die Datei bleibt auf deinem Gerät.",
+      "h1": "PDF unterschreiben, ohne es hochzuladen",
+      "lead": "Zeichne deine Unterschrift mit Maus, Stift oder Finger und setz sie an die richtige Stelle. Ein unterschriebener Vertrag ist privat. Deshalb bleibt die Datei auf diesem Gerät.",
+      "how": "So unterschreibst du ein PDF",
+      "steps": [
+        "Wähle das PDF aus, das du unterschreiben musst.",
+        "Das Werkzeug „Zeichnen“ ist schon aktiv. Unterschreib auf der Linie. Mit „Rückgängig“ bekommst du einen zweiten Versuch.",
+        "Klicke auf „Speichern“ und verschicke die unterschriebene Datei."
+      ],
+      "more": [
+        [
+          "Warum ohne Upload unterschreiben",
+          "Ein Dokument, das deine Unterschrift braucht, enthält meist deinen Namen, deine Adresse und die Bedingungen einer Vereinbarung. Auch deine Unterschrift soll niemand kopieren. Hier bleiben die Seite und deine Unterschrift in deinem Browser-Tab."
+        ],
+        [
+          "Tipps für eine saubere Unterschrift",
+          "Zoom vor dem Unterschreiben heran: Die Linie wird glatter. Halte das Handy quer, dann hast du mehr Platz. Mit Linienstärke 2 oder 3 sieht es aus wie mit einem Kugelschreiber. Mit dem Werkzeug „Text“ ergänzt du das Datum und deinen Namen in Druckschrift."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie unterschreibe ich ein PDF, ohne es auszudrucken?",
+          "Öffne das PDF hier, zeichne deine Unterschrift auf die Unterschriftslinie und klicke auf „Speichern“. Du brauchst weder Drucker noch Scanner."
+        ],
+        [
+          "Ist eine gezeichnete Unterschrift rechtsgültig?",
+          "Bei vielen alltäglichen Unterlagen zeigt eine gezeichnete Unterschrift, dass du einverstanden bist. Manche Unterlagen brauchen eine zertifizierte digitale Signatur. Die Regeln hängen vom Land und von der Art des Dokuments ab. Frag im Zweifel die Person, die das Dokument bekommt."
+        ],
+        [
+          "Ist es sicher, ein PDF online zu unterschreiben?",
+          "Auf dieser Seite wird die Datei nicht hochgeladen. Sie wird in deinem Browser geöffnet, unterschrieben und gespeichert."
+        ],
+        [
+          "Kann ich ein Foto meiner Unterschrift verwenden?",
+          "Ja. Wähle das Werkzeug „Bild“ und dann das Foto. Am besten sieht ein PNG mit transparentem Hintergrund aus."
+        ],
+        [
+          "Kann ich ein PDF auf dem Handy unterschreiben?",
+          "Ja. Der Editor hat eine Handy-Ansicht. Wähle in der Leiste unten „Zeichnen“ und unterschreib mit dem Finger."
+        ]
+      ]
+    },
+    "redact-pdf": {
+      "name": "PDF schwärzen",
+      "short": "Private Angaben endgültig schwärzen.",
+      "title": "PDF schwärzen kostenlos: Text dauerhaft löschen, ohne Upload",
+      "desc": "Namen, Nummern und andere private Angaben im PDF schwärzen. Der Inhalt wird entfernt, nicht nur verdeckt. Kostenlos, ohne Anmeldung, ohne Upload.",
+      "h1": "PDF kostenlos schwärzen: Das Verdeckte ist wirklich weg",
+      "lead": "Zieh einen schwarzen Balken über Namen, Nummern oder alles andere Private. Beim Speichern wird der Inhalt unter dem Balken aus der Datei entfernt, nicht nur verdeckt.",
+      "how": "So schwärzt du ein PDF",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Das Werkzeug „Schwärzen“ ist schon aktiv. Zieh es über jede Stelle, die verschwinden soll.",
+        "Klicke auf „Speichern“. Seiten mit einem schwarzen Balken werden als Bild gespeichert. So lässt sich unter dem Balken nichts mehr kopieren."
+      ],
+      "more": [
+        [
+          "Ein schwarzer Balken allein ist keine Schwärzung",
+          "Wenn du in einem Office-Programm ein schwarzes Rechteck zeichnest oder den Text schwarz hervorhebst, steht der Text weiter in der Datei. Jeder kann ihn auswählen, kopieren oder danach suchen. Eine echte Schwärzung nimmt den Inhalt aus der Datei heraus."
+        ],
+        [
+          "So entfernt dieses Tool den Inhalt",
+          "Jede Seite mit einem Schwärzungsfeld wird als Bild neu aufgebaut, der Balken ist darin fest eingezeichnet. Die Textebene dieser Seite ist weg. Unter dem Balken gibt es also nichts, was sich wiederherstellen ließe. Seiten ohne Balken bleiben, wie sie sind, und behalten ihren Text."
+        ]
+      ],
+      "faq": [
+        [
+          "Lässt sich geschwärzter Text in einem PDF wiederherstellen?",
+          "Nicht in einer Datei, die hier gespeichert wurde. Die Seite unter einem Schwärzungsfeld wird als Bild gespeichert. Der Text steht also nicht mehr in der Datei."
+        ],
+        [
+          "Warum ist ein schwarzes Rechteck oder eine schwarze Markierung keine echte Schwärzung?",
+          "Es liegt nur über dem Text. Der Text steht weiter in der Datei, und jeder kann ihn herauskopieren oder mit der Suche finden."
+        ],
+        [
+          "Wie schwärze ich ein PDF ohne Adobe Acrobat?",
+          "Öffne das PDF hier, zieh das Werkzeug „Schwärzen“ über die privaten Stellen und klicke auf „Speichern“. Das ist kostenlos, und du musst nichts installieren."
+        ],
+        [
+          "Wie prüfe ich, ob die Schwärzung funktioniert hat?",
+          "Öffne die gespeicherte Datei. Versuch, den Text unter dem schwarzen Balken auszuwählen, und such nach einem Wort, das dort stand. Du wirst nichts finden."
+        ],
+        [
+          "Kann ich eine Schwärzung rückgängig machen?",
+          "Ja, bis du speicherst. Die gespeicherte Datei lässt sich nicht zurückverwandeln. Heb also dein Original auf, falls du es noch brauchst."
+        ]
+      ]
+    },
+    "merge-pdf": {
+      "name": "PDF zusammenfügen",
+      "short": "Mehrere PDFs zu einer Datei verbinden.",
+      "title": "PDF zusammenfügen kostenlos – ohne Upload, ohne Anmeldung",
+      "desc": "Mehrere PDF-Dateien im Browser zu einer verbinden. Ohne Wasserzeichen, ohne Konto, ohne Limit von uns. Deine Dateien werden nie hochgeladen.",
+      "h1": "PDF-Dateien zusammenfügen, kostenlos und ohne Upload",
+      "lead": "Füg deine Dateien hinzu, bring sie in die richtige Reihenfolge und verbinde sie. Jede Seite bleibt genau so, wie sie war.",
+      "pick": "PDF-Dateien auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So fügst du PDFs zusammen",
+      "steps": [
+        "Wähle zwei oder mehr PDF-Dateien aus.",
+        "Zieh die Zeilen, bis die Reihenfolge stimmt.",
+        "Klicke auf „PDFs zusammenfügen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Warum ohne Upload zusammenfügen",
+          "Oft werden private Unterlagen zusammengefügt: ein unterschriebener Vertrag mit Anhang, Kontoauszüge, eine Bewerbung mit Ausweiskopien. Hier werden die Dateien im Arbeitsspeicher deines Computers verbunden. Keine davon wird irgendwohin geschickt."
+        ],
+        [
+          "Grenzen",
+          "Wir begrenzen weder die Zahl der Dateien noch ihre Größe. Die Grenze ist der freie Arbeitsspeicher deines Geräts. Dateien mit Passwortschutz lassen sich nicht zusammenfügen: Entferne zuerst das Passwort."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie füge ich PDF-Dateien ohne Adobe Acrobat zusammen?",
+          "Füg die Dateien hier hinzu, leg die Reihenfolge fest und klicke auf „PDFs zusammenfügen“. Das funktioniert in jedem aktuellen Browser."
+        ],
+        [
+          "Gibt es ein Limit für Größe oder Anzahl der Dateien?",
+          "Wir setzen kein Limit. Die Arbeit läuft im Arbeitsspeicher deines Computers. Sehr große Dateien brauchen deshalb ein Gerät mit genug freiem Speicher."
+        ],
+        [
+          "Kommt beim Zusammenfügen ein Wasserzeichen dazu oder leidet die Qualität?",
+          "Nein. Die Seiten werden unverändert kopiert. Nichts wird neu komprimiert und nichts hinzugefügt."
+        ],
+        [
+          "Wie ändere ich die Reihenfolge der Dateien vor dem Zusammenfügen?",
+          "Zieh eine Zeile nach oben oder unten oder nutze die Pfeil-Schaltflächen in der Zeile."
+        ],
+        [
+          "Kann ich nur einzelne Seiten einer Datei zusammenfügen?",
+          "Hol dir zuerst mit [PDF teilen](/split-pdf) die Seiten heraus, die du brauchst. Füg dann das Ergebnis zusammen."
+        ]
+      ]
+    },
+    "split-pdf": {
+      "name": "PDF teilen",
+      "short": "Seiten extrahieren oder eine Datei aufteilen.",
+      "title": "PDF teilen kostenlos – Seiten extrahieren ohne Upload",
+      "desc": "Seiten aus einem PDF extrahieren, jede Seite einzeln speichern oder das PDF in Teile teilen. Kostenlos, ohne Anmeldung. Die Datei bleibt bei dir.",
+      "h1": "PDF teilen oder Seiten extrahieren, kostenlos und ohne Upload",
+      "lead": "Hol die Seiten, die du brauchst, in eine neue Datei, speichere jede Seite als eigene Datei oder teile ein langes Dokument in gleich große Teile.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So teilst du ein PDF",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Leg fest, wie es geteilt werden soll. Bestimmte Seiten gibst du so an: 1-3, 5.",
+        "Klicke auf „PDF teilen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Drei Arten zu teilen",
+          "„Seiten extrahieren“ macht aus den Seiten, die du angibst, ein neues PDF. „Eine Datei pro Seite“ speichert jede Seite als eigenes PDF. „In gleiche Teile teilen“ beginnt nach einer festen Seitenzahl ein neues PDF. Das hilft, wenn ein E-Mail-Dienst oder ein Web-Formular eine Größengrenze hat."
+        ],
+        [
+          "Dein Original ist sicher",
+          "Das Tool liest deine Datei und schreibt neue. Die Datei auf deiner Festplatte ändert sich nicht."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie speichere ich eine einzelne Seite eines PDFs als eigene Datei?",
+          "Wähle „Seiten extrahieren“, gib die Seitenzahl ein und klicke auf „PDF teilen“. Du bekommst ein PDF mit nur dieser Seite."
+        ],
+        [
+          "Wie teile ich ein PDF in einzelne Seiten?",
+          "Wähle „Eine Datei pro Seite“. Du bekommst alle Seiten in einer ZIP-Datei."
+        ],
+        [
+          "Wie gebe ich einen Seitenbereich an?",
+          "Trenne Seiten mit Kommas und schreib einen Bereich mit Bindestrich. Beispiel: 1-3, 5, 8-10 ergibt die Seiten 1, 2, 3, 5, 8, 9 und 10."
+        ],
+        [
+          "Warum bekomme ich eine ZIP-Datei?",
+          "Wenn das Ergebnis aus mehreren PDFs besteht, packen wir sie in eine ZIP-Datei. So musst du nur einmal herunterladen. Windows und macOS öffnen ZIP-Dateien per Doppelklick."
+        ],
+        [
+          "Wird meine Originaldatei verändert?",
+          "Nein. Du bekommst immer neue Dateien."
+        ]
+      ]
+    },
+    "organize-pdf": {
+      "name": "Seiten ordnen",
+      "short": "Seiten neu ordnen, drehen und löschen.",
+      "title": "PDF-Seiten sortieren, drehen, löschen: gratis, ohne Upload",
+      "desc": "PDF-Seiten per Drag-and-drop neu anordnen, quer liegende Seiten drehen und überflüssige löschen. Kostenlos, ohne Anmeldung, ohne Upload.",
+      "h1": "PDF-Seiten kostenlos sortieren, drehen und löschen",
+      "lead": "Du siehst jede Seite als kleines Vorschaubild. Zieh die Seiten in eine neue Reihenfolge, dreh die, die quer liegen, und entferne die, die du nicht brauchst.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So ordnest du die Seiten",
+      "steps": [
+        "Wähle dein PDF aus. Die Seiten erscheinen als kleine Vorschaubilder.",
+        "Zieh die Seiten in die neue Reihenfolge. Mit den Schaltflächen unter einer Seite drehst oder entfernst du sie.",
+        "Klicke auf „PDF speichern“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Praktisch für Scans",
+          "Ein Scanner liefert Seiten oft in der falschen Reihenfolge, quer oder mit leeren Rückseiten. Hier behebst du alle drei Probleme in einem Durchgang und speicherst eine saubere Datei."
+        ],
+        [
+          "Bis zum Speichern geht nichts verloren",
+          "Eine entfernte Seite wird nur blass. Klicke noch einmal auf ihr Papierkorb-Symbol, und sie ist wieder da. Deine Originaldatei auf der Festplatte ändert sich nicht."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie lösche ich eine Seite aus einem PDF ohne Adobe Acrobat?",
+          "Öffne das PDF hier und klicke auf das Papierkorb-Symbol unter der Seite. Klicke dann auf „PDF speichern“. Siehe auch [PDF-Seiten löschen](/delete-pdf-pages)."
+        ],
+        [
+          "Wie drehe ich ein PDF und speichere es so?",
+          "Nutze die Drehen-Schaltfläche unter einer Seite oder „Alle nach links drehen“ und „Alle nach rechts drehen“. Die gespeicherte Datei behält die neue Ausrichtung. Siehe auch [PDF drehen](/rotate-pdf)."
+        ],
+        [
+          "Wie ordne ich die Seiten in einem PDF neu an?",
+          "Zieh eine Seite an ihren neuen Platz oder nutze die Pfeil-Schaltflächen unter der Seite."
+        ],
+        [
+          "Wie drehe ich alle Seiten auf einmal?",
+          "Nutze „Alle nach links drehen“ oder „Alle nach rechts drehen“ über den Seiten."
+        ],
+        [
+          "Ich habe versehentlich eine Seite entfernt. Bekomme ich sie zurück?",
+          "Ja. Klicke noch einmal auf das Papierkorb-Symbol dieser Seite. Eine entfernte Seite verschwindet erst beim Speichern aus der Datei."
+        ]
+      ]
+    },
+    "compress-pdf": {
+      "name": "PDF komprimieren",
+      "short": "PDF für die E-Mail verkleinern.",
+      "title": "PDF komprimieren kostenlos, ohne Upload – PDF verkleinern",
+      "desc": "PDF verkleinern, damit es in eine E-Mail oder ein Upload-Formular passt. Du siehst die neue Größe vor dem Download. Kostenlos, ohne Upload.",
+      "h1": "PDF kostenlos komprimieren, ohne es hochzuladen",
+      "lead": "Verkleinere Scans und Dateien mit vielen Bildern, damit sie in eine E-Mail passen. Du siehst vor dem Download, wie viel du sparst.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So komprimierst du ein PDF",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Wähle, wie klein es werden soll.",
+        "Klicke auf „PDF komprimieren“. Prüf die neue Größe und klicke dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Welche Einstellung passt",
+          "„Kleiner“ passt für die meisten Scans, die Seiten bleiben gut lesbar. „Am kleinsten“ ist für Fälle, in denen eine strenge Größengrenze wichtiger ist als das Aussehen. „Text bleibt markierbar“ räumt die Datei nur auf: Nimm es für Textdokumente, in denen du den Text weiter kopieren oder durchsuchen musst."
+        ],
+        [
+          "Eine ehrliche Grenze",
+          "Die beiden stärkeren Einstellungen speichern jede Seite als Bild. Darum verkleinern sie Scans so gut, und darum lässt sich der Text danach nicht mehr markieren. Wenn das Tool deine Datei nicht kleiner bekommt, sagt es dir das, und du behältst dein Original."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie mache ich ein PDF klein genug für eine E-Mail?",
+          "Wähle „Kleiner“ und prüf die neue Größe. Ist die Datei noch zu groß, probier „Am kleinsten“. Siehe auch [PDF für E-Mail verkleinern](/compress-pdf-for-email)."
+        ],
+        [
+          "Kann ich ein PDF ohne Qualitätsverlust komprimieren?",
+          "Nur ein wenig. „Text bleibt markierbar“ ändert nichts Sichtbares, spart aber wenig. Viel sparst du nur, wenn die Bildqualität sinkt."
+        ],
+        [
+          "Warum ist mein PDF so groß?",
+          "Die meisten großen PDFs enthalten Scans oder Fotos in hoher Auflösung. Eine einzige gescannte Seite kann mehrere Megabyte haben."
+        ],
+        [
+          "Die Datei ist nicht kleiner geworden. Warum?",
+          "Manche PDFs sind schon dicht gepackt, vor allem solche, die nur Text enthalten. Wir sagen dir, wenn das so ist. Dann behältst du einfach dein Original."
+        ],
+        [
+          "Warum kann ich den Text nach dem Komprimieren nicht mehr markieren?",
+          "„Kleiner“ und „Am kleinsten“ speichern jede Seite als Bild. Der Text wird damit Teil des Bildes. Nimm „Text bleibt markierbar“, wenn du den Text brauchst."
+        ]
+      ]
+    },
+    "pdf-to-jpg": {
+      "name": "PDF in JPG",
+      "short": "Seiten in JPG- oder PNG-Bilder umwandeln.",
+      "title": "PDF in JPG oder PNG umwandeln – kostenlos, ohne Upload",
+      "desc": "Jede PDF-Seite in ein scharfes JPG oder PNG umwandeln. Du wählst die Qualität. Kostenlos, ohne Anmeldung, und die Datei wird nie hochgeladen.",
+      "h1": "PDF in JPG oder PNG umwandeln, kostenlos und ohne Upload",
+      "lead": "Aus jeder Seite wird ein Bild. Praktisch für Präsentationen, Chats und überall, wo ein PDF nicht passt.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So wandelst du ein PDF in Bilder um",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Wähle JPG oder PNG und wie scharf die Bilder sein sollen.",
+        "Klicke auf „In Bilder umwandeln“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Schärfe, einfach erklärt",
+          "„Für Bildschirme“ erzeugt kleine Dateien für Chats und Webseiten. „Gut“ passt für die meisten Zwecke. „Für den Druck“ liefert 300 Punkte pro Zoll (dpi), die übliche Druckqualität. Die Dateien werden mit dieser Einstellung deutlich größer."
+        ],
+        [
+          "Ein Bild pro Seite",
+          "Ein PDF mit einer Seite ergibt ein Bild. Ein PDF mit mehreren Seiten ergibt eine ZIP-Datei mit einem nummerierten Bild für jede Seite."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie wandle ich ein PDF ohne Qualitätsverlust in JPG um?",
+          "Wähle „Für den Druck“. Für Text und Strichzeichnungen nimm PNG: Damit bleiben Kanten gestochen scharf. Siehe auch [PDF in PNG](/pdf-to-png)."
+        ],
+        [
+          "JPG oder PNG: Was soll ich nehmen?",
+          "JPG erzeugt kleine Dateien und passt für Fotos und Scans. PNG hält Text und Strichzeichnungen scharf, die Dateien sind aber größer."
+        ],
+        [
+          "Wie speichere ich eine einzelne PDF-Seite als Bild?",
+          "Hol dir die Seite zuerst mit [PDF teilen](/split-pdf) heraus. Wandle dann die einseitige Datei hier um."
+        ],
+        [
+          "Kann ich alle Seiten auf einmal umwandeln?",
+          "Ja. Alle Seiten werden in einem Durchgang umgewandelt und kommen in einer ZIP-Datei."
+        ],
+        [
+          "Welche Einstellung brauche ich für den Druck (300 dpi)?",
+          "Wähle „Für den Druck“. Damit entstehen Bilder mit 300 Punkten pro Zoll."
+        ]
+      ]
+    },
+    "jpg-to-pdf": {
+      "name": "JPG in PDF",
+      "short": "Aus deinen Bildern ein PDF machen.",
+      "title": "JPG in PDF kostenlos – Bilder zu einem PDF, ohne Upload",
+      "desc": "JPG-, PNG- oder WebP-Bilder zu einem PDF zusammenfügen, ein Bild pro Seite. Kostenlos, ohne Wasserzeichen. Deine Fotos werden nie hochgeladen.",
+      "h1": "JPG- und PNG-Bilder kostenlos in ein PDF umwandeln",
+      "lead": "Mach aus Fotos, Scans oder Screenshots ein ordentliches PDF. Jedes Bild bekommt eine eigene Seite.",
+      "pick": "Bilder auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So machst du aus Bildern ein PDF",
+      "steps": [
+        "Wähle deine Bilder aus. JPG, PNG und WebP funktionieren.",
+        "Zieh die Zeilen, bis die Reihenfolge stimmt. Wähle eine Seitengröße.",
+        "Klicke auf „PDF erstellen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Fotos von Dokumenten",
+          "Oft fotografiert man eine Quittung, ein Formular oder einen Ausweis mit dem Handy und verschickt alles als ein PDF. Solche Fotos sind privat. Deshalb bleiben sie hier in deinem Browser."
+        ],
+        [
+          "Seitengröße und Ränder",
+          "„Wie das Bild“ ergibt Seiten ohne weißen Rand. A4 und US Letter setzen das Bild mittig auf eine Standardseite. Das ist besser zum Drucken. Breite Bilder bekommen eine Seite im Querformat."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie füge ich mehrere Bilder zu einem PDF zusammen?",
+          "Wähle alle Bilder auf einmal aus oder ergänze weitere mit „Weitere Dateien hinzufügen“. Leg die Reihenfolge fest und klicke auf „PDF erstellen“."
+        ],
+        [
+          "Wie mache ich auf dem Handy aus einem Foto ein PDF?",
+          "Öffne diese Seite auf dem Handy, tippe auf „Bilder auswählen“ und wähle das Foto aus deiner Galerie. Tippe dann auf „PDF erstellen“."
+        ],
+        [
+          "Kann ich die Reihenfolge der Bilder ändern?",
+          "Ja. Zieh eine Zeile oder nutze die Pfeil-Schaltflächen in der Zeile."
+        ],
+        [
+          "Welche Seitengröße soll ich wählen?",
+          "„Wie das Bild“ ergibt keinen weißen Rand. Wähle A4 oder US Letter, wenn du das PDF drucken willst."
+        ],
+        [
+          "Werden meine Fotos irgendwohin geschickt?",
+          "Nein. Das PDF entsteht in diesem Browser-Tab."
+        ]
+      ]
+    },
+    "watermark-pdf": {
+      "name": "Wasserzeichen einfügen",
+      "short": "Text wie ENTWURF auf jede Seite setzen.",
+      "title": "Wasserzeichen in PDF einfügen – kostenlos, ohne Upload",
+      "desc": "ENTWURF, VERTRAULICH oder eigenen Text auf jede PDF-Seite setzen. Größe, Farbe und Winkel einstellen. Kostenlos, die Datei wird nie hochgeladen.",
+      "h1": "Text-Wasserzeichen kostenlos in ein PDF einfügen",
+      "lead": "Kennzeichne ein Dokument als Entwurf, Kopie oder vertraulich. Stell Größe, Farbe und Ausrichtung ein und sieh dir das Ergebnis auf Seite 1 an, bevor du speicherst.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So fügst du ein Wasserzeichen ein",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Gib den Text ein und pass das Aussehen an. Die Vorschau zeigt Seite 1.",
+        "Klicke auf „Wasserzeichen einfügen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Wozu ein Wasserzeichen dient",
+          "Ein Wasserzeichen sagt dem Leser, was ein Dokument ist: ein Entwurf, eine Kopie, ein Muster oder etwas, das nicht weitergegeben werden darf. Steht ein Name darin, zeigt es auch, woher eine Kopie stammt."
+        ],
+        [
+          "Lesbar, aber nicht aufdringlich",
+          "Ein diagonales Wasserzeichen mit etwa 20 bis 30 Prozent Deckkraft ist lesbar, ohne die Seite zu verdecken. Mit „Über die ganze Seite wiederholen“ lässt es sich schwerer wegschneiden."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie füge ich ein Wasserzeichen in ein PDF ein, ohne Adobe Acrobat?",
+          "Öffne das PDF hier, gib den Text ein und klicke auf „Wasserzeichen einfügen“. Das ist kostenlos und läuft im Browser."
+        ],
+        [
+          "Wie setze ich VERTRAULICH oder ENTWURF auf jede Seite?",
+          "Schreib VERTRAULICH oder ENTWURF in das Textfeld. Das Wasserzeichen kommt auf jede Seite an dieselbe Stelle."
+        ],
+        [
+          "Kann jemand das Wasserzeichen entfernen?",
+          "Wer PDF-Software hat, kann es entfernen. Ein Wasserzeichen zeigt, was ein Dokument ist. Es sperrt das Dokument nicht."
+        ],
+        [
+          "Kommt das Wasserzeichen auf jede Seite?",
+          "Ja, auf jede Seite, auch auf gedrehte Seiten."
+        ],
+        [
+          "Kann ich Umlaute, Akzente oder andere Alphabete verwenden?",
+          "Ja, lateinische, griechische und kyrillische Buchstaben funktionieren. Chinesisch, Japanisch und Koreanisch werden noch nicht unterstützt."
+        ]
+      ]
+    },
+    "page-numbers": {
+      "name": "Seitenzahlen",
+      "short": "Die Seiten eines PDFs nummerieren.",
+      "title": "Seitenzahlen in PDF einfügen – kostenlos, ohne Upload",
+      "desc": "PDF-Seiten nummerieren: Position und erste Zahl wählen, Deckblatt auf Wunsch auslassen. Kostenlos, und nichts wird hochgeladen.",
+      "h1": "Seitenzahlen kostenlos in ein PDF einfügen",
+      "lead": "Setz oben oder unten auf jede Seite eine Zahl. Wähle den Stil, die erste Zahl und ob das Deckblatt eine Zahl bekommt.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So fügst du Seitenzahlen ein",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Wähle, wo die Zahlen stehen und wie sie aussehen.",
+        "Klicke auf „Seitenzahlen einfügen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Wann Seitenzahlen helfen",
+          "Mit Seitenzahlen lässt sich ein langes Dokument leicht zitieren und nach dem Drucken wieder in die richtige Reihenfolge bringen. Bei Schriftsätzen für Gerichte, Abschlussarbeiten und Ausschreibungsunterlagen sind sie oft Pflicht."
+        ],
+        [
+          "Erst zusammenfügen, dann nummerieren",
+          "Besteht dein Dokument aus mehreren Dateien, verbinde sie zuerst mit [PDF zusammenfügen](/merge-pdf). Füg dann die Zahlen ein. So laufen sie durch das ganze Dokument."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie füge ich Seitenzahlen in ein PDF ein, ohne Adobe Acrobat?",
+          "Öffne das PDF hier, wähle Position und Stil und klicke auf „Seitenzahlen einfügen“."
+        ],
+        [
+          "Wie beginne ich die Seitenzahlen erst auf Seite 2?",
+          "Setz den Haken bei „Keine Zahl auf der ersten Seite“. Auf Seite 2 steht dann die 2. Soll auf Seite 2 eine 1 stehen, stell zusätzlich „Erste Zahl“ auf 0."
+        ],
+        [
+          "Kann ich mit einer anderen Zahl als 1 beginnen?",
+          "Ja. Stell „Erste Zahl“ ein. Das hilft, wenn die Datei Teil eines längeren Dokuments ist."
+        ],
+        [
+          "Wo stehen die Zahlen auf Seiten im Querformat?",
+          "Unten oder oben, so wie du die Seite liest, auch auf gedrehten Seiten."
+        ]
+      ]
+    },
+    "pdf-editor-without-upload": {
+      "name": "PDF-Editor ohne Upload",
+      "title": "PDF-Editor ohne Upload – kostenlos, direkt im Browser",
+      "desc": "Ein PDF-Editor, der deine Datei nicht an einen Server schickt. Er läuft im Browser-Tab. Kostenlos, ohne Konto. So funktioniert es, so prüfst du es.",
+      "h1": "Ein PDF-Editor, der deine Dateien nicht hochlädt",
+      "lead": "Die meisten PDF-Webseiten kopieren deine Datei auf ihre Server, um sie dort zu bearbeiten. Dieser Editor bearbeitet die Datei in deinem Browser-Tab. Sie verlässt dein Gerät nie.",
+      "how": "So bearbeitest du ohne Upload",
+      "steps": [
+        "Wähle dein PDF aus. Der Browser liest es von deiner Festplatte in diesen Tab.",
+        "Mach deine Änderungen im Editor.",
+        "Klicke auf „Speichern“. Der Browser schreibt die neue Datei auf deine Festplatte."
+      ],
+      "more": [
+        [
+          "Was „Upload“ bedeutet und warum Seiten es tun",
+          "Beim Upload schickst du eine Kopie deiner Datei über das Internet auf den Computer einer anderen Firma. Die meisten PDF-Seiten machen das, weil ihre PDF-Software auf ihren Servern läuft. Die Kopie liegt dann außerhalb deiner Kontrolle, bis die Firma sie löscht."
+        ],
+        [
+          "Wie diese Seite ohne Upload auskommt",
+          "Die PDF-Software ist Teil der Seite selbst. Dein Browser lädt die Software einmal herunter, wie ein Bild oder eine Schrift. Danach läuft sie auf deinem Gerät und bearbeitet die Datei im Arbeitsspeicher deines Computers."
+        ],
+        [
+          "So prüfst du es selbst",
+          "Drück F12, öffne den Tab „Netzwerk“, öffne dann ein PDF und speichere es. Du siehst keine Anfrage, die deine Datei überträgt."
+        ],
+        [
+          "Unterlagen, bei denen das zählt",
+          "Verträge, Gehaltsabrechnungen, Steuerformulare, Kontoauszüge, Arztbriefe, Scans von Ausweis und Reisepass und alles mit einer Unterschrift."
+        ]
+      ],
+      "faq": [
+        [
+          "Ist es sicher, ein PDF online zu bearbeiten?",
+          "Es ist sicher, wenn die Datei dein Gerät nicht verlässt. So arbeitet dieser Editor. Bei Seiten mit Upload lies zuerst die Datenschutzerklärung. Mehr dazu in [Sind Online-PDF-Tools sicher?](/are-online-pdf-tools-safe)"
+        ],
+        [
+          "Wohin geht meine Datei?",
+          "Nirgendwohin. Sie wird von deiner Festplatte in den Browser-Tab gelesen, und das Ergebnis wird wieder auf deiner Festplatte gespeichert."
+        ],
+        [
+          "Sieht die Werbung auf dieser Seite meine Datei?",
+          "Nein. Der Werbecode läuft getrennt von den Tools und kann die Dateien, die du öffnest, nicht lesen."
+        ]
+      ]
+    },
+    "add-text-to-pdf": {
+      "name": "Text in PDF einfügen",
+      "title": "Text in PDF einfügen: kostenlos in PDF schreiben ohne Upload",
+      "desc": "In ein PDF schreiben: Formular ohne Felder ausfüllen, Datum oder Notiz ergänzen. Kostenlos, ohne Anmeldung, die Datei wird nie hochgeladen.",
+      "h1": "Text in ein PDF einfügen und auf jede Seite schreiben",
+      "lead": "Klicke irgendwo auf die Seite und tippe. So füllst du ein Formular ohne ausfüllbare Felder aus, setzt ein Datum neben eine Unterschrift oder schreibst eine Notiz dazu.",
+      "how": "So schreibst du in ein PDF",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Das Werkzeug „Text“ ist schon aktiv. Klicke auf die Stelle, an der der Text stehen soll, und tippe.",
+        "Zieh den Text an die genaue Position. Klicke dann auf „Speichern“."
+      ],
+      "more": [
+        [
+          "Ein Formular ohne Felder ausfüllen",
+          "Viele Formulare sind nur Bilder von Papier. Du kannst nicht hineinklicken. Mit dem Werkzeug „Text“ schreibst du auf jede Zeile. Stell eine Größe ein, die zum Formular passt, und zieh jeden Text, bis er auf seiner Zeile sitzt."
+        ],
+        [
+          "Was dieses Tool nicht kann",
+          "Es fügt neuen Text ein. Es ändert nicht den Text, der schon im PDF steht, und es füllt nicht die eingebauten Felder eines interaktiven Formulars aus."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie schreibe ich in ein PDF?",
+          "Öffne das PDF, klicke auf die Stelle, an der der Text stehen soll, und tippe. Schriftart, Größe und Farbe kannst du ändern."
+        ],
+        [
+          "Wie fülle ich ein PDF-Formular aus, das nicht ausfüllbar ist?",
+          "Schreib jede Antwort mit dem Werkzeug „Text“ und zieh sie auf ihre Zeile. Speichere dann das PDF."
+        ],
+        [
+          "Kann ich den Text später verschieben oder ändern?",
+          "Ja, bis du speicherst. Nimm das Werkzeug „Auswählen“ und zieh den Text. Mit einem Doppelklick änderst du den Wortlaut."
+        ]
+      ]
+    },
+    "delete-pdf-pages": {
+      "name": "PDF-Seiten löschen",
+      "title": "PDF-Seiten löschen kostenlos – ohne Upload, ohne Anmeldung",
+      "desc": "Eine oder mehrere Seiten aus einem PDF löschen. Alle Seiten ansehen, die überflüssigen markieren, speichern. Kostenlos, ohne Upload.",
+      "h1": "Seiten aus einem PDF kostenlos löschen",
+      "lead": "Du siehst alle Seiten als kleine Vorschaubilder. Markiere die, die du nicht willst, und speichere ein PDF ohne sie.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So löschst du Seiten aus einem PDF",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Klicke auf das Papierkorb-Symbol unter jeder Seite, die weg soll. Die Seite wird blass.",
+        "Klicke auf „PDF speichern“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Typische Fälle",
+          "Entferne die leeren Rückseiten eines doppelseitigen Scans. Wirf ein Deckblatt oder eine Werbeseite raus. Nimm Seiten mit privaten Angaben heraus, bevor du die Datei weitergibst."
+        ],
+        [
+          "Vor dem Verschicken prüfen",
+          "Beim Löschen verschwindet nur die jeweilige Seite. Stehen private Angaben auf einer Seite, die du behältst, schwärze sie mit [PDF schwärzen](/redact-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie lösche ich eine Seite aus einem PDF ohne Acrobat?",
+          "Öffne das PDF hier, klicke auf das Papierkorb-Symbol unter der Seite und speichere. Das ist kostenlos."
+        ],
+        [
+          "Bekomme ich eine gelöschte Seite zurück?",
+          "Ja, bis du speicherst: Klicke noch einmal auf das Papierkorb-Symbol. Danach hat deine Originaldatei immer noch alle Seiten."
+        ],
+        [
+          "Kann ich viele Seiten auf einmal löschen?",
+          "Ja. Markiere so viele Seiten, wie du willst, und speichere dann einmal."
+        ]
+      ]
+    },
+    "rotate-pdf": {
+      "name": "PDF drehen",
+      "title": "PDF drehen und speichern – kostenlos, ohne Upload",
+      "desc": "Quer liegende oder kopfstehende PDF-Seiten drehen und so speichern. Eine Seite oder alle auf einmal. Kostenlos, nichts wird hochgeladen.",
+      "h1": "PDF drehen und dauerhaft so speichern",
+      "lead": "Dreh eine Seite oder alle Seiten um eine Vierteldrehung. Die gespeicherte Datei behält die neue Ausrichtung, in jedem PDF-Programm.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So drehst du ein PDF",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Nutze die Drehen-Schaltfläche unter einer Seite oder „Alle nach links drehen“ und „Alle nach rechts drehen“.",
+        "Klicke auf „PDF speichern“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Warum die Drehung im PDF-Programm verloren geht",
+          "Viele PDF-Programme drehen nur die Ansicht auf dem Bildschirm. Schließt du die Datei, ist die Drehung weg, und der Nächste sieht die Seite wieder quer. Dieses Tool schreibt die Drehung in die Datei."
+        ],
+        [
+          "Scans, die auf dem Kopf stehen",
+          "Klicke zweimal auf die Drehen-Schaltfläche, um eine Seite um eine halbe Drehung zu drehen. Gemischte Scans mit aufrechten und quer liegenden Seiten korrigierst du Seite für Seite."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie drehe ich ein PDF und speichere es?",
+          "Dreh die Seiten hier und klicke auf „PDF speichern“. Die heruntergeladene Datei öffnet sich überall richtig herum."
+        ],
+        [
+          "Wie drehe ich nur eine einzelne Seite?",
+          "Nutze die Drehen-Schaltfläche unter dieser Seite. Die anderen Seiten ändern sich nicht."
+        ],
+        [
+          "Leidet die Qualität beim Drehen?",
+          "Nein. Der Inhalt der Seite ändert sich nicht, nur ihre Ausrichtung."
+        ]
+      ]
+    },
+    "extract-pdf-pages": {
+      "name": "PDF-Seiten extrahieren",
+      "title": "PDF-Seiten extrahieren kostenlos – ohne Upload, ohne Konto",
+      "desc": "Eine Seite oder einen Seitenbereich aus einem PDF als neue Datei speichern. Seiten angeben, etwa 1-3, 5. Kostenlos, nichts wird hochgeladen.",
+      "h1": "Seiten aus einem PDF extrahieren und als neue Datei speichern",
+      "lead": "Gib die Seiten an, die du brauchst, und du bekommst ein neues PDF mit genau diesen Seiten. Deine Originaldatei bleibt vollständig.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So extrahierst du Seiten",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Gib unter „Seiten extrahieren“ die Seiten ein. Beispiel: 1-3, 5.",
+        "Klicke auf „PDF teilen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Nur das Nötige verschicken",
+          "Ein langes PDF enthält oft mehr, als der Empfänger sehen soll. Extrahiere die eine Rechnung aus den Auszügen eines ganzen Jahres oder die unterschriebene Seite aus einem langen Vertrag und verschicke nur das."
+        ],
+        [
+          "So gibst du die Seiten an",
+          "Ein Komma trennt Seiten: 2, 7. Ein Bindestrich ergibt einen Bereich: 4-9. Du kannst beides mischen: 1-3, 5, 8-10. Die Seiten erscheinen in der Reihenfolge, in der du sie angibst."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie speichere ich eine einzelne Seite eines PDFs?",
+          "Gib die Seitenzahl ein, zum Beispiel 4, und klicke auf „PDF teilen“. Du bekommst ein PDF mit einer Seite."
+        ],
+        [
+          "Ändert das meine Originaldatei?",
+          "Nein. Du bekommst eine neue Datei. Das Original behält alle Seiten."
+        ],
+        [
+          "Kann ich jede Seite als eigene Datei bekommen?",
+          "Ja. Nutze „Eine Datei pro Seite“ unter [PDF teilen](/split-pdf)."
+        ]
+      ]
+    },
+    "merge-pdf-without-watermark": {
+      "name": "PDF zusammenfügen ohne Wasserzeichen",
+      "title": "PDF zusammenfügen ohne Wasserzeichen – kostenlos, kein Limit",
+      "desc": "PDFs zusammenfügen ohne Wasserzeichen, ohne Konto und ohne Tageslimit. Die Dateien werden in deinem Browser verbunden und nie hochgeladen.",
+      "h1": "PDFs zusammenfügen ohne Wasserzeichen und ohne Anmeldung",
+      "lead": "Verbinde deine PDFs zu einer sauberen Datei. Auf die Seiten wird nichts gestempelt, und du brauchst kein Konto.",
+      "pick": "PDF-Dateien auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So fügst du PDFs ohne Wasserzeichen zusammen",
+      "steps": [
+        "Wähle zwei oder mehr PDF-Dateien aus.",
+        "Zieh die Zeilen, bis die Reihenfolge stimmt.",
+        "Klicke auf „PDFs zusammenfügen“ und dann auf „Herunterladen“. Das Ergebnis enthält nur deine Seiten."
+      ],
+      "more": [
+        [
+          "Warum manche kostenlosen Tools ein Wasserzeichen setzen oder dich ausbremsen",
+          "Viele PDF-Dienste verdienen ihr Geld mit Bezahl-Abos. Ihre Gratis-Version begrenzt oft die Zahl der Dateien oder Aufgaben oder setzt ein Wasserzeichen auf das Ergebnis. So sollst du zum Abo wechseln."
+        ],
+        [
+          "Wie sich diese Seite finanziert",
+          "Diese Seite zeigt Werbung neben den Tools. Deshalb gibt es hier kein Bezahl-Abo, kein Wasserzeichen und keinen Aufgabenzähler. Die Arbeit kostet uns außerdem pro Datei nichts, weil dein eigenes Gerät sie erledigt."
+        ]
+      ],
+      "faq": [
+        [
+          "Warum setzen manche Seiten ein Wasserzeichen?",
+          "Damit Nutzer von der Gratis-Version zum Bezahl-Abo wechseln. Diese Seite hat kein Bezahl-Abo."
+        ],
+        [
+          "Gibt es ein Dateilimit?",
+          "Wir setzen keins. Sehr große Dateien brauchen ein Gerät mit genug freiem Arbeitsspeicher."
+        ],
+        [
+          "Brauche ich ein Konto?",
+          "Nein. Auf dieser Seite gibt es keine Konten."
+        ]
+      ]
+    },
+    "compress-pdf-for-email": {
+      "name": "PDF für E-Mail verkleinern",
+      "title": "PDF für E-Mail verkleinern – kostenlos, ohne Upload",
+      "desc": "PDF so verkleinern, dass es als E-Mail-Anhang passt. Du siehst die neue Größe vor dem Download. Kostenlos, ohne Konto, ohne Upload.",
+      "h1": "PDF verkleinern, damit es in eine E-Mail passt",
+      "lead": "E-Mail-Dienste lehnen zu große Anhänge ab. Verkleinere dein PDF hier und sieh dir die neue Größe an, bevor du es verschickst.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So verkleinerst du ein PDF für die E-Mail",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Wähle „Kleiner“. Bei einer strengen Grenze wähle „Am kleinsten“.",
+        "Klicke auf „PDF komprimieren“ und prüf die neue Größe. Klicke dann auf „Herunterladen“ und häng die Datei an."
+      ],
+      "more": [
+        [
+          "Wie groß ein Anhang sein darf",
+          "Gmail erlaubt 25 MB für alle Anhänge zusammen. Viele andere E-Mail-Dienste erlauben zwischen 10 und 25 MB. Firmen-Mailserver sind oft strenger. Bleib deutlich unter der Grenze, denn ein Anhang wächst beim Versand um etwa ein Drittel."
+        ],
+        [
+          "Wenn die Datei immer noch zu groß ist",
+          "Das Tool hat Qualitätsstufen, keine exakte Zielgröße. Reicht „Am kleinsten“ nicht, teile das Dokument mit [PDF teilen](/split-pdf) in Teile und verschicke sie in getrennten E-Mails."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie mache ich ein PDF klein genug für eine E-Mail?",
+          "Komprimiere es hier mit „Kleiner“ und vergleiche die neue Größe mit der Grenze deines E-Mail-Dienstes."
+        ],
+        [
+          "Warum ist meine Datei nicht kleiner geworden?",
+          "PDFs, die nur Text enthalten, sind schon klein und dicht gepackt. Das Tool sagt dir, wenn es nicht helfen kann."
+        ],
+        [
+          "Sieht das PDF danach noch gut aus?",
+          "Mit „Kleiner“ bleiben die Seiten am Bildschirm gut lesbar. Mit „Am kleinsten“ wird kleiner Text weicher."
+        ]
+      ]
+    },
+    "png-to-pdf": {
+      "name": "PNG in PDF",
+      "title": "PNG in PDF umwandeln – kostenlos, ohne Upload",
+      "desc": "PNG-Screenshots und -Scans in ein PDF umwandeln, ein Bild pro Seite. Kostenlos, ohne Wasserzeichen, ohne Anmeldung, ohne Upload.",
+      "h1": "PNG-Bilder kostenlos in ein PDF umwandeln",
+      "lead": "Mach aus Screenshots und Scans im PNG-Format ein PDF. Jedes PNG bekommt eine eigene Seite.",
+      "pick": "PNG-Bilder auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So wandelst du PNG in PDF um",
+      "steps": [
+        "Wähle deine PNG-Dateien aus.",
+        "Zieh die Zeilen, bis die Reihenfolge stimmt. Wähle eine Seitengröße.",
+        "Klicke auf „PDF erstellen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Praktisch für Screenshots",
+          "Screenshots sind auf den meisten Computern und Handys PNG-Dateien. Pack mehrere davon in ein PDF, um eine Schritt-für-Schritt-Anleitung, einen Chat oder mehrere Quittungen als eine Datei zu verschicken."
+        ],
+        [
+          "Transparente Hintergründe",
+          "Ein PNG kann durchsichtige Bereiche haben. Im PDF erscheinen sie im Weiß der Seite."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie füge ich PNG-Dateien zu einem PDF zusammen?",
+          "Wähle alle PNG-Dateien aus, leg die Reihenfolge fest und klicke auf „PDF erstellen“."
+        ],
+        [
+          "Verliert PNG in PDF an Qualität?",
+          "Nein. PNG-Bilder werden ohne Qualitätsverlust gespeichert. Nur sehr große Bilder mit mehr als 6000 Pixeln Breite oder Höhe werden verkleinert."
+        ],
+        [
+          "Kann ich PNG und JPG mischen?",
+          "Ja. Du kannst PNG-, JPG- und WebP-Bilder in dasselbe PDF packen."
+        ]
+      ]
+    },
+    "pdf-to-png": {
+      "name": "PDF in PNG",
+      "title": "PDF in PNG umwandeln – kostenlos, scharf, ohne Upload",
+      "desc": "PDF-Seiten in scharfe PNG-Bilder umwandeln. Ideal für Text, Folien und Strichzeichnungen. Kostenlos, ohne Anmeldung, ohne Upload.",
+      "h1": "PDF-Seiten kostenlos in PNG umwandeln",
+      "lead": "PNG hält Buchstaben und Linien gestochen scharf. Aus jeder Seite deines PDFs wird ein PNG-Bild.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So wandelst du PDF in PNG um",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "PNG ist schon ausgewählt. Wähle, wie scharf die Bilder sein sollen.",
+        "Klicke auf „In Bilder umwandeln“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Wann PNG die bessere Wahl ist",
+          "Nimm PNG für Seiten mit Text, Tabellen, Folien, Diagrammen und Strichzeichnungen. PNG lässt Kanten nicht verschwimmen. Nimm JPG für Fotos und Scans, bei denen eine kleine Datei wichtiger ist."
+        ],
+        [
+          "Dateigröße",
+          "PNG-Dateien sind größer als JPG-Dateien. Mit „Für den Druck“ kann eine Seite mehrere Megabyte haben."
+        ]
+      ],
+      "faq": [
+        [
+          "PDF in PNG oder JPG: Was ist schärfer?",
+          "PNG ist bei Text und Linien schärfer. Bei Fotos siehst du kaum einen Unterschied, und JPG ist viel kleiner."
+        ],
+        [
+          "Wie bekomme ich ein PNG in hoher Auflösung?",
+          "Wähle „Für den Druck“. Damit entstehen Bilder mit 300 Punkten pro Zoll."
+        ],
+        [
+          "Bekomme ich alle Seiten?",
+          "Ja. Ein PDF mit mehr als einer Seite ergibt eine ZIP-Datei mit einem PNG für jede Seite."
+        ]
+      ]
+    },
+    "redact-bank-statement": {
+      "name": "Kontoauszug schwärzen",
+      "title": "Kontoauszug schwärzen: kostenlos und ohne Upload",
+      "desc": "Kontonummer, Kontostand und Buchungen im Kontoauszug-PDF schwärzen, bevor du es weitergibst. Kostenlos, ohne Anmeldung. Die Datei bleibt auf deinem Gerät.",
+      "h1": "Kontoauszug schwärzen, ohne ihn hochzuladen",
+      "lead": "Ein Vermieter, eine Bank oder ein Amt verlangt deinen Kontoauszug. Sie müssen einige Zeilen sehen, nicht dein ganzes Finanzleben. Schwärze hier den Rest. Der Kontoauszug bleibt auf deinem Gerät.",
+      "how": "So schwärzt du einen Kontoauszug",
+      "steps": [
+        "Wähle das Kontoauszug-PDF von deiner Bank aus.",
+        "Das Werkzeug „Schwärzen“ ist schon aktiv. Zieh einen Balken über jede Zeile, jede Nummer und jeden Kontostand, die der Empfänger nicht braucht.",
+        "Klicke auf „Speichern“. Verschicke die neue Datei und behalte dein Original."
+      ],
+      "more": [
+        [
+          "Warum ein Kontoauszug nicht hochgeladen werden sollte",
+          "Ein Kontoauszug zeigt deine Kontonummer, deine Adresse, dein Einkommen, wo du einkaufst und an wen du zahlst. Die meisten PDF-Seiten kopieren die Datei auf ihre Server, um sie zu bearbeiten. Hier wird die Datei von deiner Festplatte in den Browser-Tab gelesen, und nichts wird verschickt."
+        ],
+        [
+          "Was meistens geschwärzt wird",
+          "Die vollständige Kontonummer (oft alles bis auf die letzten vier Ziffern), Kontostände, Buchungen, die mit der Anfrage nichts zu tun haben, und die Namen anderer Personen. Lass deinen Namen, den Namen der Bank, die Daten und die verlangten Zeilen stehen. Wenn du nicht sicher bist, was sichtbar bleiben muss, frag die Stelle, die den Kontoauszug haben will."
+        ],
+        [
+          "Das Verdeckte ist wirklich weg",
+          "Ein schwarzes Rechteck aus einem Office-Programm deckt die Zahlen nur ab. Sie lassen sich weiter herauskopieren. Hier wird jede Seite mit einem Balken als Bild neu aufgebaut. Der Inhalt unter dem Balken steht also nicht mehr in der Datei."
+        ],
+        [
+          "Wofür dieses Tool nicht gedacht ist",
+          "Es verdeckt Angaben. Es ändert keine Beträge, Daten oder Namen, und es kann den Text eines Kontoauszugs nicht bearbeiten. Einen Kontoauszug zu verändern, um eine Bank, einen Vermieter oder eine Behörde zu täuschen, ist Betrug."
+        ]
+      ],
+      "faq": [
+        [
+          "Darf ich einen Kontoauszug schwärzen?",
+          "Oft ja, aber der Empfänger entscheidet. Viele Vermieter und Ämter akzeptieren einen Kontoauszug, in dem unwichtige Buchungen verdeckt sind. Banken wollen bei einem Kredit oft den vollständigen Auszug. Frag vorher nach."
+        ],
+        [
+          "Lassen sich die geschwärzten Zahlen wiederherstellen?",
+          "Nicht in einer Datei, die hier gespeichert wurde. Die Seite unter einem Schwärzungsfeld wird als Bild gespeichert. Die Zahlen stehen also nicht mehr in der Datei."
+        ],
+        [
+          "Wird mein Kontoauszug an einen Server geschickt?",
+          "Nein. Er wird in deinem Browser geöffnet, geschwärzt und gespeichert. Zum Nachprüfen: Drück F12 und beobachte den Tab „Netzwerk“, während du arbeitest."
+        ],
+        [
+          "Kann ich einen Kontoauszug auf dem Handy schwärzen?",
+          "Ja. Öffne diese Seite auf dem Handy, wähle das PDF aus den Downloads deiner Banking-App und zieh mit dem Finger über die Zeilen."
+        ]
+      ]
+    },
+    "merge-bank-statements": {
+      "name": "Kontoauszüge zusammenfügen",
+      "title": "Kontoauszüge zusammenfügen: ein PDF, kostenlos, ohne Upload",
+      "desc": "Monatliche Kontoauszüge zu einem PDF verbinden: für Kredit, Visum oder Wohnungsbewerbung. Kostenlos, ohne Anmeldung. Die Dateien bleiben auf deinem Gerät.",
+      "h1": "Kontoauszüge zu einem PDF zusammenfügen",
+      "lead": "Bei Anträgen werden oft die Kontoauszüge der letzten drei, sechs oder zwölf Monate in einer Datei verlangt. Verbinde hier die Monats-PDFs in der richtigen Reihenfolge. Sie werden nicht hochgeladen.",
+      "pick": "Kontoauszüge auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So fügst du Kontoauszüge zusammen",
+      "steps": [
+        "Wähle alle monatlichen Kontoauszüge als PDF aus.",
+        "Zieh die Zeilen, bis die Monate in der richtigen Reihenfolge stehen.",
+        "Klicke auf „PDFs zusammenfügen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Eine Datei für Kredit, Visum und Wohnungsbewerbung",
+          "Die Bank gibt dir ein PDF pro Monat. Upload-Formulare nehmen meist nur eine Datei an. Ein einziges PDF mit den Monaten in der richtigen Reihenfolge ist auch für die Person leichter, die es lesen muss."
+        ],
+        [
+          "Unter der Größengrenze bleiben",
+          "Viele Antragsformulare nehmen nur wenige Megabyte an. Ist die zusammengefügte Datei zu groß, verkleinere sie mit [PDF komprimieren](/compress-pdf). Kontoauszüge, die aus Text bestehen und keine Scans sind, sind ohnehin klein."
+        ],
+        [
+          "Kontoauszüge mit Passwort",
+          "Manche Banken schützen ihre PDFs mit einem Passwort. Dieses Tool kann geschützte Dateien nicht öffnen. Öffne den Kontoauszug zuerst mit dem Passwort in deinem PDF-Programm und drucke ihn in ein neues PDF."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie bringe ich die Kontoauszüge in die richtige zeitliche Reihenfolge?",
+          "Zieh jede Zeile nach oben oder unten oder nutze die Pfeil-Schaltflächen. Die oberste Zeile ergibt die ersten Seiten."
+        ],
+        [
+          "Verändert das Zusammenfügen die Kontoauszüge?",
+          "Nein. Jede Seite wird genau so kopiert, wie sie ist. Nichts wird hinzugefügt und nichts komprimiert."
+        ],
+        [
+          "Werden meine Kontoauszüge hochgeladen?",
+          "Nein. Die Dateien werden im Arbeitsspeicher deines Computers verbunden und auf deiner Festplatte gespeichert."
+        ]
+      ]
+    },
+    "edit-invoice-pdf": {
+      "name": "Rechnung als PDF bearbeiten",
+      "title": "Rechnung als PDF bearbeiten – kostenlos, ohne Upload",
+      "desc": "Notiz, Bestellnummer, BEZAHLT-Vermerk oder Unterschrift in ein Rechnungs-PDF einfügen. Kostenlos, ohne Anmeldung. Die Rechnung wird nie hochgeladen.",
+      "h1": "Rechnung als PDF bearbeiten, ohne sie hochzuladen",
+      "lead": "Schreib eine Bestellnummer auf die Rechnung, kennzeichne sie als bezahlt, gib sie mit deiner Unterschrift frei oder heb eine Zeile für deine Steuerberaterin hervor. Die Rechnung bleibt auf deinem Gerät.",
+      "how": "So ergänzt du etwas auf einer Rechnung",
+      "steps": [
+        "Wähle das Rechnungs-PDF aus.",
+        "Das Werkzeug „Text“ ist schon aktiv. Klicke auf die Stelle, an der die Notiz stehen soll, und tippe. Für Markierungen, Unterschriften und Stempel nimmst du „Hervorheben“, „Zeichnen“ oder „Bild“.",
+        "Klicke auf „Speichern“. Das neue PDF enthält deine Ergänzungen und darunter die ursprüngliche Rechnung."
+      ],
+      "more": [
+        [
+          "Alltägliche Aufgaben auf einer Rechnung",
+          "Ergänze eine Bestellnummer oder eine Kostenstelle. Schreib „BEZAHLT“ mit dem Datum darauf. Unterschreib, um die Zahlung freizugeben. Heb die Zeile hervor, die du anzweifelst. Schreib eine Notiz für die Buchhaltung dazu. Verbinde Rechnung und Zahlungsbeleg mit [PDF zusammenfügen](/merge-pdf) zu einer Datei."
+        ],
+        [
+          "Warum Rechnungen auf deinem Gerät bleiben sollten",
+          "Auf Rechnungen stehen Preise, Kundennamen, Adressen, Steuernummern und Bankverbindungen. Für eine Firma sind das Geschäftsgeheimnisse. Für einen Kunden sind es persönliche Daten. Hier wird nichts an einen Server geschickt."
+        ],
+        [
+          "Was dieses Tool nicht kann",
+          "Es setzt neuen Text und Markierungen auf die Seite. Es ändert nicht die Beträge, Daten oder Texte, die schon auf der Rechnung stehen. Um eine Rechnung zu berichtigen, muss der Aussteller eine korrigierte Rechnung schreiben. Die Rechnung eines anderen zu verändern, um jemanden zu täuschen, ist Betrug."
+        ]
+      ],
+      "faq": [
+        [
+          "Kann ich den Betrag auf einer Rechnung ändern?",
+          "Nein. Der Editor kann Text, der schon im PDF steht, nicht ändern. Eine falsche Rechnung muss die Firma berichtigen, die sie geschrieben hat."
+        ],
+        [
+          "Wie kennzeichne ich eine Rechnung als bezahlt?",
+          "Wähle das Werkzeug „Text“, klicke auf die Rechnung und tippe BEZAHLT und das Datum. Nimm eine rote Farbe und eine große Schrift, wenn es auffallen soll."
+        ],
+        [
+          "Wie schwärze ich die Bankverbindung, bevor ich eine Rechnung weiterleite?",
+          "Nimm das Werkzeug „Schwärzen“. Der Inhalt unter dem Balken wird aus der Datei entfernt. Mehr dazu unter [PDF schwärzen](/redact-pdf)."
+        ],
+        [
+          "Wird die Rechnung hochgeladen?",
+          "Nein. Sie wird in deinem Browser geöffnet und gespeichert."
+        ]
+      ]
+    },
+    "sign-contract-pdf": {
+      "name": "Vertrag als PDF unterschreiben",
+      "title": "Vertrag als PDF unterschreiben – kostenlos, ohne Upload",
+      "desc": "Mietvertrag, Arbeitsvertrag oder Kaufvertrag als PDF im Browser unterschreiben. Datum und Kürzel ergänzen. Kostenlos, ohne Konto, ohne Upload.",
+      "h1": "Vertrag als PDF unterschreiben, ohne ihn hochzuladen",
+      "lead": "Zeichne deine Unterschrift auf einen Mietvertrag, einen Arbeitsvertrag oder ein Angebot, ergänze das Datum und schick ihn zurück. Der Vertrag und deine Unterschrift bleiben auf deinem Gerät.",
+      "how": "So unterschreibst du einen Vertrag",
+      "steps": [
+        "Wähle das Vertrags-PDF aus.",
+        "Das Werkzeug „Zeichnen“ ist schon aktiv. Geh zur Unterschriftslinie und unterschreib. Mit dem Werkzeug „Text“ ergänzt du Datum, Ort und deinen Namen in Druckschrift.",
+        "Klicke auf „Speichern“ und verschicke den unterschriebenen Vertrag."
+      ],
+      "more": [
+        [
+          "Ein Vertrag ist die letzte Datei, die man hochladen sollte",
+          "Er enthält Namen, Adressen, Gehälter oder Preise, und nach dem Unterschreiben auch deine Unterschrift. Auf dieser Seite verlassen die Seite und die Unterschrift nie deinen Browser-Tab."
+        ],
+        [
+          "Kürzel auf jeder Seite",
+          "Manche Verträge verlangen dein Kürzel (Paraphe) unten auf jeder Seite. Zeichne es mit dem Werkzeug „Zeichnen“ einmal auf jede Seite. Über die Seitenliste springst du von Seite zu Seite."
+        ],
+        [
+          "Wenn eine gezeichnete Unterschrift nicht reicht",
+          "Bei vielen alltäglichen Verträgen wird eine gezeichnete Unterschrift akzeptiert. Manche Verträge brauchen eine zertifizierte digitale Signatur oder eine Unterschrift auf Papier. Die Regeln hängen vom Land und von der Art des Vertrags ab. Frag im Zweifel die andere Vertragspartei."
+        ]
+      ],
+      "faq": [
+        [
+          "Ist ein so unterschriebener Vertrag gültig?",
+          "Bei vielen alltäglichen Vereinbarungen ja. Manche Vertragsarten brauchen eine zertifizierte digitale Signatur oder eine handschriftliche Unterschrift auf Papier. Das hängt vom Recht in deinem Land ab."
+        ],
+        [
+          "Kann die andere Partei dasselbe PDF nach mir unterschreiben?",
+          "Ja. Schick ihr die gespeicherte Datei. Sie kann sie hier öffnen und ihre Unterschrift ergänzen."
+        ],
+        [
+          "Kann ich auf dem Handy unterschreiben?",
+          "Ja. Wähle in der Leiste unten „Zeichnen“ und unterschreib mit dem Finger. Halte das Handy quer, dann hast du mehr Platz."
+        ],
+        [
+          "Wird der Vertrag irgendwo gespeichert?",
+          "Nein. Er wird nur auf deinem Gerät geöffnet und gespeichert."
+        ]
+      ]
+    },
+    "redact-payslip": {
+      "name": "Gehaltsabrechnung schwärzen",
+      "title": "Gehaltsabrechnung schwärzen – kostenlos, ohne Upload",
+      "desc": "Steuer-ID, Bankverbindung und andere Angaben in der Gehaltsabrechnung schwärzen, bevor du sie als Einkommensnachweis schickst. Kostenlos, ohne Upload.",
+      "h1": "Gehaltsabrechnung schwärzen, bevor du sie verschickst",
+      "lead": "Ein Vermieter oder eine Bank verlangt einen Einkommensnachweis. Eine Gehaltsabrechnung zeigt viel mehr als dein Einkommen. Schwärze, was sie nicht brauchen. Die Gehaltsabrechnung wird nicht hochgeladen.",
+      "how": "So schwärzt du eine Gehaltsabrechnung",
+      "steps": [
+        "Wähle die Gehaltsabrechnung als PDF aus.",
+        "Das Werkzeug „Schwärzen“ ist schon aktiv. Zieh einen Balken über jede Angabe, die privat bleiben soll.",
+        "Klicke auf „Speichern“. Verschicke die neue Datei und behalte das Original."
+      ],
+      "more": [
+        [
+          "Was eine Gehaltsabrechnung verrät",
+          "Deine Steuer-ID oder Sozialversicherungsnummer, deine Bankverbindung, deine Krankenkasse, deinen Gewerkschaftsbeitrag, manchmal deine Konfession oder deinen Familienstand. Das meiste davon hat mit einer Wohnung oder einem Kredit nichts zu tun."
+        ],
+        [
+          "Was meistens sichtbar bleibt",
+          "Dein Name, dein Arbeitgeber, der Abrechnungsmonat sowie Brutto- und Nettogehalt. Frag den Empfänger, was er sehen muss. Verdecke nicht, was verlangt wurde."
+        ],
+        [
+          "Verdecken, nicht verändern",
+          "Dieses Tool macht Angaben unsichtbar. Es ändert weder dein Gehalt noch eine andere Zahl, und es kann den Text einer Gehaltsabrechnung nicht bearbeiten. Eine Gehaltsabrechnung zu verändern, um jemanden zu täuschen, ist Betrug."
+        ]
+      ],
+      "faq": [
+        [
+          "Darf ich mein Gehalt auf der Gehaltsabrechnung schwärzen?",
+          "Das geht, aber der Empfänger lehnt das Dokument dann vielleicht ab. Ein Einkommensnachweis braucht das Einkommen. Verdecke die Angaben, nach denen nicht gefragt wurde."
+        ],
+        [
+          "Lassen sich die geschwärzten Angaben wiederherstellen?",
+          "Nicht in einer Datei, die hier gespeichert wurde. Die geschwärzte Seite wird als Bild gespeichert. Der Text unter dem Balken ist also weg."
+        ],
+        [
+          "Wird die Gehaltsabrechnung an einen Server geschickt?",
+          "Nein. Sie wird in deinem Browser geöffnet, geschwärzt und gespeichert."
+        ]
+      ]
+    },
+    "watermark-id-copy": {
+      "name": "Ausweiskopie mit Wasserzeichen",
+      "title": "Ausweiskopie mit Wasserzeichen – kostenlos, ohne Upload",
+      "desc": "Schreib den Zweck quer über den Scan von Personalausweis oder Reisepass, bevor du ihn verschickst. So ist die Kopie schwer zu missbrauchen. Ohne Upload.",
+      "h1": "Ausweiskopie mit Wasserzeichen versehen, bevor du sie verschickst",
+      "lead": "Hotels, Vermieter und Dienste verlangen eine Kopie deines Personalausweises oder Reisepasses. Schreib den Zweck quer über die Kopie. Dann taugt sie für kaum etwas anderes. Der Scan bleibt auf deinem Gerät.",
+      "pick": "Ausweis-Scan auswählen (PDF)",
+      "dropText": "oder hierher ziehen",
+      "how": "So setzt du ein Wasserzeichen auf eine Ausweiskopie",
+      "steps": [
+        "Wähle das PDF mit dem Scan deines Personalausweises oder Reisepasses aus.",
+        "Gib den Zweck als Text des Wasserzeichens ein. Beispiel: „Kopie für Wohnungsbewerbung, Mai 2026“. Setz den Haken bei „Über die ganze Seite wiederholen“.",
+        "Klicke auf „Wasserzeichen einfügen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Warum man eine Ausweiskopie kennzeichnet",
+          "Eine saubere Ausweiskopie kann jeder wiederverwenden, der sie in die Hände bekommt: um Konten zu eröffnen, Verträge abzuschließen oder eine Identitätsprüfung zu bestehen. Eine Kopie, auf der steht, für wen und wann sie gemacht wurde, nützt einem Dieb viel weniger."
+        ],
+        [
+          "Ein guter Text für das Wasserzeichen",
+          "Nenne den Empfänger und den Zweck und ergänze das Datum: „Nur für Kontoeröffnung bei der Musterbank, 14. Mai 2026“. Setz den Text quer über das Foto und die Daten, nicht in eine leere Ecke. So lässt er sich nicht wegschneiden."
+        ],
+        [
+          "Dein Scan ist ein Bild und kein PDF?",
+          "Mach aus dem Foto oder Scan zuerst mit [JPG in PDF](/jpg-to-pdf) ein PDF. Füg dann hier das Wasserzeichen ein."
+        ],
+        [
+          "Ein Ausweis-Scan gehört nicht auf einen fremden Server",
+          "Er ist die heikelste Datei, die die meisten Menschen haben. Hier wird er in deinem Browser geöffnet und gekennzeichnet. Felder, die der Empfänger nicht braucht, kannst du außerdem mit [PDF schwärzen](/redact-pdf) schwärzen."
+        ]
+      ],
+      "faq": [
+        [
+          "Akzeptiert der Empfänger eine Ausweiskopie mit Wasserzeichen?",
+          "Die meisten ja, solange Foto und Daten lesbar bleiben. Wähle eine geringe Deckkraft, damit der Text sichtbar ist, aber nichts verdeckt."
+        ],
+        [
+          "Kann jemand das Wasserzeichen entfernen?",
+          "Wer PDF-Software hat, kann es versuchen. Ein Wasserzeichen quer über Foto und Daten lässt sich kaum entfernen, ohne Spuren zu hinterlassen."
+        ],
+        [
+          "Wird mein Ausweis irgendwohin geschickt?",
+          "Nein. Die Datei wird von deiner Festplatte in den Browser-Tab gelesen und wieder auf deiner Festplatte gespeichert."
+        ]
+      ]
+    },
+    "redact-medical-records": {
+      "name": "Arztbrief und Befunde schwärzen",
+      "title": "Arztbrief und Befunde schwärzen – kostenlos, ohne Upload",
+      "desc": "Diagnosen, Namen und Nummern in medizinischen PDFs schwärzen, bevor du sie an Versicherung, Arbeitgeber oder Schule gibst. Kostenlos, ohne Upload.",
+      "h1": "Arztbrief und Befunde schwärzen, ohne sie hochzuladen",
+      "lead": "Eine Versicherung, ein Arbeitgeber oder eine Schule verlangt ein ärztliches Dokument. Gib den Teil weiter, den sie brauchen, und schwärze den Rest. Die Datei verlässt dein Gerät nie.",
+      "how": "So schwärzt du ein medizinisches Dokument",
+      "steps": [
+        "Wähle das PDF aus: einen Arztbrief, einen Laborbefund oder einen Entlassungsbrief.",
+        "Das Werkzeug „Schwärzen“ ist schon aktiv. Zieh einen Balken über jede Diagnose, jeden Namen und jede Nummer, die der Empfänger nicht braucht.",
+        "Klicke auf „Speichern“. Verschicke die neue Datei und behalte das Original."
+      ],
+      "more": [
+        [
+          "Gesundheitsdaten verdienen die größte Sorgfalt",
+          "Medizinische Unterlagen zeigen Diagnosen, Medikamente, Untersuchungsergebnisse und Versichertennummern. In vielen Ländern stehen solche Daten unter besonderem gesetzlichem Schutz. Sie auf einen unbekannten Server zu legen, nur um zwei Zeilen zu schwärzen, ist ein schlechter Tausch. Hier bleibt die Datei in deinem Browser."
+        ],
+        [
+          "Weniger weitergeben",
+          "Ein Sportverein muss wissen, dass du gesund bist, nicht deine ganze Krankengeschichte. Ein Arbeitgeber braucht den Zeitraum einer Krankschreibung, nicht die Diagnose. Verdecke alles, was die gestellte Frage nicht beantwortet. Mit [PDF-Seiten extrahieren](/extract-pdf-pages) kannst du auch nur die Seiten verschicken, auf die es ankommt."
+        ],
+        [
+          "Wirklich entfernt",
+          "Jede Seite mit einem Schwärzungsfeld wird als Bild gespeichert. Die Wörter unter dem Balken stehen nicht mehr in der Datei. Sie lassen sich also weder kopieren noch durchsuchen."
+        ]
+      ],
+      "faq": [
+        [
+          "Darf ich eine Diagnose im Arztbrief schwärzen?",
+          "In deiner Kopie kannst du sie verdecken. Ob der Empfänger das akzeptiert, hängt davon ab, was er verlangt hat. Verdecke nicht, was er für seine Entscheidung braucht."
+        ],
+        [
+          "Erfüllt das Datenschutzgesetze wie die DSGVO oder HIPAA?",
+          "Das Tool lädt deine Datei nicht hoch und speichert sie nicht. Es entsteht also keine Kopie außerhalb deines Geräts. Ob deine eigene Weitergabe einem Gesetz entspricht, hängt von deiner Situation ab. Eine Praxis oder eine Firma muss ihre eigenen Regeln einhalten."
+        ],
+        [
+          "Lässt sich geschwärzter Text wiederherstellen?",
+          "Nicht in einer Datei, die hier gespeichert wurde. Die Seite unter einem Schwärzungsfeld wird als Bild gespeichert."
+        ]
+      ]
+    }
+  },
+  "guides": {
+    "are-online-pdf-tools-safe": {
+      "title": "Sind Online-PDF-Tools sicher? Was mit deiner Datei passiert",
+      "desc": "Was mit einem PDF in einem Online-Tool passiert, welche Unterlagen du besser nicht hochlädst und wie du prüfst, ob die Datei auf deinem Gerät bleibt.",
+      "h1": "Sind Online-PDF-Tools sicher?",
+      "html": "<p>Die kurze Antwort: Es hängt davon ab, wohin deine Datei geht. Manche Tools schicken die Datei auf die Server einer Firma. Andere erledigen die Arbeit in deinem Browser. Der Unterschied zählt vor allem bei privaten Unterlagen.</p>\n<h2>Was auf einer Seite mit Upload passiert</h2>\n<p>Die meisten Online-PDF-Tools arbeiten so:</p>\n<ol>\n<li>Du wählst eine Datei aus. Die Seite schickt eine Kopie über das Internet an ihren Server.</li>\n<li>Software auf dem Server bearbeitet die Datei.</li>\n<li>Du lädst das Ergebnis herunter.</li>\n<li>Der Dienst löscht seine Kopien nach einiger Zeit, so wie es in seiner Datenschutzerklärung steht.</li>\n</ol>\n<p>Zwischen Schritt 1 und Schritt 4 liegt eine Kopie deines Dokuments auf einem Computer, den du nicht kontrollierst. Bekannte Dienste verschlüsseln die Übertragung und geben an, wie schnell sie Dateien löschen. Für eine Speisekarte, einen Flyer oder ein Arbeitsblatt für die Schule ist das in Ordnung.</p>\n<h2>Unterlagen, bei denen du zweimal überlegen solltest</h2>\n<ul>\n<li>Verträge und alles mit deiner Unterschrift</li>\n<li>Gehaltsabrechnungen, Steuerformulare und Kontoauszüge</li>\n<li>Arztbriefe und Versicherungsunterlagen</li>\n<li>Scans von Personalausweis, Reisepass oder Führerschein</li>\n<li>Arbeitsdokumente, die dein Arbeitgeber als vertraulich einstuft</li>\n</ul>\n<p>Hier lautet die Frage nicht nur: „Ist diese Firma ehrlich?“ Eine Kopie auf einem Server kann auch durch einen Fehler, einen Einbruch oder eine behördliche Anordnung in fremde Hände geraten. Gibt es keine Kopie, kann nichts davon passieren.</p>\n<h2>Was du vor dem Hochladen prüfen solltest</h2>\n<ul>\n<li><b>Die Datenschutzerklärung.</b> Wie lange werden Dateien aufbewahrt? Wer hat Zugriff? In welchem Land stehen die Server?</li>\n<li><b>Die Adresszeile.</b> Die Adresse muss mit https beginnen.</li>\n<li><b>Wer die Seite betreibt.</b> Eine Seite ohne Firmennamen und ohne Kontaktseite verdient weniger Vertrauen.</li>\n<li><b>Deine eigenen Regeln.</b> Manche Arbeitgeber und Berufe verbieten es, Unterlagen von Kunden an externe Dienste zu schicken.</li>\n</ul>\n<h2>Die andere Art: Tools, die in deinem Browser laufen</h2>\n<p>Moderne Browser können PDF-Software selbst ausführen. Bei so einem Tool liest der Browser die Datei von deiner Festplatte, bearbeitet sie im Arbeitsspeicher deines Computers und speichert das Ergebnis wieder bei dir. Es wird keine Kopie verschickt. So arbeiten die Tools auf dieser Seite.</p>\n<h2>So testest du jede Seite in einer Minute</h2>\n<ol>\n<li>Öffne das Tool. Drück F12 und wähle den Tab „Netzwerk“.</li>\n<li>Wähle ein PDF aus und starte das Tool.</li>\n<li>Sieh dir die Liste der Anfragen an. Ein Upload zeigt sich als große Anfrage, die abgeschickt wird, wenn du die Datei auswählst oder das Tool startest.</li>\n</ol>\n<p>Siehst du keine solche Anfrage, ist die Datei auf deinem Gerät geblieben.</p>\n<h2>Was nehme ich also?</h2>\n<p>Für Unterlagen, die jeder sehen darf, ist jedes bekannte Tool in Ordnung. Für private Unterlagen nimm ein Tool, das nichts hochlädt. Hier kannst du PDFs ohne Upload <a href=\"/edit-pdf\">bearbeiten</a>, <a href=\"/sign-pdf\">unterschreiben</a>, <a href=\"/redact-pdf\">schwärzen</a>, <a href=\"/merge-pdf\">zusammenfügen</a> und <a href=\"/compress-pdf\">komprimieren</a>.</p>"
+    },
+    "private-pdf-editor-for-sensitive-documents": {
+      "title": "Privater PDF-Editor für sensible Dokumente – ohne Upload",
+      "desc": "Kontoauszüge, Rechnungen, Verträge, Gehaltsabrechnungen, Arztbriefe und Ausweiskopien bearbeiten, unterschreiben, schwärzen und zusammenfügen, ohne Server.",
+      "h1": "Ein privater PDF-Editor für sensible Dokumente",
+      "html": "<p>Manche PDFs sind von Natur aus privat. Ein Kontoauszug, eine Gehaltsabrechnung oder ein Scan des Reisepasses verrät einem Fremden fast alles, was er braucht, um sich als du auszugeben. Trotzdem lädt man so eine Datei zum Bearbeiten meist auf eine Website hoch, von der man noch nie gehört hat.</p>\n<p>nocostpdfedit arbeitet anders. Die PDF-Tools laufen in deinem Browser. Deine Datei wird von deiner Festplatte gelesen, im Arbeitsspeicher deines Computers bearbeitet und wieder bei dir gespeichert. Sie wird nie an einen Server geschickt.</p>\n<h2>Bei welchen Dokumenten das wichtig ist</h2>\n<ul>\n<li><b>Kontoauszüge.</b> <a href=\"/redact-bank-statement\">Schwärze Kontonummern und unwichtige Buchungen</a>, bevor du einen Kontoauszug weitergibst, oder <a href=\"/merge-bank-statements\">verbinde mehrere Monate zu einer Datei</a> für einen Antrag.</li>\n<li><b>Rechnungen.</b> <a href=\"/edit-invoice-pdf\">Ergänze eine Notiz, eine Bestellnummer, den Vermerk BEZAHLT oder eine Unterschrift</a>.</li>\n<li><b>Verträge.</b> <a href=\"/sign-contract-pdf\">Unterschreib einen Vertrag, setz das Datum dazu</a> und schick ihn zurück.</li>\n<li><b>Gehaltsabrechnungen.</b> <a href=\"/redact-payslip\">Verdecke Steuer-ID und Bankverbindung</a> auf einem Einkommensnachweis.</li>\n<li><b>Arztbriefe und Befunde.</b> <a href=\"/redact-medical-records\">Schwärze Diagnosen und Nummern</a>, die der Empfänger nicht braucht.</li>\n<li><b>Personalausweis und Reisepass.</b> <a href=\"/watermark-id-copy\">Schreib den Zweck quer über die Kopie</a>. So ist sie schwer zu missbrauchen.</li>\n<li><b>Steuerformulare und Anträge.</b> <a href=\"/add-text-to-pdf\">Schreib in ein Formular</a>, das keine ausfüllbaren Felder hat.</li>\n</ul>\n<h2>Was auf einer normalen PDF-Website mit einer Datei passiert</h2>\n<ol>\n<li>Deine Datei wird über das Internet auf den Server der Firma kopiert.</li>\n<li>Software auf dem Server bearbeitet sie.</li>\n<li>Du lädst das Ergebnis herunter.</li>\n<li>Die Kopien auf dem Server werden später gelöscht, so wie es in den Regeln der Firma steht.</li>\n</ol>\n<p>Zwischen dem ersten und dem letzten Schritt liegt dein Dokument auf einem Computer, den du nicht kontrollierst. Bekannte Dienste sichern das mit Verschlüsselung und Löschfristen ab. Aber eine Kopie, die es nie gibt, kann nicht in fremde Hände geraten, nicht versehentlich aufbewahrt und nicht herausgegeben werden.</p>\n<h2>So prüfst du, dass nichts hochgeladen wird</h2>\n<ol>\n<li>Öffne ein Tool auf dieser Seite. Drück F12 und wähle den Tab „Netzwerk“.</li>\n<li>Wähle dein PDF aus und erledige die Arbeit.</li>\n<li>Sieh dir die Liste an. Du siehst keine Anfrage, die deine Datei überträgt.</li>\n</ol>\n<h2>Drei Gewohnheiten für private Unterlagen</h2>\n<ul>\n<li><b>Weniger weitergeben.</b> Verschicke nur die Seiten, die verlangt wurden. Schwärze, was der Empfänger nicht braucht.</li>\n<li><b>Richtig schwärzen.</b> Ein schwarzes Rechteck aus einem Office-Programm deckt den Text nur ab. Nimm ein Tool, das den Inhalt unter dem Balken entfernt.</li>\n<li><b>Ausweiskopien kennzeichnen.</b> Schreib quer darüber, für wen die Kopie bestimmt ist, und das Datum.</li>\n</ul>\n<h2>Eine ehrliche Grenze</h2>\n<p>Diese Tools verdecken, kennzeichnen, unterschreiben und verbinden Dokumente. Sie können keine Beträge, Daten oder Texte ändern, die schon in einem PDF stehen. Einen Kontoauszug, eine Rechnung oder eine Gehaltsabrechnung zu verändern, um jemanden zu täuschen, ist Betrug, und dafür ist diese Seite nicht gemacht.</p>\n<h2>Hier geht es los</h2>\n<p>Öffne den <a href=\"/edit-pdf\">PDF-Editor</a> oder wähle eine Aufgabe: <a href=\"/redact-pdf\">schwärzen</a>, <a href=\"/sign-pdf\">unterschreiben</a>, <a href=\"/merge-pdf\">zusammenfügen</a>, <a href=\"/split-pdf\">teilen</a>, <a href=\"/compress-pdf\">komprimieren</a>, <a href=\"/watermark-pdf\">Wasserzeichen einfügen</a>. Alle sind kostenlos, brauchen kein Konto und setzen kein Wasserzeichen auf deine Datei.</p>"
+    }
+  },
+  "pages": {
+    "privacy": {
+      "h1": "Datenschutz",
+      "title": "Datenschutz: PDFs werden nie hochgeladen | {name}",
+      "desc": "So geht {name} mit deinen Dateien um: Sie bleiben im Browser und werden nie hochgeladen. Außerdem: was Werbung und Cookies hier tun.",
+      "html": "<h2>Speichert ihr meine Dateien?</h2>\n<p>Nein. Deine Dateien werden nie an uns oder an jemand anderen geschickt. Jedes Tool öffnet die Datei in deinem Browser, bearbeitet sie im Arbeitsspeicher deines Computers und gibt dir das Ergebnis als Download. Wir haben keinen Server, der Dateien empfängt. Wir können sie also weder sehen noch speichern noch weitergeben.</p>\n<p>Wenn du auf einer Seite anfängst und im Editor weitermachst, legt der Browser eine Kopie der Datei in seinem eigenen Speicher auf deinem Gerät ab, für die wenigen Sekunden, die der Wechsel dauert. Der Editor löscht diese Kopie, sobald er die Datei öffnet.</p>\n<h2>Konten und persönliche Angaben</h2>\n<p>Es gibt keine Konten. Wir fragen weder nach deinem Namen noch nach deiner E-Mail-Adresse. Die Seite merkt sich zwei Einstellungen auf deinem Gerät: heller oder dunkler Modus und deine Sprache.</p>\n<h2>Sieht die Werbung meine Dateien?</h2>\n<p>Nein. Der Werbecode kann die Dateien, die du in den Tools öffnest, nicht lesen.</p>\n<h2>Welche Cookies setzt die Seite ein?</h2>\n<p>Die Seite selbst setzt keine Cookies. Sie finanziert sich über Anzeigen von Google AdSense. Google und seine Partner können Cookies und ähnliche Techniken einsetzen, um Anzeigen zu zeigen und ihre Wirkung zu messen. Anzeigen können auf deinen früheren Besuchen dieser und anderer Seiten beruhen.</p>\n<ul>\n<li>Personalisierte Werbung änderst du oder schaltest du ab in den <a href=\"https://adssettings.google.com\" rel=\"noopener\">Google-Einstellungen für Werbung</a>.</li>\n<li>Lies, <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">wie Google Daten von Seiten verwendet, die seine Dienste nutzen</a>.</li>\n<li>Wo das Gesetz es verlangt, fragt ein Hinweis nach deiner Entscheidung, bevor personalisierte Werbung geladen wird.</li>\n</ul>\n<h2>Hosting</h2>\n<p>Die Firma, die diese Seite hostet, erfasst bei jedem Seitenaufruf übliche technische Daten wie die IP-Adresse und den Browsertyp. Das ist bei jeder Website so. Deine Dateien gehören nicht dazu.</p>",
+      "contactH": "Kontakt",
+      "contactP": "Fragen zum Datenschutz: {email}"
+    },
+    "about": {
+      "h1": "Über {name}",
+      "title": "Über {name} – kostenlose PDF-Tools ohne Upload",
+      "desc": "Was {name} ist, warum die Tools ohne Upload im Browser laufen, warum die Seite kostenlos ist und was die Tools können und noch nicht können.",
+      "html": "<p>{name} ist eine Sammlung kostenloser PDF-Tools. Es gibt sie aus einem Grund: Die meisten PDFs, die man ändern muss, sind privat. Es sind Verträge, Gehaltsabrechnungen, Arztbriefe und Ausweiskopien. Sie an einen unbekannten Server zu schicken, nur um eine Unterschrift zu ergänzen, ist ein schlechter Tausch.</p>\n<h2>Wie funktionieren die Tools ohne Server?</h2>\n<p>Moderne Browser sind stark genug, um diese Arbeit allein zu erledigen. Die PDF-Software ist Teil jeder Seite. Sie läuft in deinem Browser-Tab, und deine Datei bleibt von Anfang bis Ende auf deinem Gerät.</p>\n<h2>Warum ist das kostenlos?</h2>\n<p>Auf den Seiten läuft Werbung. Weil dein eigenes Gerät die Arbeit erledigt, kostet uns jede Datei nichts. Deshalb gibt es kein Bezahl-Abo, kein Konto und kein Limit.</p>\n<h2>Was du tun kannst</h2>\n{toolList}\n<h2>Was noch nicht geht</h2>\n<ul>\n<li>Text ändern, der schon im PDF steht. Du kannst ihn abdecken und neuen Text darüber schreiben.</li>\n<li>Text aus Scans erkennen (OCR).</li>\n<li>Ein Passwort setzen oder entfernen.</li>\n<li>In Word- und Excel-Dateien umwandeln oder umgekehrt.</li>\n</ul>\n<h2>Gebaut mit offener Software</h2>\n<p>PDF-Seiten werden von PDF.js von Mozilla dargestellt. Dateien werden mit pdf-lib geschrieben. Beide sind Open Source.</p>"
+    },
+    "terms": {
+      "h1": "Nutzungsbedingungen",
+      "title": "Nutzungsbedingungen | {name}",
+      "desc": "Die Regeln für die Nutzung der kostenlosen PDF-Tools auf {name}.",
+      "html": "<p>Diese Bedingungen gelten, wenn du {name} nutzt. Bist du damit nicht einverstanden, nutze die Seite bitte nicht.</p>\n<h2>Der Dienst</h2>\n<p>{name} bietet dir kostenlose PDF-Tools, die in deinem Browser laufen. Wir können jederzeit Tools ändern, hinzufügen oder entfernen.</p>\n<h2>Deine Dateien</h2>\n<p>Deine Dateien bleiben auf deinem Gerät. Du bist verantwortlich für die Dateien, die du öffnest, und für das, was du mit den Ergebnissen machst. Nutze die Tools nur für Dateien, die du ändern darfst.</p>\n<h2>Heb deine Originale auf</h2>\n<p>Die Tools geben dir neue Dateien und ändern deine Originale nicht. Prüf jedes Ergebnis, bevor du dich darauf verlässt oder ein Original löschst. Das gilt vor allem für das Schwärzen und das Komprimieren.</p>\n<h2>Keine Gewährleistung</h2>\n<p>Die Seite wird so bereitgestellt, wie sie ist, ohne Zusage, dass sie fehlerfrei ist oder sich für einen bestimmten Zweck eignet. Soweit das Gesetz es zulässt, haften wir nicht für Verluste oder Schäden, die durch die Nutzung der Seite entstehen.</p>\n<h2>Faire Nutzung</h2>\n<p>Versuch nicht, die Seite zu beschädigen, zu überlasten oder für etwas Illegales zu nutzen.</p>\n<h2>Werbung</h2>\n<p>Die Seite zeigt Anzeigen von Google AdSense. Die <a href=\"/privacy\">Datenschutzseite</a> erklärt, was das für dich bedeutet.</p>\n<h2>Änderungen</h2>\n<p>Wir können diese Bedingungen aktualisieren. Das Datum unten zeigt die letzte Änderung.</p>\n<p class=\"muted\">Zuletzt aktualisiert: {date}</p>"
+    },
+    "contact": {
+      "h1": "Kontakt",
+      "title": "Kontakt | {name}",
+      "desc": "So erreichst du die Menschen hinter {name}.",
+      "html": "<p>Fragen, ein Problem mit einem Tool oder eine Idee für ein neues Tool? Schreib uns:</p>\n{emailButton}\n<p>Bitte schick uns keine PDF-Dateien, außer wir bitten dich um ein Beispiel. Um eine Frage zu beantworten, brauchen wir sie nie.</p>"
+    },
+    "notFound": {
+      "h1": "Seite nicht gefunden",
+      "title": "Seite nicht gefunden | {name}",
+      "desc": "Diese Seite gibt es nicht.",
+      "text": "Unter dieser Adresse gibt es keine Seite. Wähle ein Tool, um weiterzumachen:",
+      "goHome": "Zur Startseite"
+    }
+  }
+}

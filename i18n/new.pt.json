@@ -1,0 +1,199 @@
+{
+  "home": {
+    "glanceH": "O nocostpdfedit em resumo",
+    "glance": [
+      ["O que é", "Um site grátis com ferramentas de PDF e um editor de PDF que funcionam dentro do seu navegador."],
+      ["Preço", "Grátis. Não existe plano pago."],
+      ["Conta", "Nenhuma. Você não faz cadastro e não informa e-mail."],
+      ["Para onde vai seu arquivo", "Para lugar nenhum. O arquivo é aberto, alterado e salvo no seu próprio dispositivo. Ele nunca é enviado a um servidor."],
+      ["Marca d'água", "Nenhuma. As ferramentas não acrescentam nada ao seu arquivo."],
+      ["Limites", "O site não impõe limite diário nem limite de tamanho de arquivo. Arquivos muito grandes pedem um dispositivo com bastante memória livre."],
+      ["Ferramentas", "Editar, assinar, censurar, juntar, dividir, reordenar, girar e excluir páginas, comprimir, PDF para JPG ou PNG, JPG ou PNG para PDF, marca d'água, números de página."],
+      ["Onde funciona", "Nas versões atuais do Chrome, Edge, Firefox e Safari, no computador e no celular. Você não instala nada."],
+      ["Ainda não é possível", "Alterar o texto que já está no PDF, OCR, senhas e conversão de ou para Word e Excel."],
+      ["Quem paga o site", "Os anúncios nas páginas. O código dos anúncios não consegue ler seus arquivos."]
+    ],
+    "docsH": "Documentos pessoais",
+    "docsP": "Extratos bancários, notas fiscais, contratos, holerites, documentos médicos e cópias do RG são os arquivos que não deveriam ficar no servidor de outra pessoa. Estas páginas mostram como cuidar de cada um deles sem upload."
+  },
+  "tools": {
+    "redact-bank-statement": {
+      "name": "Censurar extrato bancário",
+      "title": "Ocultar dados do extrato bancário em PDF grátis, sem upload",
+      "desc": "Cubra com tarja preta número da conta, saldos e pagamentos do extrato bancário em PDF antes de enviar. Grátis, sem cadastro. O arquivo fica com você.",
+      "h1": "Ocultar dados do extrato bancário com tarja preta, sem upload",
+      "lead": "O proprietário de um imóvel, um banco ou uma repartição pede seu extrato bancário. Eles precisam ver algumas linhas, não toda a sua vida financeira. Cubra o resto com tarja preta aqui. O extrato fica no seu dispositivo.",
+      "how": "Como ocultar dados de um extrato bancário",
+      "steps": [
+        "Escolha o PDF do extrato que você baixou do banco.",
+        "A ferramenta Censurar já está selecionada. Arraste uma tarja sobre cada linha, número ou saldo de que a outra pessoa não precisa.",
+        "Clique em Salvar. Envie o novo arquivo e guarde o original."
+      ],
+      "more": [
+        ["Por que não fazer upload de um extrato bancário", "Um extrato mostra o número da sua conta, seu endereço, sua renda, onde você compra e a quem você paga. A maioria dos sites de PDF copia o arquivo para os servidores deles para trabalhar nele. Aqui o arquivo é lido do seu disco para a aba do navegador e nada é enviado."],
+        ["O que as pessoas costumam cobrir", "O número completo da conta (muitas vezes tudo menos os quatro últimos dígitos), os saldos, os pagamentos que não têm nada a ver com o pedido e os nomes de outras pessoas. Deixe seu nome, o nome do banco, as datas e as linhas que foram pedidas. Se você não sabe o que precisa continuar visível, pergunte a quem pediu o extrato."],
+        ["A parte oculta some de verdade", "Uma tarja preta desenhada em um programa de escritório só cobre os números. Ainda dá para copiá-los. Aqui cada página com tarja é refeita como imagem, então o conteúdo debaixo da tarja não está mais no arquivo."],
+        ["Para que esta ferramenta não serve", "Ela oculta informações. Não altera valores, datas nem nomes, e não consegue editar o texto de um extrato. Alterar um extrato para enganar um banco, um proprietário ou um órgão público é fraude."]
+      ],
+      "faq": [
+        ["Posso cobrir partes de um extrato bancário com tarja preta?", "Muitas vezes sim, mas quem decide é quem recebe. Muitos proprietários e repartições aceitam um extrato com os pagamentos sem relação ocultos. Bancos e financeiras costumam querer o extrato completo. Pergunte antes."],
+        ["Dá para recuperar os números ocultos?", "Não de um arquivo salvo aqui. A página debaixo de uma tarja é salva como imagem, então os números não estão mais no arquivo."],
+        ["Meu extrato é enviado a algum servidor?", "Não. Ele é aberto, censurado e salvo dentro do seu navegador. Para conferir, pressione F12 e observe o painel Rede enquanto trabalha."],
+        ["Posso censurar um extrato no celular?", "Sim. Abra esta página no celular, escolha o PDF na pasta de downloads do aplicativo do banco e arraste o dedo sobre as linhas."]
+      ]
+    },
+    "merge-bank-statements": {
+      "name": "Juntar extratos bancários",
+      "title": "Juntar extratos bancários em um só PDF: grátis, sem upload",
+      "desc": "Junte os PDFs dos extratos bancários mensais em um só arquivo para financiamento, visto ou aluguel. Grátis, sem cadastro. Os arquivos ficam com você.",
+      "h1": "Juntar extratos bancários em um só PDF",
+      "lead": "É comum pedirem os extratos de três, seis ou doze meses em um único arquivo. Junte aqui os PDFs mensais na ordem certa. Eles não são enviados.",
+      "pick": "Escolher extratos em PDF",
+      "dropText": "ou solte os arquivos aqui",
+      "how": "Como juntar extratos bancários",
+      "steps": [
+        "Escolha todos os PDFs dos extratos mensais.",
+        "Arraste as linhas até os meses ficarem em ordem.",
+        "Clique em Juntar PDFs e depois em Baixar."
+      ],
+      "more": [
+        ["Um só arquivo para financiamento, visto e aluguel", "O banco entrega um PDF por mês. Os formulários de envio normalmente aceitam um arquivo só. Um único PDF com os meses em ordem também é mais fácil para quem vai ler."],
+        ["Fique abaixo do limite de tamanho", "Muitos formulários aceitam só alguns megabytes. Se o arquivo final ficar grande demais, reduza com [Comprimir PDF](/compress-pdf). Extratos que são texto, e não páginas digitalizadas, já são pequenos."],
+        ["Extratos com senha", "Alguns bancos protegem os PDFs com senha. Esta ferramenta não abre arquivos protegidos. Antes, abra o extrato no seu leitor de PDF com a senha e use Imprimir para salvar como um novo PDF."]
+      ],
+      "faq": [
+        ["Como colocar os extratos em ordem de data?", "Arraste cada linha para cima ou para baixo, ou use os botões de seta. A linha de cima vira as primeiras páginas."],
+        ["Juntar altera os extratos?", "Não. Cada página é copiada exatamente como está. Nada é acrescentado e nada é comprimido."],
+        ["Meus extratos são enviados?", "Não. Os arquivos são unidos na memória do seu computador e salvos no seu disco."]
+      ]
+    },
+    "edit-invoice-pdf": {
+      "name": "Editar nota fiscal em PDF",
+      "title": "Editar nota fiscal ou fatura em PDF grátis, sem upload",
+      "desc": "Adicione uma anotação, o número do pedido, um carimbo PAGO ou uma assinatura a uma nota fiscal ou fatura em PDF. Grátis, sem cadastro, sem upload.",
+      "h1": "Editar nota fiscal ou fatura em PDF sem upload",
+      "lead": "Escreva o número do pedido de compra em uma nota fiscal ou fatura, marque como paga, assine para aprovar ou destaque uma linha para o contador. O documento fica no seu dispositivo.",
+      "how": "Como acrescentar algo a uma nota fiscal ou fatura",
+      "steps": [
+        "Escolha o PDF da nota fiscal ou da fatura.",
+        "A ferramenta Texto já está selecionada. Clique onde a anotação deve ficar e escreva. Use Destacar, Desenhar ou Imagem para marcas, assinaturas e carimbos.",
+        "Clique em Salvar. O novo PDF tem o que você acrescentou e, por baixo, o documento original."
+      ],
+      "more": [
+        ["Tarefas do dia a dia em uma nota ou fatura", "Adicione o número do pedido de compra ou o centro de custo. Escreva “PAGO” com a data. Assine para aprovar o pagamento. Destaque a linha que você questiona. Deixe uma anotação para a contabilidade. Junte a nota e o comprovante de pagamento em um só arquivo com [Juntar PDF](/merge-pdf)."],
+        ["Por que notas e faturas devem ficar no seu dispositivo", "Elas trazem preços, nomes de clientes, endereços, CNPJ ou CPF e dados bancários. Para uma empresa, isso é segredo comercial. Para um cliente, são dados pessoais. Aqui nada é enviado a um servidor."],
+        ["O que esta ferramenta não faz", "Ela acrescenta texto e marcas novas por cima da página. Não altera os valores, as datas nem o texto que já estão impressos na nota ou na fatura. Para corrigir o documento, quem vendeu precisa emitir um documento corrigido. Alterar a nota fiscal ou a fatura de alguém para enganar é fraude."]
+      ],
+      "faq": [
+        ["Posso alterar o valor de uma nota fiscal ou fatura?", "Não. O editor não consegue alterar o texto que já está no PDF. Um documento errado precisa ser corrigido pela empresa que o emitiu."],
+        ["Como marcar uma fatura como paga?", "Escolha a ferramenta Texto, clique no documento e escreva PAGO e a data. Escolha a cor vermelha e um tamanho grande se quiser dar destaque."],
+        ["Como ocultar os dados bancários antes de encaminhar uma nota ou fatura?", "Use a ferramenta Censurar. O conteúdo debaixo da tarja é removido do arquivo. Veja [Censurar PDF](/redact-pdf)."],
+        ["A nota fiscal é enviada?", "Não. Ela é aberta e salva dentro do seu navegador."]
+      ]
+    },
+    "sign-contract-pdf": {
+      "name": "Assinar contrato em PDF",
+      "title": "Assinar contrato em PDF grátis, com privacidade e sem upload",
+      "desc": "Assine um contrato de aluguel, de trabalho ou de compra e venda em PDF no navegador. Adicione a data e a rubrica. Grátis, sem conta, sem upload.",
+      "h1": "Assinar contrato em PDF sem enviar o arquivo",
+      "lead": "Desenhe sua assinatura em um contrato de aluguel, um contrato de trabalho ou uma proposta, adicione a data e devolva. O contrato e sua assinatura ficam no seu dispositivo.",
+      "how": "Como assinar um contrato",
+      "steps": [
+        "Escolha o PDF do contrato.",
+        "A ferramenta Desenhar já está selecionada. Vá até a linha de assinatura e assine. Use a ferramenta Texto para a data, o local e seu nome por extenso.",
+        "Clique em Salvar e envie o contrato assinado."
+      ],
+      "more": [
+        ["Um contrato é o último arquivo que você deveria enviar a um site", "Ele traz nomes, endereços, salários ou preços e, depois de assinado, também a sua assinatura. Neste site, a página e a assinatura nunca saem da aba do seu navegador."],
+        ["Rubrica em todas as páginas", "Alguns contratos pedem sua rubrica no rodapé de cada página. Desenhe a rubrica uma vez em cada página com a ferramenta Desenhar. Use a lista de páginas para ir de uma página a outra."],
+        ["Quando uma assinatura desenhada não basta", "Em muitos contratos do dia a dia, uma assinatura desenhada é aceita. Alguns contratos exigem uma assinatura digital com certificado ou uma assinatura no papel. As regras dependem do país e do tipo de contrato. Na dúvida, pergunte à outra parte."]
+      ],
+      "faq": [
+        ["Um contrato assinado assim tem validade?", "Em muitos acordos do dia a dia, sim. Alguns tipos de contrato exigem uma assinatura digital com certificado ou uma assinatura à mão no papel. Isso depende da lei do seu país."],
+        ["A outra parte pode assinar o mesmo PDF depois de mim?", "Sim. Envie a ela o arquivo salvo. Ela pode abrir o arquivo aqui e adicionar a própria assinatura."],
+        ["Posso assinar no celular?", "Sim. Escolha Desenhar na barra de baixo e assine com o dedo. Vire o aparelho de lado para ter mais espaço."],
+        ["O contrato fica guardado em algum lugar?", "Não. Ele é aberto e salvo só no seu dispositivo."]
+      ]
+    },
+    "redact-payslip": {
+      "name": "Censurar holerite",
+      "title": "Ocultar dados do holerite (contracheque) em PDF, sem upload",
+      "desc": "Oculte CPF, conta bancária e outros dados do holerite ou contracheque em PDF antes de enviar como comprovante de renda. Grátis. O arquivo fica com você.",
+      "h1": "Ocultar dados do holerite antes de enviar",
+      "lead": "Um proprietário ou um banco pede um comprovante de renda. O holerite (ou contracheque) mostra muito mais do que a sua renda. Cubra com tarja preta o que eles não precisam ver. O holerite não é enviado.",
+      "how": "Como ocultar dados de um holerite",
+      "steps": [
+        "Escolha o PDF do holerite.",
+        "A ferramenta Censurar já está selecionada. Arraste uma tarja sobre cada dado que deve continuar privado.",
+        "Clique em Salvar. Envie o novo arquivo e guarde o original."
+      ],
+      "more": [
+        ["O que um holerite revela", "Seu CPF ou PIS, sua conta bancária, seu plano de saúde, a contribuição sindical e, às vezes, seus dependentes ou outros descontos pessoais. Quase nada disso tem a ver com um aluguel ou um empréstimo."],
+        ["O que normalmente continua visível", "Seu nome, o empregador, o mês de referência, o salário bruto e o líquido. Pergunte a quem vai receber o que precisa aparecer. Não oculte o que foi pedido."],
+        ["Ocultar, não alterar", "Esta ferramenta tira informações da vista. Ela não altera seu salário nem nenhum outro valor, e não consegue editar o texto de um holerite. Alterar um holerite para enganar alguém é fraude."]
+      ],
+      "faq": [
+        ["Posso cobrir meu salário no holerite?", "Pode, mas quem recebe talvez recuse o documento. Um comprovante de renda precisa mostrar a renda. Oculte os dados que não foram pedidos."],
+        ["Dá para recuperar os dados ocultos?", "Não de um arquivo salvo aqui. A página censurada é salva como imagem, então o texto debaixo da tarja não existe mais."],
+        ["O holerite é enviado a algum servidor?", "Não. Ele é aberto, censurado e salvo dentro do seu navegador."]
+      ]
+    },
+    "watermark-id-copy": {
+      "name": "Marca d'água em cópia do RG",
+      "title": "Marca d'água em cópia do RG ou passaporte grátis, sem upload",
+      "desc": "Escreva a finalidade por cima da cópia do RG, da CNH ou do passaporte antes de enviar, para dificultar o uso indevido. Grátis. O arquivo não é enviado.",
+      "h1": "Colocar marca d'água na cópia do RG antes de enviar",
+      "lead": "Hotéis, imobiliárias e serviços pedem uma cópia do seu RG, da CNH ou do passaporte. Escreva a finalidade por cima da cópia, para que ela sirva pouco para qualquer outra coisa. O arquivo fica no seu dispositivo.",
+      "pick": "Escolher a cópia do documento (PDF)",
+      "dropText": "ou solte o arquivo aqui",
+      "how": "Como colocar marca d'água em uma cópia do RG",
+      "steps": [
+        "Escolha o PDF com a cópia digitalizada do seu RG, da CNH ou do passaporte.",
+        "Escreva a finalidade como texto da marca d'água. Exemplo: “Cópia para cadastro de locação, maio de 2026”. Marque “Repetir por toda a página”.",
+        "Clique em Adicionar marca d'água e depois em Baixar."
+      ],
+      "more": [
+        ["Por que marcar a cópia de um documento", "Uma cópia limpa do RG pode ser reutilizada por qualquer pessoa que a receba: para abrir contas, assinar contratos ou passar por uma verificação. Uma cópia que diz para quem é e de quando é serve muito menos a um golpista."],
+        ["Um bom texto de marca d'água", "Diga quem vai receber e para quê, e acrescente a data: “Somente para abertura de conta no Banco Exemplo, 14 de maio de 2026”. Coloque o texto por cima da foto e dos dados, e não em um canto vazio, para que não dê para cortá-lo fora."],
+        ["Sua cópia é uma imagem, e não um PDF?", "Primeiro transforme a foto ou a imagem digitalizada em PDF com [JPG para PDF](/jpg-to-pdf). Depois adicione a marca d'água aqui."],
+        ["A cópia de um documento de identidade não deve ir para um servidor", "É o arquivo mais sensível que a maioria das pessoas tem. Aqui ele é aberto e marcado dentro do seu navegador. Você também pode cobrir com tarja preta os campos de que quem recebe não precisa, com [Censurar PDF](/redact-pdf)."]
+      ],
+      "faq": [
+        ["Quem recebe aceita uma cópia do RG com marca d'água?", "A maioria aceita, desde que a foto e os dados continuem legíveis. Use uma intensidade baixa, para que o texto apareça sem esconder nada."],
+        ["Dá para remover a marca d'água?", "Quem tem um programa de PDF pode tentar. Uma marca por cima da foto e dos dados é difícil de remover sem deixar vestígios."],
+        ["Meu documento é enviado a algum lugar?", "Não. O arquivo é lido do seu disco para a aba do navegador e salvo de volta no seu disco."]
+      ]
+    },
+    "redact-medical-records": {
+      "name": "Censurar documentos médicos",
+      "title": "Ocultar dados de laudo ou prontuário em PDF, sem upload",
+      "desc": "Cubra com tarja preta diagnósticos, nomes e números em PDFs médicos antes de enviar ao plano de saúde, ao empregador ou à escola. Grátis, sem upload.",
+      "h1": "Ocultar dados de documentos médicos sem upload",
+      "lead": "O plano de saúde, o empregador ou a escola pede um documento médico. Mostre a parte de que eles precisam e cubra o resto com tarja preta. O arquivo nunca sai do seu dispositivo.",
+      "how": "Como ocultar dados de um documento médico",
+      "steps": [
+        "Escolha o PDF: um relatório médico, um resultado de exame ou um resumo de alta.",
+        "A ferramenta Censurar já está selecionada. Arraste uma tarja sobre cada diagnóstico, nome ou número de que quem recebe não precisa.",
+        "Clique em Salvar. Envie o novo arquivo e guarde o original."
+      ],
+      "more": [
+        ["Dados de saúde pedem o maior cuidado", "Documentos médicos mostram diagnósticos, medicamentos, resultados de exames e números do plano de saúde. Em muitos países, a lei dá proteção especial a esse tipo de dado. Colocar tudo isso em um servidor desconhecido para cobrir duas linhas é um mau negócio. Aqui o arquivo fica no seu navegador."],
+        ["Mostre menos", "Um clube esportivo precisa saber que você está apto, não o seu histórico completo. Um empregador precisa das datas do atestado, não do diagnóstico. Oculte o que não responde à pergunta que foi feita. Você também pode enviar só as páginas que importam com [Extrair páginas de PDF](/extract-pdf-pages)."],
+        ["Removido de verdade", "Cada página com tarja é salva como imagem. As palavras debaixo da tarja não estão mais no arquivo, então não dá para copiá-las nem encontrá-las com a pesquisa."]
+      ],
+      "faq": [
+        ["Posso cobrir o diagnóstico em um relatório médico?", "Você pode ocultá-lo na sua cópia. Se quem recebe vai aceitar, depende do que foi pedido. Não oculte o que a pessoa precisa para decidir."],
+        ["Isso atende a leis de privacidade como a HIPAA, a LGPD ou o GDPR?", "A ferramenta não envia nem guarda seu arquivo, então não cria nenhuma cópia fora do seu dispositivo. Se o seu próprio compartilhamento atende a uma lei, depende da sua situação. Uma clínica ou uma empresa precisa seguir as próprias regras."],
+        ["Dá para recuperar o texto censurado?", "Não de um arquivo salvo aqui. A página debaixo de uma tarja é salva como imagem."]
+      ]
+    }
+  },
+  "guides": {
+    "private-pdf-editor-for-sensitive-documents": {
+      "title": "Editor de PDF privado para documentos sigilosos, sem upload",
+      "desc": "Como editar, assinar, censurar e juntar extratos, notas fiscais, contratos, holerites, documentos médicos e cópias do RG sem enviá-los a um servidor.",
+      "h1": "Um editor de PDF privado para documentos sigilosos",
+      "html": "<p>Alguns PDFs são privados por natureza. Um extrato bancário, um holerite ou uma cópia do passaporte dá a um estranho quase tudo de que ele precisa para se passar por você. Mesmo assim, o jeito mais comum de alterar um arquivo desses online é enviá-lo a um site do qual você nunca ouviu falar.</p>\n<p>O nocostpdfedit funciona de outro jeito. As ferramentas de PDF rodam dentro do seu navegador. Seu arquivo é lido do seu disco, alterado na memória do computador e salvo de volta. Ele nunca é enviado a um servidor.</p>\n<h2>Para quais documentos isso faz diferença</h2>\n<ul>\n<li><b>Extratos bancários.</b> <a href=\"/redact-bank-statement\">Cubra com tarja preta o número da conta e os pagamentos sem relação</a> antes de enviar um extrato, ou <a href=\"/merge-bank-statements\">junte vários meses em um só arquivo</a> para um cadastro ou pedido.</li>\n<li><b>Notas fiscais e faturas.</b> <a href=\"/edit-invoice-pdf\">Adicione uma anotação, o número do pedido, um carimbo PAGO ou uma assinatura</a>.</li>\n<li><b>Contratos.</b> <a href=\"/sign-contract-pdf\">Assine e date um contrato</a> e devolva.</li>\n<li><b>Holerites.</b> <a href=\"/redact-payslip\">Oculte o CPF e os dados bancários</a> em um comprovante de renda.</li>\n<li><b>Documentos médicos.</b> <a href=\"/redact-medical-records\">Cubra com tarja preta diagnósticos e números</a> de que quem recebe não precisa.</li>\n<li><b>RG, CNH e passaporte.</b> <a href=\"/watermark-id-copy\">Escreva a finalidade por cima da cópia</a>, para dificultar o uso indevido.</li>\n<li><b>Formulários de imposto e de inscrição.</b> <a href=\"/add-text-to-pdf\">Escreva em um formulário</a> que não tem campos para preencher.</li>\n</ul>\n<h2>O que acontece com um arquivo em um site de PDF comum</h2>\n<ol>\n<li>Seu arquivo é copiado pela internet para o servidor da empresa.</li>\n<li>Um programa no servidor altera o arquivo.</li>\n<li>Você baixa o resultado.</li>\n<li>As cópias no servidor são apagadas mais tarde, conforme a política da empresa.</li>\n</ol>\n<p>Entre o primeiro e o último passo, seu documento fica em um computador que você não controla. Os serviços conhecidos protegem isso com criptografia e regras de exclusão. Mas uma cópia que nunca existiu não pode vazar, ficar guardada por engano nem ser entregue a alguém.</p>\n<h2>Como conferir que nada é enviado</h2>\n<ol>\n<li>Abra uma ferramenta deste site. Pressione F12 e selecione o painel Rede.</li>\n<li>Escolha seu PDF e faça o trabalho.</li>\n<li>Olhe a lista. Você não vai ver nenhuma requisição que leve seu arquivo.</li>\n</ol>\n<h2>Três hábitos para documentos pessoais</h2>\n<ul>\n<li><b>Mostre menos.</b> Envie só as páginas que foram pedidas. Cubra com tarja preta o que quem recebe não precisa ver.</li>\n<li><b>Censure de verdade.</b> Um retângulo preto feito em um programa de escritório só cobre o texto. Use uma ferramenta que remove o conteúdo debaixo da tarja.</li>\n<li><b>Marque as cópias do seu RG.</b> Escreva por cima para quem é a cópia e a data.</li>\n</ul>\n<h2>Um limite, com franqueza</h2>\n<p>Estas ferramentas ocultam, marcam, assinam e juntam documentos. Elas não conseguem alterar os valores, as datas nem o texto que já estão impressos em um PDF. Alterar um extrato, uma nota fiscal ou um holerite para enganar alguém é fraude, e este site não foi feito para isso.</p>\n<h2>Comece por aqui</h2>\n<p>Abra o <a href=\"/edit-pdf\">editor de PDF</a> ou escolha uma tarefa: <a href=\"/redact-pdf\">censurar</a>, <a href=\"/sign-pdf\">assinar</a>, <a href=\"/merge-pdf\">juntar</a>, <a href=\"/split-pdf\">dividir</a>, <a href=\"/compress-pdf\">comprimir</a>, <a href=\"/watermark-pdf\">colocar marca d'água</a>. Todas são grátis, não pedem conta e não acrescentam marca d'água.</p>"
+    }
+  }
+}

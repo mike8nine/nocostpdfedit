@@ -1,0 +1,199 @@
+{
+  "home": {
+    "glanceH": "nocostpdfedit at a glance",
+    "glance": [
+      ["What it is", "A free website with PDF tools and a PDF editor that run inside your web browser."],
+      ["Price", "Free. There is no paid plan."],
+      ["Account", "None. You do not sign up and you do not give an email address."],
+      ["Where your file goes", "Nowhere. The file is opened, changed and saved on your own device. It is never uploaded to a server."],
+      ["Watermark", "None. The tools add nothing to your file."],
+      ["Limits", "No daily limit and no file size limit set by the site. Very large files need a device with enough free memory."],
+      ["Tools", "Edit, sign, redact, merge, split, reorder, rotate and delete pages, compress, PDF to JPG or PNG, JPG or PNG to PDF, watermark, page numbers."],
+      ["Works on", "Current versions of Chrome, Edge, Firefox and Safari, on computers and phones. Nothing to install."],
+      ["Not possible yet", "Changing text that is already in a PDF, OCR, passwords, and conversion to or from Word and Excel."],
+      ["Who pays for it", "Ads on the pages. The ad code cannot read your files."]
+    ],
+    "docsH": "Private papers",
+    "docsP": "Bank statements, invoices, contracts, payslips, medical records and ID copies are the files that should not sit on someone else's server. These pages show how to handle each of them without an upload."
+  },
+  "tools": {
+    "redact-bank-statement": {
+      "name": "Redact a bank statement",
+      "title": "Redact a Bank Statement PDF Free - Without Uploading It",
+      "desc": "Black out account numbers, balances and payments on a bank statement PDF before you share it. Free, no sign-up. The file never leaves your device.",
+      "h1": "Redact a bank statement without uploading it",
+      "lead": "A landlord, a lender or an office asks for your bank statement. They need to see some lines, not your whole financial life. Black out the rest here. The statement stays on your device.",
+      "how": "How to redact a bank statement",
+      "steps": [
+        "Choose the statement PDF from your bank.",
+        "The Redact tool is ready. Drag a box over each line, number or balance that the other person does not need.",
+        "Select Save. Send the new file and keep your original."
+      ],
+      "more": [
+        ["Why a bank statement should not be uploaded", "A statement shows your account number, your address, your income, where you shop and who you pay. Most PDF websites copy the file to their servers to work on it. Here the file is read from your disk into the browser tab and nothing is sent."],
+        ["What people usually black out", "The full account number (often all but the last four digits), balances, payments that have nothing to do with the request, and the names of other people. Leave your name, the bank's name, the dates and the lines that were asked for. If you are not sure what must stay visible, ask the person who wants the statement."],
+        ["The hidden part is really gone", "A black box drawn in an office program only covers the numbers. They can still be copied out. Here each page with a box is rebuilt as a picture, so the content under the box is no longer in the file."],
+        ["What this tool is not for", "It hides information. It does not change amounts, dates or names, and it cannot edit the text of a statement. Changing a statement to mislead a bank, a landlord or an authority is fraud."]
+      ],
+      "faq": [
+        ["Is it okay to black out parts of a bank statement?", "Often yes, but the receiver decides. Many landlords and offices accept a statement with unrelated payments hidden. Lenders often want the full statement. Ask first."],
+        ["Can the hidden numbers be recovered?", "Not from a file saved here. The page under a redaction box is saved as a picture, so the numbers are no longer in the file."],
+        ["Is my statement sent to a server?", "No. It is opened, redacted and saved inside your browser. To check, press F12 and watch the network panel while you work."],
+        ["Can I redact a statement on my phone?", "Yes. Open this page on the phone, choose the PDF from your banking app's downloads, and drag over the lines with your finger."]
+      ]
+    },
+    "merge-bank-statements": {
+      "name": "Merge bank statements",
+      "title": "Merge Bank Statements Into One PDF - Free, No Upload",
+      "desc": "Combine monthly bank statement PDFs into one file for a loan, visa or rental application. Free, no sign-up. The files never leave your device.",
+      "h1": "Merge bank statements into one PDF",
+      "lead": "Applications often ask for three, six or twelve months of statements in one file. Join the monthly PDFs here in the right order. They are not uploaded.",
+      "pick": "Choose statement PDFs",
+      "dropText": "or drop them here",
+      "how": "How to combine bank statements",
+      "steps": [
+        "Choose all the monthly statement PDFs.",
+        "Drag the rows so that the months are in order.",
+        "Select Merge PDFs, then Download."
+      ],
+      "more": [
+        ["One file for loan, visa and rental applications", "Banks give you one PDF per month. Upload forms usually take one file. A single PDF with the months in order is also easier for the person who must read it."],
+        ["Keep the file under the size limit", "Many application forms accept only a few megabytes. If the merged file is too large, shrink it with [Compress PDF](/compress-pdf). Statements that are text, not scans, are small already."],
+        ["Statements with a password", "Some banks lock their PDFs with a password. This tool cannot open locked files. Open the statement in your PDF viewer with the password and print it to a new PDF first."]
+      ],
+      "faq": [
+        ["How do I put the statements in date order?", "Drag each row up or down, or use the arrow buttons. The top row becomes the first pages."],
+        ["Does merging change the statements?", "No. Every page is copied exactly as it is. Nothing is added and nothing is compressed."],
+        ["Are my statements uploaded?", "No. The files are joined in your computer's memory and saved to your disk."]
+      ]
+    },
+    "edit-invoice-pdf": {
+      "name": "Edit an invoice PDF",
+      "title": "Edit an Invoice PDF Free - Add Notes, No Upload",
+      "desc": "Add a note, a PO number, a PAID mark or a signature to an invoice PDF. Free, no sign-up. The invoice is never uploaded to a server.",
+      "h1": "Edit an invoice PDF without uploading it",
+      "lead": "Write a purchase order number on an invoice, mark it as paid, add an approval signature or highlight a line for your accountant. The invoice stays on your device.",
+      "how": "How to add something to an invoice",
+      "steps": [
+        "Choose the invoice PDF.",
+        "The Text tool is ready. Click where the note must go and type. Use Highlight, Draw or Image for marks, signatures and stamps.",
+        "Select Save. The new PDF has your additions and the original invoice under them."
+      ],
+      "more": [
+        ["Everyday jobs on an invoice", "Add a purchase order number or a cost centre. Write “PAID” with the date. Sign to approve the payment. Highlight the line that you question. Put a note on it for the bookkeeper. Join the invoice and the payment receipt into one file with [Merge PDF](/merge-pdf)."],
+        ["Why invoices should stay on your device", "Invoices carry prices, customer names, addresses, tax numbers and bank details. For a company these are business secrets. For a customer they are personal data. Here nothing is sent to a server."],
+        ["What this tool does not do", "It adds new text and marks on top of the page. It does not change the amounts, dates or text that are already printed on the invoice. To correct an invoice, the seller must issue a corrected invoice. Changing someone's invoice to mislead is fraud."]
+      ],
+      "faq": [
+        ["Can I change the amount on an invoice?", "No. The editor cannot change text that is already in the PDF. A wrong invoice must be corrected by the company that wrote it."],
+        ["How do I mark an invoice as paid?", "Pick the Text tool, click on the invoice and type PAID and the date. Pick a red colour and a large size if you want it to stand out."],
+        ["How do I black out bank details before I forward an invoice?", "Use the Redact tool. The content under the box is removed from the file. See [Redact PDF](/redact-pdf)."],
+        ["Is the invoice uploaded?", "No. It is opened and saved inside your browser."]
+      ]
+    },
+    "sign-contract-pdf": {
+      "name": "Sign a contract PDF",
+      "title": "Sign a Contract PDF Free - Private, Without Uploading",
+      "desc": "Sign a rental, work or sales contract PDF in your browser. Add the date and your initials. Free, no account. The contract is never uploaded.",
+      "h1": "Sign a contract PDF without uploading it",
+      "lead": "Draw your signature on a rental agreement, a work contract or an offer, add the date and send it back. The contract and your signature stay on your device.",
+      "how": "How to sign a contract",
+      "steps": [
+        "Choose the contract PDF.",
+        "The Draw tool is ready. Go to the signature line and sign. Use the Text tool for the date, the place and your printed name.",
+        "Select Save and send the signed contract."
+      ],
+      "more": [
+        ["A contract is the last file to upload", "It holds names, addresses, salaries or prices, and after you sign it also holds your signature. On this site the page and the signature never leave your browser tab."],
+        ["Initials on every page", "Some contracts want your initials at the bottom of each page. Draw them once on each page with the Draw tool. Use the page list to jump between pages."],
+        ["When a drawn signature is not enough", "For many everyday contracts a drawn signature is accepted. Some contracts need a certified digital signature or a signature on paper. The rules depend on the country and the kind of contract. Ask the other party when you are not sure."]
+      ],
+      "faq": [
+        ["Is a contract signed like this valid?", "For many everyday agreements, yes. Some kinds of contract need a certified digital signature or a handwritten one on paper. This depends on the law in your country."],
+        ["Can the other party sign the same PDF after me?", "Yes. Send them the saved file. They can open it here and add their signature."],
+        ["Can I sign on my phone?", "Yes. Pick Draw in the bar at the bottom and sign with your finger. Turn the phone sideways for more room."],
+        ["Is the contract stored anywhere?", "No. It is opened and saved on your device only."]
+      ]
+    },
+    "redact-payslip": {
+      "name": "Redact a payslip",
+      "title": "Redact a Payslip PDF Free - Without Uploading It",
+      "desc": "Hide your tax number, bank account or other details on a payslip PDF before you send it as proof of income. Free. The file stays on your device.",
+      "h1": "Redact a payslip before you send it",
+      "lead": "A landlord or a lender asks for proof of income. A payslip shows much more than your income. Black out what they do not need. The payslip is not uploaded.",
+      "how": "How to redact a payslip",
+      "steps": [
+        "Choose the payslip PDF.",
+        "The Redact tool is ready. Drag a box over each detail that must stay private.",
+        "Select Save. Send the new file and keep the original."
+      ],
+      "more": [
+        ["What a payslip gives away", "Your tax or social security number, your bank account, your health insurance, your union fees, sometimes your religion or family status. Most of this has nothing to do with a rental or a loan."],
+        ["What usually stays visible", "Your name, your employer, the pay period, and gross and net pay. Ask the receiver what they must see. Do not hide what they asked for."],
+        ["Hide, not change", "This tool removes information from view. It does not change your pay or any other figure, and it cannot edit the text of a payslip. Changing a payslip to mislead someone is fraud."]
+      ],
+      "faq": [
+        ["Can I black out my salary on a payslip?", "You can, but the receiver may then reject the document. A proof of income needs the income. Hide the details that were not asked for."],
+        ["Can the hidden details be recovered?", "Not from a file saved here. The redacted page is saved as a picture, so the text under the box is gone."],
+        ["Is the payslip sent to a server?", "No. It is opened, redacted and saved inside your browser."]
+      ]
+    },
+    "watermark-id-copy": {
+      "name": "Watermark an ID copy",
+      "title": "Watermark a Copy of Your ID or Passport - Free, No Upload",
+      "desc": "Write the purpose across a scan of your ID or passport before you send it, so the copy is hard to misuse. Free. The scan is never uploaded.",
+      "h1": "Watermark a copy of your ID before you send it",
+      "lead": "Hotels, landlords and services ask for a copy of your ID or passport. Write the purpose across the copy, so that it is of little use for anything else. The scan stays on your device.",
+      "pick": "Choose the ID scan (PDF)",
+      "dropText": "or drop it here",
+      "how": "How to watermark an ID copy",
+      "steps": [
+        "Choose the PDF with the scan of your ID or passport.",
+        "Write the purpose as the watermark text. Example: “Copy for rental application, May 2026”. Tick “Repeat it across the page”.",
+        "Select Add watermark, then Download."
+      ],
+      "more": [
+        ["Why mark an ID copy", "A clean copy of an ID can be used again by anyone who gets it: to open accounts, to sign contracts, to pass a check. A copy that says who it is for and when is far less useful to a thief."],
+        ["Good watermark text", "Name the receiver and the purpose, and add the date: “For Example Bank account opening only, 14 May 2026”. Put the text across the photo and the data, not in an empty corner, so that it cannot be cut away."],
+        ["Your scan is a picture, not a PDF?", "Turn the photo or scan into a PDF first with [JPG to PDF](/jpg-to-pdf). Then add the watermark here."],
+        ["An ID scan must not be uploaded", "It is the most sensitive file most people have. Here it is opened and marked inside your browser. You can also black out fields that the receiver does not need with [Redact PDF](/redact-pdf)."]
+      ],
+      "faq": [
+        ["Will the receiver accept a watermarked ID copy?", "Most do, as long as the photo and the data can still be read. Use a light setting so that the text is visible but does not hide anything."],
+        ["Can the watermark be removed?", "A person with PDF software can try. A mark across the photo and the data is hard to remove without leaving traces."],
+        ["Is my ID sent anywhere?", "No. The file is read from your disk into the browser tab and saved back to your disk."]
+      ]
+    },
+    "redact-medical-records": {
+      "name": "Redact medical records",
+      "title": "Redact Medical Records PDF Free - Without Uploading",
+      "desc": "Black out diagnoses, names and numbers in medical PDFs before you share them with an insurer, employer or school. Free. Nothing is uploaded.",
+      "h1": "Redact medical records without uploading them",
+      "lead": "An insurer, an employer or a school asks for a medical document. Share the part they need and black out the rest. The file never leaves your device.",
+      "how": "How to redact a medical document",
+      "steps": [
+        "Choose the PDF: a doctor's letter, a lab report or a discharge summary.",
+        "The Redact tool is ready. Drag a box over each diagnosis, name or number that the receiver does not need.",
+        "Select Save. Send the new file and keep the original."
+      ],
+      "more": [
+        ["Health data deserves the most care", "Medical documents show diagnoses, medication, test results and insurance numbers. In many countries the law gives this kind of data special protection. Putting it on an unknown server to black out two lines is a poor trade. Here the file stays in your browser."],
+        ["Share less", "A sports club needs to know that you are fit, not your full history. An employer needs the dates of a sick note, not the diagnosis. Hide what does not answer the question that was asked. You can also send only the pages that matter with [Extract PDF pages](/extract-pdf-pages)."],
+        ["Really removed", "Each page with a redaction box is saved as a picture. The words under the box are no longer in the file, so they cannot be copied or searched."]
+      ],
+      "faq": [
+        ["Can I black out a diagnosis on a doctor's letter?", "You can hide it in your copy. Whether the receiver accepts that depends on what they asked for. Do not hide what they need to decide."],
+        ["Does this meet privacy laws such as HIPAA or GDPR?", "The tool does not upload or store your file, so it creates no copy outside your device. Whether your own sharing meets a law depends on your situation. A clinic or a company must follow its own rules."],
+        ["Can redacted text be recovered?", "Not from a file saved here. The page under a box is saved as a picture."]
+      ]
+    }
+  },
+  "guides": {
+    "private-pdf-editor-for-sensitive-documents": {
+      "title": "Private PDF Editor for Sensitive Documents - No Upload",
+      "desc": "How to edit, sign, redact and merge bank statements, invoices, contracts, payslips, medical records and ID copies without sending them to a server.",
+      "h1": "A private PDF editor for sensitive documents",
+      "html": "<p>Some PDFs are private by nature. A bank statement, a payslip or a passport scan tells a stranger almost everything needed to pretend to be you. Yet the usual way to change such a file online is to upload it to a website you have never heard of.</p>\n<p>nocostpdfedit works differently. The PDF tools run inside your browser. Your file is read from your disk, changed in your computer's memory and saved back. It is never sent to a server.</p>\n<h2>Which documents this matters for</h2>\n<ul>\n<li><b>Bank statements.</b> <a href=\"/redact-bank-statement\">Black out account numbers and unrelated payments</a> before you share a statement, or <a href=\"/merge-bank-statements\">join several months into one file</a> for an application.</li>\n<li><b>Invoices.</b> <a href=\"/edit-invoice-pdf\">Add a note, a PO number, a PAID mark or a signature</a>.</li>\n<li><b>Contracts.</b> <a href=\"/sign-contract-pdf\">Sign and date a contract</a> and send it back.</li>\n<li><b>Payslips.</b> <a href=\"/redact-payslip\">Hide tax numbers and bank details</a> on a proof of income.</li>\n<li><b>Medical records.</b> <a href=\"/redact-medical-records\">Black out diagnoses and numbers</a> that the receiver does not need.</li>\n<li><b>ID cards and passports.</b> <a href=\"/watermark-id-copy\">Write the purpose across a copy</a>, so that it is hard to misuse.</li>\n<li><b>Tax forms and applications.</b> <a href=\"/add-text-to-pdf\">Type on a form</a> that has no fillable fields.</li>\n</ul>\n<h2>What happens to a file on a normal PDF website</h2>\n<ol>\n<li>Your file is copied over the internet to the company's server.</li>\n<li>Software on the server changes it.</li>\n<li>You download the result.</li>\n<li>The copies on the server are deleted later, as the company's policy says.</li>\n</ol>\n<p>Between the first and the last step, your document is on a computer that you do not control. Well-known services protect this with encryption and deletion rules. But a copy that never exists cannot leak, be kept by mistake or be handed over.</p>\n<h2>How to check that nothing is uploaded</h2>\n<ol>\n<li>Open a tool on this site. Press F12 and select the Network panel.</li>\n<li>Choose your PDF and do the work.</li>\n<li>Look at the list. You will see no request that carries your file.</li>\n</ol>\n<h2>Three habits for private papers</h2>\n<ul>\n<li><b>Share less.</b> Send only the pages that were asked for. Black out what the receiver does not need.</li>\n<li><b>Redact for real.</b> A black rectangle from an office program only covers text. Use a tool that removes the content under the box.</li>\n<li><b>Mark copies of your ID.</b> Write who the copy is for and the date across it.</li>\n</ul>\n<h2>An honest limit</h2>\n<p>These tools hide, mark, sign and combine documents. They cannot change the amounts, dates or text that are already printed in a PDF. Changing a statement, an invoice or a payslip to mislead someone is fraud, and this site is not made for it.</p>\n<h2>Start here</h2>\n<p>Open the <a href=\"/edit-pdf\">PDF editor</a>, or pick one job: <a href=\"/redact-pdf\">redact</a>, <a href=\"/sign-pdf\">sign</a>, <a href=\"/merge-pdf\">merge</a>, <a href=\"/split-pdf\">split</a>, <a href=\"/compress-pdf\">compress</a>, <a href=\"/watermark-pdf\">watermark</a>. All of them are free, need no account and add no watermark.</p>"
+    }
+  }
+}

@@ -12,51 +12,53 @@
 <link rel="stylesheet" href="/editor/editor.css">
 <script src="/assets/ads.js" defer></script>
 <script src="/vendor/fontkit.umd.min.js" defer></script>
+<script src="/assets/lang.js"></script>
+<script src="/assets/i18n/en.js"></script>
 <script type="module" src="/editor/editor.js"></script>
 </head>
 <body>
 <div id="busy"></div>
 <div id="app">
   <header id="top">
-    <button class="btn" id="bMenu" title="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
-    <a class="logo" href="/" aria-label="nocostpdfedit home"><img src="/favicon.svg" alt=""><span>nocost<b>pdf</b>edit</span></a>
-    <a class="btn" id="bTools" href="/#tools" title="All tools"><svg class="i"><use href="#i-grid"/></svg><span class="lbl">All tools</span></a>
+    <button class="btn" id="bMenu" title="Menu" data-i18n-title="ui.menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="logo" href="/" data-base-href="/" aria-label="nocostpdfedit home" data-i18n-aria-label="ui.home"><img src="/favicon.svg" alt=""><span>nocost<b>pdf</b>edit</span></a>
+    <a class="btn" id="bTools" href="/#tools" data-base-href="/#tools" title="All tools" data-i18n-title="ui.alltools"><svg class="i"><use href="#i-grid"/></svg><span class="lbl" data-i18n="ui.alltools">All tools</span></a>
     <div class="sep"></div>
-    <button class="btn" id="bOpen" title="Open a PDF (Ctrl+O)"><svg class="i"><use href="#i-open"/></svg><span class="lbl">Open</span></button>
-    <button class="btn" id="bSave" title="Save (Ctrl+S)"><svg class="i"><use href="#i-save"/></svg><span class="lbl">Save</span></button>
+    <button class="btn" id="bOpen" title="Open a PDF (Ctrl+O)" data-i18n-title="ui.open.title"><svg class="i"><use href="#i-open"/></svg><span class="lbl" data-i18n="ui.open">Open</span></button>
+    <button class="btn" id="bSave" title="Save (Ctrl+S)" data-i18n-title="ui.save.title"><svg class="i"><use href="#i-save"/></svg><span class="lbl" data-i18n="ui.save">Save</span></button>
     <div class="sep"></div>
-    <button class="btn" id="bUndo" title="Undo (Ctrl+Z)"><svg class="i"><use href="#i-undo"/></svg></button>
-    <button class="btn" id="bRedo" title="Redo (Ctrl+Y)"><svg class="i"><use href="#i-redo"/></svg></button>
+    <button class="btn" id="bUndo" title="Undo (Ctrl+Z)" data-i18n-title="ui.undo.title"><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="btn" id="bRedo" title="Redo (Ctrl+Y)" data-i18n-title="ui.redo.title"><svg class="i"><use href="#i-redo"/></svg></button>
     <div class="grow"></div>
-    <button class="btn" id="bZout" title="Zoom out (Ctrl+−)"><svg class="i"><use href="#i-minus"/></svg></button>
+    <button class="btn" id="bZout" title="Zoom out (Ctrl+−)" data-i18n-title="ui.zoomout.title"><svg class="i"><use href="#i-minus"/></svg></button>
     <span id="zoomLbl">100%</span>
-    <button class="btn" id="bZin" title="Zoom in (Ctrl++)"><svg class="i"><use href="#i-plus"/></svg></button>
-    <button class="btn" id="bFit" title="Fit to width (Ctrl+0)"><svg class="i"><use href="#i-fit"/></svg><span class="lbl">Fit width</span></button>
+    <button class="btn" id="bZin" title="Zoom in (Ctrl++)" data-i18n-title="ui.zoomin.title"><svg class="i"><use href="#i-plus"/></svg></button>
+    <button class="btn" id="bFit" title="Fit to width (Ctrl+0)" data-i18n-title="ui.fit.title"><svg class="i"><use href="#i-fit"/></svg><span class="lbl" data-i18n="ui.fit">Fit width</span></button>
     <div class="sep"></div>
-    <input class="field" id="pageIn" title="Go to page" aria-label="Go to page" inputmode="numeric">
+    <input class="field" id="pageIn" title="Go to page" data-i18n-title="ui.gotopage" aria-label="Go to page" data-i18n-aria-label="ui.gotopage" inputmode="numeric">
     <span class="muted" id="pageTotal">/ 0</span>
     <div class="grow"></div>
     <div class="search"><svg class="i"><use href="#i-search"/></svg>
-      <input class="field" id="searchIn" type="search" placeholder="Search the document (Ctrl+F)" aria-label="Search the document"></div>
+      <input class="field" id="searchIn" type="search" placeholder="Search the document (Ctrl+F)" data-i18n-placeholder="ui.search.placeholder" aria-label="Search the document" data-i18n-aria-label="ui.search"></div>
     <span class="muted" id="searchLbl"></span>
-    <button class="btn" id="bTheme" data-theme-toggle title="Switch between light and dark mode" aria-label="Switch between light and dark mode"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
+    <button class="btn" id="bTheme" data-theme-toggle title="Switch between light and dark mode" data-i18n-title="ui.theme" aria-label="Switch between light and dark mode" data-i18n-aria-label="ui.theme"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
   </header>
   <div id="opt">
-    <b id="toolName">Select</b>
-    <span class="muted o-color">Color</span><input type="color" class="swatch o-color" id="colorIn" aria-label="Color">
-    <span class="muted o-width">Line width</span><input type="number" class="field o-width" id="widthIn" aria-label="Line width" min="0.5" max="20" step="0.5" value="2">
-    <span class="muted o-font">Font</span>
-    <select class="field o-font" id="fontIn" aria-label="Font"><option value="sans">Sans serif</option><option value="serif">Serif</option><option value="mono">Monospace</option></select>
-    <span class="muted o-font">Size</span><input type="number" class="field o-font" id="sizeIn" aria-label="Font size" min="4" max="144" value="12">
+    <b id="toolName" data-i18n="tool.select.name">Select</b>
+    <span class="muted o-color" data-i18n="ui.color">Color</span><input type="color" class="swatch o-color" id="colorIn" aria-label="Color" data-i18n-aria-label="ui.color">
+    <span class="muted o-width" data-i18n="ui.linewidth">Line width</span><input type="number" class="field o-width" id="widthIn" aria-label="Line width" data-i18n-aria-label="ui.linewidth" min="0.5" max="20" step="0.5" value="2">
+    <span class="muted o-font" data-i18n="ui.font">Font</span>
+    <select class="field o-font" id="fontIn" aria-label="Font" data-i18n-aria-label="ui.font"><option value="sans" data-i18n="font.sans">Sans serif</option><option value="serif" data-i18n="font.serif">Serif</option><option value="mono" data-i18n="font.mono">Monospace</option></select>
+    <span class="muted o-font" data-i18n="ui.size">Size</span><input type="number" class="field o-font" id="sizeIn" aria-label="Font size" data-i18n-aria-label="ui.fontsize" min="4" max="144" value="12">
     <span class="hint" id="hint"></span>
   </div>
   <div id="main">
     <nav id="rail"></nav>
     <aside id="side">
-      <header><span>Pages</span>
-        <button class="btn" id="bRot" title="Rotate page right"><svg class="i"><use href="#i-rotate"/></svg></button>
-        <button class="btn" id="bDel" title="Delete page"><svg class="i"><use href="#i-trash"/></svg></button>
-        <button class="btn" id="bMore" title="More page actions"><svg class="i"><use href="#i-more"/></svg></button>
+      <header><span data-i18n="ui.pages">Pages</span>
+        <button class="btn" id="bRot" title="Rotate page right" data-i18n-title="page.rotate.title"><svg class="i"><use href="#i-rotate"/></svg></button>
+        <button class="btn" id="bDel" title="Delete page" data-i18n-title="page.delete"><svg class="i"><use href="#i-trash"/></svg></button>
+        <button class="btn" id="bMore" title="More page actions" data-i18n-title="page.more"><svg class="i"><use href="#i-more"/></svg></button>
       </header>
       <div id="thumbs"></div>
     </aside>
@@ -65,19 +67,19 @@
       <div id="welcome">
         <div class="card">
           <img src="/favicon.svg" alt="">
-          <h1>Edit a PDF</h1>
-          <p>Add text, highlight, draw, sign, place images, redact, and reorder pages.</p>
-          <button class="primary" id="wOpen">Open a PDF</button>
-          <button class="secondary" id="wNew">Start with a blank page</button>
-          <small>or drop a PDF file here</small>
-          <div class="lock"><svg class="i"><use href="#i-lock"/></svg>Your file stays on this device. Nothing is uploaded.</div>
+          <h1 data-i18n="welcome.title">Edit a PDF</h1>
+          <p data-i18n="welcome.text">Add text, highlight, draw, sign, place images, redact, and reorder pages.</p>
+          <button class="primary" id="wOpen" data-i18n="welcome.open">Open a PDF</button>
+          <button class="secondary" id="wNew" data-i18n="welcome.new">Start with a blank page</button>
+          <small data-i18n="welcome.drop">or drop a PDF file here</small>
+          <div class="lock"><svg class="i"><use href="#i-lock"/></svg><span data-i18n="welcome.private">Your file stays on this device. Nothing is uploaded.</span></div>
         </div>
       </div>
-      <div id="drop">Drop the PDF file here</div>
+      <div id="drop" data-i18n="ui.drop">Drop the PDF file here</div>
     </section>
-    <aside id="adrail" aria-label="Advertisement"><div class="ad" data-ad="editor-rail" data-ad-size="160x600"><span class="ad-label">Advertisement</span></div></aside>
+    <aside id="adrail" aria-label="Advertisement" data-i18n-aria-label="ui.ad"><div class="ad" data-ad="editor-rail" data-ad-size="160x600"><span class="ad-label" data-i18n="ui.ad">Advertisement</span></div></aside>
   </div>
-  <div id="adfoot"><div class="ad" data-ad="editor-foot" data-ad-size="320x50"><span class="ad-label">Advertisement</span></div></div>
+  <div id="adfoot"><div class="ad" data-ad="editor-foot" data-ad-size="320x50"><span class="ad-label" data-i18n="ui.ad">Advertisement</span></div></div>
 </div>
 <div id="toast"></div>
 <input type="file" id="fileIn" accept="application/pdf,.pdf" hidden>

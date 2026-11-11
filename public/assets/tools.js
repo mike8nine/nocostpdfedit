@@ -6,7 +6,12 @@ const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => Math.random().toString(36).slice(2, 10);
 const fmtSize = b => b < 1024 ? b + " B" : b < 1048576 ? (b / 1024).toFixed(0) + " KB" : (b / 1048576).toFixed(b < 10485760 ? 2 : 1) + " MB";
-const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const I = window.I18N || { lang: "en", js: {} };
+// t("key", {name: value}) looks up the text for this language. tn("key", n) picks the right plural form.
+const fill = (s, v) => { if (v) for (const [a, b] of Object.entries(v)) s = s.replaceAll("{" + a + "}", String(b)); return s; };
+const t = (k, v) => fill(typeof I.js[k] === "string" ? I.js[k] : k, v);
+const PR = new Intl.PluralRules(I.lang);
+const tn = (k, n) => { const f = I.js[k] || {}; return fill(f[PR.select(n)] ?? f.other ?? k, { n }); };
 const baseName = n => n.replace(/\.[^.]+$/, "");
 const pad = (n, len) => String(n).padStart(len, "0");
 const dpr = () => Math.min(2, window.devicePixelRatio || 1);
@@ -19,17 +24,17 @@ const PDFJS_OPTS = { cMapUrl: "/vendor/cmaps/", cMapPacked: true, standardFontDa
 const fontkit = () => _fontkit ||= new Promise((res, rej) => {
   if (window.fontkit) return res(window.fontkit);
   const s = document.createElement("script"); s.src = "/vendor/fontkit.umd.min.js";
-  s.onload = () => res(window.fontkit); s.onerror = () => rej(new Error("A part of this page did not load. Reload the page and try again."));
+  s.onload = () => res(window.fontkit); s.onerror = () => rej(new Error(t("err.load")));
   document.head.appendChild(s);
 });
-const lockedMsg = name => `“${name}” is locked with a password. This tool cannot open locked files. Remove the password first, then try again.`;
+const lockedMsg = name => t("err.locked", { name });
 
 async function openJs(bytes, name) {
   const js = await pdfJs();
   try { return await js.getDocument({ ...PDFJS_OPTS, data: bytes.slice() }).promise; }
   catch (e) {
     if (e && e.name === "PasswordException") throw new Error(lockedMsg(name));
-    throw new Error(`“${name}” cannot be opened. The file is damaged or it is not a PDF.`);
+    throw new Error(t("err.open", { name }));
   }
 }
 async function openLib(it) {
@@ -37,7 +42,7 @@ async function openLib(it) {
   try { return await PDFDocument.load(it.bytes, { updateMetadata: false }); }
   catch (e) {
     if (/encrypt/i.test(String(e && e.message))) throw new Error(lockedMsg(it.name));
-    throw new Error(`“${it.name}” cannot be read. The file is damaged or it is not a PDF.`);
+    throw new Error(t("err.open", { name: it.name }));
   }
 }
 async function embedSans(doc) {
@@ -105,12 +110,12 @@ function parseRanges(str, n) {
   for (const part of String(str).replace(/\s/g, "").split(",")) {
     if (!part) continue;
     const m = part.match(/^(\d+)(?:-(\d+))?$/);
-    if (!m) throw new Error(`“${part}” is not a page or a range. Write pages like this: 1-3, 5, 8-10.`);
+    if (!m) throw new Error(t("err.notRange", { part }));
     const a = +m[1], b = m[2] ? +m[2] : a;
-    if (a < 1 || b > n || a > b) throw new Error(`“${part}” is outside this file. It has pages 1 to ${n}.`);
+    if (a < 1 || b > n || a > b) throw new Error(t("err.outside", { part, n }));
     for (let k = a; k <= b; k++) out.push(k - 1);
   }
-  if (!out.length) throw new Error("Write which pages you want. Example: 1-3, 5.");
+  if (!out.length) throw new Error(t("err.noPages"));
   return out;
 }
 
@@ -118,37 +123,36 @@ function parseRanges(str, n) {
 const choice = (name, value, title, text, extra = "", checked = false) =>
   `<label class="choice"><input type="radio" name="${name}" value="${value}"${checked ? " checked" : ""}><div><b>${title}</b><span>${text}</span>${extra}</div></label>`;
 
-const WATERMARK_FORM = `<div class="fields">
-  <label><span class="lab">Watermark text</span><input class="input" name="text" value="CONFIDENTIAL" maxlength="80"></label>
+const WATERMARK_FORM = () => `<div class="fields">
+  <label><span class="lab">${t("wm.text")}</span><input class="input" name="text" value="${esc(t("wm.default"))}" maxlength="80"></label>
   <div class="row">
-    <label><span class="lab">Size</span><input class="input" type="number" name="size" min="8" max="300" value="60"></label>
-    <label><span class="lab">Direction</span><select class="input" name="angle"><option value="45">Diagonal up</option><option value="-45">Diagonal down</option><option value="0">Flat</option><option value="90">Upright</option></select></label>
-    <label><span class="lab">Colour</span><input class="input" type="color" name="color" value="#c62f2f"></label>
+    <label><span class="lab">${t("opt.size")}</span><input class="input" type="number" name="size" min="8" max="300" value="60"></label>
+    <label><span class="lab">${t("wm.direction")}</span><select class="input" name="angle"><option value="45">${t("wm.diagUp")}</option><option value="-45">${t("wm.diagDown")}</option><option value="0">${t("wm.flat")}</option><option value="90">${t("wm.upright")}</option></select></label>
+    <label><span class="lab">${t("wm.colour")}</span><input class="input" type="color" name="color" value="#c62f2f"></label>
   </div>
-  <label><span class="lab">How solid it looks</span><input type="range" name="opacity" min="5" max="100" value="25"></label>
-  <label class="check"><input type="checkbox" name="tile"> Repeat it across the page</label>
+  <label><span class="lab">${t("wm.solid")}</span><input type="range" name="opacity" min="5" max="100" value="25"></label>
+  <label class="check"><input type="checkbox" name="tile"> ${t("wm.tile")}</label>
 </div>`;
-const NUMBERS_FORM = `<div class="fields">
+const NUMBERS_FORM = () => `<div class="fields">
   <div class="row">
-    <label><span class="lab">Where</span><select class="input" name="pos">
-      <option value="b-c">Bottom centre</option><option value="b-r">Bottom right</option><option value="b-l">Bottom left</option>
-      <option value="t-c">Top centre</option><option value="t-r">Top right</option><option value="t-l">Top left</option></select></label>
-    <label><span class="lab">Style</span><select class="input" name="fmt">
-      <option value="n">1</option><option value="n/t">1 / 12</option><option value="p">Page 1</option><option value="pt">Page 1 of 12</option></select></label>
+    <label><span class="lab">${t("num.where")}</span><select class="input" name="pos">
+      <option value="b-c">${t("num.bc")}</option><option value="b-r">${t("num.br")}</option><option value="b-l">${t("num.bl")}</option>
+      <option value="t-c">${t("num.tc")}</option><option value="t-r">${t("num.tr")}</option><option value="t-l">${t("num.tl")}</option></select></label>
+    <label><span class="lab">${t("num.style")}</span><select class="input" name="fmt">
+      <option value="n">1</option><option value="n/t">1 / 12</option><option value="p">${numLabel("p", 1, 12)}</option><option value="pt">${numLabel("pt", 1, 12)}</option></select></label>
   </div>
   <div class="row">
-    <label><span class="lab">First number</span><input class="input" type="number" name="start" min="0" max="99999" value="1"></label>
-    <label><span class="lab">Size</span><input class="input" type="number" name="size" min="6" max="48" value="11"></label>
+    <label><span class="lab">${t("num.first")}</span><input class="input" type="number" name="start" min="0" max="99999" value="1"></label>
+    <label><span class="lab">${t("opt.size")}</span><input class="input" type="number" name="size" min="6" max="48" value="11"></label>
   </div>
-  <label class="check"><input type="checkbox" name="skip"> Put no number on the first page</label>
+  <label class="check"><input type="checkbox" name="skip"> ${t("num.skip")}</label>
 </div>`;
-const numLabel = (fmt, n, total) => ({ n: `${n}`, "n/t": `${n} / ${total}`, p: `Page ${n}`, pt: `Page ${n} of ${total}` }[fmt]);
+const numLabel = (fmt, n, total) => ({ n: `${n}`, "n/t": `${n} / ${total}`, p: t("num.fmtPage", { n }), pt: t("num.fmtPageOf", { n, t: total }) }[fmt]);
 
 /* ------------------------------------------------------------------ the tools */
 const TOOLS = {
   merge: {
-    kind: "pdf", many: true, min: 2, go: "Merge PDFs", pick: "Choose PDF files",
-    hint: "Add two or more files. Drag the rows to set the order.",
+    kind: "pdf", many: true, min: 2, get go() { return t("merge.go"); }, get hint() { return t("merge.hint"); },
     async run(items, o, tick) {
       const { PDFDocument } = await pdfLib(), out = await PDFDocument.create();
       for (let i = 0; i < items.length; i++) {
@@ -156,23 +160,23 @@ const TOOLS = {
         (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
         tick(i + 1, items.length);
       }
-      return { name: "merged.pdf", bytes: await out.save(), detail: plural(out.getPageCount(), "page") };
+      return { name: "merged.pdf", bytes: await out.save(), detail: tn("n.pages", out.getPageCount()) };
     },
   },
 
   split: {
-    kind: "pdf", go: "Split PDF", pick: "Choose a PDF",
-    opts: () => `<fieldset><legend>How do you want to split it?</legend>
-      ${choice("mode", "pick", "Pull out pages", "Make one new PDF from the pages you choose.", `<input class="input" name="ranges" placeholder="Example: 1-3, 5, 8-10" autocomplete="off">`, true)}
-      ${choice("mode", "each", "One file per page", "Every page becomes its own PDF. You get them in one ZIP file.")}
-      ${choice("mode", "every", "Cut into equal parts", "A new PDF starts after this number of pages. You get the parts in one ZIP file.", `<input class="input" type="number" name="n" min="1" value="2" style="max-width:120px">`)}
+    kind: "pdf", get go() { return t("split.go"); },
+    opts: () => `<fieldset><legend>${t("split.legend")}</legend>
+      ${choice("mode", "pick", t("split.pick"), t("split.pickText"), `<input class="input" name="ranges" placeholder="${esc(t("split.example"))}" autocomplete="off">`, true)}
+      ${choice("mode", "each", t("split.each"), t("split.eachText"))}
+      ${choice("mode", "every", t("split.every"), t("split.everyText"), `<input class="input" type="number" name="n" min="1" value="2" style="max-width:120px">`)}
     </fieldset>`,
     async run([it], o, tick) {
       const { PDFDocument } = await pdfLib(), src = await openLib(it), n = src.getPageCount(), base = baseName(it.name);
       const make = async idx => { const d = await PDFDocument.create(); (await d.copyPages(src, idx)).forEach(p => d.addPage(p)); return d.save(); };
       if (o.mode === "pick") {
         const idx = parseRanges(o.ranges, n);
-        return { name: `${base}-pages.pdf`, bytes: await make(idx), detail: plural(idx.length, "page") };
+        return { name: `${base}-pages.pdf`, bytes: await make(idx), detail: tn("n.pages", idx.length) };
       }
       const step = o.mode === "each" ? 1 : Math.max(1, parseInt(o.n) || 1), files = [], count = Math.ceil(n / step), len = String(count).length;
       for (let k = 0; k < count; k++) {
@@ -180,34 +184,33 @@ const TOOLS = {
         files.push({ name: `${base}-${step === 1 ? "page" : "part"}-${pad(k + 1, len)}.pdf`, bytes: await make(idx) });
         tick(k + 1, count);
       }
-      return { name: `${base}-split.zip`, blob: zip(files), title: "Your PDFs are ready", detail: plural(files.length, "PDF file") };
+      return { name: `${base}-split.zip`, blob: zip(files), title: t("done.readyMany"), detail: tn("n.files", files.length) };
     },
   },
 
   organize: {
-    kind: "pdf", go: "Save PDF", pick: "Choose a PDF", grid: true,
-    hint: "Drag pages to move them. Use the buttons under a page to turn it or remove it.",
+    kind: "pdf", grid: true, get go() { return t("organize.go"); }, get hint() { return t("organize.hint"); },
     async run([it], o, tick) {
       const lib = await pdfLib(), src = await openLib(it), keep = it.pages.filter(p => !p.gone);
-      if (!keep.length) throw new Error("Every page is marked for removal. Keep one page or more.");
+      if (!keep.length) throw new Error(t("err.allRemoved"));
       const out = await lib.PDFDocument.create();
       (await out.copyPages(src, keep.map(p => p.p))).forEach((pg, k) => {
         pg.setRotation(lib.degrees((pg.getRotation().angle + keep[k].rot) % 360));
         out.addPage(pg);
       });
       tick(1, 1);
-      return { name: `${baseName(it.name)}-organized.pdf`, bytes: await out.save(), detail: plural(keep.length, "page") };
+      return { name: `${baseName(it.name)}-organized.pdf`, bytes: await out.save(), detail: tn("n.pages", keep.length) };
     },
   },
 
   compress: {
-    kind: "pdf", go: "Compress PDF", pick: "Choose a PDF",
-    opts: () => `<fieldset><legend>How small do you want it?</legend>
-      ${choice("level", "balanced", "Smaller", "Good for email. Pages stay easy to read.", "", true)}
-      ${choice("level", "strong", "Smallest", "Pictures and small text look softer.")}
-      ${choice("level", "tidy", "Keep text selectable", "Only cleans up the file. The saving is small.")}
+    kind: "pdf", get go() { return t("compress.go"); },
+    opts: () => `<fieldset><legend>${t("compress.legend")}</legend>
+      ${choice("level", "balanced", t("compress.smaller"), t("compress.smallerText"), "", true)}
+      ${choice("level", "strong", t("compress.smallest"), t("compress.smallestText"))}
+      ${choice("level", "tidy", t("compress.tidy"), t("compress.tidyText"))}
     </fieldset>
-    <p class="note">“Smaller” and “Smallest” turn each page into a picture. After that you cannot select or search the text. They work best on scans and photos.</p>`,
+    <p class="note">${t("compress.note")}</p>`,
     async run([it], o, tick) {
       const { PDFDocument } = await pdfLib();
       let bytes;
@@ -224,16 +227,16 @@ const TOOLS = {
         bytes = await out.save();
       }
       const saved = 1 - bytes.length / it.size;
-      if (saved < 0.02) return { name: it.name, bytes: it.bytes, title: "This file is already small", detail: "We could not make it smaller. Keep your original file.", noDownload: true };
-      return { name: `${baseName(it.name)}-compressed.pdf`, bytes, detail: `${Math.round(saved * 100)}% smaller. Before: ${fmtSize(it.size)}.` };
+      if (saved < 0.02) return { name: it.name, bytes: it.bytes, title: t("compress.alreadySmall"), detail: t("compress.keepOriginal"), noDownload: true };
+      return { name: `${baseName(it.name)}-compressed.pdf`, bytes, detail: t("compress.saved", { p: Math.round(saved * 100), size: fmtSize(it.size) }) };
     },
   },
 
   "pdf-to-jpg": {
-    kind: "pdf", go: "Convert to pictures", pick: "Choose a PDF",
+    kind: "pdf", get go() { return t("toimg.go"); },
     opts: () => `<div class="fields"><div class="row">
-      <label><span class="lab">Picture type</span><select class="input" name="type"><option value="jpg">JPG (smaller files)</option><option value="png">PNG (sharpest)</option></select></label>
-      <label><span class="lab">Sharpness</span><select class="input" name="dpi"><option value="96">For screens</option><option value="150" selected>Good</option><option value="300">For printing</option></select></label>
+      <label><span class="lab">${t("toimg.type")}</span><select class="input" name="type"><option value="jpg">${t("toimg.jpg")}</option><option value="png">${t("toimg.png")}</option></select></label>
+      <label><span class="lab">${t("toimg.sharp")}</span><select class="input" name="dpi"><option value="96">${t("toimg.screen")}</option><option value="150" selected>${t("toimg.good")}</option><option value="300">${t("toimg.print")}</option></select></label>
     </div></div>`,
     async run([it], o, tick) {
       const png = o.type === "png", ext = png ? "png" : "jpg", base = baseName(it.name), n = it.doc.numPages, len = String(n).length, files = [];
@@ -244,24 +247,23 @@ const TOOLS = {
         canvas.width = canvas.height = 0;
         tick(k, n);
       }
-      if (n === 1) return { name: files[0].name, blob: new Blob([files[0].bytes], { type: files[0].type }), title: "Your picture is ready", detail: "1 picture" };
-      return { name: `${base}-pictures.zip`, blob: zip(files), title: "Your pictures are ready", detail: `${n} pictures in one ZIP file` };
+      if (n === 1) return { name: files[0].name, blob: new Blob([files[0].bytes], { type: files[0].type }), title: t("toimg.readyOne"), detail: tn("n.pictures", 1) };
+      return { name: `${base}-pictures.zip`, blob: zip(files), title: t("toimg.readyMany"), detail: t("toimg.zip", { n }) };
     },
   },
 
   "jpg-to-pdf": {
-    kind: "image", many: true, min: 1, go: "Make PDF", pick: "Choose pictures",
-    hint: "Each picture becomes one page. Drag the rows to set the order.",
+    kind: "image", many: true, min: 1, get go() { return t("img.go"); }, get hint() { return t("img.hint"); },
     opts: () => `<div class="fields"><div class="row">
-      <label><span class="lab">Page size</span><select class="input" name="size"><option value="fit">Same as the picture</option><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
-      <label><span class="lab">White edge</span><select class="input" name="margin"><option value="0">None</option><option value="24">Small</option><option value="56">Large</option></select></label>
+      <label><span class="lab">${t("img.pageSize")}</span><select class="input" name="size"><option value="fit">${t("img.same")}</option><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+      <label><span class="lab">${t("img.edge")}</span><select class="input" name="margin"><option value="0">${t("img.none")}</option><option value="24">${t("img.small")}</option><option value="56">${t("img.large")}</option></select></label>
     </div></div>`,
     async run(items, o, tick) {
       const { PDFDocument } = await pdfLib(), out = await PDFDocument.create(), m = +o.margin || 0;
       for (let i = 0; i < items.length; i++) {
         const it = items[i];
         let bmp;
-        try { bmp = await createImageBitmap(it.file); } catch { throw new Error(`“${it.name}” cannot be read as a picture.`); }
+        try { bmp = await createImageBitmap(it.file); } catch { throw new Error(t("err.image", { name: it.name })); }
         const s = Math.min(1, 6000 / Math.max(bmp.width, bmp.height));
         const c = document.createElement("canvas"); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
         const jpeg = /jpe?g/i.test(it.file.type), ctx = c.getContext("2d");
@@ -277,13 +279,13 @@ const TOOLS = {
         out.addPage([pw, ph]).drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
         tick(i + 1, items.length);
       }
-      return { name: "pictures.pdf", bytes: await out.save(), detail: plural(items.length, "page") };
+      return { name: "pictures.pdf", bytes: await out.save(), detail: tn("n.pages", items.length) };
     },
   },
 
   watermark: {
-    kind: "pdf", go: "Add watermark", pick: "Choose a PDF", preview: true,
-    opts: () => WATERMARK_FORM,
+    kind: "pdf", preview: true, get go() { return t("wm.go"); },
+    opts: () => WATERMARK_FORM(),
     marks(o, W, H) {
       if (!o.tile) return [[W / 2, H / 2]];
       const out = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) out.push([W * (i + 0.5) / 3, H * (j + 0.5) / 4]);
@@ -299,7 +301,7 @@ const TOOLS = {
     },
     async run([it], o, tick) {
       const text = (o.text || "").trim();
-      if (!text) throw new Error("Write the watermark text first.");
+      if (!text) throw new Error(t("err.noWatermark"));
       const lib = await pdfLib(), doc = await openLib(it), font = await embedSans(doc), pages = doc.getPages();
       const color = lib.rgb(...hexRgb(o.color)), size = Math.max(8, +o.size || 60), opacity = Math.min(1, Math.max(0.05, (+o.opacity || 25) / 100));
       pages.forEach((page, i) => {
@@ -307,13 +309,13 @@ const TOOLS = {
         for (const [u, v] of this.marks(o, W, H)) placeText(page, lib, text, font, size, color, opacity, u, v, +o.angle || 0, 0.5, true);
         tick(i + 1, pages.length);
       });
-      return { name: `${baseName(it.name)}-watermark.pdf`, bytes: await doc.save(), detail: plural(pages.length, "page") };
+      return { name: `${baseName(it.name)}-watermark.pdf`, bytes: await doc.save(), detail: tn("n.pages", pages.length) };
     },
   },
 
   "page-numbers": {
-    kind: "pdf", go: "Add page numbers", pick: "Choose a PDF", preview: true,
-    opts: () => NUMBERS_FORM,
+    kind: "pdf", preview: true, get go() { return t("num.go"); },
+    opts: () => NUMBERS_FORM(),
     spot(o, W, H, size) {
       const [vert, hor] = (o.pos || "b-c").split("-"), m = 28;
       return { u: hor === "l" ? m : hor === "r" ? W - m : W / 2, v: vert === "b" ? m : H - m - size * 0.72, align: hor === "l" ? 0 : hor === "r" ? 1 : 0.5 };
@@ -334,7 +336,7 @@ const TOOLS = {
         const [W, H] = shownSize(page), p = this.spot(o, W, H, size);
         placeText(page, lib, numLabel(o.fmt || "n", start + i, total), font, size, black, 1, p.u, p.v, 0, p.align);
       });
-      return { name: `${baseName(it.name)}-numbered.pdf`, bytes: await doc.save(), detail: plural(pages.length, "page") };
+      return { name: `${baseName(it.name)}-numbered.pdf`, bytes: await doc.save(), detail: tn("n.pages", pages.length) };
     },
   },
 };
@@ -350,15 +352,15 @@ function init() {
   stage.innerHTML = `
     ${T.hint ? `<p class="muted" style="margin:2px 4px 12px">${T.hint}</p>` : ""}
     <ul class="files" id="list"></ul>
-    ${T.grid ? `<div class="bar"><button type="button" class="btn" id="rotL">${icon("rotl")}Turn all left</button><button type="button" class="btn" id="rotR">${icon("rotate")}Turn all right</button></div><div class="pages" id="grid"></div>` : ""}
-    ${T.opts ? `<form class="opts${T.preview ? " with-preview" : ""}" id="opts" autocomplete="off">${T.opts()}${T.preview ? `<figure class="preview"><div class="pv" id="pv"></div><figcaption>Preview of page 1</figcaption></figure>` : ""}</form>` : ""}
+    ${T.grid ? `<div class="bar"><button type="button" class="btn" id="rotL">${icon("rotl")}${t("organize.allLeft")}</button><button type="button" class="btn" id="rotR">${icon("rotate")}${t("organize.allRight")}</button></div><div class="pages" id="grid"></div>` : ""}
+    ${T.opts ? `<form class="opts${T.preview ? " with-preview" : ""}" id="opts" autocomplete="off">${T.opts()}${T.preview ? `<figure class="preview"><div class="pv" id="pv"></div><figcaption>${t("ui.preview")}</figcaption></figure>` : ""}</form>` : ""}
     <div id="msg" role="alert"></div>
     <div class="go">
       <button type="button" class="btn primary big" id="go">${T.go}</button>
-      ${T.many ? `<button type="button" class="btn" id="add">${icon("plus")}Add more files</button>` : ""}
+      ${T.many ? `<button type="button" class="btn" id="add">${icon("plus")}${t("ui.addMore")}</button>` : ""}
       <div class="progress" id="prog" hidden><i></i></div>
       <span class="grow"></span>
-      <button type="button" class="btn" id="reset">Start again</button>
+      <button type="button" class="btn" id="reset">${t("ui.startAgain")}</button>
     </div>`;
   const done = document.createElement("div"); done.hidden = true; stage.after(done);
   const list = $("#list"), msg = $("#msg"), go = $("#go"), prog = $("#prog"), opts = $("#opts");
@@ -381,7 +383,7 @@ function init() {
   async function addFiles(fileList) {
     if (busy) return;
     const files = [...fileList], good = files.filter(accepts);
-    say(good.length < files.length ? (T.kind === "pdf" ? "Some files are not PDFs. They were left out." : "Some files are not pictures. They were left out.") : "");
+    say(good.length < files.length ? t(T.kind === "pdf" ? "warn.notPdf" : "warn.notImage") : "");
     if (!good.length) return;
     if (!T.many) { clearItems(); good.length = 1; }
     showStage(true);
@@ -418,13 +420,13 @@ function init() {
     items.forEach((it, i) => {
       const li = document.createElement("li");
       li.className = "file" + (T.many ? "" : " solo");
-      const meta = T.kind === "pdf" ? `${plural(it.n, "page")}, ${fmtSize(it.size)}` : fmtSize(it.size);
-      li.innerHTML = `${T.many ? `<span class="grip" title="Drag to move">${icon("grip")}</span>` : ""}
+      const meta = T.kind === "pdf" ? `${tn("n.pages", it.n)}, ${fmtSize(it.size)}` : fmtSize(it.size);
+      li.innerHTML = `${T.many ? `<span class="grip" title="${esc(t("ui.dragToMove"))}">${icon("grip")}</span>` : ""}
         <span class="pic">${it.url ? `<img src="${it.url}" alt="">` : ""}</span>
         <span><div class="name">${esc(it.name)}</div><div class="meta">${meta}</div></span>
-        <span class="acts">${T.many ? `<button type="button" class="icon-btn" data-a="up" aria-label="Move ${esc(it.name)} up"${i ? "" : " disabled"}>${icon("up")}</button>
-          <button type="button" class="icon-btn" data-a="down" aria-label="Move ${esc(it.name)} down"${i < items.length - 1 ? "" : " disabled"}>${icon("down")}</button>` : ""}
-          <button type="button" class="icon-btn danger" data-a="del" aria-label="Remove ${esc(it.name)}">${icon("x")}</button></span>`;
+        <span class="acts">${T.many ? `<button type="button" class="icon-btn" data-a="up" aria-label="${esc(t("ui.moveUp", { name: it.name }))}"${i ? "" : " disabled"}>${icon("up")}</button>
+          <button type="button" class="icon-btn" data-a="down" aria-label="${esc(t("ui.moveDown", { name: it.name }))}"${i < items.length - 1 ? "" : " disabled"}>${icon("down")}</button>` : ""}
+          <button type="button" class="icon-btn danger" data-a="del" aria-label="${esc(t("ui.remove", { name: it.name }))}">${icon("x")}</button></span>`;
       if (it.doc) {
         if (!it.thumb) it.thumb = renderPage(it.doc, 1, 0.2 * dpr(), 240).then(r => r.canvas).catch(() => null);
         it.thumb.then(c => c && li.querySelector(".pic").replaceChildren(c));
@@ -459,10 +461,10 @@ function init() {
       if (!pg.el) {
         pg.el = document.createElement("div"); pg.el.className = "pg"; pg.el.draggable = true;
         pg.el.innerHTML = `<div class="thumb"></div><div class="num"></div><div class="acts">
-          <button type="button" class="icon-btn" data-a="left" aria-label="Move earlier">${icon("left")}</button>
-          <button type="button" class="icon-btn" data-a="right" aria-label="Move later">${icon("right")}</button>
-          <button type="button" class="icon-btn" data-a="rot" aria-label="Turn right">${icon("rotate")}</button>
-          <button type="button" class="icon-btn danger" data-a="del" aria-label="Remove or keep page">${icon("trash")}</button></div>`;
+          <button type="button" class="icon-btn" data-a="left" aria-label="${esc(t("pg.earlier"))}">${icon("left")}</button>
+          <button type="button" class="icon-btn" data-a="right" aria-label="${esc(t("pg.later"))}">${icon("right")}</button>
+          <button type="button" class="icon-btn" data-a="rot" aria-label="${esc(t("pg.turn"))}">${icon("rotate")}</button>
+          <button type="button" class="icon-btn danger" data-a="del" aria-label="${esc(t("pg.remove"))}">${icon("trash")}</button></div>`;
         renderPage(it.doc, pg.p + 1, 120 * dpr() / 72 / 11, 120 * dpr()).then(({ canvas }) => {
           canvas.style.width = canvas.width / dpr() + "px"; pg.canvas = canvas; canvas.style.transform = `rotate(${pg.rot}deg)`;
           pg.el.querySelector(".thumb").appendChild(canvas);
@@ -486,7 +488,7 @@ function init() {
         });
       }
       pg.el.classList.toggle("gone", pg.gone);
-      pg.el.querySelector(".num").textContent = pg.gone ? "Removed" : `Page ${pg.p + 1}`;
+      pg.el.querySelector(".num").textContent = pg.gone ? t("pg.removed") : t("num.fmtPage", { n: pg.p + 1 });
       if (pg.canvas) pg.canvas.style.transform = `rotate(${pg.rot}deg)`;
       pg.el.querySelector('[data-a="left"]').disabled = i === 0;
       pg.el.querySelector('[data-a="right"]').disabled = i === it.pages.length - 1;
@@ -521,8 +523,8 @@ function init() {
   /* ---- running */
   async function run() {
     if (busy || items.length < (T.min || 1)) return;
-    busy = true; say(""); go.disabled = true; go.textContent = "Working…"; prog.hidden = false; prog.firstElementChild.style.width = "0";
-    const tick = (k, n) => { prog.firstElementChild.style.width = Math.round(k / n * 100) + "%"; if (n > 1) go.textContent = `Working… ${k} of ${n}`; };
+    busy = true; say(""); go.disabled = true; go.textContent = t("ui.working"); prog.hidden = false; prog.firstElementChild.style.width = "0";
+    const tick = (k, n) => { prog.firstElementChild.style.width = Math.round(k / n * 100) + "%"; if (n > 1) go.textContent = t("ui.workingN", { k, n }); };
     try {
       await new Promise(r => setTimeout(r, 30));   // let the button repaint before heavy work
       const r = await T.run(items, readOpts(), tick);
@@ -531,12 +533,12 @@ function init() {
       resultUrl = URL.createObjectURL(blob);
       done.innerHTML = `<div class="done">
         ${icon(r.noDownload ? "info" : "check")}
-        <h2>${esc(r.title || "Your PDF is ready")}</h2>
+        <h2>${esc(r.title || t("done.ready"))}</h2>
         <p>${r.noDownload ? esc(r.detail) : `${esc(r.name)}, ${fmtSize(blob.size)}. ${esc(r.detail || "")}`}</p>
         <div class="row">
-          ${r.noDownload ? "" : `<a class="btn primary big" id="dl" href="${resultUrl}" download="${esc(r.name)}">${icon("download")}Download</a>`}
-          <button type="button" class="btn" id="back">Change settings</button>
-          <button type="button" class="btn" id="again">Start again</button>
+          ${r.noDownload ? "" : `<a class="btn primary big" id="dl" href="${resultUrl}" download="${esc(r.name)}">${icon("download")}${t("done.download")}</a>`}
+          <button type="button" class="btn" id="back">${t("done.change")}</button>
+          <button type="button" class="btn" id="again">${t("ui.startAgain")}</button>
         </div></div>`;
       stage.hidden = true; done.hidden = false;
       $("#back").onclick = () => { done.hidden = true; stage.hidden = false; };
@@ -544,7 +546,7 @@ function init() {
       (done.querySelector("#dl") || $("#back")).focus();
     } catch (e) {
       console.error(e);
-      say(e && e.message ? e.message : "Something went wrong. Try again with a different file.");
+      say(e && e.message ? e.message : t("err.generic"));
     } finally {
       busy = false; go.textContent = T.go; go.disabled = items.length < (T.min || 1); prog.hidden = true;
     }

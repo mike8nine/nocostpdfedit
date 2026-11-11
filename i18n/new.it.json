@@ -1,0 +1,199 @@
+{
+  "home": {
+    "glanceH": "nocostpdfedit in breve",
+    "glance": [
+      ["Che cos'è", "Un sito gratuito con strumenti PDF e un editor PDF che funzionano dentro il tuo browser."],
+      ["Prezzo", "Gratis. Non esiste un piano a pagamento."],
+      ["Account", "Nessuno. Non ti registri e non dai nessun indirizzo email."],
+      ["Dove va il tuo file", "Da nessuna parte. Il file viene aperto, modificato e salvato sul tuo dispositivo. Non viene mai caricato su un server."],
+      ["Filigrana", "Nessuna. Gli strumenti non aggiungono nulla al tuo file."],
+      ["Limiti", "Nessun limite giornaliero e nessun limite di dimensione imposto dal sito. Per i file molto grandi serve un dispositivo con abbastanza memoria libera."],
+      ["Strumenti", "Modifica, firma, oscura, unisci, dividi, riordina, ruota ed elimina pagine, comprimi, PDF in JPG o PNG, JPG o PNG in PDF, filigrana, numeri di pagina."],
+      ["Funziona su", "Le versioni aggiornate di Chrome, Edge, Firefox e Safari, su computer e telefoni. Non devi installare nulla."],
+      ["Non ancora possibile", "Modificare il testo già presente in un PDF, OCR, password e conversione da o verso Word ed Excel."],
+      ["Chi lo paga", "La pubblicità sulle pagine. Il codice degli annunci non può leggere i tuoi file."]
+    ],
+    "docsH": "Documenti privati",
+    "docsP": "Estratti conto, fatture, contratti, buste paga, documenti medici e copie del documento d'identità sono i file che non dovrebbero stare sul server di qualcun altro. Queste pagine mostrano come gestire ciascuno di essi senza caricarlo."
+  },
+  "tools": {
+    "redact-bank-statement": {
+      "name": "Oscura un estratto conto",
+      "title": "Oscurare un estratto conto PDF gratis, senza caricarlo",
+      "desc": "Oscura numeri di conto, saldi e pagamenti su un estratto conto PDF prima di condividerlo. Gratis, senza registrazione. Il file resta sul tuo dispositivo.",
+      "h1": "Oscura un estratto conto senza caricarlo",
+      "lead": "Un padrone di casa, una banca o un ufficio ti chiede l'estratto conto. Devono vedere alcune righe, non tutta la tua vita finanziaria. Oscura il resto qui. L'estratto conto resta sul tuo dispositivo.",
+      "how": "Come oscurare un estratto conto",
+      "steps": [
+        "Scegli il PDF dell'estratto conto della tua banca.",
+        "Lo strumento Oscura è già attivo. Trascina un riquadro su ogni riga, numero o saldo che all'altra persona non serve.",
+        "Premi Salva. Invia il nuovo file e conserva l'originale."
+      ],
+      "more": [
+        ["Perché un estratto conto non andrebbe caricato", "Un estratto conto mostra il tuo numero di conto, il tuo indirizzo, il tuo reddito, dove fai acquisti e chi paghi. La maggior parte dei siti per PDF copia il file sui propri server per lavorarci. Qui il file viene letto dal tuo disco nella scheda del browser e non viene inviato nulla."],
+        ["Che cosa si oscura di solito", "Il numero di conto completo (spesso tutto tranne le ultime quattro cifre), i saldi, i pagamenti che non c'entrano con la richiesta e i nomi di altre persone. Lascia il tuo nome, il nome della banca, le date e le righe che ti sono state chieste. Se non sai che cosa deve restare visibile, chiedilo a chi vuole l'estratto conto."],
+        ["La parte nascosta sparisce davvero", "Un riquadro nero disegnato in un programma da ufficio copre soltanto i numeri. Si possono ancora copiare. Qui ogni pagina con un riquadro viene ricostruita come immagine, quindi il contenuto sotto il riquadro non è più nel file."],
+        ["A che cosa non serve questo strumento", "Nasconde informazioni. Non cambia importi, date o nomi e non può modificare il testo di un estratto conto. Modificare un estratto conto per ingannare una banca, un padrone di casa o un'autorità è una frode."]
+      ],
+      "faq": [
+        ["Si possono oscurare parti di un estratto conto?", "Spesso sì, ma decide chi lo riceve. Molti padroni di casa e uffici accettano un estratto conto con i pagamenti non pertinenti nascosti. Le banche che concedono un prestito vogliono spesso l'estratto conto completo. Chiedi prima."],
+        ["Si possono recuperare i numeri nascosti?", "Non da un file salvato qui. La pagina sotto un riquadro di oscuramento viene salvata come immagine, quindi i numeri non sono più nel file."],
+        ["Il mio estratto conto viene inviato a un server?", "No. Viene aperto, oscurato e salvato dentro il tuo browser. Per verificarlo, premi F12 e osserva il pannello Rete mentre lavori."],
+        ["Posso oscurare un estratto conto dal telefono?", "Sì. Apri questa pagina sul telefono, scegli il PDF tra i download della tua app bancaria e trascina sulle righe con il dito."]
+      ]
+    },
+    "merge-bank-statements": {
+      "name": "Unisci estratti conto",
+      "title": "Unire estratti conto in un PDF gratis, senza caricare file",
+      "desc": "Unisci gli estratti conto mensili in un solo PDF per un mutuo, un visto o una richiesta di affitto. Gratis, senza registrazione. I file restano da te.",
+      "h1": "Unisci gli estratti conto in un solo PDF",
+      "lead": "Per molte domande servono tre, sei o dodici mesi di estratti conto in un unico file. Unisci qui i PDF mensili nell'ordine giusto. Non vengono caricati.",
+      "pick": "Scegli i PDF degli estratti conto",
+      "dropText": "oppure trascinali qui",
+      "how": "Come unire gli estratti conto",
+      "steps": [
+        "Scegli tutti i PDF degli estratti conto mensili.",
+        "Trascina le righe finché i mesi sono in ordine.",
+        "Premi Unisci PDF, poi Scarica."
+      ],
+      "more": [
+        ["Un solo file per mutuo, visto e richiesta di affitto", "Le banche ti danno un PDF al mese. I moduli di caricamento accettano di solito un solo file. Un unico PDF con i mesi in ordine è anche più comodo per chi deve leggerlo."],
+        ["Resta sotto il limite di dimensione", "Molti moduli accettano solo pochi megabyte. Se il file unito è troppo grande, riducilo con [Comprimi PDF](/compress-pdf). Gli estratti conto fatti di testo, non di scansioni, sono già piccoli."],
+        ["Estratti conto con password", "Alcune banche proteggono i loro PDF con una password. Questo strumento non può aprire file protetti. Apri prima l'estratto conto nel tuo lettore PDF con la password e stampalo in un nuovo PDF."]
+      ],
+      "faq": [
+        ["Come metto gli estratti conto in ordine di data?", "Trascina ogni riga su o giù, oppure usa i pulsanti con le frecce. La riga in alto diventa le prime pagine."],
+        ["L'unione modifica gli estratti conto?", "No. Ogni pagina viene copiata esattamente com'è. Nulla viene aggiunto e nulla viene compresso."],
+        ["I miei estratti conto vengono caricati?", "No. I file vengono uniti nella memoria del tuo computer e salvati sul tuo disco."]
+      ]
+    },
+    "edit-invoice-pdf": {
+      "name": "Modifica una fattura PDF",
+      "title": "Modificare una fattura PDF gratis, senza caricare file",
+      "desc": "Aggiungi una nota, un numero d'ordine, la scritta PAGATO o una firma a una fattura PDF. Gratis, senza registrazione. La fattura non viene mai caricata.",
+      "h1": "Modifica una fattura PDF senza caricarla",
+      "lead": "Scrivi un numero d'ordine su una fattura, contrassegnala come pagata, aggiungi una firma di approvazione o evidenzia una riga per il tuo commercialista. La fattura resta sul tuo dispositivo.",
+      "how": "Come aggiungere qualcosa a una fattura",
+      "steps": [
+        "Scegli il PDF della fattura.",
+        "Lo strumento Testo è già attivo. Clicca dove deve andare la nota e scrivi. Usa Evidenzia, Disegna o Immagine per segni, firme e timbri.",
+        "Premi Salva. Il nuovo PDF contiene le tue aggiunte e, sotto, la fattura originale."
+      ],
+      "more": [
+        ["Le operazioni di tutti i giorni su una fattura", "Aggiungi un numero d'ordine o un centro di costo. Scrivi “PAGATO” con la data. Firma per approvare il pagamento. Evidenzia la riga che vuoi contestare. Lascia una nota per chi tiene la contabilità. Unisci la fattura e la ricevuta di pagamento in un solo file con [Unisci PDF](/merge-pdf)."],
+        ["Perché le fatture dovrebbero restare sul tuo dispositivo", "Le fatture riportano prezzi, nomi dei clienti, indirizzi, partite IVA e coordinate bancarie. Per un'azienda sono segreti commerciali. Per un cliente sono dati personali. Qui non viene inviato nulla a un server."],
+        ["Che cosa non fa questo strumento", "Aggiunge nuovo testo e nuovi segni sopra la pagina. Non cambia gli importi, le date o il testo già stampati sulla fattura. Per correggere una fattura, chi l'ha emessa deve emetterne una corretta. Modificare la fattura di qualcun altro per ingannare è una frode."]
+      ],
+      "faq": [
+        ["Posso cambiare l'importo di una fattura?", "No. L'editor non può modificare il testo già presente nel PDF. Una fattura sbagliata deve essere corretta dall'azienda che l'ha emessa."],
+        ["Come segno una fattura come pagata?", "Scegli lo strumento Testo, clicca sulla fattura e scrivi PAGATO e la data. Scegli il colore rosso e una dimensione grande se vuoi che si noti."],
+        ["Come oscuro le coordinate bancarie prima di inoltrare una fattura?", "Usa lo strumento Oscura. Il contenuto sotto il riquadro viene rimosso dal file. Vedi [Oscura PDF](/redact-pdf)."],
+        ["La fattura viene caricata?", "No. Viene aperta e salvata dentro il tuo browser."]
+      ]
+    },
+    "sign-contract-pdf": {
+      "name": "Firma un contratto PDF",
+      "title": "Firmare un contratto PDF gratis, senza caricare file",
+      "desc": "Firma nel browser un contratto di affitto, di lavoro o di vendita in PDF. Aggiungi data e sigla. Gratis, senza account. Il contratto non viene caricato.",
+      "h1": "Firma un contratto PDF senza caricarlo",
+      "lead": "Disegna la tua firma su un contratto di affitto, un contratto di lavoro o un'offerta, aggiungi la data e rimandalo indietro. Il contratto e la tua firma restano sul tuo dispositivo.",
+      "how": "Come firmare un contratto",
+      "steps": [
+        "Scegli il PDF del contratto.",
+        "Lo strumento Disegna è già attivo. Vai alla riga della firma e firma. Usa lo strumento Testo per la data, il luogo e il tuo nome in stampatello.",
+        "Premi Salva e invia il contratto firmato."
+      ],
+      "more": [
+        ["Un contratto è l'ultimo file da caricare", "Contiene nomi, indirizzi, stipendi o prezzi e, dopo che hai firmato, anche la tua firma. Su questo sito la pagina e la firma non lasciano mai la scheda del tuo browser."],
+        ["La sigla su ogni pagina", "Alcuni contratti richiedono la tua sigla in fondo a ogni pagina. Disegnala una volta su ciascuna pagina con lo strumento Disegna. Usa l'elenco delle pagine per passare da una all'altra."],
+        ["Quando una firma disegnata non basta", "Per molti contratti di tutti i giorni una firma disegnata viene accettata. Alcuni contratti richiedono una firma digitale qualificata o una firma su carta. Le regole dipendono dal paese e dal tipo di contratto. Se hai dubbi, chiedi all'altra parte."]
+      ],
+      "faq": [
+        ["Un contratto firmato così è valido?", "Per molti accordi di tutti i giorni, sì. Alcuni tipi di contratto richiedono una firma digitale qualificata o una firma a mano su carta. Dipende dalla legge del tuo paese."],
+        ["L'altra parte può firmare lo stesso PDF dopo di me?", "Sì. Inviale il file salvato. Può aprirlo qui e aggiungere la sua firma."],
+        ["Posso firmare dal telefono?", "Sì. Scegli Disegna nella barra in basso e firma con il dito. Gira il telefono in orizzontale per avere più spazio."],
+        ["Il contratto viene conservato da qualche parte?", "No. Viene aperto e salvato solo sul tuo dispositivo."]
+      ]
+    },
+    "redact-payslip": {
+      "name": "Oscura una busta paga",
+      "title": "Oscurare una busta paga PDF gratis, senza caricarla",
+      "desc": "Nascondi codice fiscale, conto corrente o altri dati su una busta paga PDF prima di inviarla come prova di reddito. Gratis. Il file resta da te.",
+      "h1": "Oscura una busta paga prima di inviarla",
+      "lead": "Un padrone di casa o una banca ti chiede una prova di reddito. Una busta paga mostra molto più del tuo reddito. Oscura ciò che a loro non serve. La busta paga non viene caricata.",
+      "how": "Come oscurare una busta paga",
+      "steps": [
+        "Scegli il PDF della busta paga.",
+        "Lo strumento Oscura è già attivo. Trascina un riquadro su ogni dato che deve restare privato.",
+        "Premi Salva. Invia il nuovo file e conserva l'originale."
+      ],
+      "more": [
+        ["Che cosa rivela una busta paga", "Il tuo codice fiscale o il numero di previdenza sociale, il tuo conto corrente, la tua assicurazione sanitaria, le quote sindacali, a volte la tua religione o il tuo stato di famiglia. Quasi tutto questo non c'entra nulla con un affitto o un prestito."],
+        ["Che cosa resta visibile di solito", "Il tuo nome, il tuo datore di lavoro, il periodo di paga, la retribuzione lorda e quella netta. Chiedi a chi la riceve che cosa deve vedere. Non nascondere ciò che ti ha chiesto."],
+        ["Nascondere, non modificare", "Questo strumento toglie informazioni dalla vista. Non cambia la tua retribuzione né nessun'altra cifra e non può modificare il testo di una busta paga. Modificare una busta paga per ingannare qualcuno è una frode."]
+      ],
+      "faq": [
+        ["Posso oscurare lo stipendio su una busta paga?", "Puoi, ma chi la riceve potrebbe poi rifiutare il documento. Una prova di reddito ha bisogno del reddito. Nascondi i dati che non ti sono stati chiesti."],
+        ["Si possono recuperare i dati nascosti?", "Non da un file salvato qui. La pagina oscurata viene salvata come immagine, quindi il testo sotto il riquadro non c'è più."],
+        ["La busta paga viene inviata a un server?", "No. Viene aperta, oscurata e salvata dentro il tuo browser."]
+      ]
+    },
+    "watermark-id-copy": {
+      "name": "Filigrana sulla copia del documento",
+      "title": "Filigrana sulla copia del documento d'identità, gratis",
+      "desc": "Scrivi lo scopo sulla copia della carta d'identità o del passaporto prima di inviarla, così è difficile abusarne. Gratis. La scansione non viene caricata.",
+      "h1": "Metti una filigrana sulla copia del documento d'identità prima di inviarla",
+      "lead": "Hotel, padroni di casa e servizi ti chiedono una copia della carta d'identità o del passaporto. Scrivi lo scopo sopra la copia, così serve a poco per qualsiasi altra cosa. La scansione resta sul tuo dispositivo.",
+      "pick": "Scegli la scansione del documento (PDF)",
+      "dropText": "oppure trascinala qui",
+      "how": "Come mettere una filigrana sulla copia del documento d'identità",
+      "steps": [
+        "Scegli il PDF con la scansione della tua carta d'identità o del tuo passaporto.",
+        "Scrivi lo scopo come testo della filigrana. Esempio: “Copia per richiesta di affitto, maggio 2026”. Spunta “Ripeti su tutta la pagina”.",
+        "Premi Aggiungi filigrana, poi Scarica."
+      ],
+      "more": [
+        ["Perché segnare la copia di un documento d'identità", "Una copia pulita di un documento d'identità può essere riutilizzata da chiunque la ottenga: per aprire conti, firmare contratti, superare un controllo. Una copia che dice per chi è e quando è stata fatta è molto meno utile a un ladro."],
+        ["Un buon testo per la filigrana", "Indica il destinatario e lo scopo e aggiungi la data: “Solo per apertura conto presso Banca Esempio, 14 maggio 2026”. Metti il testo sopra la foto e i dati, non in un angolo vuoto, così non si può ritagliare via."],
+        ["La tua scansione è un'immagine, non un PDF?", "Trasforma prima la foto o la scansione in un PDF con [JPG in PDF](/jpg-to-pdf). Poi aggiungi qui la filigrana."],
+        ["La scansione di un documento d'identità non va caricata", "È il file più sensibile che la maggior parte delle persone possiede. Qui viene aperto e segnato dentro il tuo browser. Puoi anche oscurare i campi che al destinatario non servono con [Oscura PDF](/redact-pdf)."]
+      ],
+      "faq": [
+        ["Il destinatario accetterà una copia del documento con filigrana?", "Quasi tutti sì, purché la foto e i dati si leggano ancora. Usa un'opacità bassa, così il testo si vede ma non nasconde nulla."],
+        ["Si può togliere la filigrana?", "Chi ha un programma per PDF può provarci. Una scritta sopra la foto e i dati è difficile da togliere senza lasciare tracce."],
+        ["Il mio documento viene inviato da qualche parte?", "No. Il file viene letto dal tuo disco nella scheda del browser e salvato di nuovo sul tuo disco."]
+      ]
+    },
+    "redact-medical-records": {
+      "name": "Oscura documenti medici",
+      "title": "Oscurare referti medici PDF gratis, senza caricare file",
+      "desc": "Oscura diagnosi, nomi e numeri nei PDF medici prima di condividerli con un'assicurazione, un datore di lavoro o una scuola. Gratis. Nulla viene caricato.",
+      "h1": "Oscura referti e documenti medici senza caricarli",
+      "lead": "Un'assicurazione, un datore di lavoro o una scuola ti chiede un documento medico. Condividi la parte che serve e oscura il resto. Il file non lascia mai il tuo dispositivo.",
+      "how": "Come oscurare un documento medico",
+      "steps": [
+        "Scegli il PDF: un certificato medico, un referto di laboratorio o una lettera di dimissione.",
+        "Lo strumento Oscura è già attivo. Trascina un riquadro su ogni diagnosi, nome o numero che al destinatario non serve.",
+        "Premi Salva. Invia il nuovo file e conserva l'originale."
+      ],
+      "more": [
+        ["I dati sanitari meritano la massima attenzione", "I documenti medici mostrano diagnosi, farmaci, risultati degli esami e numeri di assicurazione. In molti paesi la legge protegge questi dati in modo particolare. Metterli su un server sconosciuto per oscurare due righe è un cattivo affare. Qui il file resta nel tuo browser."],
+        ["Condividi meno", "A una società sportiva serve sapere che sei idoneo, non tutta la tua storia clinica. A un datore di lavoro servono le date di un certificato di malattia, non la diagnosi. Nascondi ciò che non risponde alla domanda che ti è stata fatta. Puoi anche inviare solo le pagine che contano con [Estrai pagine PDF](/extract-pdf-pages)."],
+        ["Rimosso davvero", "Ogni pagina con un riquadro di oscuramento viene salvata come immagine. Le parole sotto il riquadro non sono più nel file, quindi non si possono né copiare né cercare."]
+      ],
+      "faq": [
+        ["Posso oscurare una diagnosi su un certificato medico?", "Puoi nasconderla nella tua copia. Se il destinatario lo accetta dipende da che cosa ha chiesto. Non nascondere ciò che gli serve per decidere."],
+        ["Rispetta le leggi sulla privacy come HIPAA o GDPR?", "Lo strumento non carica e non conserva il tuo file, quindi non crea nessuna copia fuori dal tuo dispositivo. Se la tua condivisione rispetta una legge dipende dalla tua situazione. Una clinica o un'azienda deve seguire le proprie regole."],
+        ["Si può recuperare il testo oscurato?", "Non da un file salvato qui. La pagina sotto un riquadro viene salvata come immagine."]
+      ]
+    }
+  },
+  "guides": {
+    "private-pdf-editor-for-sensitive-documents": {
+      "title": "Editor PDF privato per documenti sensibili, senza caricarli",
+      "desc": "Come modificare, firmare, oscurare e unire estratti conto, fatture, contratti, buste paga, referti medici e copie di documenti senza inviarli a un server.",
+      "h1": "Un editor PDF privato per i documenti sensibili",
+      "html": "<p>Alcuni PDF sono privati per natura. Un estratto conto, una busta paga o la scansione di un passaporto dicono a un estraneo quasi tutto ciò che serve per fingersi te. Eppure il modo più comune di modificare un file del genere online è caricarlo su un sito di cui non hai mai sentito parlare.</p>\n<p>nocostpdfedit funziona in modo diverso. Gli strumenti PDF lavorano dentro il tuo browser. Il file viene letto dal tuo disco, modificato nella memoria del tuo computer e salvato di nuovo. Non viene mai inviato a un server.</p>\n<h2>Per quali documenti è importante</h2>\n<ul>\n<li><b>Estratti conto.</b> <a href=\"/redact-bank-statement\">Oscura i numeri di conto e i pagamenti non pertinenti</a> prima di condividere un estratto conto, oppure <a href=\"/merge-bank-statements\">unisci più mesi in un solo file</a> per una domanda.</li>\n<li><b>Fatture.</b> <a href=\"/edit-invoice-pdf\">Aggiungi una nota, un numero d'ordine, la scritta PAGATO o una firma</a>.</li>\n<li><b>Contratti.</b> <a href=\"/sign-contract-pdf\">Firma e data un contratto</a> e rimandalo indietro.</li>\n<li><b>Buste paga.</b> <a href=\"/redact-payslip\">Nascondi codice fiscale e coordinate bancarie</a> su una prova di reddito.</li>\n<li><b>Documenti medici.</b> <a href=\"/redact-medical-records\">Oscura diagnosi e numeri</a> che al destinatario non servono.</li>\n<li><b>Carte d'identità e passaporti.</b> <a href=\"/watermark-id-copy\">Scrivi lo scopo sopra una copia</a>, così è difficile usarla in modo illecito.</li>\n<li><b>Moduli fiscali e domande.</b> <a href=\"/add-text-to-pdf\">Scrivi su un modulo</a> che non ha campi compilabili.</li>\n</ul>\n<h2>Che cosa succede a un file su un normale sito per PDF</h2>\n<ol>\n<li>Il tuo file viene copiato via internet sul server dell'azienda.</li>\n<li>Un programma sul server lo modifica.</li>\n<li>Tu scarichi il risultato.</li>\n<li>Le copie sul server vengono cancellate più tardi, secondo le regole dell'azienda.</li>\n</ol>\n<p>Tra il primo e l'ultimo passaggio, il tuo documento si trova su un computer che non controlli. I servizi più noti lo proteggono con la crittografia e con regole di cancellazione. Ma una copia che non esiste non può finire in una fuga di dati, restare conservata per errore o essere consegnata a qualcuno.</p>\n<h2>Come verificare che non venga caricato nulla</h2>\n<ol>\n<li>Apri uno strumento su questo sito. Premi F12 e seleziona il pannello Rete.</li>\n<li>Scegli il tuo PDF e fai il lavoro.</li>\n<li>Guarda l'elenco. Non vedrai nessuna richiesta che trasporta il tuo file.</li>\n</ol>\n<h2>Tre abitudini per i documenti privati</h2>\n<ul>\n<li><b>Condividi meno.</b> Invia solo le pagine che ti sono state chieste. Oscura ciò che al destinatario non serve.</li>\n<li><b>Oscura davvero.</b> Un rettangolo nero fatto con un programma da ufficio copre soltanto il testo. Usa uno strumento che rimuove il contenuto sotto il riquadro.</li>\n<li><b>Segna le copie del tuo documento d'identità.</b> Scrivici sopra per chi è la copia e la data.</li>\n</ul>\n<h2>Un limite, detto con onestà</h2>\n<p>Questi strumenti nascondono, segnano, firmano e uniscono documenti. Non possono cambiare gli importi, le date o il testo già stampati in un PDF. Modificare un estratto conto, una fattura o una busta paga per ingannare qualcuno è una frode, e questo sito non è fatto per questo.</p>\n<h2>Comincia da qui</h2>\n<p>Apri l'<a href=\"/edit-pdf\">editor PDF</a>, oppure scegli una sola operazione: <a href=\"/redact-pdf\">oscurare</a>, <a href=\"/sign-pdf\">firmare</a>, <a href=\"/merge-pdf\">unire</a>, <a href=\"/split-pdf\">dividere</a>, <a href=\"/compress-pdf\">comprimere</a>, <a href=\"/watermark-pdf\">aggiungere una filigrana</a>. Sono tutti gratuiti, non richiedono un account e non aggiungono nessuna filigrana.</p>"
+    }
+  }
+}

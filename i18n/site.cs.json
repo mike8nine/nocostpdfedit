@@ -1,0 +1,1395 @@
+{
+  "meta": {
+    "code": "cs",
+    "name": "Čeština",
+    "htmlLang": "cs"
+  },
+  "ui": {
+    "skip": "Přejít k obsahu",
+    "navLabel": "Nástroje",
+    "nav": {
+      "edit-pdf": "Upravit",
+      "merge-pdf": "Sloučit",
+      "split-pdf": "Rozdělit",
+      "compress-pdf": "Zmenšit"
+    },
+    "allTools": "Všechny nástroje",
+    "pill": "soubory zůstávají v tomto zařízení",
+    "pillTitle": "Soubory se otevírají a upravují v této kartě prohlížeče. Nikam se nenahrávají.",
+    "themeToggle": "Přepnout světlý a tmavý režim",
+    "language": "Jazyk",
+    "tag": {
+      "editor": "editor",
+      "pages": "stránky",
+      "convert": "převod",
+      "finish": "dokončení"
+    },
+    "footText": "Bezplatné nástroje pro PDF, které pracují přímo ve vašem prohlížeči. Bez účtu. Vaše soubory se nikam nenahrávají. Provoz webu platí reklamy.",
+    "footEdit": "Úpravy",
+    "footPages": "Stránky a soubory",
+    "footMore": "Další",
+    "about": "O webu",
+    "contact": "Kontakt",
+    "privacy": "Soukromí",
+    "terms": "Podmínky použití",
+    "popularJobs": "Časté úkoly",
+    "advertisement": "Reklama",
+    "keep": "Soubor zůstává v tomto zařízení. Nic se nenahrává.",
+    "choosePdf": "Vybrat PDF",
+    "orDropIt": "nebo ho přetáhněte sem",
+    "noFile": "Nemáte po ruce žádný soubor? {a}Otevřete editor{/a} a začněte s prázdnou stránkou.",
+    "questions": "Časté otázky",
+    "moreTools": "Další nástroje",
+    "relatedTools": "Související nástroje",
+    "youAreHere": "Kde se nacházíte",
+    "home": "úvod",
+    "homeAria": "{name} – úvodní stránka"
+  },
+  "home": {
+    "title": "PDF editor zdarma bez nahrávání a registrace | {name}",
+    "desc": "Upravte, podepište, začerněte, slučte, rozdělte a zmenšete PDF v prohlížeči. Bez nahrávání, účtu a vodoznaku. Soubory zůstanou ve vašem zařízení.",
+    "tag": "běží v kartě vašeho prohlížeče",
+    "h1": "PDF editor zdarma, který váš soubor nikam nenahrává",
+    "lead": "Jiné weby pro práci s PDF posílají váš soubor na své servery. {name} všechno udělá v tomto zařízení, takže smlouvy, výpisy z účtu a doklady zůstanou u vás.",
+    "seeAll": "Všechny nástroje ({n})",
+    "hint": "Nebo sem přetáhněte PDF. Otevře se v editoru.",
+    "facts": [
+      "bez nahrávání",
+      "bez účtu",
+      "bez vodoznaku",
+      "zdarma"
+    ],
+    "mockFile": "smlouva.pdf",
+    "mockPage": "strana 1 / 3",
+    "mockTitle": "Smlouva o poskytování služeb",
+    "mockSign": "Podpis",
+    "toolsLabel": "Všechny nástroje",
+    "pickTool": "Vyberte si nástroj",
+    "toolsCount": "Nástrojů: {n}. Všechny fungují bez nahrávání.",
+    "proofH": "Jak váš soubor zůstane v soukromí",
+    "proofP": "Prohlížeč načte soubor z vašeho disku do této karty. Nástroje ho upraví v paměti vašeho počítače a vrátí vám ho ke stažení. V žádném kroku se neposílá přes internet. Chcete si to ověřit? Stiskněte F12 a při práci sledujte panel Síť.",
+    "netlogTitle": "síťový provoz během úprav",
+    "netlogFile": "vas-soubor.pdf",
+    "netlogNever": "nikdy neodesláno",
+    "sections": [
+      [
+        "Bez vodoznaku, bez registrace, bez limitu",
+        "Řada bezplatných webů pro PDF omezuje počet souborů za den, chce po vás účet nebo do výsledku vloží vlastní značku. Tady žádný placený tarif není, takže vás k němu nemáme proč tlačit. Práci odvede vaše vlastní zařízení, takže nás žádný soubor nic nestojí a nemáme důvod vaše soubory počítat."
+      ],
+      [
+        "Z čeho se web platí",
+        "Nástroje jsou zdarma, protože se na stránkách zobrazují reklamy. Reklamní plochy jsou od nástrojů oddělené a označené slovem „Reklama“. Reklamní společnosti mohou používat cookies, ale vaše soubory nikdy nevidí. Podrobnosti najdete na stránce [o soukromí](/privacy)."
+      ],
+      [
+        "Je online nástroj pro PDF bezpečný pro soukromé dokumenty?",
+        "Záleží na tom, jestli nástroj váš soubor nahrává na server. Náš článek [Jsou online PDF nástroje bezpečné?](/are-online-pdf-tools-safe) vysvětluje, co se se souborem děje na webu, který soubory nahrává, a jak si kterýkoli web za minutu otestovat."
+      ]
+    ],
+    "faq": [
+      [
+        "Je bezpečné upravovat PDF online?",
+        "Na tomto webu ano: váš soubor se nikam nenahrává. Otevře se, upraví a uloží přímo ve vašem prohlížeči. O webech, které soubory nahrávají, si přečtěte v článku [Jsou online PDF nástroje bezpečné?](/are-online-pdf-tools-safe)"
+      ],
+      [
+        "Je tento PDF editor opravdu zdarma a bez vodoznaku?",
+        "Ano. Všechny nástroje jsou zdarma a do souboru nic nepřidávají. Provoz webu platí reklamy vedle nástrojů."
+      ],
+      [
+        "Potřebuji účet nebo e-mailovou adresu?",
+        "Ne. Žádné účty tu nejsou. Neptáme se na vaše jméno ani na e-mail."
+      ],
+      [
+        "Je nějaký limit na velikost souboru nebo počet souborů za den?",
+        "Žádný limit nenastavujeme. Pracuje se v paměti vašeho počítače, takže velmi velké soubory potřebují zařízení s dostatkem volné paměti."
+      ],
+      [
+        "Jak si ověřím, že se můj soubor nikam nenahrává?",
+        "Stiskněte F12 a otevřete panel Síť. Potom použijte některý nástroj. Neuvidíte žádný požadavek, který by váš soubor odesílal."
+      ],
+      [
+        "Funguje to i v mobilu?",
+        "Ano. Všechny nástroje fungují i v mobilu a editor má vlastní mobilní rozložení s nástroji u dolního okraje."
+      ]
+    ],
+    "glanceH": "nocostpdfedit v kostce",
+    "glance": [
+      [
+        "Co to je",
+        "Bezplatný web s nástroji pro PDF a s PDF editorem, které běží přímo ve vašem webovém prohlížeči."
+      ],
+      [
+        "Cena",
+        "Zdarma. Žádný placený tarif tu není."
+      ],
+      [
+        "Účet",
+        "Žádný. Neregistrujete se a nezadáváte e-mailovou adresu."
+      ],
+      [
+        "Kam se soubor dostane",
+        "Nikam. Soubor se otevře, upraví a uloží ve vašem zařízení. Na žádný server se nenahrává."
+      ],
+      [
+        "Vodoznak",
+        "Žádný. Nástroje do vašeho souboru nic nepřidávají."
+      ],
+      [
+        "Limity",
+        "Web nenastavuje žádný denní limit ani limit velikosti souboru. Velmi velké soubory potřebují zařízení s dostatkem volné paměti."
+      ],
+      [
+        "Nástroje",
+        "Úpravy, podpis, začernění, sloučení, rozdělení, změna pořadí, otočení a mazání stránek, zmenšení, PDF do JPG nebo PNG, JPG nebo PNG do PDF, vodoznak, čísla stránek."
+      ],
+      [
+        "Kde to funguje",
+        "V aktuálních verzích prohlížečů Chrome, Edge, Firefox a Safari, v počítači i v mobilu. Nic neinstalujete."
+      ],
+      [
+        "Co zatím nejde",
+        "Měnit text, který už v PDF je, OCR, hesla a převod do Wordu a Excelu nebo z nich."
+      ],
+      [
+        "Kdo to platí",
+        "Reklamy na stránkách. Reklamní kód vaše soubory číst nemůže."
+      ]
+    ],
+    "docsH": "Soukromé dokumenty",
+    "docsP": "Výpisy z účtu, faktury, smlouvy, výplatní pásky, lékařské zprávy a kopie dokladů jsou soubory, které nemají ležet na cizím serveru. Tyto stránky ukazují, jak s každým z nich pracovat bez nahrávání."
+  },
+  "tools": {
+    "edit-pdf": {
+      "name": "Upravit PDF",
+      "short": "Přidejte text, obrázky, tvary a poznámky.",
+      "title": "Upravit PDF zdarma v prohlížeči – bez nahrávání a vodoznaku",
+      "desc": "Přidejte do PDF text, zvýraznění, kresby a obrázky. Zdarma, bez registrace a bez vodoznaku. Soubor se otevře v prohlížeči a nikam se nenahrává.",
+      "h1": "Upravte PDF zdarma v prohlížeči, bez nahrávání",
+      "lead": "Pište na stránku, zvýrazňujte řádky, kreslete, vkládejte obrázky a přesouvejte stránky. Soubor se otevře v tomto zařízení a zůstane v něm.",
+      "how": "Jak upravit PDF",
+      "steps": [
+        "Vyberte PDF. Otevře se v editoru.",
+        "Zvolte nástroj a potom klikněte na stránku nebo po ní táhněte.",
+        "Klikněte na „Uložit“. Upravené PDF najdete ve složce Stažené soubory."
+      ],
+      "more": [
+        [
+          "Proč při úpravách záleží na tom, že se nic nenahrává",
+          "PDF, která lidé potřebují upravit, bývají soukromá: smlouvy, výplatní pásky, formuláře s adresou nebo rodným číslem. Tady se soubor načte z vašeho disku do karty prohlížeče a upraví se v paměti vašeho počítače. Na žádný server se neposílá, takže nikde jinde nevzniká jeho kopie."
+        ],
+        [
+          "Co editor umí a co ne",
+          "Můžete přidávat text, zvýrazňovat, podtrhávat, přeškrtávat, kreslit, přidávat obdélníky, elipsy a poznámky, vkládat obrázky, začerňovat obsah a stránky přesouvat, otáčet nebo mazat. Slova, která už v PDF jsou, změnit nejde. Když chcete nějaké slovo nahradit, zakryjte ho a nové napište přes něj."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak upravit PDF bez Adobe Acrobatu?",
+          "Otevřete PDF tady. Editor běží v prohlížečích Chrome, Edge, Firefox a Safari, takže nic neinstalujete. Udělejte úpravy a klikněte na „Uložit“."
+        ],
+        [
+          "Můžu změnit text, který už v PDF je?",
+          "Zatím ne. Starý text můžete zakrýt začerněním a nástrojem Text přes něj napsat nový. Nového textu můžete přidat, kolik chcete."
+        ],
+        [
+          "Přidá editor do mého souboru vodoznak?",
+          "Ne. V souboru budou jen změny, které uděláte vy."
+        ],
+        [
+          "Jak psát do PDF?",
+          "Zvolte nástroj Text, klikněte tam, kde má text být, a pište. Můžete nastavit písmo, velikost a barvu. Podívejte se také na stránku [Přidat text do PDF](/add-text-to-pdf)."
+        ],
+        [
+          "Je bezpečné upravovat PDF online?",
+          "Záleží na tom, kam se soubor dostane. Většina webů ho nahrává na své servery. Tento web ne: všechno se děje ve vašem prohlížeči. Více v článku [Jsou online PDF nástroje bezpečné?](/are-online-pdf-tools-safe)"
+        ]
+      ]
+    },
+    "sign-pdf": {
+      "name": "Podepsat PDF",
+      "short": "Nakreslete na stránku svůj podpis.",
+      "title": "Podepsat PDF zdarma bez nahrávání – bez registrace",
+      "desc": "Nakreslete podpis nebo vložte jeho fotku a umístěte ho do PDF. Zdarma, bez účtu a bez vodoznaku. Soubor nikdy neopustí vaše zařízení.",
+      "h1": "Podepište PDF bez nahrávání na server",
+      "lead": "Nakreslete podpis myší, perem nebo prstem a umístěte ho tam, kam patří. Podepsaná smlouva je soukromá věc, a proto soubor zůstává v tomto zařízení.",
+      "how": "Jak podepsat PDF",
+      "steps": [
+        "Vyberte PDF, které potřebujete podepsat.",
+        "Nástroj Kreslit je připravený. Podepište se na řádek. Když se podpis nepovede, klikněte na Zpět a zkuste to znovu.",
+        "Klikněte na „Uložit“ a podepsaný soubor odešlete."
+      ],
+      "more": [
+        [
+          "Proč podepisovat bez nahrávání",
+          "V dokumentu, který čeká na váš podpis, bývá vaše jméno, adresa a podmínky dohody. Ani samotný podpis není něco, co by si měl kdokoli kopírovat. Tady stránka i podpis zůstávají v kartě vašeho prohlížeče."
+        ],
+        [
+          "Tipy pro čistý podpis",
+          "Před podpisem si stránku přibližte: čára bude hladší. Mobil otočte na šířku, získáte víc místa. Tloušťku čáry nastavte na 2 nebo 3, bude vypadat jako od pera. Datum a jméno hůlkovým písmem doplňte nástrojem Text."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak podepsat PDF bez tisku?",
+          "Otevřete PDF tady, nakreslete podpis na řádek pro podpis a klikněte na „Uložit“. Tiskárnu ani skener nepotřebujete."
+        ],
+        [
+          "Je nakreslený podpis právně platný?",
+          "U mnoha běžných dokumentů nakreslený podpis stačí jako projev souhlasu. Některé dokumenty vyžadují elektronický podpis s certifikátem. Pravidla se liší podle země a druhu dokumentu, proto se v případě pochybností zeptejte toho, komu dokument posíláte."
+        ],
+        [
+          "Je bezpečné podepisovat PDF online?",
+          "Na tomto webu se soubor nikam nenahrává. Otevře se, podepíše a uloží přímo ve vašem prohlížeči."
+        ],
+        [
+          "Můžu použít fotku svého podpisu?",
+          "Ano. Zvolte nástroj Obrázek a vyberte fotku. Nejlépe vypadá PNG s průhledným pozadím."
+        ],
+        [
+          "Můžu PDF podepsat v mobilu?",
+          "Ano. Editor má mobilní rozložení. V dolní liště zvolte Kreslit a podepište se prstem."
+        ]
+      ]
+    },
+    "redact-pdf": {
+      "name": "Začernit PDF",
+      "short": "Začerněte soukromé údaje natrvalo.",
+      "title": "Začernit PDF zdarma – trvalé odstranění textu bez nahrávání",
+      "desc": "Začerněte v PDF jména, čísla a další soukromý text. Obsah se odstraní, nejen zakryje. Zdarma, bez registrace a nic se nikam nenahrává.",
+      "h1": "Začerněte PDF zdarma: skrytá část opravdu zmizí",
+      "lead": "Přetáhněte černý obdélník přes jména, čísla nebo cokoli soukromého. Při uložení se obsah pod obdélníkem ze souboru odstraní, nejen zakryje.",
+      "how": "Jak začernit text v PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "Nástroj Začernit je připravený. Táhněte přes každou část, která má zmizet.",
+        "Klikněte na „Uložit“. Stránky s černým obdélníkem se uloží jako obrázky, takže zpod obdélníku nejde nic zkopírovat."
+      ],
+      "more": [
+        [
+          "Samotný černý obdélník není začernění",
+          "Když v kancelářském programu nakreslíte černý obdélník nebo použijete černý zvýrazňovač, slova v souboru zůstanou. Kdokoli je může označit, zkopírovat nebo vyhledat. Skutečné začernění obsah ze souboru odstraní."
+        ],
+        [
+          "Jak tento nástroj obsah odstraňuje",
+          "Každá stránka se začerněním se znovu vytvoří jako obrázek, do kterého je černý obdélník přímo vykreslený. Textová vrstva té stránky zmizí, takže pod obdélníkem není co obnovit. Stránky bez začernění zůstanou beze změny a text si ponechají."
+        ]
+      ],
+      "faq": [
+        [
+          "Dá se začerněný text z PDF obnovit?",
+          "Ze souboru uloženého tady ne. Stránka se začerněním se uloží jako obrázek, takže text už v souboru není."
+        ],
+        [
+          "Proč černý obdélník nebo černé zvýraznění není skutečné začernění?",
+          "Jen leží nad textem. Text v souboru zůstává a kdokoli ho může zkopírovat nebo najít vyhledáváním."
+        ],
+        [
+          "Jak začernit PDF bez Adobe Acrobatu?",
+          "Otevřete PDF tady, nástrojem Začernit přetáhněte soukromé části a klikněte na „Uložit“. Je to zdarma a nic neinstalujete."
+        ],
+        [
+          "Jak si ověřím, že začernění funguje?",
+          "Otevřete uložený soubor. Zkuste označit text pod černým obdélníkem a vyhledat slovo, které tam bylo. Nenajdete nic."
+        ],
+        [
+          "Můžu začernění vrátit zpět?",
+          "Ano, dokud soubor neuložíte. Uložený soubor už vrátit nejde, proto si nechte originál pro případ, že ho ještě budete potřebovat."
+        ]
+      ]
+    },
+    "merge-pdf": {
+      "name": "Sloučit PDF",
+      "short": "Spojte více PDF do jednoho souboru.",
+      "title": "Sloučit PDF zdarma – bez vodoznaku, registrace a nahrávání",
+      "desc": "Spojte soubory PDF do jednoho přímo v prohlížeči. Bez vodoznaku, bez účtu a bez limitu z naší strany. Vaše soubory se nikam nenahrávají.",
+      "h1": "Sloučit PDF do jednoho souboru, zdarma a bez nahrávání",
+      "lead": "Přidejte soubory, seřaďte je a spojte. Každá stránka zůstane přesně taková, jaká byla.",
+      "pick": "Vybrat soubory PDF",
+      "dropText": "nebo je přetáhněte sem",
+      "how": "Jak sloučit PDF",
+      "steps": [
+        "Vyberte dva nebo více souborů PDF.",
+        "Přetahujte řádky, dokud nebude pořadí správně.",
+        "Klikněte na „Sloučit PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Proč slučovat bez nahrávání",
+          "Lidé často spojují soukromé dokumenty: podepsanou smlouvu s přílohou, výpisy z účtu, žádost se skeny dokladů. Tady se soubory spojí v paměti vašeho počítače. Žádný z nich se nikam neposílá."
+        ],
+        [
+          "Omezení",
+          "Počet souborů ani jejich velikost neomezujeme. Limitem je volná paměť vašeho zařízení. Soubory zamčené heslem sloučit nejde: nejdřív heslo odstraňte."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak spojit soubory PDF bez Adobe Acrobatu?",
+          "Přidejte soubory tady, nastavte pořadí a klikněte na „Sloučit PDF“. Funguje to v každém aktuálním prohlížeči."
+        ],
+        [
+          "Je nějaký limit na velikost nebo počet souborů?",
+          "Žádný limit nenastavujeme. Pracuje se v paměti vašeho počítače, takže velmi velké soubory potřebují zařízení s dostatkem volné paměti."
+        ],
+        [
+          "Přidá sloučení vodoznak nebo zhorší kvalitu?",
+          "Ne. Stránky se zkopírují tak, jak jsou. Nic se znovu nekomprimuje a nic se nepřidává."
+        ],
+        [
+          "Jak před sloučením změním pořadí souborů?",
+          "Přetáhněte řádek nahoru nebo dolů, nebo použijte tlačítka se šipkami na řádku."
+        ],
+        [
+          "Můžu sloučit jen některé stránky souboru?",
+          "Nejdřív nástrojem [Rozdělit PDF](/split-pdf) vyberte stránky, které chcete. Výsledek potom slučte."
+        ]
+      ]
+    },
+    "split-pdf": {
+      "name": "Rozdělit PDF",
+      "short": "Vyberte stránky nebo soubor rozdělte na části.",
+      "title": "Rozdělit PDF zdarma – extrahovat stránky bez nahrávání",
+      "desc": "Vyberte z PDF jen některé stránky, uložte každou stránku zvlášť nebo soubor rozdělte na části. Zdarma, bez registrace. Soubor zůstane ve vašem zařízení.",
+      "h1": "Rozdělit PDF nebo extrahovat stránky, zdarma a bez nahrávání",
+      "lead": "Uložte potřebné stránky do nového souboru, dejte každé stránce vlastní soubor nebo dlouhý dokument rozdělte na stejné části.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak rozdělit PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "Určete, jak ho rozdělit. Vybrané stránky zapište například takto: 1-3, 5.",
+        "Klikněte na „Rozdělit PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Tři způsoby rozdělení",
+          "„Vybrat stránky“ vytvoří jedno nové PDF ze stránek, které zadáte. „Každá stránka zvlášť“ dá každé stránce vlastní PDF. „Rozdělit na stejné části“ začne nové PDF vždy po pevném počtu stránek, což se hodí, když má e-mailová služba nebo webový formulář limit velikosti."
+        ],
+        [
+          "Váš originál je v bezpečí",
+          "Nástroj váš soubor přečte a zapíše nové soubory. Soubor na vašem disku se nemění."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak uložit jednu stránku z PDF jako samostatný soubor?",
+          "Zvolte „Vybrat stránky“, napište číslo stránky a klikněte na „Rozdělit PDF“. Dostanete PDF jen s touto stránkou."
+        ],
+        [
+          "Jak rozdělit PDF na jednotlivé stránky?",
+          "Zvolte „Každá stránka zvlášť“. Všechny stránky dostanete v jednom souboru ZIP."
+        ],
+        [
+          "Jak zapsat rozsah stránek?",
+          "Stránky oddělte čárkami a rozsah zapište se spojovníkem. Příklad: 1-3, 5, 8-10 znamená stránky 1, 2, 3, 5, 8, 9 a 10."
+        ],
+        [
+          "Proč dostanu soubor ZIP?",
+          "Když je výsledkem víc PDF než jedno, zabalíme je do jednoho souboru ZIP, abyste stahovali jen jednou. Windows i macOS otevřou ZIP dvojklikem."
+        ],
+        [
+          "Změní se můj původní soubor?",
+          "Ne. Vždy dostanete nové soubory."
+        ]
+      ]
+    },
+    "organize-pdf": {
+      "name": "Uspořádat stránky",
+      "short": "Změňte pořadí stránek, otočte je nebo smažte.",
+      "title": "Seřadit, otočit a smazat stránky PDF zdarma, bez nahrávání",
+      "desc": "Přetáhněte stránky PDF do nového pořadí, otočte ty, které leží na boku, a smažte nepotřebné. Zdarma, bez registrace a nic se nikam nenahrává.",
+      "h1": "Změňte pořadí stránek PDF, otočte je nebo smažte, zdarma",
+      "lead": "Každou stránku uvidíte jako malý náhled. Přetáhněte stránky do nového pořadí, otočte ty, které leží na boku, a odeberte ty, které nepotřebujete.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak uspořádat stránky",
+      "steps": [
+        "Vyberte PDF. Stránky se zobrazí jako malé náhledy.",
+        "Pořadí změníte přetažením. Tlačítky pod stránkou ji otočíte nebo odeberete.",
+        "Klikněte na „Uložit PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Hodí se na skeny",
+          "Skener často vrátí stránky ve špatném pořadí, na boku nebo s prázdnými rubovými stranami. Tady všechno tohle opravíte najednou a uložíte čistý soubor."
+        ],
+        [
+          "Dokud neuložíte, nic se neztratí",
+          "Odebraná stránka jen zbledne. Když na její tlačítko s košem kliknete znovu, vrátí se. Původní soubor na disku se nemění."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak smazat stránku z PDF bez Adobe Acrobatu?",
+          "Otevřete PDF tady a klikněte na tlačítko s košem pod stránkou. Potom klikněte na „Uložit PDF“. Podívejte se také na stránku [Smazat stránky z PDF](/delete-pdf-pages)."
+        ],
+        [
+          "Jak otočit PDF a uložit ho tak?",
+          "Použijte tlačítko pro otočení pod stránkou nebo „Otočit vše doleva“ a „Otočit vše doprava“. Uložený soubor si nový směr zachová. Podívejte se také na stránku [Otočit PDF](/rotate-pdf)."
+        ],
+        [
+          "Jak změnit pořadí stránek v PDF?",
+          "Přetáhněte stránku na nové místo nebo použijte tlačítka se šipkami pod stránkou."
+        ],
+        [
+          "Jak otočit všechny stránky najednou?",
+          "Nad stránkami klikněte na „Otočit vše doleva“ nebo „Otočit vše doprava“."
+        ],
+        [
+          "Stránka se odebrala omylem. Dá se vrátit?",
+          "Ano. Klikněte u té stránky znovu na tlačítko s košem. Odebraná stránka ze souboru zmizí až při uložení."
+        ]
+      ]
+    },
+    "compress-pdf": {
+      "name": "Zmenšit PDF",
+      "short": "Zmenšete PDF, aby se vešlo do e-mailu.",
+      "title": "Zmenšit PDF zdarma bez nahrávání – komprese pro e-mail",
+      "desc": "Zmenšete PDF, aby se vešlo do e-mailu nebo do webového formuláře. Novou velikost uvidíte před stažením. Zdarma, bez registrace, bez nahrávání.",
+      "h1": "Zmenšit PDF zdarma, bez nahrávání na server",
+      "lead": "Zmenšete skeny a soubory plné obrázků, aby se vešly do e-mailu. Úsporu uvidíte ještě před stažením.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak zmenšit PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "Zvolte, jak malé má být.",
+        "Klikněte na „Zmenšit PDF“. Zkontrolujte novou velikost a klikněte na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Které nastavení zvolit",
+          "„Menší“ se hodí pro většinu skenů a stránky zůstanou dobře čitelné. „Nejmenší“ zvolte, když je přísný limit velikosti důležitější než vzhled. „Zachovat označitelný text“ soubor jen uklidí: použijte ho u textových dokumentů, ve kterých potřebujete text dál kopírovat nebo v něm hledat."
+        ],
+        [
+          "Poctivě o tom, co to neumí",
+          "Dvě silnější nastavení ukládají každou stránku jako obrázek. Proto tak dobře zmenšují skeny a proto potom text nejde označit. Když nástroj váš soubor zmenšit nedokáže, řekne vám to a zůstane vám originál."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zmenšit PDF, aby šlo poslat e-mailem?",
+          "Zvolte „Menší“ a zkontrolujte novou velikost. Když je soubor pořád moc velký, zkuste „Nejmenší“. Podívejte se také na stránku [Zmenšit PDF pro e-mail](/compress-pdf-for-email)."
+        ],
+        [
+          "Dá se PDF zmenšit bez ztráty kvality?",
+          "Jen trochu. „Zachovat označitelný text“ nezmění nic, co je vidět, ale úspora je malá. Velkou úsporu přináší až snížení kvality obrázků."
+        ],
+        [
+          "Proč je moje PDF tak velké?",
+          "Ve většině velkých PDF jsou skeny nebo fotky ve vysokém rozlišení. Jedna naskenovaná stránka může mít několik megabajtů."
+        ],
+        [
+          "Soubor se nezmenšil. Proč?",
+          "Některá PDF už jsou úsporně zabalená, hlavně ta, která obsahují jen text. Když se to stane, řekneme vám to a můžete si nechat originál."
+        ],
+        [
+          "Proč po zmenšení nejde označit text?",
+          "„Menší“ a „Nejmenší“ ukládají každou stránku jako obrázek, takže se text stane součástí obrázku. Když text potřebujete, zvolte „Zachovat označitelný text“."
+        ]
+      ]
+    },
+    "pdf-to-jpg": {
+      "name": "PDF do JPG",
+      "short": "Převeďte stránky na obrázky JPG nebo PNG.",
+      "title": "PDF do JPG nebo PNG zdarma – vysoká kvalita, bez nahrávání",
+      "desc": "Převeďte každou stránku PDF na ostrý obrázek JPG nebo PNG. Zvolte kvalitu, jakou potřebujete. Zdarma, bez registrace a soubor se nikam nenahrává.",
+      "h1": "Převod PDF do JPG nebo PNG, zdarma a bez nahrávání",
+      "lead": "Z každé stránky vznikne jeden obrázek. Hodí se do prezentací, do chatu a všude tam, kam PDF vložit nejde.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak převést PDF na obrázky",
+      "steps": [
+        "Vyberte PDF.",
+        "Zvolte JPG nebo PNG a to, jak ostré mají obrázky být.",
+        "Klikněte na „Převést na obrázky“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Ostrost jednoduše",
+          "„Pro obrazovku“ vytvoří malé soubory do chatu a na web. „Dobrá“ stačí na většinu použití. „Pro tisk“ znamená 300 bodů na palec, tedy obvyklou tiskovou kvalitu. Soubory jsou při tomto nastavení mnohem větší."
+        ],
+        [
+          "Jeden obrázek na stránku",
+          "Z PDF s jednou stránkou vznikne jeden obrázek. Z PDF s více stránkami vznikne jeden soubor ZIP s očíslovaným obrázkem pro každou stránku."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak převést PDF do JPG bez ztráty kvality?",
+          "Zvolte „Pro tisk“. Pro text a čárové kresby zvolte PNG: hrany zůstanou dokonale ostré. Podívejte se také na stránku [PDF do PNG](/pdf-to-png)."
+        ],
+        [
+          "JPG, nebo PNG: co zvolit?",
+          "JPG dává malé soubory a hodí se na fotky a skeny. PNG udrží text a čárové kresby ostré, ale soubory jsou větší."
+        ],
+        [
+          "Jak uložit jednu stránku PDF jako obrázek?",
+          "Nejdřív tu stránku vyberte nástrojem [Rozdělit PDF](/split-pdf). Jednostránkový soubor potom převeďte tady."
+        ],
+        [
+          "Můžu převést všechny stránky najednou?",
+          "Ano. Všechny stránky se převedou najednou a dostanete je v jednom souboru ZIP."
+        ],
+        [
+          "Které nastavení potřebuji pro tisk (300 DPI)?",
+          "Zvolte „Pro tisk“. Vytvoří obrázky s 300 body na palec."
+        ]
+      ]
+    },
+    "jpg-to-pdf": {
+      "name": "JPG do PDF",
+      "short": "Vytvořte z obrázků jedno PDF.",
+      "title": "JPG do PDF zdarma – obrázky do jednoho PDF bez nahrávání",
+      "desc": "Spojte obrázky JPG, PNG nebo WebP do jednoho PDF, jeden obrázek na stránku. Zdarma, bez vodoznaku a registrace. Fotky se nikam nenahrávají.",
+      "h1": "Převod obrázků JPG a PNG do jednoho PDF, zdarma",
+      "lead": "Spojte fotky, skeny nebo snímky obrazovky do jednoho přehledného PDF. Každý obrázek dostane vlastní stránku.",
+      "pick": "Vybrat obrázky",
+      "dropText": "nebo je přetáhněte sem",
+      "how": "Jak vytvořit PDF z obrázků",
+      "steps": [
+        "Vyberte obrázky. Fungují JPG, PNG i WebP.",
+        "Přetahujte řádky, dokud nebude pořadí správně. Zvolte velikost stránky.",
+        "Klikněte na „Vytvořit PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Fotky dokumentů",
+          "Lidé často vyfotí mobilem účtenku, formulář nebo doklad a pošlou to jako jedno PDF. Takové fotky jsou soukromé, a proto tady zůstávají ve vašem prohlížeči."
+        ],
+        [
+          "Velikost stránky a okraje",
+          "„Stejná jako obrázek“ vytvoří stránky bez bílých okrajů. A4 a US Letter umístí obrázek doprostřed standardní stránky, což je lepší pro tisk. Široké obrázky dostanou stránku na šířku."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak spojit několik obrázků do jednoho PDF?",
+          "Vyberte všechny obrázky najednou nebo přidejte další tlačítkem „Přidat další soubory“. Nastavte pořadí a klikněte na „Vytvořit PDF“."
+        ],
+        [
+          "Jak v mobilu převést fotku do PDF?",
+          "Otevřete tuto stránku v mobilu, klepněte na „Vybrat obrázky“ a vyberte fotku z galerie. Potom klepněte na „Vytvořit PDF“."
+        ],
+        [
+          "Můžu změnit pořadí obrázků?",
+          "Ano. Přetáhněte řádek nebo použijte tlačítka se šipkami na řádku."
+        ],
+        [
+          "Jakou velikost stránky zvolit?",
+          "„Stejná jako obrázek“ nenechá žádné bílé okraje. Když budete PDF tisknout, zvolte A4 nebo US Letter."
+        ],
+        [
+          "Posílají se moje fotky někam?",
+          "Ne. PDF se vytvoří v této kartě prohlížeče."
+        ]
+      ]
+    },
+    "watermark-pdf": {
+      "name": "Vodoznak do PDF",
+      "short": "Dejte na každou stránku text, třeba KONCEPT.",
+      "title": "Přidat vodoznak do PDF zdarma – bez nahrávání a registrace",
+      "desc": "Dejte na každou stránku PDF nápis KONCEPT, DŮVĚRNÉ nebo vlastní text. Nastavte velikost, barvu a sklon. Zdarma a soubor se nikam nenahrává.",
+      "h1": "Přidejte do PDF textový vodoznak, zdarma",
+      "lead": "Označte dokument jako koncept, kopii nebo důvěrný. Nastavte velikost, barvu a směr a před uložením si vodoznak prohlédněte na straně 1.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak přidat vodoznak do PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "Napište text a upravte jeho vzhled. Náhled ukazuje stranu 1.",
+        "Klikněte na „Přidat vodoznak“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "K čemu vodoznak slouží",
+          "Vodoznak čtenáři říká, co má před sebou: koncept, kopii, vzor nebo něco, co se nesmí šířit dál. Když do něj napíšete jméno, je také vidět, odkud kopie pochází."
+        ],
+        [
+          "Čitelný, ale ne křiklavý",
+          "Šikmý vodoznak se sytostí kolem 20 až 30 procent se dá přečíst a přitom stránku nezakrývá. S volbou „Opakovat po celé stránce“ se vodoznak hůř ořezává."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak přidat vodoznak do PDF bez Adobe Acrobatu?",
+          "Otevřete PDF tady, napište text a klikněte na „Přidat vodoznak“. Je to zdarma a funguje to v prohlížeči."
+        ],
+        [
+          "Jak dát na každou stránku razítko DŮVĚRNÉ nebo KONCEPT?",
+          "Do textového pole napište DŮVĚRNÉ nebo KONCEPT. Vodoznak bude na každé stránce na stejném místě."
+        ],
+        [
+          "Může někdo vodoznak odstranit?",
+          "Kdo má software pro PDF, ten ho odstranit může. Vodoznak ukazuje, o jaký dokument jde. Dokument nezamyká."
+        ],
+        [
+          "Bude vodoznak na každé stránce?",
+          "Ano, na každé stránce, i na těch, které jsou otočené na bok."
+        ],
+        [
+          "Můžu použít písmena s diakritikou nebo jiné abecedy?",
+          "Latinku, řecké písmo a cyrilici ano. Čínština, japonština a korejština zatím podporované nejsou."
+        ]
+      ]
+    },
+    "page-numbers": {
+      "name": "Čísla stránek",
+      "short": "Očíslujte stránky PDF.",
+      "title": "Číslování stránek v PDF zdarma – bez nahrávání a registrace",
+      "desc": "Očíslujte stránky PDF. Zvolte umístění, první číslo a to, jestli se má vynechat titulní strana. Zdarma a nic se nikam nenahrává.",
+      "h1": "Přidejte do PDF čísla stránek, zdarma",
+      "lead": "Dejte číslo nahoru nebo dolů na každou stránku. Zvolte styl, první číslo a to, jestli má číslo dostat i titulní strana.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak přidat čísla stránek do PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "Zvolte, kde čísla budou a jak budou vypadat.",
+        "Klikněte na „Přidat čísla stránek“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Kdy čísla stránek pomáhají",
+          "S čísly se z dlouhého dokumentu snadno cituje a po tisku se dá snadno znovu seřadit. Často je vyžadují soudy, školy u závěrečných prací a zadavatelé výběrových řízení."
+        ],
+        [
+          "Číslujte až po sloučení",
+          "Když se váš dokument skládá z několika souborů, nejdřív je spojte nástrojem [Sloučit PDF](/merge-pdf). Teprve potom přidejte čísla, aby běžela celým dokumentem."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak přidat čísla stránek do PDF bez Adobe Acrobatu?",
+          "Otevřete PDF tady, zvolte umístění a styl a klikněte na „Přidat čísla stránek“."
+        ],
+        [
+          "Jak začít číslování až od 2. stránky?",
+          "Zaškrtněte „Na první stránku číslo nedávat“. Na 2. stránce pak bude číslo 2. Když má být na 2. stránce číslo 1, nastavte ještě „První číslo“ na 0."
+        ],
+        [
+          "Můžu začít jiným číslem než 1?",
+          "Ano. Nastavte „První číslo“. Hodí se to, když je soubor jen částí delšího dokumentu."
+        ],
+        [
+          "Kde budou čísla na stránkách otočených na bok?",
+          "Dole nebo nahoře z pohledu čtenáře, i na otočených stránkách."
+        ]
+      ]
+    },
+    "pdf-editor-without-upload": {
+      "name": "PDF editor bez nahrávání",
+      "title": "PDF editor bez nahrávání souborů – zdarma, v prohlížeči",
+      "desc": "PDF editor, který váš soubor neposílá na server. Běží v kartě prohlížeče. Zdarma a bez účtu. Přečtěte si, jak funguje a jak si to ověřit.",
+      "h1": "PDF editor, který vaše soubory nikam nenahrává",
+      "lead": "Většina webů pro PDF si váš soubor zkopíruje na své servery a pracuje s ním tam. Tento editor pracuje se souborem v kartě vašeho prohlížeče. Soubor nikdy neopustí vaše zařízení.",
+      "how": "Jak upravit PDF bez nahrávání",
+      "steps": [
+        "Vyberte PDF. Prohlížeč ho načte z vašeho disku do této karty.",
+        "Udělejte v editoru své úpravy.",
+        "Klikněte na „Uložit“. Prohlížeč zapíše nový soubor na váš disk."
+      ],
+      "more": [
+        [
+          "Co znamená „nahrát“ a proč to weby dělají",
+          "Nahrát soubor znamená poslat jeho kopii přes internet do počítače jiné firmy. Většina webů pro PDF to dělá, protože jejich software pro PDF běží na jejich serverech. Kopie pak existuje mimo vaši kontrolu, dokud ji ta firma nesmaže."
+        ],
+        [
+          "Jak se bez toho obejde tento web",
+          "Software pro PDF je součástí samotné stránky. Prohlížeč si ho jednou stáhne, stejně jako obrázek nebo písmo. Potom software běží ve vašem zařízení a se souborem pracuje v paměti vašeho počítače."
+        ],
+        [
+          "Jak si to ověřit",
+          "Stiskněte F12, otevřete panel Síť a potom otevřete a uložte nějaké PDF. Neuvidíte žádný požadavek, který by váš soubor odesílal."
+        ],
+        [
+          "U kterých dokumentů na tom záleží",
+          "Smlouvy, výplatní pásky, daňová přiznání, výpisy z účtu, lékařské zprávy, skeny občanky a pasu a všechno, na čem je podpis."
+        ]
+      ],
+      "faq": [
+        [
+          "Je bezpečné upravovat PDF online?",
+          "Je to bezpečné, když soubor neopustí vaše zařízení. Tak funguje tento editor. U webů, které soubory nahrávají, si nejdřív přečtěte jejich zásady ochrany soukromí. Více v článku [Jsou online PDF nástroje bezpečné?](/are-online-pdf-tools-safe)"
+        ],
+        [
+          "Kam se můj soubor dostane?",
+          "Nikam. Načte se z vašeho disku do karty prohlížeče a výsledek se uloží zpátky na váš disk."
+        ],
+        [
+          "Vidí reklamy na tomto webu můj soubor?",
+          "Ne. Reklamní kód běží odděleně od nástrojů a soubory, které otevřete, číst nemůže."
+        ]
+      ]
+    },
+    "add-text-to-pdf": {
+      "name": "Přidat text do PDF",
+      "title": "Přidat text do PDF zdarma – psaní do PDF bez nahrávání",
+      "desc": "Pište do PDF: vyplňte formulář, který nemá pole, doplňte datum nebo poznámku. Zdarma, bez registrace a soubor se nikam nenahrává.",
+      "h1": "Přidejte text do PDF a pište na kteroukoli stránku",
+      "lead": "Klikněte kamkoli na stránku a pište. Vyplníte tak formulář, který vyplnit nejde, doplníte datum k podpisu nebo připíšete poznámku.",
+      "how": "Jak psát do PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "Nástroj Text je připravený. Klikněte tam, kde má text být, a pište.",
+        "Přetažením polohu textu dolaďte. Potom klikněte na „Uložit“."
+      ],
+      "more": [
+        [
+          "Vyplňte formulář, který nemá pole",
+          "Mnoho formulářů je jen obrázek papíru. Kliknout do nich nejde. Nástrojem Text píšete přímo přes jednotlivé řádky. Nastavte velikost, která se k formuláři hodí, a každý text přetáhněte přesně na jeho řádek."
+        ],
+        [
+          "Co tento nástroj nedělá",
+          "Přidává nový text. Nemění slova, která už v PDF jsou, a nevyplňuje vestavěná pole interaktivních formulářů."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak psát do PDF?",
+          "Otevřete PDF, klikněte tam, kde chcete text, a pište. Můžete změnit písmo, velikost a barvu."
+        ],
+        [
+          "Jak vyplnit PDF formulář, který vyplnit nejde?",
+          "Každou odpověď napište nástrojem Text a přetáhněte ji na její řádek. Potom PDF uložte."
+        ],
+        [
+          "Můžu text později přesunout nebo změnit?",
+          "Ano, dokud soubor neuložíte. Zvolte nástroj Výběr a text přetáhněte. Dvojklikem ho můžete přepsat."
+        ]
+      ]
+    },
+    "delete-pdf-pages": {
+      "name": "Smazat stránky z PDF",
+      "title": "Smazat stránky z PDF zdarma – bez nahrávání a registrace",
+      "desc": "Odstraňte z PDF jednu nebo více stránek. Prohlédněte si všechny stránky, označte ty ke smazání a uložte. Zdarma a soubor se nikam nenahrává.",
+      "h1": "Smažte stránky z PDF, zdarma",
+      "lead": "Prohlédněte si všechny stránky jako malé náhledy, označte ty, které nechcete, a uložte PDF bez nich.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak smazat stránky z PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "Klikněte na tlačítko s košem pod každou stránkou, která má zmizet. Stránka zbledne.",
+        "Klikněte na „Uložit PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "K čemu se to hodí",
+          "Odstraňte prázdné rubové strany oboustranného skenu. Zbavte se průvodního listu nebo stránky s reklamou. Než soubor někomu pošlete, vyřaďte stránky se soukromými údaji."
+        ],
+        [
+          "Před odesláním zkontrolujte",
+          "Smazáním stránky zmizí jen ta stránka. Když jsou soukromé údaje na stránce, kterou si necháváte, začerněte je nástrojem [Začernit PDF](/redact-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak odstranit stránku z PDF bez Acrobatu?",
+          "Otevřete PDF tady, klikněte na tlačítko s košem pod stránkou a soubor uložte. Je to zdarma."
+        ],
+        [
+          "Dá se smazaná stránka vrátit?",
+          "Ano, dokud soubor neuložíte: klikněte na tlačítko s košem znovu. I potom má váš původní soubor pořád všechny stránky."
+        ],
+        [
+          "Můžu smazat víc stránek najednou?",
+          "Ano. Označte tolik stránek, kolik chcete, a uložte jen jednou."
+        ]
+      ]
+    },
+    "rotate-pdf": {
+      "name": "Otočit PDF",
+      "title": "Otočit PDF a uložit zdarma – jednu stránku nebo všechny",
+      "desc": "Otočte stránky PDF, které leží na boku nebo jsou vzhůru nohama, a soubor tak uložte. Jednu stránku nebo všechny. Zdarma a nic se nikam nenahrává.",
+      "h1": "Otočte PDF a uložte ho tak",
+      "lead": "Otočte jednu stránku nebo všechny o čtvrt otáčky. Uložený soubor si nový směr zachová v každém prohlížeči PDF.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak otočit PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "Použijte tlačítko pro otočení pod stránkou nebo „Otočit vše doleva“ a „Otočit vše doprava“.",
+        "Klikněte na „Uložit PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Proč se otočení v prohlížeči PDF ztratí",
+          "Mnoho prohlížečů PDF otáčí jen to, co vidíte na obrazovce. Když soubor zavřete, otočení zmizí a další člověk uvidí stránku zase na boku. Tento nástroj otočení zapíše přímo do souboru."
+        ],
+        [
+          "Skeny vzhůru nohama",
+          "Když na tlačítko pro otočení kliknete dvakrát, stránka se otočí o půl otáčky. Smíšené skeny, kde jsou některé stránky na výšku a jiné na boku, opravíte stránku po stránce."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak otočit PDF a uložit ho?",
+          "Otočte stránky tady a klikněte na „Uložit PDF“. Stažený soubor se všude otevře správně otočený."
+        ],
+        [
+          "Jak otočit jen jednu stránku?",
+          "Použijte tlačítko pro otočení pod tou stránkou. Ostatní stránky se nezmění."
+        ],
+        [
+          "Zhorší otočení kvalitu?",
+          "Ne. Obsah stránky se nemění. Mění se jen její směr."
+        ]
+      ]
+    },
+    "extract-pdf-pages": {
+      "name": "Extrahovat stránky z PDF",
+      "title": "Extrahovat stránky z PDF zdarma – bez nahrávání, bez účtu",
+      "desc": "Uložte jednu stránku nebo rozsah stránek z PDF jako nový soubor. Stránky zapište například 1-3, 5. Zdarma a nic se nikam nenahrává.",
+      "h1": "Extrahujte stránky z PDF do nového souboru",
+      "lead": "Zadejte stránky, které potřebujete, a dostanete nové PDF jen s nimi. Původní soubor zůstane celý.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak extrahovat stránky z PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "U volby „Vybrat stránky“ napište stránky. Příklad: 1-3, 5.",
+        "Klikněte na „Rozdělit PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Pošlete jen to, co je potřeba",
+          "V dlouhém PDF bývá víc, než má druhá strana vidět. Vyberte jednu fakturu z celoročních výpisů nebo podepsanou stránku z dlouhé smlouvy a pošlete jen ji."
+        ],
+        [
+          "Jak zapsat stránky",
+          "Čárka odděluje stránky: 2, 7. Spojovník znamená rozsah: 4-9. Obojí můžete kombinovat: 1-3, 5, 8-10. Stránky budou v tom pořadí, v jakém je napíšete."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak uložit jednu stránku z PDF?",
+          "Napište číslo té stránky, například 4, a klikněte na „Rozdělit PDF“. Dostanete jednostránkové PDF."
+        ],
+        [
+          "Změní se tím můj původní soubor?",
+          "Ne. Dostanete nový soubor. V originálu zůstanou všechny stránky."
+        ],
+        [
+          "Můžu dostat každou stránku jako samostatný soubor?",
+          "Ano. Použijte volbu „Každá stránka zvlášť“ v nástroji [Rozdělit PDF](/split-pdf)."
+        ]
+      ]
+    },
+    "merge-pdf-without-watermark": {
+      "name": "Sloučit PDF bez vodoznaku",
+      "title": "Sloučit PDF bez vodoznaku – zdarma, bez limitu a registrace",
+      "desc": "Spojte PDF bez vodoznaku, bez účtu a bez denního limitu. Soubory se sloučí ve vašem prohlížeči a nikam se nenahrávají.",
+      "h1": "Sloučit PDF bez vodoznaku a bez registrace",
+      "lead": "Spojte svá PDF do jednoho čistého souboru. Na stránky se nic nepřidává a účet nepotřebujete.",
+      "pick": "Vybrat soubory PDF",
+      "dropText": "nebo je přetáhněte sem",
+      "how": "Jak sloučit PDF bez vodoznaku",
+      "steps": [
+        "Vyberte dva nebo více souborů PDF.",
+        "Přetahujte řádky, dokud nebude pořadí správně.",
+        "Klikněte na „Sloučit PDF“ a potom na „Stáhnout“. Ve výsledku jsou jen vaše stránky."
+      ],
+      "more": [
+        [
+          "Proč některé bezplatné nástroje přidávají vodoznak nebo vás zastaví",
+          "Mnoho služeb pro PDF vydělává na placených tarifech. Jejich bezplatný tarif mívá limit na počet souborů nebo úkolů, případně do výsledku vloží značku, abyste přešli na placený."
+        ],
+        [
+          "Z čeho se platí tento web",
+          "Tento web zobrazuje vedle nástrojů reklamy. Proto nástroje nemají placený tarif, vodoznak ani počítadlo úkolů. Zpracování souborů nás navíc nic nestojí, protože práci odvede vaše vlastní zařízení."
+        ]
+      ],
+      "faq": [
+        [
+          "Proč některé weby přidávají vodoznak?",
+          "Aby uživatele převedly z bezplatného tarifu na placený. Tento web žádný placený tarif nemá."
+        ],
+        [
+          "Je nějaký limit na soubory?",
+          "Žádný nenastavujeme. Velmi velké soubory potřebují zařízení s dostatkem volné paměti."
+        ],
+        [
+          "Potřebuji účet?",
+          "Ne. Na tomto webu žádné účty nejsou."
+        ]
+      ]
+    },
+    "compress-pdf-for-email": {
+      "name": "Zmenšit PDF pro e-mail",
+      "title": "Zmenšit PDF pro e-mail zdarma – bez nahrávání a registrace",
+      "desc": "Zmenšete PDF tak, aby šlo přiložit k e-mailu. Novou velikost uvidíte před stažením. Zdarma, bez účtu a soubor se nikam nenahrává.",
+      "h1": "Zmenšete PDF, aby se vešlo do e-mailu",
+      "lead": "E-mailové služby odmítají příliš velké přílohy. Zmenšete PDF tady a novou velikost uvidíte ještě před odesláním.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak zmenšit PDF pro e-mail",
+      "steps": [
+        "Vyberte PDF.",
+        "Zvolte „Menší“. Při přísném limitu zvolte „Nejmenší“.",
+        "Klikněte na „Zmenšit PDF“ a zkontrolujte novou velikost. Potom klikněte na „Stáhnout“ a soubor přiložte."
+      ],
+      "more": [
+        [
+          "Jak velká může příloha být",
+          "Gmail povoluje 25 MB pro všechny přílohy dohromady. Mnoho dalších e-mailových služeb povoluje 10 až 25 MB. Firemní poštovní servery bývají přísnější. Miřte na soubor, který je bezpečně pod limitem, protože příloha se při odeslání zvětší asi o třetinu."
+        ],
+        [
+          "Když je soubor pořád moc velký",
+          "Nástroj má úrovně kvality, ne přesnou cílovou velikost. Když nestačí ani „Nejmenší“, rozdělte dokument na části nástrojem [Rozdělit PDF](/split-pdf) a pošlete je v samostatných e-mailech."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zmenšit PDF, aby šlo poslat e-mailem?",
+          "Zmenšete ho tady s nastavením „Menší“ a novou velikost porovnejte s limitem své e-mailové služby."
+        ],
+        [
+          "Proč se můj soubor nezmenšil?",
+          "PDF, ve kterých je jen text, už jsou malá a úsporně zabalená. Když nástroj nemůže pomoct, řekne vám to."
+        ],
+        [
+          "Bude PDF pořád vypadat dobře?",
+          "S nastavením „Menší“ zůstanou stránky na obrazovce dobře čitelné. S nastavením „Nejmenší“ je drobný text méně ostrý."
+        ]
+      ]
+    },
+    "png-to-pdf": {
+      "name": "PNG do PDF",
+      "title": "PNG do PDF zdarma – spojení souborů PNG bez nahrávání",
+      "desc": "Převeďte snímky obrazovky a skeny v PNG do jednoho PDF, jeden obrázek na stránku. Zdarma, bez vodoznaku a registrace. Obrázky se nikam nenahrávají.",
+      "h1": "Převod obrázků PNG do PDF, zdarma",
+      "lead": "Spojte snímky obrazovky a skeny uložené jako PNG do jednoho PDF. Každý PNG dostane vlastní stránku.",
+      "pick": "Vybrat obrázky PNG",
+      "dropText": "nebo je přetáhněte sem",
+      "how": "Jak převést PNG do PDF",
+      "steps": [
+        "Vyberte soubory PNG.",
+        "Přetahujte řádky, dokud nebude pořadí správně. Zvolte velikost stránky.",
+        "Klikněte na „Vytvořit PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Hodí se na snímky obrazovky",
+          "Snímky obrazovky se na většině počítačů a telefonů ukládají jako PNG. Dejte jich několik do jednoho PDF a pošlete postup krok za krokem, konverzaci nebo sadu účtenek jako jediný soubor."
+        ],
+        [
+          "Průhledné pozadí",
+          "PNG může mít průhledné plochy. V PDF se zobrazí jako bílá barva stránky."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak spojit soubory PNG do jednoho PDF?",
+          "Vyberte všechny soubory PNG, nastavte pořadí a klikněte na „Vytvořit PDF“."
+        ],
+        [
+          "Zhorší převod PNG do PDF kvalitu?",
+          "Ne. Obrázky PNG se ukládají beze ztráty kvality. Zmenšují se jen velmi velké obrázky, širší nebo vyšší než 6000 pixelů."
+        ],
+        [
+          "Můžu kombinovat PNG a JPG?",
+          "Ano. Do jednoho PDF můžete přidat obrázky PNG, JPG i WebP."
+        ]
+      ]
+    },
+    "pdf-to-png": {
+      "name": "PDF do PNG",
+      "title": "PDF do PNG zdarma – vysoké rozlišení, bez nahrávání",
+      "desc": "Převeďte stránky PDF na ostré obrázky PNG. Nejlepší pro text, prezentace a čárové kresby. Zdarma, bez registrace a soubor se nikam nenahrává.",
+      "h1": "Převod stránek PDF do PNG, zdarma",
+      "lead": "PNG udrží písmena a čáry dokonale ostré. Z každé stránky vašeho PDF vznikne jeden obrázek PNG.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak převést PDF do PNG",
+      "steps": [
+        "Vyberte PDF.",
+        "PNG už je zvolené. Vyberte, jak ostré mají obrázky být.",
+        "Klikněte na „Převést na obrázky“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Kdy je PNG lepší volba",
+          "PNG použijte na stránky s textem, tabulkami, snímky prezentací, grafy a čárovými kresbami. PNG nerozmazává hrany. JPG použijte na fotky a skeny, kde víc záleží na malém souboru."
+        ],
+        [
+          "Velikost souboru",
+          "Soubory PNG jsou větší než soubory JPG. S nastavením „Pro tisk“ může mít jedna stránka několik megabajtů."
+        ]
+      ],
+      "faq": [
+        [
+          "PDF do PNG, nebo do JPG: co je ostřejší?",
+          "U textu a čar je ostřejší PNG. U fotek je rozdíl skoro neznatelný a JPG je mnohem menší."
+        ],
+        [
+          "Jak získat PNG ve vysokém rozlišení?",
+          "Zvolte „Pro tisk“. Vytvoří obrázky s 300 body na palec."
+        ],
+        [
+          "Dostanu všechny stránky?",
+          "Ano. Z PDF s více než jednou stránkou vznikne jeden soubor ZIP s obrázkem PNG pro každou stránku."
+        ]
+      ]
+    },
+    "redact-bank-statement": {
+      "name": "Začernit výpis z účtu",
+      "title": "Začernit výpis z účtu v PDF zdarma – bez nahrávání",
+      "desc": "Začerněte ve výpisu z účtu v PDF čísla účtů, zůstatky a platby, než ho někomu pošlete. Zdarma, bez registrace. Soubor neopustí vaše zařízení.",
+      "h1": "Začerněte výpis z účtu bez nahrávání",
+      "lead": "Pronajímatel, banka nebo úřad po vás chce výpis z účtu. Potřebují vidět několik řádků, ne celý váš finanční život. Zbytek začerněte tady. Výpis zůstane ve vašem zařízení.",
+      "how": "Jak začernit údaje ve výpisu z účtu",
+      "steps": [
+        "Vyberte PDF s výpisem z vaší banky.",
+        "Nástroj Začernit je připravený. Táhněte přes každý řádek, číslo nebo zůstatek, který druhá strana nepotřebuje vidět.",
+        "Klikněte na „Uložit“. Pošlete nový soubor a originál si nechte."
+      ],
+      "more": [
+        [
+          "Proč výpis z účtu nikam nenahrávat",
+          "Výpis ukazuje číslo vašeho účtu, adresu, příjem, kde nakupujete a komu platíte. Většina webů pro PDF si soubor zkopíruje na své servery, aby s ním mohla pracovat. Tady se soubor načte z vašeho disku do karty prohlížeče a nic se neodesílá."
+        ],
+        [
+          "Co lidé obvykle začerňují",
+          "Celé číslo účtu (často všechno kromě posledních čtyř číslic), zůstatky, platby, které s žádostí nesouvisejí, a jména dalších lidí. Nechte vidět své jméno, název banky, data a řádky, o které vás požádali. Když nevíte, co musí zůstat vidět, zeptejte se toho, kdo výpis chce."
+        ],
+        [
+          "Skrytá část opravdu zmizí",
+          "Černý obdélník nakreslený v kancelářském programu čísla jen zakryje. Pořád je jde zkopírovat. Tady se každá stránka s obdélníkem znovu vytvoří jako obrázek, takže obsah pod obdélníkem už v souboru není."
+        ],
+        [
+          "K čemu tento nástroj není",
+          "Skrývá údaje. Nemění částky, data ani jména a text výpisu upravit neumí. Změnit výpis tak, aby uvedl v omyl banku, pronajímatele nebo úřad, je podvod."
+        ]
+      ],
+      "faq": [
+        [
+          "Můžu ve výpisu z účtu něco začernit?",
+          "Často ano, ale rozhoduje příjemce. Mnoho pronajímatelů a úřadů přijme výpis, ve kterém jsou skryté platby, které s věcí nesouvisejí. Poskytovatelé úvěrů často chtějí celý výpis. Nejdřív se zeptejte."
+        ],
+        [
+          "Dají se začerněná čísla obnovit?",
+          "Ze souboru uloženého tady ne. Stránka pod začerněním se uloží jako obrázek, takže čísla už v souboru nejsou."
+        ],
+        [
+          "Posílá se můj výpis na server?",
+          "Ne. Otevře se, začerní a uloží přímo ve vašem prohlížeči. Chcete si to ověřit? Stiskněte F12 a při práci sledujte panel Síť."
+        ],
+        [
+          "Můžu výpis začernit v mobilu?",
+          "Ano. Otevřete tuto stránku v mobilu, vyberte PDF mezi soubory staženými z bankovní aplikace a přes řádky táhněte prstem."
+        ]
+      ]
+    },
+    "merge-bank-statements": {
+      "name": "Sloučit výpisy z účtu",
+      "title": "Sloučit výpisy z účtu do jednoho PDF – bez nahrávání",
+      "desc": "Spojte měsíční výpisy z účtu v PDF do jednoho souboru k žádosti o úvěr, vízum nebo nájem. Zdarma, bez registrace. Soubory neopustí vaše zařízení.",
+      "h1": "Sloučit výpisy z účtu do jednoho PDF",
+      "lead": "Žádosti často chtějí výpisy za tři, šest nebo dvanáct měsíců v jednom souboru. Spojte tady měsíční PDF ve správném pořadí. Nikam se nenahrávají.",
+      "pick": "Vybrat výpisy v PDF",
+      "dropText": "nebo je přetáhněte sem",
+      "how": "Jak spojit výpisy z účtu",
+      "steps": [
+        "Vyberte všechny měsíční výpisy v PDF.",
+        "Přetahujte řádky, dokud nebudou měsíce ve správném pořadí.",
+        "Klikněte na „Sloučit PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Jeden soubor k žádosti o úvěr, vízum nebo nájem",
+          "Banka vám dá jedno PDF za každý měsíc. Formuláře pro nahrání příloh obvykle berou jeden soubor. Jedno PDF s měsíci za sebou se také lépe čte tomu, kdo ho musí projít."
+        ],
+        [
+          "Aby se soubor vešel do limitu velikosti",
+          "Mnoho formulářů přijme jen několik megabajtů. Když je sloučený soubor moc velký, zmenšete ho nástrojem [Zmenšit PDF](/compress-pdf). Výpisy, které jsou text a ne skeny, jsou malé už teď."
+        ],
+        [
+          "Výpisy s heslem",
+          "Některé banky svá PDF zamykají heslem. Tento nástroj zamčené soubory otevřít neumí. Otevřete výpis s heslem ve svém prohlížeči PDF a nejdřív ho vytiskněte do nového PDF."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak seřadit výpisy podle data?",
+          "Přetáhněte každý řádek nahoru nebo dolů, nebo použijte tlačítka se šipkami. Z horního řádku budou první stránky."
+        ],
+        [
+          "Změní sloučení moje výpisy?",
+          "Ne. Každá stránka se zkopíruje přesně tak, jak je. Nic se nepřidává a nic se nekomprimuje."
+        ],
+        [
+          "Nahrávají se moje výpisy někam?",
+          "Ne. Soubory se spojí v paměti vašeho počítače a uloží se na váš disk."
+        ]
+      ]
+    },
+    "edit-invoice-pdf": {
+      "name": "Upravit fakturu v PDF",
+      "title": "Upravit fakturu v PDF zdarma – poznámky bez nahrávání",
+      "desc": "Doplňte do faktury v PDF poznámku, číslo objednávky, nápis ZAPLACENO nebo podpis. Zdarma, bez registrace. Faktura se nenahrává na žádný server.",
+      "h1": "Upravte fakturu v PDF bez nahrávání",
+      "lead": "Napište na fakturu číslo objednávky, označte ji jako zaplacenou, přidejte schvalovací podpis nebo zvýrazněte řádek pro účetní. Faktura zůstane ve vašem zařízení.",
+      "how": "Jak něco doplnit do faktury v PDF",
+      "steps": [
+        "Vyberte PDF s fakturou.",
+        "Nástroj Text je připravený. Klikněte tam, kde má poznámka být, a pište. Na značky, podpisy a razítka použijte nástroje Zvýraznit, Kreslit nebo Obrázek.",
+        "Klikněte na „Uložit“. V novém PDF jsou vaše doplňky a pod nimi původní faktura."
+      ],
+      "more": [
+        [
+          "Běžná práce s fakturou",
+          "Doplňte číslo objednávky nebo nákladové středisko. Napište „ZAPLACENO“ a datum. Podpisem schvalte platbu. Zvýrazněte řádek, který se vám nezdá. Připište poznámku pro účetní. Fakturu a doklad o zaplacení spojte do jednoho souboru nástrojem [Sloučit PDF](/merge-pdf)."
+        ],
+        [
+          "Proč mají faktury zůstat ve vašem zařízení",
+          "Na fakturách jsou ceny, jména zákazníků, adresy, IČO, DIČ a bankovní spojení. Pro firmu je to obchodní tajemství. Pro zákazníka jsou to osobní údaje. Tady se na server nic neposílá."
+        ],
+        [
+          "Co tento nástroj nedělá",
+          "Přidává nový text a značky nad stránku. Nemění částky, data ani text, které už na faktuře jsou. Když je faktura špatně, musí dodavatel vystavit opravnou fakturu. Změnit cizí fakturu tak, aby někoho uvedla v omyl, je podvod."
+        ]
+      ],
+      "faq": [
+        [
+          "Můžu na faktuře změnit částku?",
+          "Ne. Editor neumí měnit text, který už v PDF je. Chybnou fakturu musí opravit firma, která ji vystavila."
+        ],
+        [
+          "Jak označit fakturu jako zaplacenou?",
+          "Zvolte nástroj Text, klikněte na fakturu a napište ZAPLACENO a datum. Když má nápis vyniknout, zvolte červenou barvu a velké písmo."
+        ],
+        [
+          "Jak začernit bankovní údaje, než fakturu přepošlu?",
+          "Použijte nástroj Začernit. Obsah pod obdélníkem se ze souboru odstraní. Více na stránce [Začernit PDF](/redact-pdf)."
+        ],
+        [
+          "Nahrává se faktura někam?",
+          "Ne. Otevře se a uloží přímo ve vašem prohlížeči."
+        ]
+      ]
+    },
+    "sign-contract-pdf": {
+      "name": "Podepsat smlouvu v PDF",
+      "title": "Podepsat smlouvu v PDF zdarma – soukromě, bez nahrávání",
+      "desc": "Podepište nájemní, pracovní nebo kupní smlouvu v PDF přímo v prohlížeči. Doplňte datum a parafu. Zdarma, bez účtu. Smlouva se nikam nenahrává.",
+      "h1": "Podepište smlouvu v PDF bez nahrávání",
+      "lead": "Nakreslete svůj podpis na nájemní smlouvu, pracovní smlouvu nebo nabídku, doplňte datum a pošlete ji zpátky. Smlouva i váš podpis zůstanou ve vašem zařízení.",
+      "how": "Jak podepsat smlouvu v PDF",
+      "steps": [
+        "Vyberte PDF se smlouvou.",
+        "Nástroj Kreslit je připravený. Přejděte na řádek pro podpis a podepište se. Datum, místo a jméno hůlkovým písmem doplňte nástrojem Text.",
+        "Klikněte na „Uložit“ a podepsanou smlouvu odešlete."
+      ],
+      "more": [
+        [
+          "Smlouva je to poslední, co někam nahrávat",
+          "Jsou v ní jména, adresy, platy nebo ceny a po podepsání i váš podpis. Na tomto webu stránka ani podpis kartu vašeho prohlížeče nikdy neopustí."
+        ],
+        [
+          "Parafa na každé stránce",
+          "Některé smlouvy chtějí vaši parafu dole na každé stránce. Nakreslete ji na každou stránku nástrojem Kreslit. Mezi stránkami přeskakujte pomocí seznamu stránek."
+        ],
+        [
+          "Kdy nakreslený podpis nestačí",
+          "U mnoha běžných smluv se nakreslený podpis přijímá. Některé smlouvy vyžadují elektronický podpis s certifikátem nebo podpis na papíře. Pravidla se liší podle země a druhu smlouvy. V případě pochybností se zeptejte druhé strany."
+        ]
+      ],
+      "faq": [
+        [
+          "Je takto podepsaná smlouva platná?",
+          "U mnoha běžných dohod ano. Některé druhy smluv vyžadují elektronický podpis s certifikátem nebo vlastnoruční podpis na papíře. Záleží na právu vaší země."
+        ],
+        [
+          "Může druhá strana podepsat stejné PDF po mně?",
+          "Ano. Pošlete jí uložený soubor. Může ho tady otevřít a přidat svůj podpis."
+        ],
+        [
+          "Můžu smlouvu podepsat v mobilu?",
+          "Ano. V dolní liště zvolte Kreslit a podepište se prstem. Mobil otočte na šířku, získáte víc místa."
+        ],
+        [
+          "Ukládá se smlouva někam?",
+          "Ne. Otevře se a uloží jen ve vašem zařízení."
+        ]
+      ]
+    },
+    "redact-payslip": {
+      "name": "Začernit výplatní pásku",
+      "title": "Začernit výplatní pásku v PDF zdarma – bez nahrávání",
+      "desc": "Skryjte na výplatní pásce v PDF rodné číslo, číslo účtu a další údaje, než ji pošlete jako potvrzení o příjmu. Zdarma. Soubor zůstane u vás.",
+      "h1": "Začerněte výplatní pásku, než ji pošlete",
+      "lead": "Pronajímatel nebo banka po vás chce potvrzení o příjmu. Výplatní páska ale ukazuje mnohem víc než váš příjem. Začerněte, co nepotřebují. Výplatní páska se nikam nenahrává.",
+      "how": "Jak začernit údaje na výplatní pásce",
+      "steps": [
+        "Vyberte PDF s výplatní páskou.",
+        "Nástroj Začernit je připravený. Táhněte přes každý údaj, který má zůstat soukromý.",
+        "Klikněte na „Uložit“. Pošlete nový soubor a originál si nechte."
+      ],
+      "more": [
+        [
+          "Co výplatní páska prozradí",
+          "Vaše rodné nebo daňové číslo, číslo účtu, zdravotní pojišťovnu, příspěvky odborům, někdy i vyznání nebo rodinný stav. Většina z toho s nájmem ani s úvěrem nesouvisí."
+        ],
+        [
+          "Co obvykle zůstává vidět",
+          "Vaše jméno, zaměstnavatel, výplatní období a hrubá a čistá mzda. Zeptejte se příjemce, co potřebuje vidět. Neskrývejte to, o co požádal."
+        ],
+        [
+          "Skrýt, ne změnit",
+          "Tento nástroj údaje skrývá. Nemění vaši mzdu ani žádné jiné číslo a text výplatní pásky upravit neumí. Změnit výplatní pásku tak, aby někoho uvedla v omyl, je podvod."
+        ]
+      ],
+      "faq": [
+        [
+          "Můžu na výplatní pásce začernit výši mzdy?",
+          "Můžete, ale příjemce pak může doklad odmítnout. Potvrzení o příjmu musí příjem ukazovat. Skryjte údaje, o které nikdo nežádal."
+        ],
+        [
+          "Dají se skryté údaje obnovit?",
+          "Ze souboru uloženého tady ne. Začerněná stránka se uloží jako obrázek, takže text pod obdélníkem je pryč."
+        ],
+        [
+          "Posílá se výplatní páska na server?",
+          "Ne. Otevře se, začerní a uloží přímo ve vašem prohlížeči."
+        ]
+      ]
+    },
+    "watermark-id-copy": {
+      "name": "Vodoznak na kopii občanky",
+      "title": "Kopie občanky nebo pasu s vodoznakem – bez nahrávání",
+      "desc": "Napište přes sken občanky nebo pasu účel kopie, než ho pošlete, aby se kopie dala těžko zneužít. Zdarma. Sken se nikam nenahrává.",
+      "h1": "Dejte na kopii občanky vodoznak, než ji pošlete",
+      "lead": "Hotely, pronajímatelé a různé služby chtějí kopii občanského průkazu nebo pasu. Napište přes kopii její účel, aby se k ničemu jinému moc nehodila. Sken zůstane ve vašem zařízení.",
+      "pick": "Vybrat sken dokladu (PDF)",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak přidat vodoznak na kopii občanky",
+      "steps": [
+        "Vyberte PDF se skenem občanky nebo pasu.",
+        "Jako text vodoznaku napište účel. Příklad: „Kopie k žádosti o nájem, květen 2026“. Zaškrtněte „Opakovat po celé stránce“.",
+        "Klikněte na „Přidat vodoznak“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Proč kopii dokladu označit",
+          "Čistou kopii dokladu může znovu použít kdokoli, komu se dostane do ruky: k založení účtu, k podpisu smlouvy, k ověření totožnosti. Kopie, na které stojí, pro koho je a kdy vznikla, je pro zloděje mnohem méně užitečná."
+        ],
+        [
+          "Dobrý text vodoznaku",
+          "Uveďte příjemce a účel a přidejte datum: „Pouze pro založení účtu u Vzorové banky, 14. 5. 2026“. Text dejte přes fotku a údaje, ne do prázdného rohu, aby nešel odstřihnout."
+        ],
+        [
+          "Máte sken jako obrázek, ne jako PDF?",
+          "Fotku nebo sken nejdřív převeďte do PDF nástrojem [JPG do PDF](/jpg-to-pdf). Potom tady přidejte vodoznak."
+        ],
+        [
+          "Sken dokladu se nemá nikam nahrávat",
+          "Je to nejcitlivější soubor, jaký většina lidí má. Tady se otevře a označí přímo ve vašem prohlížeči. Pole, která příjemce nepotřebuje, můžete také začernit nástrojem [Začernit PDF](/redact-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Přijme příjemce kopii občanky s vodoznakem?",
+          "Většinou ano, pokud jsou fotka a údaje pořád čitelné. Nastavte nízkou sytost, aby byl text vidět, ale nic nezakrýval."
+        ],
+        [
+          "Dá se vodoznak odstranit?",
+          "Kdo má software pro PDF, může to zkusit. Vodoznak přes fotku a údaje se ale těžko odstraňuje beze stop."
+        ],
+        [
+          "Posílá se můj doklad někam?",
+          "Ne. Soubor se načte z vašeho disku do karty prohlížeče a uloží se zpátky na váš disk."
+        ]
+      ]
+    },
+    "redact-medical-records": {
+      "name": "Začernit lékařskou zprávu",
+      "title": "Začernit lékařskou zprávu v PDF zdarma – bez nahrávání",
+      "desc": "Začerněte v lékařských zprávách v PDF diagnózy, jména a čísla, než je pošlete pojišťovně, zaměstnavateli nebo škole. Zdarma. Nic se nenahrává.",
+      "h1": "Začerněte lékařskou zprávu bez nahrávání",
+      "lead": "Pojišťovna, zaměstnavatel nebo škola po vás chce lékařský dokument. Pošlete část, kterou potřebují, a zbytek začerněte. Soubor neopustí vaše zařízení.",
+      "how": "Jak začernit údaje v lékařské zprávě",
+      "steps": [
+        "Vyberte PDF: lékařskou zprávu, výsledky z laboratoře nebo propouštěcí zprávu.",
+        "Nástroj Začernit je připravený. Táhněte přes každou diagnózu, jméno nebo číslo, které příjemce nepotřebuje.",
+        "Klikněte na „Uložit“. Pošlete nový soubor a originál si nechte."
+      ],
+      "more": [
+        [
+          "Údaje o zdraví si zaslouží největší opatrnost",
+          "V lékařských dokumentech jsou diagnózy, léky, výsledky vyšetření a čísla pojištěnce. V mnoha zemích zákon tyto údaje zvlášť chrání. Dát je na neznámý server kvůli začernění dvou řádků se nevyplatí. Tady soubor zůstává ve vašem prohlížeči."
+        ],
+        [
+          "Sdílejte méně",
+          "Sportovní klub potřebuje vědět, že vám zdraví dovoluje sportovat, ne celou vaši anamnézu. Zaměstnavatel potřebuje data pracovní neschopnosti, ne diagnózu. Skryjte, co neodpovídá na otázku, kterou vám položili. Můžete také poslat jen důležité stránky nástrojem [Extrahovat stránky z PDF](/extract-pdf-pages)."
+        ],
+        [
+          "Opravdu odstraněno",
+          "Každá stránka se začerněním se uloží jako obrázek. Slova pod obdélníkem už v souboru nejsou, takže je nejde zkopírovat ani vyhledat."
+        ]
+      ],
+      "faq": [
+        [
+          "Můžu v lékařské zprávě začernit diagnózu?",
+          "Ve své kopii ji skrýt můžete. Jestli to příjemce přijme, záleží na tom, o co žádal. Neskrývejte to, co potřebuje k rozhodnutí."
+        ],
+        [
+          "Splňuje to zákony o ochraně soukromí, jako je HIPAA nebo GDPR?",
+          "Nástroj váš soubor nenahrává ani neukládá, takže mimo vaše zařízení nevzniká žádná kopie. Jestli vaše vlastní sdílení vyhovuje zákonu, záleží na vaší situaci. Ordinace nebo firma se musí řídit vlastními pravidly."
+        ],
+        [
+          "Dá se začerněný text obnovit?",
+          "Ze souboru uloženého tady ne. Stránka pod začerněním se uloží jako obrázek."
+        ]
+      ]
+    }
+  },
+  "guides": {
+    "are-online-pdf-tools-safe": {
+      "title": "Jsou online PDF nástroje bezpečné? Co se stane se souborem",
+      "desc": "Co se děje s PDF, když použijete online nástroj, které dokumenty raději nenahrávat a jak poznat, že web nechává soubor ve vašem zařízení.",
+      "h1": "Jsou online PDF nástroje bezpečné?",
+      "html": "<p>Stručná odpověď: záleží na tom, kam se váš soubor dostane. Některé nástroje posílají soubor na servery nějaké firmy. Jiné všechno udělají ve vašem prohlížeči. Na tom rozdílu záleží hlavně u soukromých dokumentů.</p>\n<h2>Co se děje na webu, který soubory nahrává</h2>\n<p>Většina online nástrojů pro PDF funguje takto:</p>\n<ol>\n<li>Vyberete soubor. Web pošle jeho kopii přes internet na svůj server.</li>\n<li>Software na serveru soubor upraví.</li>\n<li>Stáhnete si výsledek.</li>\n<li>Služba své kopie po nějaké době smaže, jak uvádí v zásadách ochrany soukromí.</li>\n</ol>\n<p>Mezi krokem 1 a krokem 4 je kopie vašeho dokumentu v počítači, který nemáte pod kontrolou. Známé služby chrání přenos šifrováním a uvádějí, jak rychle soubory mažou. U jídelního lístku, letáku nebo školního pracovního listu to nevadí.</p>\n<h2>Dokumenty, u kterých je dobré si to rozmyslet</h2>\n<ul>\n<li>Smlouvy a všechno, na čem je váš podpis</li>\n<li>Výplatní pásky, daňová přiznání a výpisy z účtu</li>\n<li>Lékařské zprávy a dokumenty z pojišťovny</li>\n<li>Skeny občanky, pasu nebo řidičského průkazu</li>\n<li>Pracovní dokumenty, které váš zaměstnavatel považuje za důvěrné</li>\n</ul>\n<p>U nich nejde jen o otázku „je ta firma poctivá?“. Kopie na serveru se může dostat ven i kvůli chybě, útoku nebo žádosti úřadů. Když žádná kopie neexistuje, nic z toho se stát nemůže.</p>\n<h2>Co zkontrolovat, než soubor nahrajete</h2>\n<ul>\n<li><b>Zásady ochrany soukromí.</b> Jak dlouho se soubory uchovávají? Kdo k nim má přístup? Ve které zemi jsou servery?</li>\n<li><b>Adresní řádek.</b> Adresa musí začínat na https.</li>\n<li><b>Kdo web provozuje.</b> Web bez názvu firmy a bez kontaktní stránky si zaslouží menší důvěru.</li>\n<li><b>Vaše vlastní pravidla.</b> Někteří zaměstnavatelé a některé profese zakazují posílat dokumenty klientů externím službám.</li>\n</ul>\n<h2>Druhý typ: nástroje, které běží ve vašem prohlížeči</h2>\n<p>Moderní prohlížeče umějí spustit software pro PDF samy. S takovým nástrojem prohlížeč načte soubor z vašeho disku, upraví ho v paměti vašeho počítače a výsledek uloží zpátky. Žádná kopie se nikam neposílá. Tak fungují nástroje na tomto webu.</p>\n<h2>Jak si kterýkoli web za minutu otestovat</h2>\n<ol>\n<li>Otevřete nástroj. Stiskněte F12 a zvolte panel Síť.</li>\n<li>Vyberte PDF a nástroj spusťte.</li>\n<li>Podívejte se na seznam požadavků. Nahrávání poznáte jako velký požadavek odeslaný ve chvíli, kdy vyberete soubor nebo spustíte nástroj.</li>\n</ol>\n<p>Když žádný takový požadavek nevidíte, soubor zůstal ve vašem zařízení.</p>\n<h2>Který nástroj tedy použít?</h2>\n<p>Na dokumenty, které může vidět kdokoli, stačí jakýkoli známý nástroj. Na soukromé dokumenty použijte nástroj, který nic nenahrává. Tady můžete PDF <a href=\"/edit-pdf\">upravit</a>, <a href=\"/sign-pdf\">podepsat</a>, <a href=\"/redact-pdf\">začernit</a>, <a href=\"/merge-pdf\">sloučit</a> a <a href=\"/compress-pdf\">zmenšit</a> bez nahrávání.</p>"
+    },
+    "private-pdf-editor-for-sensitive-documents": {
+      "title": "Soukromý PDF editor pro citlivé dokumenty – bez nahrávání",
+      "desc": "Jak upravit, podepsat, začernit a sloučit výpisy z účtu, faktury, smlouvy, výplatní pásky, lékařské zprávy a kopie dokladů bez odesílání na server.",
+      "h1": "Soukromý PDF editor pro citlivé dokumenty",
+      "html": "<p>Některá PDF jsou soukromá už svou povahou. Výpis z účtu, výplatní páska nebo sken pasu řekne cizímu člověku skoro všechno, co potřebuje, aby se za vás mohl vydávat. Přesto se takový soubor online obvykle upravuje tak, že ho nahrajete na web, o kterém jste nikdy neslyšeli.</p>\n<p>nocostpdfedit funguje jinak. Nástroje pro PDF běží ve vašem prohlížeči. Soubor se načte z vašeho disku, upraví se v paměti vašeho počítače a uloží se zpátky. Na žádný server se neposílá.</p>\n<h2>U kterých dokumentů na tom záleží</h2>\n<ul>\n<li><b>Výpisy z účtu.</b> <a href=\"/redact-bank-statement\">Začerněte čísla účtů a platby, které s věcí nesouvisejí</a>, než výpis někomu pošlete, nebo <a href=\"/merge-bank-statements\">spojte několik měsíců do jednoho souboru</a> k žádosti.</li>\n<li><b>Faktury.</b> <a href=\"/edit-invoice-pdf\">Doplňte poznámku, číslo objednávky, nápis ZAPLACENO nebo podpis</a>.</li>\n<li><b>Smlouvy.</b> <a href=\"/sign-contract-pdf\">Podepište smlouvu, doplňte datum</a> a pošlete ji zpátky.</li>\n<li><b>Výplatní pásky.</b> <a href=\"/redact-payslip\">Skryjte rodné číslo a číslo účtu</a> na potvrzení o příjmu.</li>\n<li><b>Lékařské zprávy.</b> <a href=\"/redact-medical-records\">Začerněte diagnózy a čísla</a>, která příjemce nepotřebuje.</li>\n<li><b>Občanské průkazy a pasy.</b> <a href=\"/watermark-id-copy\">Napište přes kopii její účel</a>, aby se dala těžko zneužít.</li>\n<li><b>Daňové formuláře a žádosti.</b> <a href=\"/add-text-to-pdf\">Pište do formuláře</a>, který nemá vyplnitelná pole.</li>\n</ul>\n<h2>Co se se souborem děje na běžném webu pro PDF</h2>\n<ol>\n<li>Váš soubor se přes internet zkopíruje na server firmy.</li>\n<li>Software na serveru ho upraví.</li>\n<li>Stáhnete si výsledek.</li>\n<li>Kopie na serveru se smažou později, podle pravidel té firmy.</li>\n</ol>\n<p>Mezi prvním a posledním krokem je váš dokument v počítači, který nemáte pod kontrolou. Známé služby to chrání šifrováním a pravidly pro mazání. Ale kopie, která nikdy nevznikla, nemůže uniknout, zůstat někde omylem ani být někomu vydána.</p>\n<h2>Jak si ověřit, že se nic nenahrává</h2>\n<ol>\n<li>Otevřete některý nástroj na tomto webu. Stiskněte F12 a zvolte panel Síť.</li>\n<li>Vyberte své PDF a udělejte, co potřebujete.</li>\n<li>Podívejte se na seznam. Neuvidíte žádný požadavek, který by váš soubor odesílal.</li>\n</ol>\n<h2>Tři návyky pro soukromé dokumenty</h2>\n<ul>\n<li><b>Sdílejte méně.</b> Pošlete jen stránky, o které vás požádali. Začerněte, co příjemce nepotřebuje.</li>\n<li><b>Začerňujte doopravdy.</b> Černý obdélník z kancelářského programu text jen zakryje. Použijte nástroj, který obsah pod obdélníkem odstraní.</li>\n<li><b>Označujte kopie svých dokladů.</b> Napište přes kopii, pro koho je, a datum.</li>\n</ul>\n<h2>Poctivě o tom, co to neumí</h2>\n<p>Tyto nástroje dokumenty skrývají, označují, podepisují a spojují. Nemůžou změnit částky, data ani text, které už v PDF jsou. Změnit výpis, fakturu nebo výplatní pásku tak, aby někoho uvedly v omyl, je podvod a tento web k tomu neslouží.</p>\n<h2>Začněte tady</h2>\n<p>Otevřete <a href=\"/edit-pdf\">PDF editor</a>, nebo si vyberte jeden úkol: <a href=\"/redact-pdf\">začernit</a>, <a href=\"/sign-pdf\">podepsat</a>, <a href=\"/merge-pdf\">sloučit</a>, <a href=\"/split-pdf\">rozdělit</a>, <a href=\"/compress-pdf\">zmenšit</a>, <a href=\"/watermark-pdf\">přidat vodoznak</a>. Všechny jsou zdarma, nepotřebují účet a nepřidávají žádný vodoznak.</p>"
+    }
+  },
+  "pages": {
+    "privacy": {
+      "h1": "Soukromí",
+      "title": "Soukromí: vaše PDF se nikam nenahrávají | {name}",
+      "desc": "Jak {name} zachází s vašimi soubory: zůstávají ve vašem prohlížeči a nikam se nenahrávají. A také co na tomto webu dělají reklamy a cookies.",
+      "html": "<h2>Ukládáte moje soubory?</h2>\n<p>Ne. Vaše soubory se nikdy neposílají nám ani nikomu jinému. Každý nástroj soubor otevře ve vašem prohlížeči, upraví ho v paměti vašeho počítače a výsledek vám dá ke stažení. Nemáme žádný server, který by soubory přijímal, takže je nemůžeme vidět, uchovávat ani předávat dál.</p>\n<p>Když začnete na jedné stránce a pokračujete v editoru, prohlížeč si na těch několik sekund, které přechod trvá, uloží kopii souboru do vlastního úložiště ve vašem zařízení. Editor tu kopii smaže, jakmile soubor otevře.</p>\n<h2>Účty a osobní údaje</h2>\n<p>Žádné účty tu nejsou. Neptáme se na vaše jméno ani na e-mailovou adresu. Web si ve vašem zařízení pamatuje dvě nastavení: světlý nebo tmavý režim a váš jazyk.</p>\n<h2>Vidí reklamy moje soubory?</h2>\n<p>Ne. Reklamní kód nemůže číst soubory, které v nástrojích otevřete.</p>\n<h2>Které cookies web používá?</h2>\n<p>Web sám žádné cookies neukládá. Provoz webu platí reklamy ze služby Google AdSense. Google a jeho partneři mohou používat cookies a podobné technologie k zobrazování reklam a k jejich měření. Reklamy mohou vycházet z vašich dřívějších návštěv tohoto webu i jiných webů.</p>\n<ul>\n<li>Personalizované reklamy můžete změnit nebo vypnout v <a href=\"https://adssettings.google.com\" rel=\"noopener\">Nastavení reklam Google</a>.</li>\n<li>Přečtěte si, <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">jak Google používá data z webů, které využívají jeho služby</a>.</li>\n<li>Kde to vyžaduje zákon, zeptá se vás web na vaši volbu dřív, než se personalizované reklamy načtou.</li>\n</ul>\n<h2>Hosting</h2>\n<p>Firma, která tento web hostuje, zaznamenává u každého požadavku na stránku běžné technické údaje, například IP adresu a typ prohlížeče. To je obvyklé u každého webu. Vaše soubory mezi těmito údaji nejsou.</p>",
+      "contactH": "Kontakt",
+      "contactP": "Dotazy k ochraně soukromí: {email}"
+    },
+    "about": {
+      "h1": "O webu {name}",
+      "title": "O webu {name} – PDF nástroje zdarma bez nahrávání",
+      "desc": "Co je {name}, proč nástroje běží v prohlížeči bez nahrávání, díky čemu je web zdarma a co nástroje umějí a co zatím ne.",
+      "html": "<p>{name} je sada bezplatných nástrojů pro PDF. Vznikl z jednoho důvodu: většina PDF, která lidé potřebují upravit, je soukromá. Jsou to smlouvy, výplatní pásky, lékařské zprávy a skeny dokladů. Posílat je na neznámý server jen kvůli tomu, abyste přidali podpis, se nevyplatí.</p>\n<h2>Jak nástroje fungují bez serveru?</h2>\n<p>Moderní prohlížeče jsou dost výkonné na to, aby tuhle práci zvládly samy. Software pro PDF je součástí každé stránky. Běží v kartě vašeho prohlížeče a váš soubor zůstává od začátku do konce ve vašem zařízení.</p>\n<h2>Jak to, že je to zdarma?</h2>\n<p>Na stránkách se zobrazují reklamy. Práci odvede vaše vlastní zařízení, takže nás žádný soubor nic nestojí. Proto tu není placený tarif, účet ani limit.</p>\n<h2>Co tu můžete dělat</h2>\n{toolList}\n<h2>Co to zatím neumí</h2>\n<ul>\n<li>Měnit text, který už v PDF je. Můžete ho zakrýt a napsat nový.</li>\n<li>Číst text ze skenů (OCR).</li>\n<li>Přidat nebo odstranit heslo.</li>\n<li>Převádět do souborů Word a Excel nebo z nich.</li>\n</ul>\n<h2>Postaveno na otevřeném softwaru</h2>\n<p>Stránky PDF vykresluje PDF.js od organizace Mozilla. Soubory zapisuje pdf-lib. Obojí je open source.</p>"
+    },
+    "terms": {
+      "h1": "Podmínky použití",
+      "title": "Podmínky použití | {name}",
+      "desc": "Pravidla pro používání bezplatných nástrojů pro PDF na webu {name}.",
+      "html": "<p>Tyto podmínky platí, když používáte {name}. Pokud s nimi nesouhlasíte, web nepoužívejte.</p>\n<h2>Služba</h2>\n<p>{name} vám nabízí bezplatné nástroje pro PDF, které běží ve vašem prohlížeči. Nástroje můžeme kdykoli změnit, přidat nebo odebrat.</p>\n<h2>Vaše soubory</h2>\n<p>Vaše soubory zůstávají ve vašem zařízení. Za soubory, které otevřete, a za to, co s výsledky uděláte, odpovídáte vy. Nástroje používejte jen na soubory, které máte právo měnit.</p>\n<h2>Nechte si originály</h2>\n<p>Nástroje vám dávají nové soubory a vaše originály nemění. Každý výsledek zkontrolujte, než se na něj spolehnete nebo než originál smažete. Nejvíc na tom záleží u začernění a zmenšování.</p>\n<h2>Bez záruky</h2>\n<p>Web je poskytován tak, jak je, bez jakéhokoli příslibu, že je bez chyb nebo že se hodí ke konkrétnímu účelu. V rozsahu, který zákon dovoluje, neodpovídáme za ztráty ani škody, které vzniknou používáním webu.</p>\n<h2>Slušné používání</h2>\n<p>Nepokoušejte se web poškodit, přetížit nebo ho použít k něčemu nezákonnému.</p>\n<h2>Reklamy</h2>\n<p>Web zobrazuje reklamy ze služby Google AdSense. Co to pro vás znamená, vysvětluje <a href=\"/privacy\">stránka o soukromí</a>.</p>\n<h2>Změny</h2>\n<p>Tyto podmínky můžeme aktualizovat. Datum níže ukazuje poslední změnu.</p>\n<p class=\"muted\">Poslední aktualizace: {date}</p>"
+    },
+    "contact": {
+      "h1": "Kontakt",
+      "title": "Kontakt | {name}",
+      "desc": "Jak se spojit s lidmi, kteří stojí za webem {name}.",
+      "html": "<p>Máte dotaz, potíž s některým nástrojem nebo nápad na nový nástroj? Napište nám:</p>\n{emailButton}\n<p>Neposílejte nám prosím své soubory PDF, pokud vás sami nepožádáme o ukázku. K odpovědi na dotaz je nikdy nepotřebujeme.</p>"
+    },
+    "notFound": {
+      "h1": "Stránka nenalezena",
+      "title": "Stránka nenalezena | {name}",
+      "desc": "Tato stránka neexistuje.",
+      "text": "Na této adrese žádná stránka není. Pokračujte výběrem nástroje:",
+      "goHome": "Přejít na úvodní stránku"
+    }
+  }
+}

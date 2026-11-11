@@ -1,0 +1,1395 @@
+{
+  "meta": {
+    "code": "pl",
+    "name": "Polski",
+    "htmlLang": "pl"
+  },
+  "ui": {
+    "skip": "Przejdź do treści",
+    "navLabel": "Narzędzia",
+    "nav": {
+      "edit-pdf": "Edytuj",
+      "merge-pdf": "Połącz",
+      "split-pdf": "Podziel",
+      "compress-pdf": "Kompresuj"
+    },
+    "allTools": "Wszystkie narzędzia",
+    "pill": "pliki zostają na tym urządzeniu",
+    "pillTitle": "Twoje pliki są otwierane i zmieniane w tej karcie przeglądarki. Nigdzie ich nie wysyłamy.",
+    "themeToggle": "Przełącz tryb jasny lub ciemny",
+    "language": "Język",
+    "tag": {
+      "editor": "edytor",
+      "pages": "strony",
+      "convert": "konwersja",
+      "finish": "wykończenie"
+    },
+    "footText": "Darmowe narzędzia PDF, które działają w twojej przeglądarce. Bez konta. Twoje pliki nigdzie nie są wysyłane. Serwis utrzymuje się z reklam.",
+    "footEdit": "Edycja",
+    "footPages": "Strony i pliki",
+    "footMore": "Więcej",
+    "about": "O serwisie",
+    "contact": "Kontakt",
+    "privacy": "Prywatność",
+    "terms": "Warunki korzystania",
+    "popularJobs": "Popularne zadania",
+    "advertisement": "Reklama",
+    "keep": "Twój plik zostaje na tym urządzeniu. Nic nie jest wysyłane.",
+    "choosePdf": "Wybierz plik PDF",
+    "orDropIt": "albo upuść go tutaj",
+    "noFile": "Nie masz pliku pod ręką? {a}Otwórz edytor{/a} i zacznij od pustej strony.",
+    "questions": "Pytania",
+    "moreTools": "Więcej narzędzi",
+    "relatedTools": "Podobne narzędzia",
+    "youAreHere": "Jesteś tutaj",
+    "home": "strona główna",
+    "homeAria": "{name} – strona główna"
+  },
+  "home": {
+    "title": "Darmowy edytor PDF bez wysyłania plików | {name}",
+    "desc": "Edytuj, podpisuj, zaczerniaj, łącz, dziel i kompresuj pliki PDF w przeglądarce. Bez wysyłania, bez konta, bez znaku wodnego. Pliki zostają u ciebie.",
+    "tag": "działa w karcie przeglądarki",
+    "h1": "Darmowy edytor PDF, który nigdzie nie wysyła twojego pliku",
+    "lead": "Inne serwisy PDF wysyłają plik na swoje serwery. {name} wykonuje całą pracę na tym urządzeniu, więc umowy, dokumenty bankowe i dowody tożsamości zostają u ciebie.",
+    "seeAll": "Zobacz wszystkie narzędzia ({n})",
+    "hint": "Albo upuść tutaj plik PDF. Otworzy się w edytorze.",
+    "facts": [
+      "bez wysyłania",
+      "bez konta",
+      "bez znaku wodnego",
+      "za darmo"
+    ],
+    "mockFile": "umowa.pdf",
+    "mockPage": "strona 1 / 3",
+    "mockTitle": "Umowa o świadczenie usług",
+    "mockSign": "Podpis",
+    "toolsLabel": "Wszystkie narzędzia",
+    "pickTool": "Wybierz narzędzie",
+    "toolsCount": "Liczba narzędzi: {n}. Wszystkie działają bez wysyłania plików.",
+    "proofH": "Dlaczego twój plik pozostaje prywatny",
+    "proofP": "Przeglądarka wczytuje plik z dysku do tej karty. Narzędzia zmieniają go w pamięci twojego komputera i oddają jako plik do pobrania. Na żadnym etapie plik nie jest wysyłany przez internet. Żeby to sprawdzić, naciśnij F12 i obserwuj panel „Sieć” podczas pracy.",
+    "netlogTitle": "dziennik sieci podczas edycji",
+    "netlogFile": "twoj-plik.pdf",
+    "netlogNever": "nigdy nie wysłano",
+    "sections": [
+      [
+        "Bez znaku wodnego, bez rejestracji, bez limitu",
+        "Wiele darmowych serwisów PDF ogranicza liczbę plików na dzień, wymaga założenia konta albo dodaje do wyniku swój znak. Tutaj nie ma płatnego planu, do którego trzeba by cię namawiać. Pracę wykonuje twoje urządzenie, więc żaden plik nic nas nie kosztuje i nie mamy powodu ich liczyć."
+      ],
+      [
+        "Z czego utrzymuje się serwis",
+        "Narzędzia są darmowe, bo na stronach wyświetlają się reklamy. Pola reklamowe są oddzielone od narzędzi i oznaczone słowem „Reklama”. Firmy reklamowe mogą używać plików cookie, ale nigdy nie widzą twoich plików. Szczegóły znajdziesz na [stronie o prywatności](/privacy)."
+      ],
+      [
+        "Czy narzędzie PDF online jest bezpieczne dla prywatnych dokumentów?",
+        "To zależy od tego, czy narzędzie wysyła plik na serwer. Nasz poradnik [Czy narzędzia PDF online są bezpieczne?](/are-online-pdf-tools-safe) wyjaśnia, co dzieje się z plikiem w serwisie, który go wysyła, i jak w minutę sprawdzić dowolną stronę."
+      ]
+    ],
+    "faq": [
+      [
+        "Czy edytowanie PDF online jest bezpieczne?",
+        "W tym serwisie tak: plik nie jest nigdzie wysyłany. Jest otwierany, zmieniany i zapisywany w twojej przeglądarce. O serwisach, które wysyłają pliki, przeczytasz w poradniku [Czy narzędzia PDF online są bezpieczne?](/are-online-pdf-tools-safe)"
+      ],
+      [
+        "Czy ten edytor PDF jest naprawdę darmowy i bez znaku wodnego?",
+        "Tak. Każde narzędzie jest darmowe i niczego nie dodaje do pliku. Serwis utrzymuje się z reklam obok narzędzi."
+      ],
+      [
+        "Czy potrzebuję konta albo adresu e-mail?",
+        "Nie. Nie ma tu kont. Nie pytamy o imię, nazwisko ani adres e-mail."
+      ],
+      [
+        "Czy jest limit rozmiaru pliku albo limit dzienny?",
+        "Nie ustawiamy żadnego limitu. Praca odbywa się w pamięci twojego komputera, więc bardzo duże pliki wymagają urządzenia z dużą ilością wolnej pamięci."
+      ],
+      [
+        "Jak sprawdzić, że mój plik nie jest wysyłany?",
+        "Naciśnij F12 i otwórz panel „Sieć”. Potem użyj narzędzia. Nie zobaczysz żadnego żądania, które przenosi twój plik."
+      ],
+      [
+        "Czy to działa na telefonie?",
+        "Tak. Wszystkie narzędzia działają na telefonie, a edytor ma osobny układ na telefon, z narzędziami na dole ekranu."
+      ]
+    ],
+    "glanceH": "nocostpdfedit w skrócie",
+    "glance": [
+      [
+        "Co to jest",
+        "Darmowa strona z narzędziami PDF i edytorem PDF, które działają w twojej przeglądarce."
+      ],
+      [
+        "Cena",
+        "Za darmo. Nie ma płatnego planu."
+      ],
+      [
+        "Konto",
+        "Brak. Nie rejestrujesz się i nie podajesz adresu e-mail."
+      ],
+      [
+        "Dokąd trafia twój plik",
+        "Nigdzie. Plik jest otwierany, zmieniany i zapisywany na twoim urządzeniu. Nigdy nie jest wysyłany na serwer."
+      ],
+      [
+        "Znak wodny",
+        "Brak. Narzędzia niczego nie dodają do twojego pliku."
+      ],
+      [
+        "Limity",
+        "Serwis nie ustawia limitu dziennego ani limitu rozmiaru pliku. Bardzo duże pliki wymagają urządzenia z odpowiednią ilością wolnej pamięci."
+      ],
+      [
+        "Narzędzia",
+        "Edycja, podpisywanie, zaczernianie, łączenie, dzielenie, zmiana kolejności, obracanie i usuwanie stron, kompresja, PDF na JPG lub PNG, JPG lub PNG na PDF, znak wodny, numery stron."
+      ],
+      [
+        "Działa w",
+        "Aktualnych wersjach przeglądarek Chrome, Edge, Firefox i Safari, na komputerach i telefonach. Niczego nie instalujesz."
+      ],
+      [
+        "Czego jeszcze nie ma",
+        "Zmiany tekstu, który już jest w PDF, OCR, haseł oraz konwersji do i z formatów Word i Excel."
+      ],
+      [
+        "Kto za to płaci",
+        "Reklamy na stronach. Kod reklam nie może odczytać twoich plików."
+      ]
+    ],
+    "docsH": "Prywatne dokumenty",
+    "docsP": "Wyciągi bankowe, faktury, umowy, paski wypłaty, dokumentacja medyczna i kopie dowodu to pliki, które nie powinny leżeć na cudzym serwerze. Te strony pokazują, jak pracować z każdym z nich bez wysyłania pliku."
+  },
+  "tools": {
+    "edit-pdf": {
+      "name": "Edytuj PDF",
+      "short": "Dodaj tekst, obrazy, kształty i notatki.",
+      "title": "Edytuj PDF za darmo w przeglądarce – bez znaku wodnego",
+      "desc": "Dodaj do PDF tekst, zakreślenia, rysunki i obrazy. Za darmo, bez rejestracji i znaku wodnego. Plik otwiera się w przeglądarce i nigdzie nie jest wysyłany.",
+      "h1": "Edytuj PDF za darmo w przeglądarce, bez wysyłania pliku",
+      "lead": "Pisz na stronie, zakreślaj wiersze, rysuj, wstawiaj obrazy i zmieniaj kolejność stron. Plik otwiera się na tym urządzeniu i tu zostaje.",
+      "how": "Jak edytować PDF",
+      "steps": [
+        "Wybierz plik PDF. Otworzy się w edytorze.",
+        "Wybierz narzędzie, a potem kliknij stronę albo przeciągnij po niej.",
+        "Kliknij „Zapisz”. Zmieniony PDF trafi do folderu Pobrane."
+      ],
+      "more": [
+        [
+          "Dlaczego przy edycji ważne jest, żeby nie wysyłać pliku",
+          "Pliki PDF, które trzeba zmienić, często są prywatne: umowy, paski wypłat, formularze z adresem albo numerem dokumentu. Tutaj plik jest wczytywany z dysku do karty przeglądarki i zmieniany w pamięci twojego komputera. Nie trafia na żaden serwer, więc nigdzie indziej nie powstaje jego kopia."
+        ],
+        [
+          "Co edytor potrafi, a czego nie",
+          "Możesz dodawać tekst, zakreślać, podkreślać, przekreślać, rysować, dodawać prostokąty i elipsy, wstawiać notatki i obrazy, zaczerniać treść, a także zmieniać kolejność stron, obracać je i usuwać. Nie możesz zmienić słów, które już są w PDF. Żeby zastąpić słowo, zakryj je i wpisz nowe na wierzchu."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak edytować PDF bez Adobe Acrobat?",
+          "Otwórz PDF tutaj. Edytor działa w przeglądarkach Chrome, Edge, Firefox i Safari, więc niczego nie instalujesz. Wprowadź zmiany i kliknij „Zapisz”."
+        ],
+        [
+          "Czy mogę zmienić tekst, który już jest w PDF?",
+          "Jeszcze nie. Możesz zakryć stary tekst polem zaczernienia, a potem wpisać na nim nowy narzędziem „Tekst”. Nowego tekstu możesz dodać, ile chcesz."
+        ],
+        [
+          "Czy edytor dodaje do pliku znak wodny?",
+          "Nie. W pliku znajdą się tylko te zmiany, które wprowadzisz."
+        ],
+        [
+          "Jak pisać po PDF?",
+          "Wybierz narzędzie „Tekst”, kliknij miejsce, w którym ma być tekst, i pisz. Możesz ustawić czcionkę, rozmiar i kolor. Zobacz też [Dodaj tekst do PDF](/add-text-to-pdf)."
+        ],
+        [
+          "Czy edytowanie PDF online jest bezpieczne?",
+          "To zależy od tego, dokąd trafia plik. Większość serwisów wysyła go na swoje serwery. Ten tego nie robi: praca odbywa się w twojej przeglądarce. Więcej w poradniku [Czy narzędzia PDF online są bezpieczne?](/are-online-pdf-tools-safe)"
+        ]
+      ]
+    },
+    "sign-pdf": {
+      "name": "Podpisz PDF",
+      "short": "Narysuj swój podpis na stronie.",
+      "title": "Podpisz PDF za darmo, bez wysyłania pliku i bez konta",
+      "desc": "Narysuj podpis lub dodaj jego zdjęcie i umieść go w PDF. Za darmo, bez konta, bez znaku wodnego. Plik nie opuszcza twojego urządzenia.",
+      "h1": "Podpisz PDF bez wysyłania pliku",
+      "lead": "Narysuj podpis myszą, rysikiem albo palcem i umieść go tam, gdzie trzeba. Podpisana umowa to prywatna sprawa, więc plik zostaje na tym urządzeniu.",
+      "how": "Jak podpisać PDF",
+      "steps": [
+        "Wybierz plik PDF, który chcesz podpisać.",
+        "Narzędzie „Rysuj” jest już włączone. Podpisz się na linii. Jeśli chcesz spróbować jeszcze raz, kliknij „Cofnij”.",
+        "Kliknij „Zapisz” i wyślij podpisany plik."
+      ],
+      "more": [
+        [
+          "Dlaczego warto podpisywać bez wysyłania pliku",
+          "Dokument do podpisu zwykle zawiera twoje imię i nazwisko, adres i warunki umowy. Sam podpis też nie powinien trafić w obce ręce. Tutaj i strona, i podpis zostają w karcie twojej przeglądarki."
+        ],
+        [
+          "Wskazówki: jak uzyskać ładny podpis",
+          "Przed podpisaniem powiększ widok: linia będzie gładsza. Telefon obróć poziomo, żeby mieć więcej miejsca. Ustaw grubość linii na 2 lub 3, żeby podpis wyglądał jak złożony długopisem. Datę oraz imię i nazwisko drukowanymi literami dodasz narzędziem „Tekst”."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak podpisać PDF bez drukowania?",
+          "Otwórz PDF tutaj, narysuj podpis w miejscu na podpis i kliknij „Zapisz”. Nie potrzebujesz drukarki ani skanera."
+        ],
+        [
+          "Czy narysowany podpis jest ważny prawnie?",
+          "W wielu codziennych sprawach narysowany podpis wystarcza, żeby pokazać, że się zgadzasz. Niektóre dokumenty wymagają kwalifikowanego podpisu elektronicznego. Przepisy zależą od kraju i rodzaju dokumentu, więc w razie wątpliwości zapytaj odbiorcę dokumentu."
+        ],
+        [
+          "Czy podpisywanie PDF online jest bezpieczne?",
+          "W tym serwisie plik nie jest nigdzie wysyłany. Jest otwierany, podpisywany i zapisywany w twojej przeglądarce."
+        ],
+        [
+          "Czy mogę użyć zdjęcia swojego podpisu?",
+          "Tak. Wybierz narzędzie „Obraz” i wskaż zdjęcie. Najlepiej wygląda PNG z przezroczystym tłem."
+        ],
+        [
+          "Czy mogę podpisać PDF na telefonie?",
+          "Tak. Edytor ma układ na telefon. Wybierz „Rysuj” na pasku u dołu i podpisz się palcem."
+        ]
+      ]
+    },
+    "redact-pdf": {
+      "name": "Zaczernij PDF",
+      "short": "Zaczernij prywatne dane na dobre.",
+      "title": "Zaczernij tekst w PDF za darmo – trwale, bez wysyłania",
+      "desc": "Zaczernij nazwiska, numery i inne prywatne dane w PDF. Treść jest usuwana, a nie tylko zakrywana. Za darmo, bez rejestracji, bez wysyłania pliku.",
+      "h1": "Zaczernij dane w PDF za darmo: ukryta treść naprawdę znika",
+      "lead": "Przeciągnij czarne pole nad nazwiskami, numerami i wszystkim, co prywatne. Przy zapisie treść spod pola jest usuwana z pliku, a nie tylko zakrywana.",
+      "how": "Jak zaczernić tekst w PDF",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Narzędzie „Zaczernij” jest już włączone. Przeciągnij po każdym fragmencie, który ma zniknąć.",
+        "Kliknij „Zapisz”. Strony z czarnym polem są zapisywane jako obrazy, więc spod pola nie da się niczego skopiować."
+      ],
+      "more": [
+        [
+          "Sam czarny prostokąt to jeszcze nie anonimizacja",
+          "Jeśli narysujesz czarny prostokąt w programie biurowym albo użyjesz czarnego zakreślacza, słowa nadal są w pliku. Każdy może je zaznaczyć, skopiować albo wyszukać. Prawdziwa anonimizacja usuwa treść z pliku."
+        ],
+        [
+          "Jak to narzędzie usuwa treść",
+          "Każda strona z polem zaczernienia jest tworzona od nowa jako obraz z namalowanym polem. Warstwa tekstowa tej strony znika, więc pod polem nie ma czego odzyskiwać. Strony bez pola zostają bez zmian i zachowują tekst."
+        ]
+      ],
+      "faq": [
+        [
+          "Czy zaczerniony tekst da się odzyskać z PDF?",
+          "Nie z pliku zapisanego tutaj. Strona z polem zaczernienia jest zapisywana jako obraz, więc tekstu nie ma już w pliku."
+        ],
+        [
+          "Dlaczego czarny prostokąt albo czarne zakreślenie to nie jest prawdziwe zaczernienie?",
+          "Bo tylko leży na tekście. Tekst nadal jest w pliku i każdy może go skopiować albo znaleźć wyszukiwaniem."
+        ],
+        [
+          "Jak zaczernić tekst w PDF bez Adobe Acrobat?",
+          "Otwórz PDF tutaj, przeciągnij narzędziem „Zaczernij” po prywatnych fragmentach i kliknij „Zapisz”. To nic nie kosztuje i niczego nie instalujesz."
+        ],
+        [
+          "Jak sprawdzić, czy zaczernienie zadziałało?",
+          "Otwórz zapisany plik. Spróbuj zaznaczyć tekst pod czarnym polem i wyszukaj słowo, które tam było. Niczego nie znajdziesz."
+        ],
+        [
+          "Czy mogę cofnąć zaczernienie?",
+          "Tak, dopóki nie zapiszesz pliku. Zapisanego pliku nie da się przywrócić, więc zachowaj oryginał, jeśli może się jeszcze przydać."
+        ]
+      ]
+    },
+    "merge-pdf": {
+      "name": "Połącz PDF",
+      "short": "Połącz wiele plików PDF w jeden.",
+      "title": "Połącz PDF za darmo – bez znaku wodnego i rejestracji",
+      "desc": "Połącz pliki PDF w jeden w przeglądarce. Bez znaku wodnego, bez konta, bez limitu plików z naszej strony. Twoje pliki nigdzie nie są wysyłane.",
+      "h1": "Połącz pliki PDF w jeden, za darmo i bez wysyłania",
+      "lead": "Dodaj pliki, ustaw je w kolejności i połącz. Każda strona zostaje dokładnie taka, jaka była.",
+      "pick": "Wybierz pliki PDF",
+      "dropText": "albo upuść je tutaj",
+      "how": "Jak połączyć pliki PDF",
+      "steps": [
+        "Wybierz co najmniej dwa pliki PDF.",
+        "Przeciągaj wiersze, aż kolejność będzie właściwa.",
+        "Kliknij „Połącz PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Dlaczego warto łączyć bez wysyłania plików",
+          "Często łączy się prywatne dokumenty: podpisaną umowę z załącznikiem, wyciągi bankowe, wniosek ze skanami dowodu. Tutaj pliki są łączone w pamięci twojego komputera. Żaden z nich nie jest nigdzie wysyłany."
+        ],
+        [
+          "Ograniczenia",
+          "Nie ograniczamy liczby plików ani ich rozmiaru. Granicą jest wolna pamięć twojego urządzenia. Plików chronionych hasłem nie da się połączyć: najpierw usuń hasło."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak połączyć pliki PDF bez Adobe Acrobat?",
+          "Dodaj pliki tutaj, ustaw kolejność i kliknij „Połącz PDF”. Działa w każdej aktualnej przeglądarce."
+        ],
+        [
+          "Czy jest limit rozmiaru albo liczby plików?",
+          "Nie ustawiamy żadnego limitu. Praca odbywa się w pamięci twojego komputera, więc bardzo duże pliki wymagają urządzenia z dużą ilością wolnej pamięci."
+        ],
+        [
+          "Czy łączenie dodaje znak wodny albo obniża jakość?",
+          "Nie. Strony są kopiowane bez zmian. Nic nie jest ponownie kompresowane i nic nie jest dodawane."
+        ],
+        [
+          "Jak zmienić kolejność plików przed połączeniem?",
+          "Przeciągnij wiersz w górę lub w dół albo użyj przycisków ze strzałkami w wierszu."
+        ],
+        [
+          "Czy mogę połączyć tylko niektóre strony pliku?",
+          "Najpierw wyodrębnij potrzebne strony narzędziem [Podziel PDF](/split-pdf). Potem połącz wynik."
+        ]
+      ]
+    },
+    "split-pdf": {
+      "name": "Podziel PDF",
+      "short": "Wyodrębnij strony albo podziel plik na części.",
+      "title": "Podziel PDF za darmo – wyodrębnij strony bez wysyłania",
+      "desc": "Wyodrębnij strony z PDF, zapisz każdą stronę osobno albo podziel plik na części. Za darmo, bez rejestracji. Plik zostaje na twoim urządzeniu.",
+      "h1": "Podziel PDF lub wyodrębnij strony, za darmo i bez wysyłania",
+      "lead": "Przenieś potrzebne strony do nowego pliku, zapisz każdą stronę w osobnym pliku albo podziel długi dokument na równe części.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak podzielić PDF",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Wskaż sposób podziału. Wybrane strony wpisz na przykład tak: 1-3, 5.",
+        "Kliknij „Podziel PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Trzy sposoby podziału",
+          "„Wyodrębnij strony” tworzy jeden nowy PDF ze stron, które podasz. „Każda strona w osobnym pliku” zapisuje każdą stronę jako osobny PDF. „Podziel na równe części” zaczyna nowy PDF po stałej liczbie stron, co pomaga, gdy poczta albo formularz na stronie ma limit rozmiaru."
+        ],
+        [
+          "Oryginał jest bezpieczny",
+          "Narzędzie odczytuje twój plik i tworzy nowe. Plik na dysku się nie zmienia."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zapisać jedną stronę PDF jako osobny plik?",
+          "Wybierz „Wyodrębnij strony”, wpisz numer strony i kliknij „Podziel PDF”. Dostaniesz PDF tylko z tą stroną."
+        ],
+        [
+          "Jak podzielić PDF na pojedyncze strony?",
+          "Wybierz „Każda strona w osobnym pliku”. Dostaniesz wszystkie strony w jednym pliku ZIP."
+        ],
+        [
+          "Jak wpisać zakres stron?",
+          "Strony oddzielaj przecinkami, a zakres zapisuj z łącznikiem. Przykład: 1-3, 5, 8-10 daje strony 1, 2, 3, 5, 8, 9 i 10."
+        ],
+        [
+          "Dlaczego dostaję plik ZIP?",
+          "Gdy wynikiem jest więcej niż jeden PDF, pakujemy je do jednego pliku ZIP, żeby wystarczyło jedno pobranie. Windows i macOS otwierają pliki ZIP dwukrotnym kliknięciem."
+        ],
+        [
+          "Czy mój oryginalny plik się zmienia?",
+          "Nie. Zawsze dostajesz nowe pliki."
+        ]
+      ]
+    },
+    "organize-pdf": {
+      "name": "Uporządkuj strony",
+      "short": "Zmień kolejność stron, obróć je lub usuń.",
+      "title": "Zmień kolejność, obróć i usuń strony PDF za darmo",
+      "desc": "Przeciągnij strony PDF w nowe miejsce, obróć te, które leżą bokiem, i usuń zbędne. Za darmo, bez rejestracji, bez wysyłania pliku.",
+      "h1": "Zmień kolejność stron PDF, obróć je i usuń za darmo",
+      "lead": "Zobacz każdą stronę jako miniaturę. Przeciągaj strony w nowe miejsca, obracaj te, które leżą bokiem, i usuwaj te, których nie potrzebujesz.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak uporządkować strony PDF",
+      "steps": [
+        "Wybierz plik PDF. Jego strony pojawią się jako miniatury.",
+        "Przeciągaj, żeby zmienić kolejność. Przyciskami pod stroną możesz ją obrócić albo usunąć.",
+        "Kliknij „Zapisz PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Dobre do skanów",
+          "Skaner często podaje strony w złej kolejności, bokiem albo z pustymi odwrotami. Tutaj poprawisz wszystko za jednym razem i zapiszesz uporządkowany plik."
+        ],
+        [
+          "Nic nie przepada, dopóki nie zapiszesz",
+          "Usunięta strona tylko blednie. Kliknij jeszcze raz jej przycisk kosza, żeby ją przywrócić. Oryginalny plik na dysku się nie zmienia."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak usunąć stronę z PDF bez Adobe Acrobat?",
+          "Otwórz PDF tutaj i kliknij przycisk kosza pod stroną. Potem kliknij „Zapisz PDF”. Zobacz też [Usuń strony z PDF](/delete-pdf-pages)."
+        ],
+        [
+          "Jak obrócić PDF i zapisać go w tej pozycji?",
+          "Użyj przycisku obracania pod stroną albo przycisków „Obróć wszystkie w lewo” i „Obróć wszystkie w prawo”. Zapisany plik zachowuje nowe ułożenie. Zobacz też [Obróć PDF](/rotate-pdf)."
+        ],
+        [
+          "Jak zmienić kolejność stron w PDF?",
+          "Przeciągnij stronę w nowe miejsce albo użyj przycisków ze strzałkami pod stroną."
+        ],
+        [
+          "Jak obrócić wszystkie strony naraz?",
+          "Użyj przycisku „Obróć wszystkie w lewo” albo „Obróć wszystkie w prawo” nad stronami."
+        ],
+        [
+          "Strona usunięta przez pomyłkę. Czy da się ją przywrócić?",
+          "Tak. Kliknij jeszcze raz przycisk kosza na tej stronie. Usunięta strona znika z pliku dopiero przy zapisie."
+        ]
+      ]
+    },
+    "compress-pdf": {
+      "name": "Kompresuj PDF",
+      "short": "Zmniejsz PDF, żeby wysłać go e-mailem.",
+      "title": "Kompresuj PDF za darmo – zmniejsz plik bez wysyłania",
+      "desc": "Zmniejsz PDF, żeby zmieścił się w e-mailu lub formularzu. Nowy rozmiar widzisz przed pobraniem. Za darmo, bez rejestracji, bez wysyłania pliku.",
+      "h1": "Kompresuj PDF za darmo, bez wysyłania pliku",
+      "lead": "Zmniejsz skany i pliki z dużą liczbą obrazów, żeby zmieściły się w e-mailu. Oszczędność widzisz, zanim pobierzesz plik.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak zmniejszyć rozmiar PDF",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Wybierz, jak mały ma być plik.",
+        "Kliknij „Kompresuj PDF”. Sprawdź nowy rozmiar, a potem kliknij „Pobierz”."
+      ],
+      "more": [
+        [
+          "Które ustawienie wybrać",
+          "„Mniejszy” pasuje do większości skanów, a strony pozostają czytelne. „Najmniejszy” przydaje się, gdy sztywny limit rozmiaru jest ważniejszy niż wygląd. „Zachowaj zaznaczalny tekst” tylko porządkuje plik: wybierz to ustawienie dla dokumentów tekstowych, w których nadal chcesz kopiować lub wyszukiwać słowa."
+        ],
+        [
+          "Uczciwie o ograniczeniach",
+          "Dwa mocniejsze ustawienia zapisują każdą stronę jako obraz. Dlatego tak dobrze zmniejszają skany i dlatego potem nie da się już zaznaczyć tekstu. Jeśli narzędzie nie potrafi zmniejszyć pliku, powie ci o tym, a ty zostajesz przy oryginale."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zmniejszyć PDF, żeby wysłać go e-mailem?",
+          "Wybierz „Mniejszy” i sprawdź nowy rozmiar. Jeśli plik nadal jest za duży, spróbuj ustawienia „Najmniejszy”. Zobacz też [Zmniejsz PDF do e-maila](/compress-pdf-for-email)."
+        ],
+        [
+          "Czy można skompresować PDF bez utraty jakości?",
+          "Tylko trochę. „Zachowaj zaznaczalny tekst” nie zmienia niczego, co widać, ale oszczędność jest mała. Duże oszczędności daje dopiero obniżenie jakości obrazów."
+        ],
+        [
+          "Dlaczego mój PDF jest taki duży?",
+          "Większość dużych plików PDF zawiera skany lub zdjęcia w wysokiej rozdzielczości. Jedna zeskanowana strona może mieć kilka megabajtów."
+        ],
+        [
+          "Plik się nie zmniejszył. Dlaczego?",
+          "Niektóre pliki PDF są już ciasno spakowane, zwłaszcza te z samym tekstem. Informujemy o tym, żeby można było zostać przy oryginale."
+        ],
+        [
+          "Dlaczego po kompresji nie mogę zaznaczyć tekstu?",
+          "„Mniejszy” i „Najmniejszy” zapisują każdą stronę jako obraz, więc tekst staje się częścią obrazu. Jeśli potrzebujesz tekstu, wybierz „Zachowaj zaznaczalny tekst”."
+        ]
+      ]
+    },
+    "pdf-to-jpg": {
+      "name": "PDF na JPG",
+      "short": "Zamień strony na obrazy JPG lub PNG.",
+      "title": "PDF na JPG lub PNG za darmo – wysoka jakość, bez wysyłania",
+      "desc": "Zamień każdą stronę PDF na ostry obraz JPG lub PNG. Wybierz jakość, jakiej potrzebujesz. Za darmo, bez rejestracji, bez wysyłania pliku.",
+      "h1": "Zamień PDF na JPG lub PNG, za darmo i bez wysyłania",
+      "lead": "Każda strona staje się jednym obrazem. Przyda się do prezentacji, czatów i wszędzie tam, gdzie PDF nie pasuje.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak zamienić PDF na obrazy",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Wybierz JPG lub PNG oraz ostrość obrazów.",
+        "Kliknij „Zamień na obrazy”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Ostrość prostymi słowami",
+          "„Na ekran” daje małe pliki do czatów i stron internetowych. „Dobra” pasuje do większości zastosowań. „Do druku” daje 300 punktów na cal, czyli typową jakość druku. Przy tym ustawieniu pliki są znacznie większe."
+        ],
+        [
+          "Jeden obraz na stronę",
+          "PDF z jedną stroną daje jeden obraz. PDF z większą liczbą stron daje jeden plik ZIP z ponumerowanym obrazem każdej strony."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zamienić PDF na JPG bez utraty jakości?",
+          "Wybierz „Do druku”. Do tekstu i rysunków kreskowych wybierz PNG: zachowuje idealnie ostre krawędzie. Zobacz też [PDF na PNG](/pdf-to-png)."
+        ],
+        [
+          "JPG czy PNG: co wybrać?",
+          "JPG daje małe pliki i pasuje do zdjęć i skanów. PNG zachowuje ostrość tekstu i rysunków kreskowych, ale pliki są większe."
+        ],
+        [
+          "Jak zapisać jedną stronę PDF jako obraz?",
+          "Najpierw wyodrębnij tę stronę narzędziem [Podziel PDF](/split-pdf). Potem zamień tutaj jednostronicowy plik."
+        ],
+        [
+          "Czy mogę zamienić wszystkie strony naraz?",
+          "Tak. Wszystkie strony są zamieniane za jednym razem i trafiają do jednego pliku ZIP."
+        ],
+        [
+          "Które ustawienie wybrać do druku (300 DPI)?",
+          "Wybierz „Do druku”. Tworzy obrazy w rozdzielczości 300 punktów na cal."
+        ]
+      ]
+    },
+    "jpg-to-pdf": {
+      "name": "JPG na PDF",
+      "short": "Utwórz jeden PDF ze swoich obrazów.",
+      "title": "JPG na PDF za darmo – połącz zdjęcia w jeden plik PDF",
+      "desc": "Połącz obrazy JPG, PNG lub WebP w jeden PDF, po jednym na stronę. Za darmo, bez znaku wodnego i rejestracji. Zdjęcia nigdzie nie są wysyłane.",
+      "h1": "Zamień obrazy JPG i PNG na jeden PDF, za darmo",
+      "lead": "Połącz zdjęcia, skany lub zrzuty ekranu w jeden porządny PDF. Każdy obraz dostaje własną stronę.",
+      "pick": "Wybierz obrazy",
+      "dropText": "albo upuść je tutaj",
+      "how": "Jak zrobić PDF ze zdjęć",
+      "steps": [
+        "Wybierz obrazy. Działają pliki JPG, PNG i WebP.",
+        "Przeciągaj wiersze, aż kolejność będzie właściwa. Wybierz rozmiar strony.",
+        "Kliknij „Utwórz PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Zdjęcia dokumentów",
+          "Częste zastosowanie: sfotografować telefonem paragon, formularz albo dowód tożsamości i wysłać to jako jeden PDF. Takie zdjęcia są prywatne, więc tutaj zostają w twojej przeglądarce."
+        ],
+        [
+          "Rozmiar strony i marginesy",
+          "„Taki jak obraz” daje strony bez białych marginesów. A4 i US Letter umieszczają obraz na środku standardowej strony, co lepiej sprawdza się w druku. Szerokie obrazy dostają stronę poziomą."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak połączyć kilka zdjęć w jeden PDF?",
+          "Wybierz wszystkie obrazy naraz albo dodaj kolejne przyciskiem „Dodaj więcej plików”. Ustaw kolejność i kliknij „Utwórz PDF”."
+        ],
+        [
+          "Jak zamienić zdjęcie na PDF w telefonie?",
+          "Otwórz tę stronę w telefonie, kliknij „Wybierz obrazy” i wskaż zdjęcie z galerii. Potem kliknij „Utwórz PDF”."
+        ],
+        [
+          "Czy mogę zmienić kolejność obrazów?",
+          "Tak. Przeciągnij wiersz albo użyj przycisków ze strzałkami w wierszu."
+        ],
+        [
+          "Który rozmiar strony wybrać?",
+          "„Taki jak obraz” nie zostawia białych marginesów. Wybierz A4 lub US Letter, jeśli PDF ma być drukowany."
+        ],
+        [
+          "Czy moje zdjęcia są gdzieś wysyłane?",
+          "Nie. PDF powstaje w tej karcie przeglądarki."
+        ]
+      ]
+    },
+    "watermark-pdf": {
+      "name": "Znak wodny w PDF",
+      "short": "Dodaj napis, np. WERSJA ROBOCZA, na każdej stronie.",
+      "title": "Dodaj znak wodny do PDF za darmo – bez rejestracji",
+      "desc": "Dodaj napis WERSJA ROBOCZA, POUFNE lub własny tekst na każdej stronie PDF. Ustaw rozmiar, kolor i kąt. Za darmo, bez wysyłania pliku.",
+      "h1": "Dodaj tekstowy znak wodny do PDF za darmo",
+      "lead": "Oznacz dokument jako wersję roboczą, kopię albo dokument poufny. Ustaw rozmiar, kolor i kierunek, a przed zapisem zobacz efekt na stronie 1.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak dodać znak wodny do PDF",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Wpisz tekst i dopasuj jego wygląd. Podgląd pokazuje stronę 1.",
+        "Kliknij „Dodaj znak wodny”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Do czego służy znak wodny",
+          "Znak wodny mówi czytelnikowi, czym jest dokument: wersją roboczą, kopią, wzorem albo czymś, czego nie wolno udostępniać. Jeśli wpiszesz w nim nazwę lub nazwisko, pokaże też, skąd pochodzi kopia."
+        ],
+        [
+          "Czytelny, ale nie krzykliwy",
+          "Ukośny znak o intensywności około 20–30 procent da się przeczytać i nie zasłania strony. Opcja „Powtarzaj na całej stronie” sprawia, że znak trudniej wykadrować."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak dodać znak wodny do PDF bez Adobe Acrobat?",
+          "Otwórz PDF tutaj, wpisz tekst i kliknij „Dodaj znak wodny”. To nic nie kosztuje i działa w przeglądarce."
+        ],
+        [
+          "Jak dodać napis POUFNE albo WERSJA ROBOCZA na każdej stronie?",
+          "Wpisz POUFNE albo WERSJA ROBOCZA w polu tekstowym. Znak pojawi się na każdej stronie w tym samym miejscu."
+        ],
+        [
+          "Czy ktoś może usunąć znak wodny?",
+          "Osoba z programem do edycji PDF może go usunąć. Znak wodny pokazuje, czym jest dokument. Nie zabezpiecza dokumentu."
+        ],
+        [
+          "Czy znak wodny trafia na każdą stronę?",
+          "Tak, na każdą, także na strony obrócone bokiem."
+        ],
+        [
+          "Czy mogę używać polskich znaków i innych alfabetów?",
+          "Tak, działają litery łacińskie (także ze znakami diakrytycznymi), greckie i cyrylica. Chiński, japoński i koreański nie są jeszcze obsługiwane."
+        ]
+      ]
+    },
+    "page-numbers": {
+      "name": "Numery stron",
+      "short": "Ponumeruj strony PDF.",
+      "title": "Dodaj numery stron do PDF za darmo – bez rejestracji",
+      "desc": "Ponumeruj strony PDF. Wybierz położenie, pierwszy numer i to, czy pominąć stronę tytułową. Za darmo, bez wysyłania pliku.",
+      "h1": "Dodaj numery stron do PDF za darmo",
+      "lead": "Umieść numer u góry lub u dołu każdej strony. Wybierz styl, pierwszy numer i to, czy strona tytułowa też ma dostać numer.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak dodać numery stron do PDF",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Wybierz miejsce i wygląd numerów.",
+        "Kliknij „Dodaj numery stron”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Kiedy numery stron pomagają",
+          "Dzięki numerom łatwo powołać się na fragment długiego dokumentu i ułożyć go z powrotem po wydrukowaniu. Często są wymagane w pismach sądowych, pracach dyplomowych i dokumentach przetargowych."
+        ],
+        [
+          "Numeruj po połączeniu",
+          "Jeśli dokument składa się z kilku plików, najpierw połącz je narzędziem [Połącz PDF](/merge-pdf). Potem dodaj numery, żeby biegły przez cały dokument."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak dodać numery stron do PDF bez Adobe Acrobat?",
+          "Otwórz PDF tutaj, wybierz położenie i styl, a potem kliknij „Dodaj numery stron”."
+        ],
+        [
+          "Jak zacząć numerację od strony 2?",
+          "Zaznacz „Bez numeru na pierwszej stronie”. Strona 2 dostanie wtedy numer 2. Jeśli strona 2 ma mieć numer 1, ustaw też „Pierwszy numer” na 0."
+        ],
+        [
+          "Czy mogę zacząć od numeru innego niż 1?",
+          "Tak. Ustaw „Pierwszy numer”. Przydaje się to, gdy plik jest częścią dłuższego dokumentu."
+        ],
+        [
+          "Gdzie trafiają numery na stronach poziomych?",
+          "Na dół lub na górę strony, tak jak ją czytasz, także na stronach obróconych."
+        ]
+      ]
+    },
+    "pdf-editor-without-upload": {
+      "name": "Edytor PDF bez wysyłania plików",
+      "title": "Edytor PDF bez wysyłania plików – darmowy, w przeglądarce",
+      "desc": "Edytor PDF, który nie wysyła pliku na serwer. Działa w karcie przeglądarki. Za darmo, bez konta. Zobacz, jak to działa i jak to sprawdzić.",
+      "h1": "Edytor PDF, który nie wysyła twoich plików na serwer",
+      "lead": "Większość serwisów PDF kopiuje plik na swoje serwery, żeby nad nim pracować. Ten edytor pracuje nad plikiem w karcie twojej przeglądarki. Plik nie opuszcza twojego urządzenia.",
+      "how": "Jak edytować PDF bez wysyłania pliku",
+      "steps": [
+        "Wybierz plik PDF. Przeglądarka wczyta go z dysku do tej karty.",
+        "Wprowadź zmiany w edytorze.",
+        "Kliknij „Zapisz”. Przeglądarka zapisze nowy plik na twoim dysku."
+      ],
+      "more": [
+        [
+          "Co znaczy „wysłanie pliku” i dlaczego serwisy to robią",
+          "Wysłać plik (zrobić „upload”) to przesłać jego kopię przez internet na komputer innej firmy. Większość serwisów PDF tak robi, bo ich oprogramowanie PDF działa na ich serwerach. Kopia istnieje wtedy poza twoją kontrolą, dopóki ta firma jej nie usunie."
+        ],
+        [
+          "Jak ten serwis radzi sobie bez tego",
+          "Oprogramowanie PDF jest częścią samej strony. Przeglądarka pobiera je raz, tak jak obraz albo czcionkę. Potem działa ono na twoim urządzeniu i pracuje nad plikiem w pamięci twojego komputera."
+        ],
+        [
+          "Jak sprawdzić to samodzielnie",
+          "Naciśnij F12, otwórz panel „Sieć”, a potem otwórz i zapisz jakiś PDF. Nie zobaczysz żadnego żądania, które przenosi twój plik."
+        ],
+        [
+          "Dokumenty, przy których to ma znaczenie",
+          "Umowy, paski wypłat, formularze podatkowe, wyciągi bankowe, dokumentacja medyczna, skany dowodu i paszportu oraz wszystko, na czym jest podpis."
+        ]
+      ],
+      "faq": [
+        [
+          "Czy edytowanie PDF online jest bezpieczne?",
+          "Jest bezpieczne, gdy plik nie opuszcza twojego urządzenia. Tak właśnie działa ten edytor. W serwisach, które wysyłają pliki, przeczytaj najpierw politykę prywatności. Więcej w poradniku [Czy narzędzia PDF online są bezpieczne?](/are-online-pdf-tools-safe)"
+        ],
+        [
+          "Dokąd trafia mój plik?",
+          "Nigdzie. Jest wczytywany z dysku do karty przeglądarki, a wynik jest zapisywany z powrotem na dysku."
+        ],
+        [
+          "Czy reklamy w tym serwisie widzą mój plik?",
+          "Nie. Kod reklam działa oddzielnie od narzędzi i nie może odczytać plików, które otwierasz."
+        ]
+      ]
+    },
+    "add-text-to-pdf": {
+      "name": "Dodaj tekst do PDF",
+      "title": "Dodaj tekst do PDF za darmo – pisz na dowolnej stronie",
+      "desc": "Pisz po PDF: wypełnij formularz bez pól, dodaj datę lub notatkę. Za darmo, bez rejestracji, a plik nigdzie nie jest wysyłany.",
+      "h1": "Dodaj tekst do PDF i pisz na dowolnej stronie",
+      "lead": "Kliknij dowolne miejsce na stronie i pisz. Tak wypełnisz formularz, którego nie da się wypełnić na komputerze, dodasz datę obok podpisu albo dopiszesz uwagę.",
+      "how": "Jak pisać po PDF",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Narzędzie „Tekst” jest już włączone. Kliknij miejsce, w którym ma być tekst, i pisz.",
+        "Przeciągnij tekst, żeby dokładnie ustawić jego położenie. Potem kliknij „Zapisz”."
+      ],
+      "more": [
+        [
+          "Wypełnij formularz, który nie ma pól",
+          "Wiele formularzy to zwykłe obrazy kartki papieru. Nie da się w nie kliknąć. Narzędziem „Tekst” piszesz nad każdą linią. Ustaw rozmiar pasujący do formularza i przeciągnij każdy fragment tekstu tak, żeby leżał na swojej linii."
+        ],
+        [
+          "Czego to narzędzie nie robi",
+          "Dodaje nowy tekst. Nie zmienia słów, które już są w PDF, i nie wypełnia wbudowanych pól formularza interaktywnego."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak pisać po PDF?",
+          "Otwórz PDF, kliknij miejsce, w którym ma być tekst, i pisz. Możesz zmienić czcionkę, rozmiar i kolor."
+        ],
+        [
+          "Jak wypełnić formularz PDF, którego nie da się edytować?",
+          "Wpisz każdą odpowiedź narzędziem „Tekst” i przeciągnij ją na właściwą linię. Potem zapisz PDF."
+        ],
+        [
+          "Czy mogę później przesunąć albo zmienić tekst?",
+          "Tak, dopóki nie zapiszesz pliku. Wybierz „Zaznacz”, a potem przeciągnij tekst. Kliknij go dwukrotnie, żeby zmienić słowa."
+        ]
+      ]
+    },
+    "delete-pdf-pages": {
+      "name": "Usuń strony z PDF",
+      "title": "Usuń strony z PDF za darmo – bez wysyłania i rejestracji",
+      "desc": "Usuń jedną lub wiele stron z PDF. Zobacz wszystkie strony, zaznacz zbędne i zapisz. Za darmo, a plik nigdzie nie jest wysyłany.",
+      "h1": "Usuń strony z PDF za darmo",
+      "lead": "Zobacz wszystkie strony jako miniatury, zaznacz niepotrzebne i zapisz PDF bez nich.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak usunąć strony z PDF",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Kliknij przycisk kosza pod każdą stroną, która ma zniknąć. Strona zblednie.",
+        "Kliknij „Zapisz PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Typowe zastosowania",
+          "Usuń puste odwroty z dwustronnego skanu. Pozbądź się strony tytułowej albo strony z reklamą. Wyjmij strony z prywatnymi danymi, zanim wyślesz komuś plik."
+        ],
+        [
+          "Sprawdź przed wysłaniem",
+          "Usunięcie strony usuwa tylko tę stronę. Jeśli prywatne dane są na stronie, która zostaje, zaczernij je narzędziem [Zaczernij PDF](/redact-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak usunąć stronę z PDF bez Acrobata?",
+          "Otwórz PDF tutaj, kliknij przycisk kosza pod stroną i zapisz. To nic nie kosztuje."
+        ],
+        [
+          "Czy mogę odzyskać usuniętą stronę?",
+          "Tak, dopóki nie zapiszesz pliku: kliknij przycisk kosza jeszcze raz. Później wszystkie strony nadal są w twoim oryginalnym pliku."
+        ],
+        [
+          "Czy mogę usunąć wiele stron naraz?",
+          "Tak. Zaznacz dowolnie wiele stron, a potem zapisz raz."
+        ]
+      ]
+    },
+    "rotate-pdf": {
+      "name": "Obróć PDF",
+      "title": "Obróć PDF i zapisz za darmo – jedną stronę lub wszystkie",
+      "desc": "Obróć strony PDF, które leżą bokiem lub do góry nogami, i zapisz plik na stałe. Jedną stronę lub wszystkie. Za darmo, bez wysyłania pliku.",
+      "h1": "Obróć PDF i zapisz go na stałe",
+      "lead": "Obróć jedną stronę albo wszystkie o ćwierć obrotu. Zapisany plik zachowuje nowe ułożenie w każdej przeglądarce PDF.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak obrócić PDF",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Użyj przycisku obracania pod stroną albo przycisków „Obróć wszystkie w lewo” i „Obróć wszystkie w prawo”.",
+        "Kliknij „Zapisz PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Dlaczego obrót znika w przeglądarce PDF",
+          "Wiele przeglądarek PDF obraca tylko to, co widać na ekranie. Po zamknięciu pliku obrót przepada i następna osoba znów widzi stronę bokiem. To narzędzie zapisuje obrót w pliku."
+        ],
+        [
+          "Skany do góry nogami",
+          "Kliknij przycisk obracania dwa razy, żeby obrócić stronę o pół obrotu. Mieszane skany, w których część stron jest prosto, a część bokiem, poprawia się strona po stronie."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak obrócić PDF i go zapisać?",
+          "Obróć strony tutaj i kliknij „Zapisz PDF”. Pobrany plik wszędzie otwiera się we właściwym ułożeniu."
+        ],
+        [
+          "Jak obrócić tylko jedną stronę?",
+          "Użyj przycisku obracania pod tą stroną. Pozostałe strony się nie zmienią."
+        ],
+        [
+          "Czy obracanie obniża jakość?",
+          "Nie. Zawartość strony się nie zmienia. Zmienia się tylko jej ułożenie."
+        ]
+      ]
+    },
+    "extract-pdf-pages": {
+      "name": "Wyodrębnij strony z PDF",
+      "title": "Wyodrębnij strony z PDF za darmo – bez wysyłania pliku",
+      "desc": "Zapisz jedną stronę lub zakres stron z PDF jako nowy plik. Wpisz strony, np. 1-3, 5. Za darmo, bez wysyłania pliku.",
+      "h1": "Wyodrębnij strony z PDF do nowego pliku",
+      "lead": "Podaj potrzebne strony i pobierz nowy PDF tylko z nimi. Oryginalny plik pozostaje nienaruszony.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak wyodrębnić strony z PDF",
+      "steps": [
+        "Wybierz plik PDF.",
+        "W opcji „Wyodrębnij strony” wpisz strony. Przykład: 1-3, 5.",
+        "Kliknij „Podziel PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Wyślij tylko to, co potrzebne",
+          "Długi PDF często zawiera więcej, niż druga osoba powinna zobaczyć. Wyodrębnij jedną fakturę z rocznych wyciągów albo podpisaną stronę z długiej umowy i wyślij tylko ją."
+        ],
+        [
+          "Jak wpisywać strony",
+          "Przecinek oddziela strony: 2, 7. Łącznik tworzy zakres: 4-9. Można je łączyć: 1-3, 5, 8-10. Strony trafiają do pliku w takiej kolejności, w jakiej je wpiszesz."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zapisać jedną stronę z PDF?",
+          "Wpisz numer tej strony, na przykład 4, i kliknij „Podziel PDF”. Dostaniesz jednostronicowy PDF."
+        ],
+        [
+          "Czy to zmienia mój oryginalny plik?",
+          "Nie. Dostajesz nowy plik. Oryginał zachowuje wszystkie strony."
+        ],
+        [
+          "Czy mogę dostać każdą stronę jako osobny plik?",
+          "Tak. Użyj opcji „Każda strona w osobnym pliku” w narzędziu [Podziel PDF](/split-pdf)."
+        ]
+      ]
+    },
+    "merge-pdf-without-watermark": {
+      "name": "Połącz PDF bez znaku wodnego",
+      "title": "Połącz PDF bez znaku wodnego – za darmo, bez limitu",
+      "desc": "Połącz pliki PDF bez znaku wodnego, bez konta i bez dziennego limitu. Pliki są łączone w przeglądarce i nigdzie nie są wysyłane.",
+      "h1": "Połącz pliki PDF bez znaku wodnego i bez rejestracji",
+      "lead": "Połącz swoje pliki PDF w jeden czysty plik. Nic nie jest dodawane do stron i nie potrzebujesz konta.",
+      "pick": "Wybierz pliki PDF",
+      "dropText": "albo upuść je tutaj",
+      "how": "Jak połączyć PDF bez znaku wodnego",
+      "steps": [
+        "Wybierz co najmniej dwa pliki PDF.",
+        "Przeciągaj wiersze, aż kolejność będzie właściwa.",
+        "Kliknij „Połącz PDF”, a potem „Pobierz”. W wyniku są tylko twoje strony."
+      ],
+      "more": [
+        [
+          "Dlaczego niektóre darmowe narzędzia dodają znak wodny albo cię zatrzymują",
+          "Wiele serwisów PDF zarabia na płatnych planach. Ich darmowy plan często ma limit plików lub zadań albo dodaje znak do wyniku, żeby skłonić cię do przejścia na plan płatny."
+        ],
+        [
+          "Z czego utrzymuje się ten serwis",
+          "Ten serwis wyświetla reklamy obok narzędzi. Dlatego narzędzia nie mają płatnego planu, znaku wodnego ani licznika zadań. Poza tym żaden plik nic nas nie kosztuje, bo pracę wykonuje twoje urządzenie."
+        ]
+      ],
+      "faq": [
+        [
+          "Dlaczego niektóre serwisy dodają znak wodny?",
+          "Żeby skłonić użytkowników darmowego planu do przejścia na płatny. Ten serwis nie ma płatnego planu."
+        ],
+        [
+          "Czy jest limit plików?",
+          "Nie ustawiamy żadnego. Bardzo duże pliki wymagają urządzenia z dużą ilością wolnej pamięci."
+        ],
+        [
+          "Czy potrzebuję konta?",
+          "Nie. W tym serwisie nie ma kont."
+        ]
+      ]
+    },
+    "compress-pdf-for-email": {
+      "name": "Zmniejsz PDF do e-maila",
+      "title": "Zmniejsz PDF do e-maila za darmo – bez wysyłania pliku",
+      "desc": "Zmniejsz PDF tak, żeby dało się go załączyć do e-maila. Nowy rozmiar widzisz przed pobraniem. Za darmo, bez konta, bez wysyłania pliku.",
+      "h1": "Zmniejsz PDF tak, żeby zmieścił się w e-mailu",
+      "lead": "Poczta odrzuca zbyt duże załączniki. Zmniejsz tutaj swój PDF i sprawdź nowy rozmiar, zanim go wyślesz.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak zmniejszyć PDF do e-maila",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Wybierz „Mniejszy”. Przy sztywnym limicie wybierz „Najmniejszy”.",
+        "Kliknij „Kompresuj PDF” i sprawdź nowy rozmiar. Potem kliknij „Pobierz” i załącz plik."
+      ],
+      "more": [
+        [
+          "Jak duży może być załącznik",
+          "Gmail pozwala na 25 MB łącznie dla wszystkich załączników. Wiele innych skrzynek pozwala na 10–25 MB. Firmowe serwery pocztowe często są bardziej restrykcyjne. Celuj w plik wyraźnie poniżej limitu, bo podczas wysyłania załącznik rośnie mniej więcej o jedną trzecią."
+        ],
+        [
+          "Jeśli plik nadal jest za duży",
+          "Narzędzie ma poziomy jakości, a nie dokładny rozmiar docelowy. Jeśli „Najmniejszy” nie wystarcza, podziel dokument na części narzędziem [Podziel PDF](/split-pdf) i wyślij je w osobnych e-mailach."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zmniejszyć PDF, żeby wysłać go e-mailem?",
+          "Skompresuj go tutaj z ustawieniem „Mniejszy” i porównaj nowy rozmiar z limitem swojej poczty."
+        ],
+        [
+          "Dlaczego mój plik się nie zmniejszył?",
+          "Pliki PDF z samym tekstem są już małe i ciasno spakowane. Narzędzie informuje, gdy nie może pomóc."
+        ],
+        [
+          "Czy PDF nadal będzie dobrze wyglądał?",
+          "„Mniejszy” zostawia strony czytelne na ekranie. Przy ustawieniu „Najmniejszy” drobny tekst jest mniej ostry."
+        ]
+      ]
+    },
+    "png-to-pdf": {
+      "name": "PNG na PDF",
+      "title": "PNG na PDF za darmo – połącz pliki PNG bez wysyłania",
+      "desc": "Zamień zrzuty ekranu i skany PNG w jeden PDF, po jednym obrazie na stronę. Za darmo, bez znaku wodnego i rejestracji, bez wysyłania plików.",
+      "h1": "Zamień obrazy PNG na PDF za darmo",
+      "lead": "Połącz zrzuty ekranu i skany zapisane jako PNG w jeden PDF. Każdy PNG dostaje własną stronę.",
+      "pick": "Wybierz obrazy PNG",
+      "dropText": "albo upuść je tutaj",
+      "how": "Jak zamienić PNG na PDF",
+      "steps": [
+        "Wybierz pliki PNG.",
+        "Przeciągaj wiersze, aż kolejność będzie właściwa. Wybierz rozmiar strony.",
+        "Kliknij „Utwórz PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Dobre do zrzutów ekranu",
+          "Na większości komputerów i telefonów zrzuty ekranu to pliki PNG. Połącz ich serię w jeden PDF, żeby wysłać w jednym pliku instrukcję krok po kroku, rozmowę z czatu albo zestaw paragonów."
+        ],
+        [
+          "Przezroczyste tło",
+          "PNG może mieć przezroczyste obszary. W PDF widać w tych miejscach biel strony."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak połączyć pliki PNG w jeden PDF?",
+          "Wybierz wszystkie pliki PNG, ustaw kolejność i kliknij „Utwórz PDF”."
+        ],
+        [
+          "Czy zamiana PNG na PDF obniża jakość?",
+          "Nie. Obrazy PNG są zapisywane bez utraty jakości. Zmniejszane są tylko bardzo duże obrazy, o szerokości lub wysokości powyżej 6000 pikseli."
+        ],
+        [
+          "Czy mogę mieszać PNG i JPG?",
+          "Tak. Do tego samego PDF możesz dodać obrazy PNG, JPG i WebP."
+        ]
+      ]
+    },
+    "pdf-to-png": {
+      "name": "PDF na PNG",
+      "title": "PDF na PNG za darmo – ostro, w wysokiej rozdzielczości",
+      "desc": "Zamień strony PDF na ostre obrazy PNG. Najlepsze do tekstu, slajdów i rysunków kreskowych. Za darmo, bez rejestracji, bez wysyłania pliku.",
+      "h1": "Zamień strony PDF na PNG za darmo",
+      "lead": "PNG zachowuje idealną ostrość liter i linii. Każda strona twojego PDF staje się jednym obrazem PNG.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak zamienić PDF na PNG",
+      "steps": [
+        "Wybierz plik PDF.",
+        "PNG jest już wybrany. Ustaw ostrość obrazów.",
+        "Kliknij „Zamień na obrazy”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Kiedy PNG jest lepszym wyborem",
+          "Używaj PNG do stron z tekstem, tabelami, slajdami, wykresami i rysunkami kreskowymi. PNG nie rozmywa krawędzi. JPG wybieraj do zdjęć i skanów, gdy ważniejszy jest mały plik."
+        ],
+        [
+          "Rozmiar pliku",
+          "Pliki PNG są większe niż JPG. Przy ustawieniu „Do druku” jedna strona może mieć kilka megabajtów."
+        ]
+      ],
+      "faq": [
+        [
+          "PDF na PNG czy JPG: co jest ostrzejsze?",
+          "PNG jest ostrzejszy w tekście i liniach. Na zdjęciach różnicy prawie nie widać, a JPG jest dużo mniejszy."
+        ],
+        [
+          "Jak uzyskać PNG w wysokiej rozdzielczości?",
+          "Wybierz „Do druku”. Tworzy obrazy w rozdzielczości 300 punktów na cal."
+        ],
+        [
+          "Czy dostanę wszystkie strony?",
+          "Tak. PDF z więcej niż jedną stroną daje jeden plik ZIP z obrazem PNG każdej strony."
+        ]
+      ]
+    },
+    "redact-bank-statement": {
+      "name": "Zaczernij wyciąg bankowy",
+      "title": "Zaczernij wyciąg bankowy PDF za darmo – bez wysyłania",
+      "desc": "Zaczernij numer konta, saldo i przelewy na wyciągu bankowym PDF, zanim go komuś wyślesz. Za darmo, bez rejestracji. Plik zostaje na twoim urządzeniu.",
+      "h1": "Zaczernij dane na wyciągu bankowym bez wysyłania pliku",
+      "lead": "Wynajmujący, bank albo urząd prosi o wyciąg z konta. Musi zobaczyć kilka pozycji, a nie całe twoje życie finansowe. Resztę zaczernij tutaj. Wyciąg zostaje na twoim urządzeniu.",
+      "how": "Jak zaczernić dane na wyciągu bankowym",
+      "steps": [
+        "Wybierz plik PDF z wyciągiem z twojego banku.",
+        "Narzędzie „Zaczernij” jest już włączone. Przeciągnij pole nad każdą pozycją, numerem lub saldem, których odbiorca nie potrzebuje.",
+        "Kliknij „Zapisz”. Wyślij nowy plik, a oryginał zachowaj."
+      ],
+      "more": [
+        [
+          "Dlaczego wyciągu bankowego nie warto nigdzie wysyłać",
+          "Wyciąg pokazuje numer konta, adres, dochody, miejsca, w których robisz zakupy, i osoby, którym płacisz. Większość serwisów PDF kopiuje plik na swoje serwery, żeby go przetworzyć. Tutaj plik jest wczytywany z dysku do karty przeglądarki i nic nie jest wysyłane."
+        ],
+        [
+          "Co zwykle się zaczernia",
+          "Pełny numer konta (często wszystko oprócz czterech ostatnich cyfr), salda, płatności niezwiązane ze sprawą oraz nazwiska innych osób. Zostaw swoje imię i nazwisko, nazwę banku, daty i pozycje, o które cię poproszono. Jeśli nie masz pewności, co musi zostać widoczne, zapytaj osobę, która chce wyciąg."
+        ],
+        [
+          "Ukryty fragment naprawdę znika",
+          "Czarny prostokąt narysowany w programie biurowym tylko zakrywa liczby. Nadal da się je skopiować. Tutaj każda strona z polem jest tworzona od nowa jako obraz, więc treści spod pola nie ma już w pliku."
+        ],
+        [
+          "Do czego to narzędzie nie służy",
+          "To narzędzie ukrywa informacje. Nie zmienia kwot, dat ani nazwisk i nie potrafi edytować tekstu wyciągu. Przerobienie wyciągu po to, żeby wprowadzić w błąd bank, wynajmującego albo urząd, jest oszustwem."
+        ]
+      ],
+      "faq": [
+        [
+          "Czy można zaczernić część wyciągu bankowego?",
+          "Często tak, ale decyduje odbiorca. Wielu wynajmujących i wiele urzędów przyjmuje wyciąg z ukrytymi płatnościami, które nie dotyczą sprawy. Banki przy kredycie często chcą pełnego wyciągu. Najpierw zapytaj."
+        ],
+        [
+          "Czy ukryte liczby da się odzyskać?",
+          "Nie z pliku zapisanego tutaj. Strona pod polem zaczernienia jest zapisywana jako obraz, więc liczb nie ma już w pliku."
+        ],
+        [
+          "Czy mój wyciąg jest wysyłany na serwer?",
+          "Nie. Jest otwierany, zaczerniany i zapisywany w twojej przeglądarce. Żeby to sprawdzić, naciśnij F12 i obserwuj panel „Sieć” podczas pracy."
+        ],
+        [
+          "Czy mogę zaczernić wyciąg na telefonie?",
+          "Tak. Otwórz tę stronę na telefonie, wybierz PDF pobrany z aplikacji banku i przeciągnij palcem po pozycjach."
+        ]
+      ]
+    },
+    "merge-bank-statements": {
+      "name": "Połącz wyciągi bankowe",
+      "title": "Połącz wyciągi bankowe w jeden PDF – za darmo, bez wysyłania",
+      "desc": "Połącz miesięczne wyciągi bankowe PDF w jeden plik do wniosku o kredyt, wizę lub najem. Za darmo, bez rejestracji. Pliki zostają na twoim urządzeniu.",
+      "h1": "Połącz wyciągi bankowe w jeden plik PDF",
+      "lead": "We wnioskach często trzeba podać wyciągi z trzech, sześciu albo dwunastu miesięcy w jednym pliku. Połącz tutaj miesięczne pliki PDF we właściwej kolejności. Nie są nigdzie wysyłane.",
+      "pick": "Wybierz pliki PDF z wyciągami",
+      "dropText": "albo upuść je tutaj",
+      "how": "Jak połączyć wyciągi bankowe",
+      "steps": [
+        "Wybierz wszystkie miesięczne wyciągi w PDF.",
+        "Przeciągaj wiersze, aż miesiące będą po kolei.",
+        "Kliknij „Połącz PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Jeden plik do wniosku o kredyt, wizę lub najem",
+          "Bank daje ci jeden PDF na miesiąc. Formularze zwykle przyjmują jeden plik. Jeden PDF z miesiącami po kolei jest też wygodniejszy dla osoby, która musi go przeczytać."
+        ],
+        [
+          "Zmieść się w limicie rozmiaru",
+          "Wiele formularzy przyjmuje pliki o rozmiarze najwyżej kilku megabajtów. Jeśli połączony plik jest za duży, zmniejsz go narzędziem [Kompresuj PDF](/compress-pdf). Wyciągi, które są tekstem, a nie skanem, i tak są małe."
+        ],
+        [
+          "Wyciągi z hasłem",
+          "Niektóre banki zabezpieczają pliki PDF hasłem. To narzędzie nie otwiera takich plików. Najpierw otwórz wyciąg w swoim czytniku PDF, podaj hasło i wydrukuj go do nowego pliku PDF."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak ustawić wyciągi według dat?",
+          "Przeciągnij wiersz w górę lub w dół albo użyj przycisków ze strzałkami. Plik z górnego wiersza trafi na początek."
+        ],
+        [
+          "Czy łączenie zmienia wyciągi?",
+          "Nie. Każda strona jest kopiowana dokładnie tak, jak wygląda. Nic nie jest dodawane i nic nie jest kompresowane."
+        ],
+        [
+          "Czy moje wyciągi są gdzieś wysyłane?",
+          "Nie. Pliki są łączone w pamięci twojego komputera i zapisywane na twoim dysku."
+        ]
+      ]
+    },
+    "edit-invoice-pdf": {
+      "name": "Edytuj fakturę PDF",
+      "title": "Edytuj fakturę PDF za darmo – dopiski bez wysyłania pliku",
+      "desc": "Dodaj do faktury PDF notatkę, numer zamówienia, napis ZAPŁACONO albo podpis. Za darmo, bez rejestracji. Faktura nie jest wysyłana na żaden serwer.",
+      "h1": "Edytuj fakturę PDF bez wysyłania pliku",
+      "lead": "Dopisz na fakturze numer zamówienia, oznacz ją jako zapłaconą, dodaj podpis zatwierdzający albo zakreśl pozycję dla księgowości. Faktura zostaje na twoim urządzeniu.",
+      "how": "Jak dopisać coś na fakturze",
+      "steps": [
+        "Wybierz plik PDF z fakturą.",
+        "Narzędzie „Tekst” jest już włączone. Kliknij tam, gdzie ma być dopisek, i pisz. Do oznaczeń, podpisów i pieczątek użyj narzędzi „Zakreśl”, „Rysuj” lub „Obraz”.",
+        "Kliknij „Zapisz”. Nowy PDF zawiera twoje dopiski, a pod nimi oryginalną fakturę."
+      ],
+      "more": [
+        [
+          "Codzienne zadania przy fakturze",
+          "Dopisz numer zamówienia albo miejsce powstawania kosztów. Napisz „ZAPŁACONO” i datę. Podpisz, żeby zatwierdzić płatność. Zakreśl pozycję, która budzi twoje wątpliwości. Zostaw notatkę dla osoby, która prowadzi księgi. Połącz fakturę z potwierdzeniem przelewu w jeden plik narzędziem [Połącz PDF](/merge-pdf)."
+        ],
+        [
+          "Dlaczego faktury powinny zostać na twoim urządzeniu",
+          "Na fakturach są ceny, nazwy klientów, adresy, numery NIP i dane rachunku bankowego. Dla firmy to tajemnica handlowa. Dla klienta to dane osobowe. Tutaj nic nie jest wysyłane na serwer."
+        ],
+        [
+          "Czego to narzędzie nie robi",
+          "Dodaje nowy tekst i oznaczenia na wierzchu strony. Nie zmienia kwot, dat ani tekstu, które już są na fakturze. Żeby poprawić fakturę, sprzedawca musi wystawić fakturę korygującą. Przerobienie cudzej faktury po to, żeby wprowadzić kogoś w błąd, jest oszustwem."
+        ]
+      ],
+      "faq": [
+        [
+          "Czy mogę zmienić kwotę na fakturze?",
+          "Nie. Edytor nie potrafi zmienić tekstu, który już jest w PDF. Błędną fakturę musi poprawić firma, która ją wystawiła."
+        ],
+        [
+          "Jak oznaczyć fakturę jako zapłaconą?",
+          "Wybierz narzędzie „Tekst”, kliknij na fakturze i wpisz ZAPŁACONO oraz datę. Jeśli napis ma się wyróżniać, wybierz czerwony kolor i duży rozmiar."
+        ],
+        [
+          "Jak zaczernić dane bankowe przed przesłaniem faktury dalej?",
+          "Użyj narzędzia „Zaczernij”. Treść spod pola jest usuwana z pliku. Zobacz [Zaczernij PDF](/redact-pdf)."
+        ],
+        [
+          "Czy faktura jest gdzieś wysyłana?",
+          "Nie. Jest otwierana i zapisywana w twojej przeglądarce."
+        ]
+      ]
+    },
+    "sign-contract-pdf": {
+      "name": "Podpisz umowę PDF",
+      "title": "Podpisz umowę PDF za darmo – prywatnie, bez wysyłania",
+      "desc": "Podpisz umowę najmu, umowę o pracę lub umowę sprzedaży w PDF w przeglądarce. Dodaj datę i parafki. Za darmo, bez konta. Umowa nie jest nigdzie wysyłana.",
+      "h1": "Podpisz umowę PDF bez wysyłania pliku",
+      "lead": "Narysuj podpis na umowie najmu, umowie o pracę albo ofercie, dodaj datę i odeślij plik. Umowa i twój podpis zostają na twoim urządzeniu.",
+      "how": "Jak podpisać umowę",
+      "steps": [
+        "Wybierz plik PDF z umową.",
+        "Narzędzie „Rysuj” jest już włączone. Przejdź do miejsca na podpis i podpisz się. Datę, miejscowość oraz imię i nazwisko drukowanymi literami dodasz narzędziem „Tekst”.",
+        "Kliknij „Zapisz” i wyślij podpisaną umowę."
+      ],
+      "more": [
+        [
+          "Umowa to ostatni plik, który warto gdzieś wysyłać",
+          "Zawiera imiona i nazwiska, adresy, wynagrodzenia albo ceny, a po podpisaniu także twój podpis. W tym serwisie strona i podpis nie opuszczają karty twojej przeglądarki."
+        ],
+        [
+          "Parafki na każdej stronie",
+          "Niektóre umowy wymagają parafki na dole każdej strony. Narysuj ją na każdej stronie narzędziem „Rysuj”. Między stronami przejdziesz za pomocą listy stron."
+        ],
+        [
+          "Kiedy narysowany podpis nie wystarcza",
+          "Przy wielu codziennych umowach narysowany podpis jest akceptowany. Niektóre umowy wymagają kwalifikowanego podpisu elektronicznego albo podpisu na papierze. Przepisy zależą od kraju i rodzaju umowy. Jeśli nie masz pewności, zapytaj drugą stronę."
+        ]
+      ],
+      "faq": [
+        [
+          "Czy tak podpisana umowa jest ważna?",
+          "Przy wielu codziennych umowach tak. Niektóre rodzaje umów wymagają kwalifikowanego podpisu elektronicznego albo własnoręcznego podpisu na papierze. To zależy od prawa w twoim kraju."
+        ],
+        [
+          "Czy druga strona może podpisać ten sam PDF po mnie?",
+          "Tak. Wyślij jej zapisany plik. Może otworzyć go tutaj i dodać swój podpis."
+        ],
+        [
+          "Czy mogę podpisać umowę na telefonie?",
+          "Tak. Wybierz „Rysuj” na pasku u dołu i podpisz się palcem. Obróć telefon poziomo, żeby mieć więcej miejsca."
+        ],
+        [
+          "Czy umowa jest gdzieś przechowywana?",
+          "Nie. Jest otwierana i zapisywana tylko na twoim urządzeniu."
+        ]
+      ]
+    },
+    "redact-payslip": {
+      "name": "Zaczernij pasek wypłaty",
+      "title": "Zaczernij dane na pasku wypłaty PDF – bez wysyłania",
+      "desc": "Ukryj PESEL, numer konta i inne dane na pasku wypłaty PDF, zanim wyślesz go jako potwierdzenie dochodów. Za darmo. Plik zostaje na twoim urządzeniu.",
+      "h1": "Zaczernij dane na pasku wypłaty, zanim go wyślesz",
+      "lead": "Wynajmujący albo bank prosi o zaświadczenie o dochodach. Pasek wypłaty pokazuje dużo więcej niż same dochody. Zaczernij to, czego odbiorca nie potrzebuje. Pasek nie jest nigdzie wysyłany.",
+      "how": "Jak zaczernić dane na pasku wypłaty",
+      "steps": [
+        "Wybierz plik PDF z paskiem wypłaty.",
+        "Narzędzie „Zaczernij” jest już włączone. Przeciągnij pole nad każdą informacją, która ma pozostać prywatna.",
+        "Kliknij „Zapisz”. Wyślij nowy plik, a oryginał zachowaj."
+      ],
+      "more": [
+        [
+          "Co zdradza pasek wypłaty",
+          "Twój PESEL lub numer podatkowy, numer konta, składki na ubezpieczenie zdrowotne, składki związkowe, a czasem też wyznanie lub sytuację rodzinną. Większość tych danych nie ma nic wspólnego z najmem ani kredytem."
+        ],
+        [
+          "Co zwykle zostaje widoczne",
+          "Twoje imię i nazwisko, pracodawca, okres, za który wypłacono pensję, oraz wynagrodzenie brutto i netto. Zapytaj odbiorcę, co musi zobaczyć. Nie ukrywaj tego, o co prosił."
+        ],
+        [
+          "Ukryć, a nie zmienić",
+          "To narzędzie usuwa informacje z widoku. Nie zmienia twojej pensji ani żadnej innej kwoty i nie potrafi edytować tekstu na pasku wypłaty. Przerobienie paska wypłaty po to, żeby wprowadzić kogoś w błąd, jest oszustwem."
+        ]
+      ],
+      "faq": [
+        [
+          "Czy mogę zaczernić wynagrodzenie na pasku wypłaty?",
+          "Możesz, ale odbiorca może wtedy odrzucić dokument. Potwierdzenie dochodów musi pokazywać dochody. Ukryj dane, o które nikt nie prosił."
+        ],
+        [
+          "Czy ukryte dane da się odzyskać?",
+          "Nie z pliku zapisanego tutaj. Zaczerniona strona jest zapisywana jako obraz, więc tekstu spod pola już nie ma."
+        ],
+        [
+          "Czy pasek wypłaty jest wysyłany na serwer?",
+          "Nie. Jest otwierany, zaczerniany i zapisywany w twojej przeglądarce."
+        ]
+      ]
+    },
+    "watermark-id-copy": {
+      "name": "Znak wodny na skanie dowodu",
+      "title": "Znak wodny na skanie dowodu lub paszportu – bez wysyłania",
+      "desc": "Dodaj znak wodny z celem na skanie dowodu lub paszportu, zanim go wyślesz. Taką kopię trudno wykorzystać do czegoś innego. Za darmo, bez wysyłania pliku.",
+      "h1": "Dodaj znak wodny na skanie dowodu, zanim go wyślesz",
+      "lead": "Hotele, wynajmujący i różne firmy proszą o kopię dowodu osobistego albo paszportu. Napisz na kopii, do czego służy, żeby nie przydała się do niczego innego. Skan zostaje na twoim urządzeniu.",
+      "pick": "Wybierz skan dowodu (PDF)",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak dodać znak wodny na skanie dowodu",
+      "steps": [
+        "Wybierz plik PDF ze skanem dowodu osobistego lub paszportu.",
+        "Jako tekst znaku wodnego wpisz cel. Przykład: „Kopia do wniosku o najem, maj 2026”. Zaznacz opcję „Powtarzaj na całej stronie”.",
+        "Kliknij „Dodaj znak wodny”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Po co oznaczać kopię dowodu",
+          "Czystą kopię dowodu może ponownie wykorzystać każdy, kto ją dostanie: do założenia konta, podpisania umowy albo przejścia weryfikacji. Kopia z informacją, dla kogo i kiedy została zrobiona, jest dla złodzieja dużo mniej przydatna."
+        ],
+        [
+          "Dobry tekst znaku wodnego",
+          "Podaj odbiorcę i cel oraz dodaj datę: „Wyłącznie do otwarcia konta w Banku Przykładowym, 14 maja 2026”. Umieść tekst na zdjęciu i danych, a nie w pustym rogu, żeby nie dało się go odciąć."
+        ],
+        [
+          "Twój skan to zdjęcie, a nie PDF?",
+          "Najpierw zamień zdjęcie lub skan na PDF narzędziem [JPG na PDF](/jpg-to-pdf). Potem dodaj tutaj znak wodny."
+        ],
+        [
+          "Skanu dowodu nie wolno nigdzie wysyłać",
+          "To najbardziej wrażliwy plik, jaki ma większość ludzi. Tutaj jest otwierany i oznaczany w twojej przeglądarce. Pola, których odbiorca nie potrzebuje, możesz też zaczernić narzędziem [Zaczernij PDF](/redact-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Czy odbiorca przyjmie skan dowodu ze znakiem wodnym?",
+          "Większość przyjmuje, o ile zdjęcie i dane nadal da się odczytać. Ustaw niską intensywność, żeby tekst był widoczny, ale niczego nie zasłaniał."
+        ],
+        [
+          "Czy znak wodny da się usunąć?",
+          "Osoba z programem do edycji PDF może spróbować. Znak na zdjęciu i danych trudno usunąć bez pozostawienia śladów."
+        ],
+        [
+          "Czy mój dowód jest gdzieś wysyłany?",
+          "Nie. Plik jest wczytywany z twojego dysku do karty przeglądarki i zapisywany z powrotem na twoim dysku."
+        ]
+      ]
+    },
+    "redact-medical-records": {
+      "name": "Zaczernij dokumentację medyczną",
+      "title": "Zaczernij dokumentację medyczną PDF – bez wysyłania",
+      "desc": "Zaczernij rozpoznania, nazwiska i numery w dokumentach medycznych PDF, zanim wyślesz je ubezpieczycielowi, pracodawcy lub szkole. Za darmo, bez wysyłania.",
+      "h1": "Zaczernij dane w dokumentacji medycznej bez wysyłania pliku",
+      "lead": "Ubezpieczyciel, pracodawca albo szkoła prosi o dokument medyczny. Pokaż tę część, której potrzebują, a resztę zaczernij. Plik nie opuszcza twojego urządzenia.",
+      "how": "Jak zaczernić dane w dokumencie medycznym",
+      "steps": [
+        "Wybierz plik PDF: zaświadczenie lekarskie, wyniki badań albo wypis ze szpitala.",
+        "Narzędzie „Zaczernij” jest już włączone. Przeciągnij pole nad każdym rozpoznaniem, nazwiskiem lub numerem, których odbiorca nie potrzebuje.",
+        "Kliknij „Zapisz”. Wyślij nowy plik, a oryginał zachowaj."
+      ],
+      "more": [
+        [
+          "Dane o zdrowiu wymagają największej ostrożności",
+          "Dokumenty medyczne pokazują rozpoznania, leki, wyniki badań i numery ubezpieczenia. W wielu krajach prawo szczególnie chroni takie dane. Wysłanie ich na nieznany serwer po to, żeby zaczernić dwie linijki, to kiepski interes. Tutaj plik zostaje w twojej przeglądarce."
+        ],
+        [
+          "Udostępniaj mniej",
+          "Klub sportowy musi wiedzieć, że możesz ćwiczyć, a nie znać całą historię twojego leczenia. Pracodawca potrzebuje dat zwolnienia lekarskiego, a nie rozpoznania. Ukryj to, co nie odpowiada na zadane pytanie. Możesz też wysłać tylko potrzebne strony dzięki narzędziu [Wyodrębnij strony z PDF](/extract-pdf-pages)."
+        ],
+        [
+          "Naprawdę usunięte",
+          "Każda strona z polem zaczernienia jest zapisywana jako obraz. Słów spod pola nie ma już w pliku, więc nie da się ich skopiować ani wyszukać."
+        ]
+      ],
+      "faq": [
+        [
+          "Czy mogę zaczernić rozpoznanie na zaświadczeniu lekarskim?",
+          "Możesz je ukryć w swojej kopii. To, czy odbiorca ją przyjmie, zależy od tego, o co prosił. Nie ukrywaj tego, czego potrzebuje do podjęcia decyzji."
+        ],
+        [
+          "Czy to spełnia przepisy o ochronie danych, takie jak RODO lub HIPAA?",
+          "Narzędzie nie wysyła ani nie przechowuje twojego pliku, więc poza twoim urządzeniem nie powstaje żadna kopia. To, czy samo udostępnienie dokumentu jest zgodne z prawem, zależy od twojej sytuacji. Przychodnia albo firma musi stosować własne zasady."
+        ],
+        [
+          "Czy zaczerniony tekst da się odzyskać?",
+          "Nie z pliku zapisanego tutaj. Strona pod polem jest zapisywana jako obraz."
+        ]
+      ]
+    }
+  },
+  "guides": {
+    "are-online-pdf-tools-safe": {
+      "title": "Czy narzędzia PDF online są bezpieczne? Co z twoim plikiem",
+      "desc": "Co dzieje się z plikiem PDF w narzędziu online, których dokumentów lepiej nie wysyłać i jak sprawdzić, czy plik zostaje na twoim urządzeniu.",
+      "h1": "Czy narzędzia PDF online są bezpieczne?",
+      "html": "<p>Krótka odpowiedź: to zależy od tego, dokąd trafia twój plik. Niektóre narzędzia wysyłają plik na serwery firmy. Inne wykonują pracę w twojej przeglądarce. Ta różnica ma największe znaczenie przy prywatnych dokumentach.</p>\n<h2>Co się dzieje w serwisie, który wysyła pliki na serwer</h2>\n<p>Większość narzędzi PDF online działa tak:</p>\n<ol>\n<li>Wybierasz plik. Serwis wysyła jego kopię przez internet na swój serwer.</li>\n<li>Oprogramowanie na serwerze zmienia plik.</li>\n<li>Pobierasz wynik.</li>\n<li>Serwis usuwa swoje kopie po pewnym czasie, zgodnie ze swoją polityką prywatności.</li>\n</ol>\n<p>Między krokiem 1 a krokiem 4 kopia twojego dokumentu znajduje się na komputerze, nad którym nie masz kontroli. Znane serwisy szyfrują przesyłanie i podają, jak szybko usuwają pliki. Dla jadłospisu, ulotki czy szkolnej karty pracy to w zupełności wystarcza.</p>\n<h2>Dokumenty, przy których warto się zastanowić</h2>\n<ul>\n<li>Umowy i wszystko, na czym jest twój podpis</li>\n<li>Paski wypłat, formularze podatkowe i wyciągi bankowe</li>\n<li>Dokumentacja medyczna i dokumenty ubezpieczeniowe</li>\n<li>Skany dowodu osobistego, paszportu lub prawa jazdy</li>\n<li>Dokumenty służbowe, które pracodawca traktuje jako poufne</li>\n</ul>\n<p>Tutaj pytanie nie brzmi tylko „czy ta firma jest uczciwa?”. Kopia na serwerze może też wyciec przez pomyłkę, włamanie albo trafić do kogoś na podstawie żądania prawnego. Jeśli kopii nie ma, nic takiego nie może się zdarzyć.</p>\n<h2>Co sprawdzić, zanim wyślesz plik</h2>\n<ul>\n<li><b>Polityka prywatności.</b> Jak długo pliki są przechowywane? Kto ma do nich dostęp? W jakim kraju stoją serwery?</li>\n<li><b>Pasek adresu.</b> Adres musi zaczynać się od https.</li>\n<li><b>Kto prowadzi serwis.</b> Serwis bez nazwy firmy i bez strony kontaktowej zasługuje na mniejsze zaufanie.</li>\n<li><b>Twoje własne zasady.</b> Niektórzy pracodawcy i niektóre zawody zabraniają wysyłania dokumentów klientów do zewnętrznych usług.</li>\n</ul>\n<h2>Drugi rodzaj: narzędzia, które działają w przeglądarce</h2>\n<p>Nowoczesne przeglądarki potrafią same uruchamiać oprogramowanie PDF. W takim narzędziu przeglądarka wczytuje plik z dysku, zmienia go w pamięci twojego komputera i zapisuje wynik z powrotem. Żadna kopia nie jest wysyłana. Tak działają narzędzia w tym serwisie.</p>\n<h2>Jak w minutę sprawdzić dowolny serwis</h2>\n<ol>\n<li>Otwórz narzędzie. Naciśnij F12 i wybierz panel „Sieć”.</li>\n<li>Wybierz plik PDF i uruchom narzędzie.</li>\n<li>Spójrz na listę żądań. Wysłanie pliku widać jako duże żądanie wysyłane w chwili, gdy wybierasz plik albo uruchamiasz narzędzie.</li>\n</ol>\n<p>Jeśli takiego żądania nie ma, plik został na twoim urządzeniu.</p>\n<h2>Czego więc używać?</h2>\n<p>Do dokumentów, które może zobaczyć każdy, wystarczy dowolne znane narzędzie. Do prywatnych dokumentów używaj narzędzia, które nie wysyła plików. Tutaj możesz <a href=\"/edit-pdf\">edytować</a>, <a href=\"/sign-pdf\">podpisywać</a>, <a href=\"/redact-pdf\">zaczerniać</a>, <a href=\"/merge-pdf\">łączyć</a> i <a href=\"/compress-pdf\">kompresować</a> pliki PDF bez wysyłania ich na serwer.</p>"
+    },
+    "private-pdf-editor-for-sensitive-documents": {
+      "title": "Prywatny edytor PDF do poufnych dokumentów – bez wysyłania",
+      "desc": "Jak edytować, podpisywać, zaczerniać i łączyć wyciągi bankowe, faktury, umowy, paski wypłaty, dokumenty medyczne i skany dowodu bez wysyłania na serwer.",
+      "h1": "Prywatny edytor PDF do poufnych dokumentów",
+      "html": "<p>Niektóre pliki PDF są prywatne z natury. Wyciąg bankowy, pasek wypłaty albo skan paszportu mówi obcej osobie prawie wszystko, czego trzeba, żeby się pod ciebie podszyć. A mimo to taki plik zwykle zmienia się w internecie tak, że wysyła się go na stronę, o której nigdy wcześniej się nie słyszało.</p>\n<p>nocostpdfedit działa inaczej. Narzędzia PDF działają w twojej przeglądarce. Plik jest wczytywany z twojego dysku, zmieniany w pamięci twojego komputera i zapisywany z powrotem. Nigdy nie jest wysyłany na serwer.</p>\n<h2>Przy jakich dokumentach ma to znaczenie</h2>\n<ul>\n<li><b>Wyciągi bankowe.</b> <a href=\"/redact-bank-statement\">Zaczernij numer konta i płatności niezwiązane ze sprawą</a>, zanim komuś wyślesz wyciąg, albo <a href=\"/merge-bank-statements\">połącz kilka miesięcy w jeden plik</a> do wniosku.</li>\n<li><b>Faktury.</b> <a href=\"/edit-invoice-pdf\">Dodaj notatkę, numer zamówienia, napis ZAPŁACONO albo podpis</a>.</li>\n<li><b>Umowy.</b> <a href=\"/sign-contract-pdf\">Podpisz umowę, wpisz datę</a> i odeślij.</li>\n<li><b>Paski wypłaty.</b> <a href=\"/redact-payslip\">Ukryj PESEL i numer konta</a> na potwierdzeniu dochodów.</li>\n<li><b>Dokumentacja medyczna.</b> <a href=\"/redact-medical-records\">Zaczernij rozpoznania i numery</a>, których odbiorca nie potrzebuje.</li>\n<li><b>Dowody osobiste i paszporty.</b> <a href=\"/watermark-id-copy\">Napisz na kopii, do czego służy</a>, żeby trudno było ją wykorzystać w złym celu.</li>\n<li><b>Formularze podatkowe i wnioski.</b> <a href=\"/add-text-to-pdf\">Wpisz tekst w formularzu</a>, który nie ma pól do wypełniania.</li>\n</ul>\n<h2>Co dzieje się z plikiem w zwykłym serwisie PDF</h2>\n<ol>\n<li>Twój plik jest kopiowany przez internet na serwer firmy.</li>\n<li>Oprogramowanie na serwerze go zmienia.</li>\n<li>Pobierasz wynik.</li>\n<li>Kopie na serwerze są usuwane później, zgodnie z zasadami firmy.</li>\n</ol>\n<p>Między pierwszym a ostatnim krokiem twój dokument leży na komputerze, nad którym nie masz kontroli. Znane serwisy chronią go szyfrowaniem i zasadami usuwania plików. Ale kopia, która nigdy nie powstała, nie może wyciec, zostać zachowana przez pomyłkę ani komuś przekazana.</p>\n<h2>Jak sprawdzić, że nic nie jest wysyłane</h2>\n<ol>\n<li>Otwórz dowolne narzędzie w tym serwisie. Naciśnij F12 i wybierz panel „Sieć”.</li>\n<li>Wybierz swój PDF i zrób to, co masz zrobić.</li>\n<li>Spójrz na listę. Nie zobaczysz żadnego żądania, które przenosi twój plik.</li>\n</ol>\n<h2>Trzy nawyki przy prywatnych dokumentach</h2>\n<ul>\n<li><b>Udostępniaj mniej.</b> Wysyłaj tylko te strony, o które cię poproszono. Zaczernij to, czego odbiorca nie potrzebuje.</li>\n<li><b>Zaczerniaj naprawdę.</b> Czarny prostokąt z programu biurowego tylko zakrywa tekst. Użyj narzędzia, które usuwa treść spod pola.</li>\n<li><b>Oznaczaj kopie dowodu.</b> Napisz na kopii, dla kogo jest, i dodaj datę.</li>\n</ul>\n<h2>Uczciwie o ograniczeniach</h2>\n<p>Te narzędzia ukrywają, oznaczają, podpisują i łączą dokumenty. Nie potrafią zmienić kwot, dat ani tekstu, które już są w pliku PDF. Przerobienie wyciągu, faktury albo paska wypłaty po to, żeby wprowadzić kogoś w błąd, jest oszustwem i ten serwis do tego nie służy.</p>\n<h2>Zacznij tutaj</h2>\n<p>Otwórz <a href=\"/edit-pdf\">edytor PDF</a> albo wybierz jedno zadanie: <a href=\"/redact-pdf\">zaczernij</a>, <a href=\"/sign-pdf\">podpisz</a>, <a href=\"/merge-pdf\">połącz</a>, <a href=\"/split-pdf\">podziel</a>, <a href=\"/compress-pdf\">skompresuj</a>, <a href=\"/watermark-pdf\">dodaj znak wodny</a>. Wszystkie narzędzia są darmowe, nie wymagają konta i nie dodają znaku wodnego.</p>"
+    }
+  },
+  "pages": {
+    "privacy": {
+      "h1": "Prywatność",
+      "title": "Prywatność: pliki PDF nie trafiają na serwer | {name}",
+      "desc": "Jak {name} obchodzi się z plikami: zostają w przeglądarce i nigdzie nie są wysyłane. Oraz co robią reklamy i pliki cookie na tej stronie.",
+      "html": "<h2>Czy przechowujecie moje pliki?</h2>\n<p>Nie. Twoje pliki nigdy nie są wysyłane ani do nas, ani do nikogo innego. Każde narzędzie otwiera plik w twojej przeglądarce, zmienia go w pamięci twojego komputera i oddaje wynik jako plik do pobrania. Nie mamy serwera, który przyjmuje pliki, więc nie możemy ich zobaczyć, przechowywać ani udostępniać.</p>\n<p>Gdy zaczynasz na jednej stronie i przechodzisz do edytora, przeglądarka trzyma kopię pliku we własnej pamięci na twoim urządzeniu przez kilka sekund, tyle, ile trwa przejście. Edytor usuwa tę kopię, gdy otwiera plik.</p>\n<h2>Konta i dane osobowe</h2>\n<p>Nie ma tu kont. Nie pytamy o imię, nazwisko ani adres e-mail. Serwis zapamiętuje na twoim urządzeniu dwa ustawienia: tryb jasny lub ciemny oraz język.</p>\n<h2>Czy reklamy widzą moje pliki?</h2>\n<p>Nie. Kod reklam nie może odczytać plików, które otwierasz w narzędziach.</p>\n<h2>Jakich plików cookie używa serwis?</h2>\n<p>Sam serwis nie zapisuje żadnych plików cookie. Serwis utrzymuje się z reklam Google AdSense. Google i jego partnerzy mogą używać plików cookie i podobnych technologii, żeby wyświetlać reklamy i mierzyć ich skuteczność. Reklamy mogą być dobierane na podstawie twoich wcześniejszych wizyt w tym serwisie i na innych stronach.</p>\n<ul>\n<li>Spersonalizowane reklamy zmienisz lub wyłączysz w <a href=\"https://adssettings.google.com\" rel=\"noopener\">Ustawieniach reklam Google</a>.</li>\n<li>Przeczytaj, <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">jak Google wykorzystuje dane z witryn, które korzystają z jego usług</a>.</li>\n<li>Tam, gdzie wymaga tego prawo, przed wczytaniem spersonalizowanych reklam pojawia się komunikat z prośbą o twoją decyzję.</li>\n</ul>\n<h2>Hosting</h2>\n<p>Firma, która hostuje ten serwis, zapisuje standardowe dane techniczne każdego żądania strony, takie jak adres IP i rodzaj przeglądarki. To normalne dla każdej strony internetowej. Dane te nie obejmują twoich plików.</p>",
+      "contactH": "Kontakt",
+      "contactP": "Pytania o prywatność: {email}"
+    },
+    "about": {
+      "h1": "O {name}",
+      "title": "O {name} – darmowe narzędzia PDF bez wysyłania plików",
+      "desc": "Czym jest {name}, dlaczego narzędzia działają w przeglądarce bez wysyłania plików, dlaczego są darmowe i co już potrafią, a czego nie.",
+      "html": "<p>{name} to zestaw darmowych narzędzi PDF. Powstał z jednego powodu: większość plików PDF, które trzeba zmienić, jest prywatna. To umowy, paski wypłat, dokumentacja medyczna i skany dowodów. Wysyłać je na nieznany serwer tylko po to, żeby dodać podpis, to kiepski interes.</p>\n<h2>Jak narzędzia działają bez serwera?</h2>\n<p>Nowoczesne przeglądarki są wystarczająco mocne, żeby wykonać tę pracę same. Oprogramowanie PDF jest częścią każdej strony. Działa w karcie twojej przeglądarki, a plik od początku do końca zostaje na twoim urządzeniu.</p>\n<h2>Dlaczego to jest darmowe?</h2>\n<p>Na stronach wyświetlają się reklamy. Pracę wykonuje twoje urządzenie, więc żaden plik nic nas nie kosztuje. Dlatego nie ma płatnego planu, konta ani limitu.</p>\n<h2>Co możesz zrobić</h2>\n{toolList}\n<h2>Czego serwis jeszcze nie potrafi</h2>\n<ul>\n<li>Zmieniać tekstu, który już jest w PDF. Możesz go zakryć i wpisać nowy.</li>\n<li>Odczytywać tekstu ze skanów (OCR).</li>\n<li>Dodawać ani usuwać hasła.</li>\n<li>Konwertować plików do formatów Word i Excel ani z tych formatów.</li>\n</ul>\n<h2>Zbudowane na otwartym oprogramowaniu</h2>\n<p>Strony PDF rysuje PDF.js, projekt fundacji Mozilla. Pliki zapisuje pdf-lib. Oba projekty mają otwarty kod źródłowy.</p>"
+    },
+    "terms": {
+      "h1": "Warunki korzystania",
+      "title": "Warunki korzystania | {name}",
+      "desc": "Zasady korzystania z darmowych narzędzi PDF w serwisie {name}.",
+      "html": "<p>Te warunki obowiązują, gdy korzystasz z serwisu {name}. Jeśli się na nie nie zgadzasz, nie korzystaj z serwisu.</p>\n<h2>Usługa</h2>\n<p>{name} udostępnia darmowe narzędzia PDF, które działają w twojej przeglądarce. Możemy w każdej chwili zmieniać, dodawać lub usuwać narzędzia.</p>\n<h2>Twoje pliki</h2>\n<p>Twoje pliki zostają na twoim urządzeniu. Odpowiadasz za pliki, które otwierasz, i za to, co robisz z wynikami. Używaj narzędzi tylko do plików, które masz prawo zmieniać.</p>\n<h2>Zachowaj oryginały</h2>\n<p>Narzędzia tworzą nowe pliki i nie zmieniają oryginałów. Sprawdź każdy wynik, zanim na nim polegasz albo usuniesz oryginał. Dotyczy to zwłaszcza zaczerniania i kompresji.</p>\n<h2>Brak gwarancji</h2>\n<p>Serwis jest udostępniany w takim stanie, w jakim jest, bez żadnej obietnicy, że jest wolny od błędów lub nadaje się do określonego celu. W zakresie dozwolonym przez prawo nie odpowiadamy za straty ani szkody wynikające z korzystania z serwisu.</p>\n<h2>Uczciwe korzystanie</h2>\n<p>Nie próbuj zepsuć serwisu, przeciążyć go ani używać go do czegoś niezgodnego z prawem.</p>\n<h2>Reklamy</h2>\n<p>Serwis wyświetla reklamy Google AdSense. Co to dla ciebie oznacza, wyjaśnia <a href=\"/privacy\">strona o prywatności</a>.</p>\n<h2>Zmiany</h2>\n<p>Możemy aktualizować te warunki. Data poniżej pokazuje ostatnią zmianę.</p>\n<p class=\"muted\">Ostatnia aktualizacja: {date}</p>"
+    },
+    "contact": {
+      "h1": "Kontakt",
+      "title": "Kontakt | {name}",
+      "desc": "Jak skontaktować się z twórcami serwisu {name}.",
+      "html": "<p>Pytanie, problem z narzędziem albo pomysł na nowe narzędzie? Napisz do nas:</p>\n{emailButton}\n<p>Nie wysyłaj nam swoich plików PDF, chyba że poprosimy o przykład. Nigdy nie są nam potrzebne, żeby odpowiedzieć na pytanie.</p>"
+    },
+    "notFound": {
+      "h1": "Nie znaleziono strony",
+      "title": "Nie znaleziono strony | {name}",
+      "desc": "Ta strona nie istnieje.",
+      "text": "Pod tym adresem nie ma żadnej strony. Wybierz narzędzie, żeby przejść dalej:",
+      "goHome": "Przejdź do strony głównej"
+    }
+  }
+}

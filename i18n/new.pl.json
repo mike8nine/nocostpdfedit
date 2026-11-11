@@ -1,0 +1,199 @@
+{
+  "home": {
+    "glanceH": "nocostpdfedit w skrócie",
+    "glance": [
+      ["Co to jest", "Darmowa strona z narzędziami PDF i edytorem PDF, które działają w twojej przeglądarce."],
+      ["Cena", "Za darmo. Nie ma płatnego planu."],
+      ["Konto", "Brak. Nie rejestrujesz się i nie podajesz adresu e-mail."],
+      ["Dokąd trafia twój plik", "Nigdzie. Plik jest otwierany, zmieniany i zapisywany na twoim urządzeniu. Nigdy nie jest wysyłany na serwer."],
+      ["Znak wodny", "Brak. Narzędzia niczego nie dodają do twojego pliku."],
+      ["Limity", "Serwis nie ustawia limitu dziennego ani limitu rozmiaru pliku. Bardzo duże pliki wymagają urządzenia z odpowiednią ilością wolnej pamięci."],
+      ["Narzędzia", "Edycja, podpisywanie, zaczernianie, łączenie, dzielenie, zmiana kolejności, obracanie i usuwanie stron, kompresja, PDF na JPG lub PNG, JPG lub PNG na PDF, znak wodny, numery stron."],
+      ["Działa w", "Aktualnych wersjach przeglądarek Chrome, Edge, Firefox i Safari, na komputerach i telefonach. Niczego nie instalujesz."],
+      ["Czego jeszcze nie ma", "Zmiany tekstu, który już jest w PDF, OCR, haseł oraz konwersji do i z formatów Word i Excel."],
+      ["Kto za to płaci", "Reklamy na stronach. Kod reklam nie może odczytać twoich plików."]
+    ],
+    "docsH": "Prywatne dokumenty",
+    "docsP": "Wyciągi bankowe, faktury, umowy, paski wypłaty, dokumentacja medyczna i kopie dowodu to pliki, które nie powinny leżeć na cudzym serwerze. Te strony pokazują, jak pracować z każdym z nich bez wysyłania pliku."
+  },
+  "tools": {
+    "redact-bank-statement": {
+      "name": "Zaczernij wyciąg bankowy",
+      "title": "Zaczernij wyciąg bankowy PDF za darmo – bez wysyłania",
+      "desc": "Zaczernij numer konta, saldo i przelewy na wyciągu bankowym PDF, zanim go komuś wyślesz. Za darmo, bez rejestracji. Plik zostaje na twoim urządzeniu.",
+      "h1": "Zaczernij dane na wyciągu bankowym bez wysyłania pliku",
+      "lead": "Wynajmujący, bank albo urząd prosi o wyciąg z konta. Musi zobaczyć kilka pozycji, a nie całe twoje życie finansowe. Resztę zaczernij tutaj. Wyciąg zostaje na twoim urządzeniu.",
+      "how": "Jak zaczernić dane na wyciągu bankowym",
+      "steps": [
+        "Wybierz plik PDF z wyciągiem z twojego banku.",
+        "Narzędzie „Zaczernij” jest już włączone. Przeciągnij pole nad każdą pozycją, numerem lub saldem, których odbiorca nie potrzebuje.",
+        "Kliknij „Zapisz”. Wyślij nowy plik, a oryginał zachowaj."
+      ],
+      "more": [
+        ["Dlaczego wyciągu bankowego nie warto nigdzie wysyłać", "Wyciąg pokazuje numer konta, adres, dochody, miejsca, w których robisz zakupy, i osoby, którym płacisz. Większość serwisów PDF kopiuje plik na swoje serwery, żeby go przetworzyć. Tutaj plik jest wczytywany z dysku do karty przeglądarki i nic nie jest wysyłane."],
+        ["Co zwykle się zaczernia", "Pełny numer konta (często wszystko oprócz czterech ostatnich cyfr), salda, płatności niezwiązane ze sprawą oraz nazwiska innych osób. Zostaw swoje imię i nazwisko, nazwę banku, daty i pozycje, o które cię poproszono. Jeśli nie masz pewności, co musi zostać widoczne, zapytaj osobę, która chce wyciąg."],
+        ["Ukryty fragment naprawdę znika", "Czarny prostokąt narysowany w programie biurowym tylko zakrywa liczby. Nadal da się je skopiować. Tutaj każda strona z polem jest tworzona od nowa jako obraz, więc treści spod pola nie ma już w pliku."],
+        ["Do czego to narzędzie nie służy", "To narzędzie ukrywa informacje. Nie zmienia kwot, dat ani nazwisk i nie potrafi edytować tekstu wyciągu. Przerobienie wyciągu po to, żeby wprowadzić w błąd bank, wynajmującego albo urząd, jest oszustwem."]
+      ],
+      "faq": [
+        ["Czy można zaczernić część wyciągu bankowego?", "Często tak, ale decyduje odbiorca. Wielu wynajmujących i wiele urzędów przyjmuje wyciąg z ukrytymi płatnościami, które nie dotyczą sprawy. Banki przy kredycie często chcą pełnego wyciągu. Najpierw zapytaj."],
+        ["Czy ukryte liczby da się odzyskać?", "Nie z pliku zapisanego tutaj. Strona pod polem zaczernienia jest zapisywana jako obraz, więc liczb nie ma już w pliku."],
+        ["Czy mój wyciąg jest wysyłany na serwer?", "Nie. Jest otwierany, zaczerniany i zapisywany w twojej przeglądarce. Żeby to sprawdzić, naciśnij F12 i obserwuj panel „Sieć” podczas pracy."],
+        ["Czy mogę zaczernić wyciąg na telefonie?", "Tak. Otwórz tę stronę na telefonie, wybierz PDF pobrany z aplikacji banku i przeciągnij palcem po pozycjach."]
+      ]
+    },
+    "merge-bank-statements": {
+      "name": "Połącz wyciągi bankowe",
+      "title": "Połącz wyciągi bankowe w jeden PDF – za darmo, bez wysyłania",
+      "desc": "Połącz miesięczne wyciągi bankowe PDF w jeden plik do wniosku o kredyt, wizę lub najem. Za darmo, bez rejestracji. Pliki zostają na twoim urządzeniu.",
+      "h1": "Połącz wyciągi bankowe w jeden plik PDF",
+      "lead": "We wnioskach często trzeba podać wyciągi z trzech, sześciu albo dwunastu miesięcy w jednym pliku. Połącz tutaj miesięczne pliki PDF we właściwej kolejności. Nie są nigdzie wysyłane.",
+      "pick": "Wybierz pliki PDF z wyciągami",
+      "dropText": "albo upuść je tutaj",
+      "how": "Jak połączyć wyciągi bankowe",
+      "steps": [
+        "Wybierz wszystkie miesięczne wyciągi w PDF.",
+        "Przeciągaj wiersze, aż miesiące będą po kolei.",
+        "Kliknij „Połącz PDF”, a potem „Pobierz”."
+      ],
+      "more": [
+        ["Jeden plik do wniosku o kredyt, wizę lub najem", "Bank daje ci jeden PDF na miesiąc. Formularze zwykle przyjmują jeden plik. Jeden PDF z miesiącami po kolei jest też wygodniejszy dla osoby, która musi go przeczytać."],
+        ["Zmieść się w limicie rozmiaru", "Wiele formularzy przyjmuje pliki o rozmiarze najwyżej kilku megabajtów. Jeśli połączony plik jest za duży, zmniejsz go narzędziem [Kompresuj PDF](/compress-pdf). Wyciągi, które są tekstem, a nie skanem, i tak są małe."],
+        ["Wyciągi z hasłem", "Niektóre banki zabezpieczają pliki PDF hasłem. To narzędzie nie otwiera takich plików. Najpierw otwórz wyciąg w swoim czytniku PDF, podaj hasło i wydrukuj go do nowego pliku PDF."]
+      ],
+      "faq": [
+        ["Jak ustawić wyciągi według dat?", "Przeciągnij wiersz w górę lub w dół albo użyj przycisków ze strzałkami. Plik z górnego wiersza trafi na początek."],
+        ["Czy łączenie zmienia wyciągi?", "Nie. Każda strona jest kopiowana dokładnie tak, jak wygląda. Nic nie jest dodawane i nic nie jest kompresowane."],
+        ["Czy moje wyciągi są gdzieś wysyłane?", "Nie. Pliki są łączone w pamięci twojego komputera i zapisywane na twoim dysku."]
+      ]
+    },
+    "edit-invoice-pdf": {
+      "name": "Edytuj fakturę PDF",
+      "title": "Edytuj fakturę PDF za darmo – dopiski bez wysyłania pliku",
+      "desc": "Dodaj do faktury PDF notatkę, numer zamówienia, napis ZAPŁACONO albo podpis. Za darmo, bez rejestracji. Faktura nie jest wysyłana na żaden serwer.",
+      "h1": "Edytuj fakturę PDF bez wysyłania pliku",
+      "lead": "Dopisz na fakturze numer zamówienia, oznacz ją jako zapłaconą, dodaj podpis zatwierdzający albo zakreśl pozycję dla księgowości. Faktura zostaje na twoim urządzeniu.",
+      "how": "Jak dopisać coś na fakturze",
+      "steps": [
+        "Wybierz plik PDF z fakturą.",
+        "Narzędzie „Tekst” jest już włączone. Kliknij tam, gdzie ma być dopisek, i pisz. Do oznaczeń, podpisów i pieczątek użyj narzędzi „Zakreśl”, „Rysuj” lub „Obraz”.",
+        "Kliknij „Zapisz”. Nowy PDF zawiera twoje dopiski, a pod nimi oryginalną fakturę."
+      ],
+      "more": [
+        ["Codzienne zadania przy fakturze", "Dopisz numer zamówienia albo miejsce powstawania kosztów. Napisz „ZAPŁACONO” i datę. Podpisz, żeby zatwierdzić płatność. Zakreśl pozycję, która budzi twoje wątpliwości. Zostaw notatkę dla osoby, która prowadzi księgi. Połącz fakturę z potwierdzeniem przelewu w jeden plik narzędziem [Połącz PDF](/merge-pdf)."],
+        ["Dlaczego faktury powinny zostać na twoim urządzeniu", "Na fakturach są ceny, nazwy klientów, adresy, numery NIP i dane rachunku bankowego. Dla firmy to tajemnica handlowa. Dla klienta to dane osobowe. Tutaj nic nie jest wysyłane na serwer."],
+        ["Czego to narzędzie nie robi", "Dodaje nowy tekst i oznaczenia na wierzchu strony. Nie zmienia kwot, dat ani tekstu, które już są na fakturze. Żeby poprawić fakturę, sprzedawca musi wystawić fakturę korygującą. Przerobienie cudzej faktury po to, żeby wprowadzić kogoś w błąd, jest oszustwem."]
+      ],
+      "faq": [
+        ["Czy mogę zmienić kwotę na fakturze?", "Nie. Edytor nie potrafi zmienić tekstu, który już jest w PDF. Błędną fakturę musi poprawić firma, która ją wystawiła."],
+        ["Jak oznaczyć fakturę jako zapłaconą?", "Wybierz narzędzie „Tekst”, kliknij na fakturze i wpisz ZAPŁACONO oraz datę. Jeśli napis ma się wyróżniać, wybierz czerwony kolor i duży rozmiar."],
+        ["Jak zaczernić dane bankowe przed przesłaniem faktury dalej?", "Użyj narzędzia „Zaczernij”. Treść spod pola jest usuwana z pliku. Zobacz [Zaczernij PDF](/redact-pdf)."],
+        ["Czy faktura jest gdzieś wysyłana?", "Nie. Jest otwierana i zapisywana w twojej przeglądarce."]
+      ]
+    },
+    "sign-contract-pdf": {
+      "name": "Podpisz umowę PDF",
+      "title": "Podpisz umowę PDF za darmo – prywatnie, bez wysyłania",
+      "desc": "Podpisz umowę najmu, umowę o pracę lub umowę sprzedaży w PDF w przeglądarce. Dodaj datę i parafki. Za darmo, bez konta. Umowa nie jest nigdzie wysyłana.",
+      "h1": "Podpisz umowę PDF bez wysyłania pliku",
+      "lead": "Narysuj podpis na umowie najmu, umowie o pracę albo ofercie, dodaj datę i odeślij plik. Umowa i twój podpis zostają na twoim urządzeniu.",
+      "how": "Jak podpisać umowę",
+      "steps": [
+        "Wybierz plik PDF z umową.",
+        "Narzędzie „Rysuj” jest już włączone. Przejdź do miejsca na podpis i podpisz się. Datę, miejscowość oraz imię i nazwisko drukowanymi literami dodasz narzędziem „Tekst”.",
+        "Kliknij „Zapisz” i wyślij podpisaną umowę."
+      ],
+      "more": [
+        ["Umowa to ostatni plik, który warto gdzieś wysyłać", "Zawiera imiona i nazwiska, adresy, wynagrodzenia albo ceny, a po podpisaniu także twój podpis. W tym serwisie strona i podpis nie opuszczają karty twojej przeglądarki."],
+        ["Parafki na każdej stronie", "Niektóre umowy wymagają parafki na dole każdej strony. Narysuj ją na każdej stronie narzędziem „Rysuj”. Między stronami przejdziesz za pomocą listy stron."],
+        ["Kiedy narysowany podpis nie wystarcza", "Przy wielu codziennych umowach narysowany podpis jest akceptowany. Niektóre umowy wymagają kwalifikowanego podpisu elektronicznego albo podpisu na papierze. Przepisy zależą od kraju i rodzaju umowy. Jeśli nie masz pewności, zapytaj drugą stronę."]
+      ],
+      "faq": [
+        ["Czy tak podpisana umowa jest ważna?", "Przy wielu codziennych umowach tak. Niektóre rodzaje umów wymagają kwalifikowanego podpisu elektronicznego albo własnoręcznego podpisu na papierze. To zależy od prawa w twoim kraju."],
+        ["Czy druga strona może podpisać ten sam PDF po mnie?", "Tak. Wyślij jej zapisany plik. Może otworzyć go tutaj i dodać swój podpis."],
+        ["Czy mogę podpisać umowę na telefonie?", "Tak. Wybierz „Rysuj” na pasku u dołu i podpisz się palcem. Obróć telefon poziomo, żeby mieć więcej miejsca."],
+        ["Czy umowa jest gdzieś przechowywana?", "Nie. Jest otwierana i zapisywana tylko na twoim urządzeniu."]
+      ]
+    },
+    "redact-payslip": {
+      "name": "Zaczernij pasek wypłaty",
+      "title": "Zaczernij dane na pasku wypłaty PDF – bez wysyłania",
+      "desc": "Ukryj PESEL, numer konta i inne dane na pasku wypłaty PDF, zanim wyślesz go jako potwierdzenie dochodów. Za darmo. Plik zostaje na twoim urządzeniu.",
+      "h1": "Zaczernij dane na pasku wypłaty, zanim go wyślesz",
+      "lead": "Wynajmujący albo bank prosi o zaświadczenie o dochodach. Pasek wypłaty pokazuje dużo więcej niż same dochody. Zaczernij to, czego odbiorca nie potrzebuje. Pasek nie jest nigdzie wysyłany.",
+      "how": "Jak zaczernić dane na pasku wypłaty",
+      "steps": [
+        "Wybierz plik PDF z paskiem wypłaty.",
+        "Narzędzie „Zaczernij” jest już włączone. Przeciągnij pole nad każdą informacją, która ma pozostać prywatna.",
+        "Kliknij „Zapisz”. Wyślij nowy plik, a oryginał zachowaj."
+      ],
+      "more": [
+        ["Co zdradza pasek wypłaty", "Twój PESEL lub numer podatkowy, numer konta, składki na ubezpieczenie zdrowotne, składki związkowe, a czasem też wyznanie lub sytuację rodzinną. Większość tych danych nie ma nic wspólnego z najmem ani kredytem."],
+        ["Co zwykle zostaje widoczne", "Twoje imię i nazwisko, pracodawca, okres, za który wypłacono pensję, oraz wynagrodzenie brutto i netto. Zapytaj odbiorcę, co musi zobaczyć. Nie ukrywaj tego, o co prosił."],
+        ["Ukryć, a nie zmienić", "To narzędzie usuwa informacje z widoku. Nie zmienia twojej pensji ani żadnej innej kwoty i nie potrafi edytować tekstu na pasku wypłaty. Przerobienie paska wypłaty po to, żeby wprowadzić kogoś w błąd, jest oszustwem."]
+      ],
+      "faq": [
+        ["Czy mogę zaczernić wynagrodzenie na pasku wypłaty?", "Możesz, ale odbiorca może wtedy odrzucić dokument. Potwierdzenie dochodów musi pokazywać dochody. Ukryj dane, o które nikt nie prosił."],
+        ["Czy ukryte dane da się odzyskać?", "Nie z pliku zapisanego tutaj. Zaczerniona strona jest zapisywana jako obraz, więc tekstu spod pola już nie ma."],
+        ["Czy pasek wypłaty jest wysyłany na serwer?", "Nie. Jest otwierany, zaczerniany i zapisywany w twojej przeglądarce."]
+      ]
+    },
+    "watermark-id-copy": {
+      "name": "Znak wodny na skanie dowodu",
+      "title": "Znak wodny na skanie dowodu lub paszportu – bez wysyłania",
+      "desc": "Dodaj znak wodny z celem na skanie dowodu lub paszportu, zanim go wyślesz. Taką kopię trudno wykorzystać do czegoś innego. Za darmo, bez wysyłania pliku.",
+      "h1": "Dodaj znak wodny na skanie dowodu, zanim go wyślesz",
+      "lead": "Hotele, wynajmujący i różne firmy proszą o kopię dowodu osobistego albo paszportu. Napisz na kopii, do czego służy, żeby nie przydała się do niczego innego. Skan zostaje na twoim urządzeniu.",
+      "pick": "Wybierz skan dowodu (PDF)",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak dodać znak wodny na skanie dowodu",
+      "steps": [
+        "Wybierz plik PDF ze skanem dowodu osobistego lub paszportu.",
+        "Jako tekst znaku wodnego wpisz cel. Przykład: „Kopia do wniosku o najem, maj 2026”. Zaznacz opcję „Powtarzaj na całej stronie”.",
+        "Kliknij „Dodaj znak wodny”, a potem „Pobierz”."
+      ],
+      "more": [
+        ["Po co oznaczać kopię dowodu", "Czystą kopię dowodu może ponownie wykorzystać każdy, kto ją dostanie: do założenia konta, podpisania umowy albo przejścia weryfikacji. Kopia z informacją, dla kogo i kiedy została zrobiona, jest dla złodzieja dużo mniej przydatna."],
+        ["Dobry tekst znaku wodnego", "Podaj odbiorcę i cel oraz dodaj datę: „Wyłącznie do otwarcia konta w Banku Przykładowym, 14 maja 2026”. Umieść tekst na zdjęciu i danych, a nie w pustym rogu, żeby nie dało się go odciąć."],
+        ["Twój skan to zdjęcie, a nie PDF?", "Najpierw zamień zdjęcie lub skan na PDF narzędziem [JPG na PDF](/jpg-to-pdf). Potem dodaj tutaj znak wodny."],
+        ["Skanu dowodu nie wolno nigdzie wysyłać", "To najbardziej wrażliwy plik, jaki ma większość ludzi. Tutaj jest otwierany i oznaczany w twojej przeglądarce. Pola, których odbiorca nie potrzebuje, możesz też zaczernić narzędziem [Zaczernij PDF](/redact-pdf)."]
+      ],
+      "faq": [
+        ["Czy odbiorca przyjmie skan dowodu ze znakiem wodnym?", "Większość przyjmuje, o ile zdjęcie i dane nadal da się odczytać. Ustaw niską intensywność, żeby tekst był widoczny, ale niczego nie zasłaniał."],
+        ["Czy znak wodny da się usunąć?", "Osoba z programem do edycji PDF może spróbować. Znak na zdjęciu i danych trudno usunąć bez pozostawienia śladów."],
+        ["Czy mój dowód jest gdzieś wysyłany?", "Nie. Plik jest wczytywany z twojego dysku do karty przeglądarki i zapisywany z powrotem na twoim dysku."]
+      ]
+    },
+    "redact-medical-records": {
+      "name": "Zaczernij dokumentację medyczną",
+      "title": "Zaczernij dokumentację medyczną PDF – bez wysyłania",
+      "desc": "Zaczernij rozpoznania, nazwiska i numery w dokumentach medycznych PDF, zanim wyślesz je ubezpieczycielowi, pracodawcy lub szkole. Za darmo, bez wysyłania.",
+      "h1": "Zaczernij dane w dokumentacji medycznej bez wysyłania pliku",
+      "lead": "Ubezpieczyciel, pracodawca albo szkoła prosi o dokument medyczny. Pokaż tę część, której potrzebują, a resztę zaczernij. Plik nie opuszcza twojego urządzenia.",
+      "how": "Jak zaczernić dane w dokumencie medycznym",
+      "steps": [
+        "Wybierz plik PDF: zaświadczenie lekarskie, wyniki badań albo wypis ze szpitala.",
+        "Narzędzie „Zaczernij” jest już włączone. Przeciągnij pole nad każdym rozpoznaniem, nazwiskiem lub numerem, których odbiorca nie potrzebuje.",
+        "Kliknij „Zapisz”. Wyślij nowy plik, a oryginał zachowaj."
+      ],
+      "more": [
+        ["Dane o zdrowiu wymagają największej ostrożności", "Dokumenty medyczne pokazują rozpoznania, leki, wyniki badań i numery ubezpieczenia. W wielu krajach prawo szczególnie chroni takie dane. Wysłanie ich na nieznany serwer po to, żeby zaczernić dwie linijki, to kiepski interes. Tutaj plik zostaje w twojej przeglądarce."],
+        ["Udostępniaj mniej", "Klub sportowy musi wiedzieć, że możesz ćwiczyć, a nie znać całą historię twojego leczenia. Pracodawca potrzebuje dat zwolnienia lekarskiego, a nie rozpoznania. Ukryj to, co nie odpowiada na zadane pytanie. Możesz też wysłać tylko potrzebne strony dzięki narzędziu [Wyodrębnij strony z PDF](/extract-pdf-pages)."],
+        ["Naprawdę usunięte", "Każda strona z polem zaczernienia jest zapisywana jako obraz. Słów spod pola nie ma już w pliku, więc nie da się ich skopiować ani wyszukać."]
+      ],
+      "faq": [
+        ["Czy mogę zaczernić rozpoznanie na zaświadczeniu lekarskim?", "Możesz je ukryć w swojej kopii. To, czy odbiorca ją przyjmie, zależy od tego, o co prosił. Nie ukrywaj tego, czego potrzebuje do podjęcia decyzji."],
+        ["Czy to spełnia przepisy o ochronie danych, takie jak RODO lub HIPAA?", "Narzędzie nie wysyła ani nie przechowuje twojego pliku, więc poza twoim urządzeniem nie powstaje żadna kopia. To, czy samo udostępnienie dokumentu jest zgodne z prawem, zależy od twojej sytuacji. Przychodnia albo firma musi stosować własne zasady."],
+        ["Czy zaczerniony tekst da się odzyskać?", "Nie z pliku zapisanego tutaj. Strona pod polem jest zapisywana jako obraz."]
+      ]
+    }
+  },
+  "guides": {
+    "private-pdf-editor-for-sensitive-documents": {
+      "title": "Prywatny edytor PDF do poufnych dokumentów – bez wysyłania",
+      "desc": "Jak edytować, podpisywać, zaczerniać i łączyć wyciągi bankowe, faktury, umowy, paski wypłaty, dokumenty medyczne i skany dowodu bez wysyłania na serwer.",
+      "h1": "Prywatny edytor PDF do poufnych dokumentów",
+      "html": "<p>Niektóre pliki PDF są prywatne z natury. Wyciąg bankowy, pasek wypłaty albo skan paszportu mówi obcej osobie prawie wszystko, czego trzeba, żeby się pod ciebie podszyć. A mimo to taki plik zwykle zmienia się w internecie tak, że wysyła się go na stronę, o której nigdy wcześniej się nie słyszało.</p>\n<p>nocostpdfedit działa inaczej. Narzędzia PDF działają w twojej przeglądarce. Plik jest wczytywany z twojego dysku, zmieniany w pamięci twojego komputera i zapisywany z powrotem. Nigdy nie jest wysyłany na serwer.</p>\n<h2>Przy jakich dokumentach ma to znaczenie</h2>\n<ul>\n<li><b>Wyciągi bankowe.</b> <a href=\"/redact-bank-statement\">Zaczernij numer konta i płatności niezwiązane ze sprawą</a>, zanim komuś wyślesz wyciąg, albo <a href=\"/merge-bank-statements\">połącz kilka miesięcy w jeden plik</a> do wniosku.</li>\n<li><b>Faktury.</b> <a href=\"/edit-invoice-pdf\">Dodaj notatkę, numer zamówienia, napis ZAPŁACONO albo podpis</a>.</li>\n<li><b>Umowy.</b> <a href=\"/sign-contract-pdf\">Podpisz umowę, wpisz datę</a> i odeślij.</li>\n<li><b>Paski wypłaty.</b> <a href=\"/redact-payslip\">Ukryj PESEL i numer konta</a> na potwierdzeniu dochodów.</li>\n<li><b>Dokumentacja medyczna.</b> <a href=\"/redact-medical-records\">Zaczernij rozpoznania i numery</a>, których odbiorca nie potrzebuje.</li>\n<li><b>Dowody osobiste i paszporty.</b> <a href=\"/watermark-id-copy\">Napisz na kopii, do czego służy</a>, żeby trudno było ją wykorzystać w złym celu.</li>\n<li><b>Formularze podatkowe i wnioski.</b> <a href=\"/add-text-to-pdf\">Wpisz tekst w formularzu</a>, który nie ma pól do wypełniania.</li>\n</ul>\n<h2>Co dzieje się z plikiem w zwykłym serwisie PDF</h2>\n<ol>\n<li>Twój plik jest kopiowany przez internet na serwer firmy.</li>\n<li>Oprogramowanie na serwerze go zmienia.</li>\n<li>Pobierasz wynik.</li>\n<li>Kopie na serwerze są usuwane później, zgodnie z zasadami firmy.</li>\n</ol>\n<p>Między pierwszym a ostatnim krokiem twój dokument leży na komputerze, nad którym nie masz kontroli. Znane serwisy chronią go szyfrowaniem i zasadami usuwania plików. Ale kopia, która nigdy nie powstała, nie może wyciec, zostać zachowana przez pomyłkę ani komuś przekazana.</p>\n<h2>Jak sprawdzić, że nic nie jest wysyłane</h2>\n<ol>\n<li>Otwórz dowolne narzędzie w tym serwisie. Naciśnij F12 i wybierz panel „Sieć”.</li>\n<li>Wybierz swój PDF i zrób to, co masz zrobić.</li>\n<li>Spójrz na listę. Nie zobaczysz żadnego żądania, które przenosi twój plik.</li>\n</ol>\n<h2>Trzy nawyki przy prywatnych dokumentach</h2>\n<ul>\n<li><b>Udostępniaj mniej.</b> Wysyłaj tylko te strony, o które cię poproszono. Zaczernij to, czego odbiorca nie potrzebuje.</li>\n<li><b>Zaczerniaj naprawdę.</b> Czarny prostokąt z programu biurowego tylko zakrywa tekst. Użyj narzędzia, które usuwa treść spod pola.</li>\n<li><b>Oznaczaj kopie dowodu.</b> Napisz na kopii, dla kogo jest, i dodaj datę.</li>\n</ul>\n<h2>Uczciwie o ograniczeniach</h2>\n<p>Te narzędzia ukrywają, oznaczają, podpisują i łączą dokumenty. Nie potrafią zmienić kwot, dat ani tekstu, które już są w pliku PDF. Przerobienie wyciągu, faktury albo paska wypłaty po to, żeby wprowadzić kogoś w błąd, jest oszustwem i ten serwis do tego nie służy.</p>\n<h2>Zacznij tutaj</h2>\n<p>Otwórz <a href=\"/edit-pdf\">edytor PDF</a> albo wybierz jedno zadanie: <a href=\"/redact-pdf\">zaczernij</a>, <a href=\"/sign-pdf\">podpisz</a>, <a href=\"/merge-pdf\">połącz</a>, <a href=\"/split-pdf\">podziel</a>, <a href=\"/compress-pdf\">skompresuj</a>, <a href=\"/watermark-pdf\">dodaj znak wodny</a>. Wszystkie narzędzia są darmowe, nie wymagają konta i nie dodają znaku wodnego.</p>"
+    }
+  }
+}

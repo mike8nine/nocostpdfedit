@@ -1,0 +1,1395 @@
+{
+  "meta": {
+    "code": "fr",
+    "name": "Français",
+    "htmlLang": "fr"
+  },
+  "ui": {
+    "skip": "Aller au contenu",
+    "navLabel": "Outils",
+    "nav": {
+      "edit-pdf": "Modifier",
+      "merge-pdf": "Fusionner",
+      "split-pdf": "Diviser",
+      "compress-pdf": "Compresser"
+    },
+    "allTools": "Tous les outils",
+    "pill": "les fichiers restent sur cet appareil",
+    "pillTitle": "Vos fichiers sont ouverts et modifiés dans cet onglet du navigateur. Ils ne sont jamais envoyés sur un serveur.",
+    "themeToggle": "Passer du mode clair au mode sombre",
+    "language": "Langue",
+    "tag": {
+      "editor": "éditeur",
+      "pages": "pages",
+      "convert": "conversion",
+      "finish": "finition"
+    },
+    "footText": "Des outils PDF gratuits qui fonctionnent dans votre navigateur. Sans compte. Vos fichiers ne sont jamais envoyés sur un serveur. La publicité finance le site.",
+    "footEdit": "Modifier",
+    "footPages": "Pages et fichiers",
+    "footMore": "En savoir plus",
+    "about": "À propos",
+    "contact": "Contact",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d’utilisation",
+    "popularJobs": "Tâches courantes",
+    "advertisement": "Publicité",
+    "keep": "Votre fichier reste sur cet appareil. Rien n’est envoyé.",
+    "choosePdf": "Choisir un PDF",
+    "orDropIt": "ou déposez-le ici",
+    "noFile": "Pas de fichier sous la main ? {a}Ouvrez l’éditeur{/a} et partez d’une page blanche.",
+    "questions": "Questions fréquentes",
+    "moreTools": "Autres outils",
+    "relatedTools": "Outils associés",
+    "youAreHere": "Vous êtes ici",
+    "home": "accueil",
+    "homeAria": "Accueil {name}"
+  },
+  "home": {
+    "title": "Éditeur PDF gratuit, sans envoi de fichier | {name}",
+    "desc": "Modifiez, signez, caviardez, fusionnez et compressez vos PDF dans le navigateur. Sans envoi, sans compte, sans filigrane. Vos fichiers restent chez vous.",
+    "tag": "fonctionne dans l’onglet de votre navigateur",
+    "h1": "L’éditeur PDF gratuit qui n’envoie jamais votre fichier",
+    "lead": "Les autres sites PDF envoient votre fichier sur leurs serveurs. {name} fait le travail sur cet appareil : contrats, relevés bancaires et pièces d’identité restent chez vous.",
+    "seeAll": "Voir les {n} outils",
+    "hint": "Ou déposez un PDF ici. Il s’ouvre dans l’éditeur.",
+    "facts": [
+      "sans envoi",
+      "sans compte",
+      "sans filigrane",
+      "gratuit"
+    ],
+    "mockFile": "contrat.pdf",
+    "mockPage": "page 1 / 3",
+    "mockTitle": "Contrat de prestation",
+    "mockSign": "Signature",
+    "toolsLabel": "Tous les outils",
+    "pickTool": "Choisissez un outil",
+    "toolsCount": "{n} outils. Tous fonctionnent sans envoyer votre fichier.",
+    "proofH": "Comment votre fichier reste privé",
+    "proofP": "Votre navigateur lit le fichier sur votre disque et l’ouvre dans cet onglet. Les outils le modifient dans la mémoire de votre ordinateur, puis vous le rendent sous forme de téléchargement. À aucun moment il ne passe par Internet. Pour le vérifier, appuyez sur F12 et regardez l’onglet Réseau pendant que vous travaillez.",
+    "netlogTitle": "journal réseau pendant la modification",
+    "netlogFile": "votre-fichier.pdf",
+    "netlogNever": "jamais envoyé",
+    "sections": [
+      [
+        "Sans filigrane, sans inscription, sans limite",
+        "Beaucoup de sites PDF gratuits limitent le nombre de fichiers par jour, demandent un compte ou apposent une marque sur le résultat. Ici, il n’y a pas d’offre payante vers laquelle vous pousser. C’est votre appareil qui fait le travail : un fichier ne nous coûte rien, et nous n’avons aucune raison de compter les vôtres."
+      ],
+      [
+        "Ce qui finance le site",
+        "Les outils sont gratuits parce que les pages affichent de la publicité. Les encarts publicitaires sont séparés des outils et portent la mention « Publicité ». Les régies publicitaires peuvent utiliser des cookies, mais elles ne voient jamais vos fichiers. Tous les détails sont sur la [page Confidentialité](/privacy)."
+      ],
+      [
+        "Un outil PDF en ligne est-il sûr pour des documents privés ?",
+        "Tout dépend de ce que l’outil fait de votre fichier : l’envoie-t-il sur un serveur ou non ? Notre guide [Les outils PDF en ligne sont-ils sûrs ?](/are-online-pdf-tools-safe) explique ce que devient un fichier sur un site qui l’envoie sur ses serveurs, et comment tester n’importe quel site en une minute."
+      ]
+    ],
+    "faq": [
+      [
+        "Est-ce sûr de modifier un PDF en ligne ?",
+        "Sur ce site, oui : votre fichier n’est pas envoyé. Il est ouvert, modifié et enregistré dans votre navigateur. Pour les sites qui envoient les fichiers sur leurs serveurs, lisez [Les outils PDF en ligne sont-ils sûrs ?](/are-online-pdf-tools-safe)"
+      ],
+      [
+        "Cet éditeur PDF est-il vraiment gratuit et sans filigrane ?",
+        "Oui. Tous les outils sont gratuits et n’ajoutent rien à votre fichier. La publicité affichée à côté des outils finance le site."
+      ],
+      [
+        "Faut-il un compte ou une adresse e-mail ?",
+        "Non. Il n’y a pas de compte. Nous ne demandons ni votre nom ni votre adresse e-mail."
+      ],
+      [
+        "Y a-t-il une limite de taille ou une limite par jour ?",
+        "Nous ne fixons aucune limite. Le travail se fait dans la mémoire de votre ordinateur : pour les très gros fichiers, il faut un appareil avec assez de mémoire libre."
+      ],
+      [
+        "Comment vérifier que mon fichier n’est pas envoyé ?",
+        "Appuyez sur F12 et ouvrez l’onglet Réseau. Utilisez ensuite un outil. Vous ne verrez aucune requête qui transporte votre fichier."
+      ],
+      [
+        "Est-ce que ça marche sur un téléphone ?",
+        "Oui. Tous les outils fonctionnent sur téléphone, et l’éditeur a un affichage mobile avec les outils en bas de l’écran."
+      ]
+    ],
+    "glanceH": "nocostpdfedit en bref",
+    "glance": [
+      [
+        "Ce que c’est",
+        "Un site gratuit avec des outils PDF et un éditeur PDF qui fonctionnent dans votre navigateur."
+      ],
+      [
+        "Prix",
+        "Gratuit. Il n’y a pas d’offre payante."
+      ],
+      [
+        "Compte",
+        "Aucun. Vous ne vous inscrivez pas et vous ne donnez pas d’adresse e-mail."
+      ],
+      [
+        "Où va votre fichier",
+        "Nulle part. Le fichier est ouvert, modifié et enregistré sur votre appareil. Il n’est jamais envoyé sur un serveur."
+      ],
+      [
+        "Filigrane",
+        "Aucun. Les outils n’ajoutent rien à votre fichier."
+      ],
+      [
+        "Limites",
+        "Pas de limite par jour ni de limite de taille fixée par le site. Pour les très gros fichiers, il faut un appareil avec assez de mémoire libre."
+      ],
+      [
+        "Outils",
+        "Modifier, signer, caviarder, fusionner, diviser, réorganiser, faire pivoter et supprimer des pages, compresser, PDF en JPG ou PNG, JPG ou PNG en PDF, filigrane, numéros de page."
+      ],
+      [
+        "Fonctionne sur",
+        "Les versions récentes de Chrome, Edge, Firefox et Safari, sur ordinateur et sur téléphone. Rien à installer."
+      ],
+      [
+        "Pas encore possible",
+        "Modifier le texte déjà présent dans un PDF, la reconnaissance de texte (OCR), les mots de passe, et la conversion depuis ou vers Word et Excel."
+      ],
+      [
+        "Qui paie",
+        "La publicité affichée sur les pages. Le code publicitaire ne peut pas lire vos fichiers."
+      ]
+    ],
+    "docsH": "Documents privés",
+    "docsP": "Relevés bancaires, factures, contrats, fiches de paie, documents médicaux et copies de pièces d’identité : ces fichiers n’ont rien à faire sur le serveur de quelqu’un d’autre. Ces pages montrent comment traiter chacun d’eux sans envoi."
+  },
+  "tools": {
+    "edit-pdf": {
+      "name": "Modifier un PDF",
+      "short": "Ajoutez du texte, des images, des formes et des notes.",
+      "title": "Modifier un PDF gratuitement, sans envoi ni filigrane",
+      "desc": "Ajoutez du texte, des surlignages, des dessins et des images à un PDF. Gratuit, sans inscription ni filigrane. Le fichier reste dans votre navigateur.",
+      "h1": "Modifier un PDF gratuitement dans votre navigateur, sans l’envoyer",
+      "lead": "Écrivez sur la page, surlignez des lignes, dessinez, placez des images et réorganisez les pages. Le fichier s’ouvre sur cet appareil et n’en sort pas.",
+      "how": "Comment modifier un PDF",
+      "steps": [
+        "Choisissez votre PDF. Il s’ouvre dans l’éditeur.",
+        "Choisissez un outil, puis cliquez ou faites glisser sur la page.",
+        "Cliquez sur Enregistrer. Le PDF modifié arrive dans votre dossier Téléchargements."
+      ],
+      "more": [
+        [
+          "Pourquoi l’absence d’envoi compte quand vous modifiez un PDF",
+          "Les PDF que l’on doit modifier sont souvent privés : contrats, fiches de paie, formulaires avec une adresse ou un numéro d’identité. Ici, le fichier est lu sur votre disque, ouvert dans l’onglet du navigateur et modifié dans la mémoire de votre ordinateur. Il n’est pas envoyé sur un serveur : il n’en existe donc aucune copie ailleurs."
+        ],
+        [
+          "Ce que l’éditeur sait faire, et ce qu’il ne fait pas",
+          "Vous pouvez ajouter du texte, surligner, souligner, barrer, dessiner, tracer des rectangles et des ellipses, ajouter des notes, placer des images, caviarder du contenu, et réorganiser, faire pivoter ou supprimer des pages. Vous ne pouvez pas changer les mots déjà présents dans le PDF. Pour remplacer un mot, couvrez-le et écrivez le nouveau par-dessus."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment modifier un PDF sans Adobe Acrobat ?",
+          "Ouvrez le PDF ici. L’éditeur fonctionne dans Chrome, Edge, Firefox et Safari : vous n’installez rien. Faites vos modifications, puis cliquez sur Enregistrer."
+        ],
+        [
+          "Puis-je changer le texte déjà présent dans le PDF ?",
+          "Pas encore. Vous pouvez couvrir l’ancien texte avec un rectangle de caviardage, puis écrire le nouveau par-dessus avec l’outil Texte. Vous pouvez ajouter autant de texte que vous voulez."
+        ],
+        [
+          "L’éditeur ajoute-t-il un filigrane à mon fichier ?",
+          "Non. Votre fichier ne contient que les modifications que vous faites."
+        ],
+        [
+          "Comment écrire sur un PDF ?",
+          "Choisissez l’outil Texte, cliquez à l’endroit voulu et tapez. Vous pouvez régler la police, la taille et la couleur. Voir aussi [Ajouter du texte à un PDF](/add-text-to-pdf)."
+        ],
+        [
+          "Est-ce sûr de modifier un PDF en ligne ?",
+          "Tout dépend de l’endroit où va le fichier. La plupart des sites l’envoient sur leurs serveurs. Pas celui-ci : le travail se fait dans votre navigateur. Pour en savoir plus, lisez [Les outils PDF en ligne sont-ils sûrs ?](/are-online-pdf-tools-safe)"
+        ]
+      ]
+    },
+    "sign-pdf": {
+      "name": "Signer un PDF",
+      "short": "Dessinez votre signature sur la page.",
+      "title": "Signer un PDF gratuitement, sans envoi ni inscription",
+      "desc": "Dessinez votre signature ou ajoutez-en une photo, puis placez-la sur le PDF. Gratuit, sans compte ni filigrane. Le fichier ne quitte pas votre appareil.",
+      "h1": "Signer un PDF sans l’envoyer sur un serveur",
+      "lead": "Dessinez votre signature à la souris, au stylet ou au doigt, et placez-la au bon endroit. Un contrat signé est un document privé : le fichier reste sur cet appareil.",
+      "how": "Comment signer un PDF",
+      "steps": [
+        "Choisissez le PDF à signer.",
+        "L’outil Dessiner est prêt. Signez sur la ligne. Cliquez sur Annuler pour recommencer.",
+        "Cliquez sur Enregistrer, puis envoyez le fichier signé."
+      ],
+      "more": [
+        [
+          "Pourquoi signer sans envoyer le fichier",
+          "Un document à signer contient en général votre nom, votre adresse et les conditions d’un accord. Votre signature, elle non plus, ne doit pas être copiée. Ici, la page et votre signature restent dans l’onglet de votre navigateur."
+        ],
+        [
+          "Conseils pour une signature nette",
+          "Zoomez avant de signer : le trait sera plus régulier. Sur téléphone, tournez l’appareil à l’horizontale pour avoir plus de place. Réglez l’épaisseur du trait sur 2 ou 3 pour un rendu proche du stylo. Avec l’outil Texte, ajoutez la date et votre nom en toutes lettres."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment signer un PDF sans l’imprimer ?",
+          "Ouvrez le PDF ici, dessinez votre signature sur la ligne prévue et cliquez sur Enregistrer. Pas besoin d’imprimante ni de scanner."
+        ],
+        [
+          "Une signature dessinée a-t-elle une valeur juridique ?",
+          "Pour beaucoup de documents courants, une signature dessinée montre que vous êtes d’accord. Certains documents exigent une signature électronique certifiée. Les règles varient selon le pays et le type de document : en cas de doute, demandez à la personne qui reçoit le document."
+        ],
+        [
+          "Est-ce sûr de signer un PDF en ligne ?",
+          "Sur ce site, le fichier n’est pas envoyé. Il est ouvert, signé et enregistré dans votre navigateur."
+        ],
+        [
+          "Puis-je utiliser une photo de ma signature ?",
+          "Oui. Choisissez l’outil Image, puis la photo. Un PNG à fond transparent donne le meilleur résultat."
+        ],
+        [
+          "Puis-je signer un PDF sur mon téléphone ?",
+          "Oui. L’éditeur a un affichage mobile. Choisissez Dessiner dans la barre du bas et signez au doigt."
+        ]
+      ]
+    },
+    "redact-pdf": {
+      "name": "Caviarder un PDF",
+      "short": "Noircissez pour de bon les données privées.",
+      "title": "Caviarder un PDF gratuitement : texte supprimé, sans envoi",
+      "desc": "Noircissez noms, numéros et autres données privées dans un PDF. Le contenu est supprimé, pas seulement couvert. Gratuit, sans inscription, sans envoi.",
+      "h1": "Caviarder un PDF gratuitement : la partie masquée disparaît vraiment",
+      "lead": "Tracez un rectangle noir sur les noms, les numéros ou toute donnée privée. À l’enregistrement, le contenu sous le rectangle est supprimé du fichier, pas seulement couvert.",
+      "how": "Comment caviarder un PDF",
+      "steps": [
+        "Choisissez votre PDF.",
+        "L’outil Caviarder est prêt. Faites glisser sur chaque partie à faire disparaître.",
+        "Cliquez sur Enregistrer. Les pages qui portent un rectangle noir sont enregistrées sous forme d’images : rien ne peut être copié sous le rectangle."
+      ],
+      "more": [
+        [
+          "Un rectangle noir ne suffit pas à caviarder",
+          "Si vous dessinez un rectangle noir dans un logiciel de bureautique ou si vous surlignez en noir, les mots sont toujours dans le fichier. N’importe qui peut les sélectionner, les copier ou les retrouver avec la recherche. Un vrai caviardage retire le contenu du fichier."
+        ],
+        [
+          "Comment cet outil supprime le contenu",
+          "Chaque page qui porte un rectangle de caviardage est reconstruite sous forme d’image, rectangle compris. La couche de texte de cette page disparaît : il n’y a plus rien à récupérer sous le rectangle. Les pages sans rectangle ne changent pas et gardent leur texte."
+        ]
+      ],
+      "faq": [
+        [
+          "Peut-on récupérer le texte caviardé d’un PDF ?",
+          "Pas dans un fichier enregistré ici. La page qui porte un rectangle de caviardage est enregistrée sous forme d’image : le texte n’est plus dans le fichier."
+        ],
+        [
+          "Pourquoi un rectangle noir ou un surlignage noir n’est-il pas un vrai caviardage ?",
+          "Il est seulement posé sur le texte. Le texte est toujours dans le fichier, et n’importe qui peut le copier ou le retrouver avec la recherche."
+        ],
+        [
+          "Comment caviarder un PDF sans Adobe Acrobat ?",
+          "Ouvrez le PDF ici, faites glisser l’outil Caviarder sur les parties privées et cliquez sur Enregistrer. C’est gratuit et vous n’installez rien."
+        ],
+        [
+          "Comment vérifier que le caviardage a fonctionné ?",
+          "Ouvrez le fichier enregistré. Essayez de sélectionner le texte sous le rectangle noir, et cherchez un mot qui s’y trouvait. Vous ne trouverez rien."
+        ],
+        [
+          "Puis-je annuler un caviardage ?",
+          "Oui, tant que vous n’avez pas enregistré. Le fichier enregistré est définitif : gardez votre original si vous pouvez en avoir besoin."
+        ]
+      ]
+    },
+    "merge-pdf": {
+      "name": "Fusionner des PDF",
+      "short": "Réunissez plusieurs PDF en un seul fichier.",
+      "title": "Fusionner PDF gratuit : sans filigrane, sans inscription",
+      "desc": "Fusionnez plusieurs PDF en un seul dans votre navigateur. Sans filigrane, sans compte, sans limite de notre part. Vos fichiers ne sont jamais envoyés.",
+      "h1": "Fusionner des PDF en un seul fichier, gratuitement et sans envoi",
+      "lead": "Ajoutez vos fichiers, mettez-les dans l’ordre et fusionnez-les. Chaque page reste exactement comme elle était.",
+      "pick": "Choisir des fichiers PDF",
+      "dropText": "ou déposez-les ici",
+      "how": "Comment fusionner des PDF",
+      "steps": [
+        "Choisissez au moins deux fichiers PDF.",
+        "Faites glisser les lignes pour les mettre dans le bon ordre.",
+        "Cliquez sur Fusionner les PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Pourquoi fusionner sans envoyer les fichiers",
+          "On fusionne souvent des documents privés : un contrat signé et son annexe, des relevés bancaires, un dossier de candidature avec des copies de pièces d’identité. Ici, les fichiers sont réunis dans la mémoire de votre ordinateur. Aucun n’est envoyé où que ce soit."
+        ],
+        [
+          "Limites",
+          "Nous ne limitons ni le nombre de fichiers ni leur taille. La seule limite est la mémoire libre de votre appareil. Les fichiers protégés par un mot de passe ne peuvent pas être fusionnés : retirez d’abord le mot de passe."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment fusionner des fichiers PDF sans Adobe Acrobat ?",
+          "Ajoutez les fichiers ici, réglez l’ordre et cliquez sur Fusionner les PDF. Cela fonctionne dans tous les navigateurs récents."
+        ],
+        [
+          "Y a-t-il une limite de taille ou de nombre de fichiers ?",
+          "Nous ne fixons aucune limite. Le travail se fait dans la mémoire de votre ordinateur : pour les très gros fichiers, il faut un appareil avec assez de mémoire libre."
+        ],
+        [
+          "La fusion ajoute-t-elle un filigrane ou baisse-t-elle la qualité ?",
+          "Non. Les pages sont copiées telles quelles. Rien n’est recompressé et rien n’est ajouté."
+        ],
+        [
+          "Comment changer l’ordre des fichiers avant de les fusionner ?",
+          "Faites glisser une ligne vers le haut ou vers le bas, ou utilisez les flèches de la ligne."
+        ],
+        [
+          "Puis-je fusionner seulement certaines pages d’un fichier ?",
+          "Utilisez d’abord [Diviser un PDF](/split-pdf) pour extraire les pages voulues. Fusionnez ensuite le résultat."
+        ]
+      ]
+    },
+    "split-pdf": {
+      "name": "Diviser un PDF",
+      "short": "Extrayez des pages ou coupez un fichier en plusieurs parties.",
+      "title": "Diviser un PDF gratuitement : extraire des pages sans envoi",
+      "desc": "Extrayez des pages d’un PDF, enregistrez chaque page à part ou coupez-le en plusieurs parties. Gratuit, sans inscription. Le fichier reste chez vous.",
+      "h1": "Diviser un PDF ou en extraire des pages, gratuitement et sans envoi",
+      "lead": "Mettez les pages utiles dans un nouveau fichier, donnez à chaque page son propre fichier, ou coupez un long document en parties égales.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment diviser un PDF",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Indiquez comment le diviser. Pour choisir des pages, écrivez-les ainsi : 1-3, 5.",
+        "Cliquez sur Diviser le PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Trois façons de diviser",
+          "« Extraire des pages » crée un nouveau PDF avec les pages que vous indiquez. « Un fichier par page » donne à chaque page son propre PDF. « Couper en parties égales » commence un nouveau PDF après un nombre fixe de pages : pratique quand une messagerie ou un formulaire en ligne impose une taille maximale."
+        ],
+        [
+          "Votre original ne risque rien",
+          "L’outil lit votre fichier et en écrit de nouveaux. Le fichier sur votre disque ne change pas."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment enregistrer une page d’un PDF dans un fichier à part ?",
+          "Choisissez « Extraire des pages », écrivez le numéro de la page et cliquez sur Diviser le PDF. Vous obtenez un PDF qui ne contient que cette page."
+        ],
+        [
+          "Comment diviser un PDF page par page ?",
+          "Choisissez « Un fichier par page ». Vous recevez toutes les pages dans un seul fichier ZIP."
+        ],
+        [
+          "Comment écrire une plage de pages ?",
+          "Séparez les pages par des virgules et utilisez un tiret pour une plage. Exemple : 1-3, 5, 8-10 donne les pages 1, 2, 3, 5, 8, 9 et 10."
+        ],
+        [
+          "Pourquoi est-ce que je reçois un fichier ZIP ?",
+          "Quand le résultat compte plusieurs PDF, nous les mettons dans un seul fichier ZIP pour que vous n’ayez qu’un téléchargement. Windows et macOS ouvrent les fichiers ZIP d’un double-clic."
+        ],
+        [
+          "Mon fichier d’origine est-il modifié ?",
+          "Non. Vous obtenez toujours de nouveaux fichiers."
+        ]
+      ]
+    },
+    "organize-pdf": {
+      "name": "Organiser les pages",
+      "short": "Réorganisez, faites pivoter et supprimez des pages.",
+      "title": "Réorganiser, pivoter et supprimer des pages PDF gratuitement",
+      "desc": "Changez l’ordre des pages d’un PDF, faites pivoter celles qui sont de travers et supprimez les pages inutiles. Gratuit, sans inscription, sans envoi.",
+      "h1": "Réorganiser, faire pivoter et supprimer les pages d’un PDF gratuitement",
+      "lead": "Chaque page s’affiche en miniature. Faites glisser les pages pour changer leur ordre, redressez celles qui sont de travers et supprimez celles dont vous n’avez pas besoin.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment organiser les pages",
+      "steps": [
+        "Choisissez votre PDF. Ses pages s’affichent en miniatures.",
+        "Faites glisser pour changer l’ordre. Les boutons sous une page servent à la faire pivoter ou à la supprimer.",
+        "Cliquez sur Enregistrer le PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Idéal pour les documents scannés",
+          "Un scanner donne souvent des pages dans le désordre, de travers ou avec des versos vides. Ici, vous corrigez les trois d’un coup et vous enregistrez un fichier propre."
+        ],
+        [
+          "Rien n’est perdu avant l’enregistrement",
+          "Une page supprimée devient simplement pâle. Cliquez de nouveau sur son bouton corbeille pour la rétablir. Votre fichier d’origine sur le disque ne change pas."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment supprimer une page d’un PDF sans Adobe Acrobat ?",
+          "Ouvrez le PDF ici et cliquez sur le bouton corbeille sous la page. Cliquez ensuite sur Enregistrer le PDF. Voir aussi [Supprimer des pages d’un PDF](/delete-pdf-pages)."
+        ],
+        [
+          "Comment faire pivoter un PDF et l’enregistrer ainsi ?",
+          "Utilisez le bouton de rotation sous une page, ou Tout pivoter à gauche et Tout pivoter à droite. Le fichier enregistré garde la nouvelle orientation. Voir aussi [Faire pivoter un PDF](/rotate-pdf)."
+        ],
+        [
+          "Comment réorganiser les pages d’un PDF ?",
+          "Faites glisser une page à sa nouvelle place, ou utilisez les flèches sous la page."
+        ],
+        [
+          "Comment faire pivoter toutes les pages d’un coup ?",
+          "Utilisez Tout pivoter à gauche ou Tout pivoter à droite, au-dessus des pages."
+        ],
+        [
+          "J’ai supprimé une page par erreur. Puis-je la récupérer ?",
+          "Oui. Cliquez de nouveau sur le bouton corbeille de cette page. Une page supprimée ne quitte le fichier qu’à l’enregistrement."
+        ]
+      ]
+    },
+    "compress-pdf": {
+      "name": "Compresser un PDF",
+      "short": "Allégez un PDF pour l’envoyer par e-mail.",
+      "title": "Compresser un PDF gratuitement en ligne, sans inscription",
+      "desc": "Réduisez la taille d’un PDF pour qu’il passe par e-mail ou dans un formulaire. Voyez la nouvelle taille avant de télécharger. Gratuit, sans inscription.",
+      "h1": "Compresser un PDF gratuitement, sans l’envoyer sur un serveur",
+      "lead": "Allégez les documents scannés et les fichiers riches en images pour qu’ils passent par e-mail. Vous voyez le gain avant de télécharger.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment compresser un PDF",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Choisissez le niveau de compression.",
+        "Cliquez sur Compresser le PDF. Vérifiez la nouvelle taille, puis cliquez sur Télécharger."
+      ],
+      "more": [
+        [
+          "Quel réglage choisir",
+          "« Plus léger » convient à la plupart des documents scannés et garde des pages faciles à lire. « Le plus léger » sert quand une limite de taille stricte compte plus que l’aspect. « Garder le texte sélectionnable » se contente de nettoyer le fichier : utilisez-le pour les documents texte dont vous devez encore copier ou rechercher les mots."
+        ],
+        [
+          "Une limite, en toute franchise",
+          "Les deux réglages les plus forts enregistrent chaque page sous forme d’image. C’est pour cela qu’ils allègent si bien les documents scannés, et c’est aussi pour cela que le texte ne peut plus être sélectionné ensuite. Si l’outil ne parvient pas à réduire votre fichier, il vous le dit et vous gardez votre original."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment réduire un PDF pour l’envoyer par e-mail ?",
+          "Choisissez « Plus léger » et vérifiez la nouvelle taille. Si le fichier est encore trop lourd, essayez « Le plus léger ». Voir aussi [Compresser un PDF pour l’e-mail](/compress-pdf-for-email)."
+        ],
+        [
+          "Peut-on compresser un PDF sans perte de qualité ?",
+          "Seulement un peu. « Garder le texte sélectionnable » ne change rien de visible, mais le gain est faible. Les gros gains viennent d’une baisse de la qualité des images."
+        ],
+        [
+          "Pourquoi mon PDF est-il si lourd ?",
+          "La plupart des gros PDF contiennent des scans ou des photos en haute résolution. Une seule page scannée peut peser plusieurs mégaoctets."
+        ],
+        [
+          "Le fichier n’est pas devenu plus léger. Pourquoi ?",
+          "Certains PDF sont déjà très compacts, surtout ceux qui ne contiennent que du texte. Nous vous prévenons quand c’est le cas, pour que vous gardiez votre original."
+        ],
+        [
+          "Pourquoi ne puis-je plus sélectionner le texte après la compression ?",
+          "« Plus léger » et « Le plus léger » enregistrent chaque page sous forme d’image : le texte fait alors partie de l’image. Utilisez « Garder le texte sélectionnable » si vous avez besoin du texte."
+        ]
+      ]
+    },
+    "pdf-to-jpg": {
+      "name": "PDF en JPG",
+      "short": "Transformez les pages en images JPG ou PNG.",
+      "title": "PDF en JPG ou PNG gratuit : haute qualité, sans envoi",
+      "desc": "Transformez chaque page d’un PDF en image JPG ou PNG bien nette. Choisissez la qualité voulue. Gratuit, sans inscription, et rien n’est envoyé.",
+      "h1": "Convertir un PDF en JPG ou PNG, gratuitement et sans envoi",
+      "lead": "Chaque page devient une image. Pratique pour les présentations, les messageries et partout où un PDF ne passe pas.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment convertir un PDF en images",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Choisissez JPG ou PNG, puis la netteté des images.",
+        "Cliquez sur Convertir en images, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "La netteté, en clair",
+          "« Pour l’écran » donne des fichiers légers pour les messageries et les pages web. « Bonne » convient à la plupart des usages. « Pour l’impression » donne 300 points par pouce, la qualité d’impression habituelle. Avec ce réglage, les fichiers sont beaucoup plus lourds."
+        ],
+        [
+          "Une image par page",
+          "Un PDF d’une page donne une image. Un PDF de plusieurs pages donne un fichier ZIP avec une image numérotée par page."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment convertir un PDF en JPG sans perte de qualité ?",
+          "Choisissez « Pour l’impression ». Pour du texte et des dessins au trait, choisissez PNG : les contours restent parfaitement nets. Voir aussi [PDF en PNG](/pdf-to-png)."
+        ],
+        [
+          "JPG ou PNG : lequel choisir ?",
+          "Le JPG donne des fichiers légers et convient aux photos et aux scans. Le PNG garde le texte et les dessins au trait bien nets, mais les fichiers sont plus lourds."
+        ],
+        [
+          "Comment enregistrer une seule page d’un PDF en image ?",
+          "Utilisez d’abord [Diviser un PDF](/split-pdf) pour extraire cette page. Convertissez ensuite ici le fichier d’une page."
+        ],
+        [
+          "Puis-je convertir toutes les pages d’un coup ?",
+          "Oui. Toutes les pages sont converties en une fois et arrivent dans un seul fichier ZIP."
+        ],
+        [
+          "Quel réglage faut-il pour l’impression (300 DPI) ?",
+          "Choisissez « Pour l’impression ». Les images sont créées à 300 points par pouce."
+        ]
+      ]
+    },
+    "jpg-to-pdf": {
+      "name": "JPG en PDF",
+      "short": "Créez un PDF à partir de vos images.",
+      "title": "JPG en PDF gratuit : vos images en un seul PDF, sans envoi",
+      "desc": "Réunissez des images JPG, PNG ou WebP en un seul PDF, une image par page. Gratuit, sans filigrane ni inscription. Vos photos ne sont jamais envoyées.",
+      "h1": "Convertir des images JPG et PNG en un seul PDF, gratuitement",
+      "lead": "Réunissez photos, scans ou captures d’écran dans un PDF bien propre. Chaque image a sa propre page.",
+      "pick": "Choisir des images",
+      "dropText": "ou déposez-les ici",
+      "how": "Comment créer un PDF à partir d’images",
+      "steps": [
+        "Choisissez vos images. Les formats JPG, PNG et WebP sont acceptés.",
+        "Faites glisser les lignes pour les mettre dans le bon ordre. Choisissez un format de page.",
+        "Cliquez sur Créer le PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Photos de documents",
+          "Un usage courant : photographier un ticket de caisse, un formulaire ou une pièce d’identité avec son téléphone et l’envoyer en un seul PDF. Ces photos sont privées : ici, elles restent dans votre navigateur."
+        ],
+        [
+          "Format de page et marges",
+          "« Identique à l’image » donne des pages sans marges blanches. A4 et US Letter centrent l’image sur une page standard, ce qui convient mieux à l’impression. Les images larges reçoivent une page en paysage."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment réunir plusieurs images en un seul PDF ?",
+          "Choisissez toutes les images en une fois, ou ajoutez-en avec « Ajouter d’autres fichiers ». Réglez l’ordre et cliquez sur Créer le PDF."
+        ],
+        [
+          "Comment transformer une photo en PDF sur mon téléphone ?",
+          "Ouvrez cette page sur le téléphone, touchez Choisir des images et prenez la photo dans votre galerie. Touchez ensuite Créer le PDF."
+        ],
+        [
+          "Puis-je changer l’ordre des images ?",
+          "Oui. Faites glisser une ligne, ou utilisez les flèches de la ligne."
+        ],
+        [
+          "Quel format de page choisir ?",
+          "« Identique à l’image » ne laisse aucune marge blanche. Choisissez A4 ou US Letter si vous comptez imprimer le PDF."
+        ],
+        [
+          "Mes photos sont-elles envoyées quelque part ?",
+          "Non. Le PDF est créé dans cet onglet du navigateur."
+        ]
+      ]
+    },
+    "watermark-pdf": {
+      "name": "Filigrane PDF",
+      "short": "Apposez un texte comme BROUILLON sur chaque page.",
+      "title": "Ajouter un filigrane à un PDF gratuitement, sans envoi",
+      "desc": "Apposez BROUILLON, CONFIDENTIEL ou votre propre texte sur chaque page d’un PDF. Réglez taille, couleur et angle. Gratuit, et rien n’est envoyé.",
+      "h1": "Ajouter un filigrane texte à un PDF gratuitement",
+      "lead": "Signalez qu’un document est un brouillon, une copie ou qu’il est confidentiel. Réglez la taille, la couleur et l’orientation, et voyez le résultat sur la page 1 avant d’enregistrer.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment ajouter un filigrane",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Écrivez le texte et réglez son aspect. L’aperçu montre la page 1.",
+        "Cliquez sur Ajouter le filigrane, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "À quoi sert un filigrane",
+          "Un filigrane indique au lecteur la nature d’un document : un brouillon, une copie, un spécimen, ou un document à ne pas diffuser. Si vous y écrivez un nom, il montre aussi d’où vient une copie."
+        ],
+        [
+          "Lisible, mais discret",
+          "Un filigrane en diagonale, avec une opacité de 20 à 30 %, se lit sans cacher la page. Avec « Le répéter sur toute la page », il est plus difficile à faire disparaître en rognant la page."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment ajouter un filigrane à un PDF sans Adobe Acrobat ?",
+          "Ouvrez le PDF ici, écrivez le texte et cliquez sur Ajouter le filigrane. C’est gratuit et cela fonctionne dans le navigateur."
+        ],
+        [
+          "Comment ajouter la mention CONFIDENTIEL ou BROUILLON sur chaque page ?",
+          "Écrivez CONFIDENTIEL ou BROUILLON dans le champ de texte. La mention apparaît sur chaque page, au même endroit."
+        ],
+        [
+          "Quelqu’un peut-il retirer le filigrane ?",
+          "Une personne équipée d’un logiciel PDF peut le retirer. Un filigrane indique la nature d’un document. Il ne le verrouille pas."
+        ],
+        [
+          "Le filigrane apparaît-il sur chaque page ?",
+          "Oui, sur chaque page, y compris sur les pages pivotées."
+        ],
+        [
+          "Puis-je utiliser des lettres accentuées ou d’autres alphabets ?",
+          "Oui pour les lettres latines, grecques et cyrilliques. Le chinois, le japonais et le coréen ne sont pas encore pris en charge."
+        ]
+      ]
+    },
+    "page-numbers": {
+      "name": "Numéros de page",
+      "short": "Numérotez les pages d’un PDF.",
+      "title": "Numéroter les pages d’un PDF gratuitement, sans envoi",
+      "desc": "Numérotez les pages d’un PDF. Choisissez la position, le premier numéro et s’il faut sauter la page de couverture. Gratuit, et rien n’est envoyé.",
+      "h1": "Ajouter des numéros de page à un PDF gratuitement",
+      "lead": "Placez un numéro en haut ou en bas de chaque page. Choisissez le style, le premier numéro et si la page de couverture est numérotée.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment numéroter les pages d’un PDF",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Choisissez l’emplacement et l’aspect des numéros.",
+        "Cliquez sur Ajouter les numéros, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Quand les numéros de page sont utiles",
+          "Avec des numéros, un long document est facile à citer et à remettre en ordre après impression. Ils sont souvent exigés pour les pièces de procédure, les mémoires et thèses, et les dossiers d’appel d’offres."
+        ],
+        [
+          "Numérotez après la fusion",
+          "Si votre document vient de plusieurs fichiers, réunissez-les d’abord avec [Fusionner des PDF](/merge-pdf). Ajoutez ensuite les numéros : ils se suivront sur tout le document."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment numéroter les pages d’un PDF sans Adobe Acrobat ?",
+          "Ouvrez le PDF ici, choisissez une position et un style, puis cliquez sur Ajouter les numéros."
+        ],
+        [
+          "Comment commencer la numérotation à la page 2 ?",
+          "Cochez « Ne pas numéroter la première page ». La page 2 porte alors le numéro 2. Si elle doit porter le numéro 1, réglez aussi « Premier numéro » sur 0."
+        ],
+        [
+          "Puis-je commencer à un autre numéro que 1 ?",
+          "Oui. Réglez « Premier numéro ». C’est utile quand le fichier est une partie d’un document plus long."
+        ],
+        [
+          "Où vont les numéros sur les pages pivotées ?",
+          "En bas ou en haut dans le sens de la lecture, y compris sur les pages pivotées."
+        ]
+      ]
+    },
+    "pdf-editor-without-upload": {
+      "name": "Éditeur PDF sans envoi de fichier",
+      "title": "Éditeur PDF sans envoi de fichier (upload), gratuit",
+      "desc": "Un éditeur PDF qui n’envoie pas votre fichier sur un serveur. Il fonctionne dans votre navigateur. Gratuit, sans compte. Voici comment le vérifier.",
+      "h1": "Un éditeur PDF qui n’envoie pas vos fichiers sur un serveur",
+      "lead": "La plupart des sites PDF copient votre fichier sur leurs serveurs pour le traiter. Cet éditeur travaille sur le fichier dans l’onglet de votre navigateur. Le fichier ne quitte jamais votre appareil.",
+      "how": "Comment modifier un PDF sans l’envoyer",
+      "steps": [
+        "Choisissez votre PDF. Le navigateur le lit sur votre disque et l’ouvre dans cet onglet.",
+        "Faites vos modifications dans l’éditeur.",
+        "Cliquez sur Enregistrer. Le navigateur écrit le nouveau fichier sur votre disque."
+      ],
+      "more": [
+        [
+          "Ce que veut dire « envoyer un fichier » (upload), et pourquoi les sites le font",
+          "Envoyer un fichier (en anglais, « upload »), c’est en transmettre une copie par Internet à l’ordinateur d’une autre entreprise. La plupart des sites PDF le font parce que leur logiciel PDF tourne sur leurs serveurs. La copie existe alors hors de votre contrôle jusqu’à ce que cette entreprise la supprime."
+        ],
+        [
+          "Comment ce site s’en passe",
+          "Le logiciel PDF fait partie de la page elle-même. Votre navigateur le télécharge une fois, comme une image ou une police. Ensuite, le logiciel tourne sur votre appareil et travaille sur le fichier dans la mémoire de votre ordinateur."
+        ],
+        [
+          "Comment le vérifier vous-même",
+          "Appuyez sur F12, ouvrez l’onglet Réseau, puis ouvrez et enregistrez un PDF. Vous ne verrez aucune requête qui transporte votre fichier."
+        ],
+        [
+          "Les documents pour lesquels cela compte",
+          "Contrats, fiches de paie, déclarations d’impôts, relevés bancaires, courriers médicaux, copies de carte d’identité et de passeport, et tout ce qui porte une signature."
+        ]
+      ],
+      "faq": [
+        [
+          "Est-ce sûr de modifier un PDF en ligne ?",
+          "C’est sûr quand le fichier ne quitte pas votre appareil. C’est ainsi que fonctionne cet éditeur. Pour les sites qui envoient les fichiers sur leurs serveurs, lisez d’abord leur politique de confidentialité. Pour en savoir plus : [Les outils PDF en ligne sont-ils sûrs ?](/are-online-pdf-tools-safe)"
+        ],
+        [
+          "Où va mon fichier ?",
+          "Nulle part. Il est lu sur votre disque, ouvert dans l’onglet du navigateur, et le résultat est enregistré sur votre disque."
+        ],
+        [
+          "Les publicités de ce site voient-elles mon fichier ?",
+          "Non. Le code publicitaire fonctionne à part des outils et ne peut pas lire les fichiers que vous ouvrez."
+        ]
+      ]
+    },
+    "add-text-to-pdf": {
+      "name": "Ajouter du texte à un PDF",
+      "title": "Ajouter du texte à un PDF : écrire sur un PDF, gratuit",
+      "desc": "Écrivez sur un PDF : remplissez un formulaire sans champs, ajoutez une date ou une note. Gratuit, sans inscription, et le fichier n’est jamais envoyé.",
+      "h1": "Ajouter du texte à un PDF et écrire sur n’importe quelle page",
+      "lead": "Cliquez n’importe où sur la page et tapez. Pratique pour remplir un formulaire non modifiable, ajouter une date à côté d’une signature ou écrire une note.",
+      "how": "Comment écrire sur un PDF",
+      "steps": [
+        "Choisissez votre PDF.",
+        "L’outil Texte est prêt. Cliquez à l’endroit voulu et tapez.",
+        "Faites glisser le texte pour ajuster sa position. Cliquez ensuite sur Enregistrer."
+      ],
+      "more": [
+        [
+          "Remplir un formulaire sans champs",
+          "Beaucoup de formulaires sont de simples images d’une feuille de papier. On ne peut pas cliquer dedans. Avec l’outil Texte, vous écrivez par-dessus chaque ligne. Choisissez une taille adaptée au formulaire, puis faites glisser chaque texte jusqu’à ce qu’il soit bien sur sa ligne."
+        ],
+        [
+          "Ce que cet outil ne fait pas",
+          "Il ajoute du nouveau texte. Il ne change pas les mots déjà présents dans le PDF, et il ne remplit pas les champs intégrés d’un formulaire interactif."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment écrire sur un PDF ?",
+          "Ouvrez le PDF, cliquez à l’endroit où vous voulez le texte et tapez. Vous pouvez changer la police, la taille et la couleur."
+        ],
+        [
+          "Comment remplir un formulaire PDF non modifiable ?",
+          "Tapez chaque réponse avec l’outil Texte et faites-la glisser sur sa ligne. Enregistrez ensuite le PDF."
+        ],
+        [
+          "Puis-je déplacer ou modifier le texte plus tard ?",
+          "Oui, tant que vous n’avez pas enregistré. Choisissez Sélectionner, puis faites glisser le texte. Double-cliquez dessus pour changer les mots."
+        ]
+      ]
+    },
+    "delete-pdf-pages": {
+      "name": "Supprimer des pages d’un PDF",
+      "title": "Supprimer des pages d’un PDF gratuitement, sans envoi",
+      "desc": "Supprimez une ou plusieurs pages d’un PDF. Affichez toutes les pages, choisissez celles à supprimer et enregistrez. Gratuit, et rien n’est envoyé.",
+      "h1": "Supprimer des pages d’un PDF gratuitement",
+      "lead": "Affichez toutes les pages en miniatures, marquez celles dont vous ne voulez pas et enregistrez un PDF sans elles.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment supprimer des pages d’un PDF",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Cliquez sur le bouton corbeille sous chaque page à supprimer. La page devient pâle.",
+        "Cliquez sur Enregistrer le PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Usages courants",
+          "Retirer les versos vides d’un scan recto verso. Enlever une page de garde ou une page de publicité. Ôter les pages qui contiennent des données privées avant d’envoyer le fichier à quelqu’un."
+        ],
+        [
+          "Vérifiez avant d’envoyer",
+          "Supprimer une page ne retire que cette page. Si des données privées se trouvent sur une page que vous gardez, noircissez-les avec [Caviarder un PDF](/redact-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment supprimer une page d’un PDF sans Acrobat ?",
+          "Ouvrez le PDF ici, cliquez sur le bouton corbeille sous la page et enregistrez. C’est gratuit."
+        ],
+        [
+          "Puis-je récupérer une page supprimée ?",
+          "Oui, tant que vous n’avez pas enregistré : cliquez de nouveau sur le bouton corbeille. Ensuite, votre fichier d’origine contient toujours toutes les pages."
+        ],
+        [
+          "Puis-je supprimer plusieurs pages d’un coup ?",
+          "Oui. Marquez autant de pages que vous voulez, puis enregistrez une seule fois."
+        ]
+      ]
+    },
+    "rotate-pdf": {
+      "name": "Faire pivoter un PDF",
+      "title": "Faire pivoter un PDF et l’enregistrer, gratuit, sans envoi",
+      "desc": "Redressez les pages d’un PDF qui sont de travers ou à l’envers et enregistrez le fichier ainsi. Une page ou toutes les pages. Gratuit, sans envoi.",
+      "h1": "Faire pivoter un PDF et l’enregistrer ainsi",
+      "lead": "Faites pivoter une page ou toutes les pages d’un quart de tour. Le fichier enregistré garde la nouvelle orientation, dans tous les lecteurs PDF.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment faire pivoter un PDF",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Utilisez le bouton de rotation sous une page, ou Tout pivoter à gauche et Tout pivoter à droite.",
+        "Cliquez sur Enregistrer le PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Pourquoi la rotation se perd dans un lecteur PDF",
+          "Beaucoup de lecteurs PDF ne font pivoter que ce que vous voyez à l’écran. Quand vous fermez le fichier, la rotation est perdue, et la personne suivante voit de nouveau la page de travers. Cet outil inscrit la rotation dans le fichier."
+        ],
+        [
+          "Les scans à l’envers",
+          "Cliquez deux fois sur le bouton de rotation pour faire un demi-tour. Les scans mélangés, avec des pages droites et d’autres de travers, se corrigent page par page."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment faire pivoter un PDF et l’enregistrer ?",
+          "Faites pivoter les pages ici et cliquez sur Enregistrer le PDF. Le fichier téléchargé s’ouvre partout dans le bon sens."
+        ],
+        [
+          "Comment faire pivoter une seule page ?",
+          "Utilisez le bouton de rotation sous cette page. Les autres pages ne changent pas."
+        ],
+        [
+          "La rotation baisse-t-elle la qualité ?",
+          "Non. Le contenu de la page ne change pas. Seule son orientation change."
+        ]
+      ]
+    },
+    "extract-pdf-pages": {
+      "name": "Extraire des pages d’un PDF",
+      "title": "Extraire des pages d’un PDF gratuitement, sans envoi",
+      "desc": "Enregistrez une page ou une plage de pages d’un PDF dans un nouveau fichier. Écrivez les pages voulues, par exemple 1-3, 5. Gratuit, et rien n’est envoyé.",
+      "h1": "Extraire des pages d’un PDF dans un nouveau fichier",
+      "lead": "Indiquez les pages dont vous avez besoin et obtenez un nouveau PDF qui ne contient qu’elles. Votre fichier d’origine reste entier.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment extraire des pages d’un PDF",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Sous « Extraire des pages », écrivez les pages. Exemple : 1-3, 5.",
+        "Cliquez sur Diviser le PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "N’envoyez que le nécessaire",
+          "Un long PDF contient souvent plus que ce que l’autre personne doit voir. Extrayez la seule facture utile d’une année de relevés, ou la page signée d’un long contrat, et n’envoyez que cela."
+        ],
+        [
+          "Comment écrire les pages",
+          "Une virgule sépare les pages : 2, 7. Un tiret indique une plage : 4-9. Vous pouvez combiner les deux : 1-3, 5, 8-10. Les pages sortent dans l’ordre où vous les écrivez."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment enregistrer une seule page d’un PDF ?",
+          "Écrivez le numéro de cette page, par exemple 4, et cliquez sur Diviser le PDF. Vous obtenez un PDF d’une page."
+        ],
+        [
+          "Mon fichier d’origine est-il modifié ?",
+          "Non. Vous obtenez un nouveau fichier. L’original garde toutes ses pages."
+        ],
+        [
+          "Puis-je obtenir chaque page dans son propre fichier ?",
+          "Oui. Utilisez « Un fichier par page » dans [Diviser un PDF](/split-pdf)."
+        ]
+      ]
+    },
+    "merge-pdf-without-watermark": {
+      "name": "Fusionner des PDF sans filigrane",
+      "title": "Fusionner PDF sans filigrane, gratuit et sans inscription",
+      "desc": "Fusionnez des PDF sans filigrane, sans compte et sans limite par jour. Les fichiers sont réunis dans votre navigateur et ne sont jamais envoyés.",
+      "h1": "Fusionner des PDF sans filigrane et sans inscription",
+      "lead": "Réunissez vos PDF en un seul fichier propre. Rien n’est apposé sur les pages, et vous n’avez pas besoin de compte.",
+      "pick": "Choisir des fichiers PDF",
+      "dropText": "ou déposez-les ici",
+      "how": "Comment fusionner des PDF sans filigrane",
+      "steps": [
+        "Choisissez au moins deux fichiers PDF.",
+        "Faites glisser les lignes pour les mettre dans le bon ordre.",
+        "Cliquez sur Fusionner les PDF, puis sur Télécharger. Le résultat ne contient que vos pages."
+      ],
+      "more": [
+        [
+          "Pourquoi certains outils gratuits ajoutent un filigrane ou vous bloquent",
+          "Beaucoup de services PDF gagnent de l’argent avec des offres payantes. Leur offre gratuite limite souvent le nombre de fichiers ou de tâches, ou appose une marque sur le résultat, pour vous amener à l’offre payante."
+        ],
+        [
+          "Comment ce site se finance",
+          "Ce site affiche de la publicité à côté des outils. C’est pour cela qu’il n’y a ni offre payante, ni filigrane, ni compteur de tâches. Le travail ne nous coûte rien non plus par fichier, puisque c’est votre appareil qui le fait."
+        ]
+      ],
+      "faq": [
+        [
+          "Pourquoi certains sites ajoutent-ils un filigrane ?",
+          "Pour faire passer les utilisateurs de l’offre gratuite à une offre payante. Ce site n’a pas d’offre payante."
+        ],
+        [
+          "Y a-t-il une limite de fichiers ?",
+          "Nous n’en fixons aucune. Pour les très gros fichiers, il faut un appareil avec assez de mémoire libre."
+        ],
+        [
+          "Faut-il un compte ?",
+          "Non. Il n’y a pas de compte sur ce site."
+        ]
+      ]
+    },
+    "compress-pdf-for-email": {
+      "name": "Compresser un PDF pour l’e-mail",
+      "title": "Compresser un PDF pour l’envoyer par e-mail, gratuitement",
+      "desc": "Réduisez un PDF pour pouvoir le joindre à un e-mail. Voyez la nouvelle taille avant de télécharger. Gratuit, sans compte, sans envoi sur un serveur.",
+      "h1": "Compresser un PDF pour qu’il passe par e-mail",
+      "lead": "Les messageries refusent les pièces jointes trop lourdes. Allégez votre PDF ici et voyez sa nouvelle taille avant de l’envoyer.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment réduire un PDF pour l’e-mail",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Choisissez « Plus léger ». Si la limite est stricte, choisissez « Le plus léger ».",
+        "Cliquez sur Compresser le PDF et vérifiez la nouvelle taille. Téléchargez ensuite le fichier et joignez-le à votre e-mail."
+      ],
+      "more": [
+        [
+          "Quelle taille pour une pièce jointe",
+          "Gmail accepte 25 Mo pour l’ensemble des pièces jointes. Beaucoup d’autres messageries acceptent entre 10 et 25 Mo. Les serveurs de messagerie des entreprises sont souvent plus stricts. Visez un fichier nettement sous la limite : une pièce jointe grossit d’environ un tiers à l’envoi."
+        ],
+        [
+          "Si le fichier est encore trop lourd",
+          "L’outil propose des niveaux de qualité, pas une taille cible exacte. Si « Le plus léger » ne suffit pas, coupez le document en plusieurs parties avec [Diviser un PDF](/split-pdf) et envoyez-les dans des e-mails séparés."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment réduire un PDF pour l’envoyer par e-mail ?",
+          "Compressez-le ici avec « Plus léger » et comparez la nouvelle taille à la limite de votre messagerie."
+        ],
+        [
+          "Pourquoi mon fichier n’a-t-il pas diminué ?",
+          "Les PDF qui ne contiennent que du texte sont déjà légers et très compacts. L’outil vous prévient quand il ne peut rien faire de plus."
+        ],
+        [
+          "Le PDF sera-t-il encore lisible ?",
+          "« Plus léger » garde des pages faciles à lire à l’écran. « Le plus léger » rend les petits caractères moins nets."
+        ]
+      ]
+    },
+    "png-to-pdf": {
+      "name": "PNG en PDF",
+      "title": "PNG en PDF gratuit : réunir des fichiers PNG, sans envoi",
+      "desc": "Transformez captures d’écran et scans PNG en un seul PDF, une image par page. Gratuit, sans filigrane ni inscription. Les images ne sont jamais envoyées.",
+      "h1": "Convertir des images PNG en PDF gratuitement",
+      "lead": "Réunissez dans un seul PDF les captures d’écran et les scans enregistrés en PNG. Chaque PNG a sa propre page.",
+      "pick": "Choisir des images PNG",
+      "dropText": "ou déposez-les ici",
+      "how": "Comment convertir un PNG en PDF",
+      "steps": [
+        "Choisissez vos fichiers PNG.",
+        "Faites glisser les lignes pour les mettre dans le bon ordre. Choisissez un format de page.",
+        "Cliquez sur Créer le PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Idéal pour les captures d’écran",
+          "Sur la plupart des ordinateurs et des téléphones, les captures d’écran sont des fichiers PNG. Réunissez-en une série dans un PDF pour envoyer en un seul fichier une marche à suivre, une conversation ou un lot de justificatifs."
+        ],
+        [
+          "Fonds transparents",
+          "Un PNG peut avoir des zones transparentes. Dans le PDF, ces zones prennent le blanc de la page."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment réunir des fichiers PNG en un seul PDF ?",
+          "Choisissez tous les fichiers PNG, réglez l’ordre et cliquez sur Créer le PDF."
+        ],
+        [
+          "La conversion PNG en PDF fait-elle perdre de la qualité ?",
+          "Non. Les images PNG sont enregistrées sans perte de qualité. Seules les très grandes images, de plus de 6 000 pixels de large ou de haut, sont réduites."
+        ],
+        [
+          "Puis-je mélanger PNG et JPG ?",
+          "Oui. Vous pouvez mettre des images PNG, JPG et WebP dans le même PDF."
+        ]
+      ]
+    },
+    "pdf-to-png": {
+      "name": "PDF en PNG",
+      "title": "PDF en PNG gratuit : net, haute résolution, sans envoi",
+      "desc": "Transformez les pages d’un PDF en images PNG bien nettes. Idéal pour le texte, les diapositives et les dessins au trait. Gratuit, sans envoi.",
+      "h1": "Convertir les pages d’un PDF en PNG gratuitement",
+      "lead": "Le PNG garde les lettres et les traits parfaitement nets. Chaque page de votre PDF devient une image PNG.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment convertir un PDF en PNG",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Le format PNG est déjà sélectionné. Choisissez la netteté des images.",
+        "Cliquez sur Convertir en images, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Quand le PNG est le meilleur choix",
+          "Utilisez le PNG pour les pages avec du texte, des tableaux, des diapositives, des graphiques et des dessins au trait. Le PNG ne rend pas les contours flous. Utilisez le JPG pour les photos et les scans, quand un fichier léger compte davantage."
+        ],
+        [
+          "Taille des fichiers",
+          "Les fichiers PNG sont plus lourds que les fichiers JPG. Avec « Pour l’impression », une seule page peut peser plusieurs mégaoctets."
+        ]
+      ],
+      "faq": [
+        [
+          "PDF en PNG ou en JPG : lequel est le plus net ?",
+          "Le PNG est plus net pour le texte et les traits. Pour les photos, la différence se voit peu, et le JPG est bien plus léger."
+        ],
+        [
+          "Comment obtenir un PNG en haute résolution ?",
+          "Choisissez « Pour l’impression ». Les images sont créées à 300 points par pouce."
+        ],
+        [
+          "Est-ce que j’obtiens toutes les pages ?",
+          "Oui. Un PDF de plusieurs pages donne un fichier ZIP avec un PNG par page."
+        ]
+      ]
+    },
+    "redact-bank-statement": {
+      "name": "Caviarder un relevé bancaire",
+      "title": "Caviarder un relevé bancaire PDF gratuitement, sans envoi",
+      "desc": "Masquez numéros de compte, soldes et paiements sur un relevé bancaire PDF avant de le transmettre. Gratuit, sans inscription. Le fichier reste chez vous.",
+      "h1": "Caviarder un relevé bancaire sans l’envoyer sur un serveur",
+      "lead": "Un propriétaire, une banque ou une administration vous demande un relevé bancaire. Ils ont besoin de voir quelques lignes, pas toute votre vie financière. Noircissez le reste ici. Le relevé reste sur votre appareil.",
+      "how": "Comment caviarder un relevé bancaire",
+      "steps": [
+        "Choisissez le relevé PDF fourni par votre banque.",
+        "L’outil Caviarder est prêt. Faites glisser un rectangle sur chaque ligne, chaque numéro ou chaque solde dont l’autre personne n’a pas besoin.",
+        "Cliquez sur Enregistrer. Envoyez le nouveau fichier et gardez votre original."
+      ],
+      "more": [
+        [
+          "Pourquoi ne pas envoyer un relevé bancaire sur un site",
+          "Un relevé montre votre numéro de compte, votre adresse, vos revenus, les magasins où vous achetez et les personnes que vous payez. La plupart des sites PDF copient le fichier sur leurs serveurs pour le traiter. Ici, le fichier est lu sur votre disque et ouvert dans l’onglet du navigateur. Rien n’est envoyé."
+        ],
+        [
+          "Ce que l’on masque le plus souvent",
+          "Le numéro de compte complet (souvent tout sauf les quatre derniers chiffres), les soldes, les paiements sans rapport avec la demande et les noms d’autres personnes. Laissez votre nom, le nom de la banque, les dates et les lignes demandées. Si vous ne savez pas ce qui doit rester visible, demandez à la personne qui veut le relevé."
+        ],
+        [
+          "La partie masquée disparaît vraiment",
+          "Un rectangle noir dessiné dans un logiciel de bureautique ne fait que couvrir les chiffres. On peut toujours les copier. Ici, chaque page qui porte un rectangle est reconstruite sous forme d’image : le contenu sous le rectangle n’est plus dans le fichier."
+        ],
+        [
+          "Ce que cet outil ne fait pas",
+          "Il masque des informations. Il ne change ni les montants, ni les dates, ni les noms, et il ne peut pas modifier le texte d’un relevé. Modifier un relevé pour tromper une banque, un propriétaire ou une administration est une fraude."
+        ]
+      ],
+      "faq": [
+        [
+          "A-t-on le droit de masquer des parties d’un relevé bancaire ?",
+          "Souvent oui, mais c’est le destinataire qui décide. Beaucoup de propriétaires et d’administrations acceptent un relevé dont les paiements sans rapport sont masqués. Les organismes de prêt veulent souvent le relevé complet. Demandez avant."
+        ],
+        [
+          "Peut-on retrouver les chiffres masqués ?",
+          "Pas dans un fichier enregistré ici. La page qui porte un rectangle de caviardage est enregistrée sous forme d’image : les chiffres ne sont plus dans le fichier."
+        ],
+        [
+          "Mon relevé est-il envoyé sur un serveur ?",
+          "Non. Il est ouvert, caviardé et enregistré dans votre navigateur. Pour le vérifier, appuyez sur F12 et regardez l’onglet Réseau pendant que vous travaillez."
+        ],
+        [
+          "Puis-je caviarder un relevé sur mon téléphone ?",
+          "Oui. Ouvrez cette page sur le téléphone, choisissez le PDF dans les téléchargements de votre application bancaire et faites glisser le doigt sur les lignes."
+        ]
+      ]
+    },
+    "merge-bank-statements": {
+      "name": "Fusionner des relevés bancaires",
+      "title": "Fusionner des relevés bancaires en un seul PDF, sans envoi",
+      "desc": "Réunissez vos relevés bancaires mensuels en un seul PDF pour un prêt, un visa ou un dossier de location. Gratuit, sans inscription, sans envoi de fichier.",
+      "h1": "Fusionner des relevés bancaires en un seul PDF",
+      "lead": "Les dossiers demandent souvent les relevés des trois, six ou douze derniers mois dans un seul fichier. Réunissez ici les PDF mensuels dans le bon ordre. Ils ne sont pas envoyés.",
+      "pick": "Choisir les relevés PDF",
+      "dropText": "ou déposez-les ici",
+      "how": "Comment regrouper des relevés bancaires",
+      "steps": [
+        "Choisissez tous les relevés mensuels en PDF.",
+        "Faites glisser les lignes pour mettre les mois dans l’ordre.",
+        "Cliquez sur Fusionner les PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Un seul fichier pour un prêt, un visa ou un dossier de location",
+          "Les banques fournissent un PDF par mois. Les formulaires en ligne n’acceptent en général qu’un seul fichier. Un PDF unique, avec les mois dans l’ordre, est aussi plus simple à lire pour la personne qui étudie le dossier."
+        ],
+        [
+          "Rester sous la taille autorisée",
+          "Beaucoup de formulaires n’acceptent que quelques mégaoctets. Si le fichier fusionné est trop lourd, réduisez-le avec [Compresser un PDF](/compress-pdf). Les relevés composés de texte, et non de scans, sont déjà légers."
+        ],
+        [
+          "Relevés protégés par un mot de passe",
+          "Certaines banques protègent leurs PDF par un mot de passe. Cet outil ne peut pas ouvrir les fichiers protégés. Ouvrez d’abord le relevé dans votre lecteur PDF avec le mot de passe, puis imprimez-le dans un nouveau PDF."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment classer les relevés par date ?",
+          "Faites glisser chaque ligne vers le haut ou vers le bas, ou utilisez les flèches. La ligne du haut donne les premières pages."
+        ],
+        [
+          "La fusion modifie-t-elle les relevés ?",
+          "Non. Chaque page est copiée telle quelle. Rien n’est ajouté et rien n’est compressé."
+        ],
+        [
+          "Mes relevés sont-ils envoyés sur un serveur ?",
+          "Non. Les fichiers sont réunis dans la mémoire de votre ordinateur et enregistrés sur votre disque."
+        ]
+      ]
+    },
+    "edit-invoice-pdf": {
+      "name": "Modifier une facture PDF",
+      "title": "Modifier une facture PDF : ajouter une note, sans envoi",
+      "desc": "Ajoutez une note, un numéro de bon de commande, la mention PAYÉ ou une signature sur une facture PDF. Gratuit, sans inscription, sans envoi.",
+      "h1": "Modifier une facture PDF sans l’envoyer sur un serveur",
+      "lead": "Inscrivez un numéro de bon de commande sur une facture, indiquez qu’elle est payée, signez-la pour accord ou surlignez une ligne pour votre comptable. La facture reste sur votre appareil.",
+      "how": "Comment ajouter une mention sur une facture",
+      "steps": [
+        "Choisissez la facture PDF.",
+        "L’outil Texte est prêt. Cliquez à l’endroit où doit figurer la note et tapez. Utilisez Surligner, Dessiner ou Image pour les repères, les signatures et les tampons.",
+        "Cliquez sur Enregistrer. Le nouveau PDF contient vos ajouts, avec la facture d’origine en dessous."
+      ],
+      "more": [
+        [
+          "Les tâches courantes sur une facture",
+          "Ajoutez un numéro de bon de commande ou un centre de coût. Écrivez « PAYÉ » avec la date. Signez pour valider le paiement. Surlignez la ligne que vous contestez. Laissez une note pour la personne qui tient la comptabilité. Réunissez la facture et le justificatif de paiement en un seul fichier avec [Fusionner des PDF](/merge-pdf)."
+        ],
+        [
+          "Pourquoi une facture doit rester sur votre appareil",
+          "Une facture contient des prix, des noms de clients, des adresses, des numéros fiscaux et des coordonnées bancaires. Pour une entreprise, ce sont des secrets d’affaires. Pour un client, ce sont des données personnelles. Ici, rien n’est envoyé sur un serveur."
+        ],
+        [
+          "Ce que cet outil ne fait pas",
+          "Il ajoute du texte et des marques par-dessus la page. Il ne change ni les montants, ni les dates, ni le texte déjà imprimés sur la facture. Pour corriger une facture, c’est le vendeur qui doit émettre une facture rectificative. Modifier la facture de quelqu’un pour tromper est une fraude."
+        ]
+      ],
+      "faq": [
+        [
+          "Puis-je modifier le montant d’une facture ?",
+          "Non. L’éditeur ne peut pas modifier le texte déjà présent dans le PDF. Une facture erronée doit être corrigée par l’entreprise qui l’a émise."
+        ],
+        [
+          "Comment indiquer qu’une facture est payée ?",
+          "Choisissez l’outil Texte, cliquez sur la facture et tapez PAYÉ suivi de la date. Prenez une couleur rouge et une grande taille pour que la mention se voie bien."
+        ],
+        [
+          "Comment masquer les coordonnées bancaires avant de transférer une facture ?",
+          "Utilisez l’outil Caviarder. Le contenu sous le rectangle est supprimé du fichier. Voir [Caviarder un PDF](/redact-pdf)."
+        ],
+        [
+          "La facture est-elle envoyée sur un serveur ?",
+          "Non. Elle est ouverte et enregistrée dans votre navigateur."
+        ]
+      ]
+    },
+    "sign-contract-pdf": {
+      "name": "Signer un contrat PDF",
+      "title": "Signer un contrat PDF gratuitement, en privé et sans envoi",
+      "desc": "Signez un bail, un contrat de travail ou de vente en PDF dans votre navigateur. Ajoutez la date et vos initiales. Gratuit, sans compte, sans envoi.",
+      "h1": "Signer un contrat PDF sans l’envoyer sur un serveur",
+      "lead": "Dessinez votre signature sur un bail, un contrat de travail ou un devis, ajoutez la date et renvoyez le document. Le contrat et votre signature restent sur votre appareil.",
+      "how": "Comment signer un contrat",
+      "steps": [
+        "Choisissez le contrat PDF.",
+        "L’outil Dessiner est prêt. Allez à la ligne de signature et signez. Avec l’outil Texte, ajoutez la date, le lieu et votre nom en toutes lettres.",
+        "Cliquez sur Enregistrer, puis envoyez le contrat signé."
+      ],
+      "more": [
+        [
+          "Un contrat est le dernier fichier à envoyer sur un site",
+          "Il contient des noms, des adresses, des salaires ou des prix. Une fois signé, il contient aussi votre signature. Sur ce site, la page et la signature ne quittent jamais l’onglet de votre navigateur."
+        ],
+        [
+          "Des initiales sur chaque page",
+          "Certains contrats demandent un paraphe, c’est-à-dire vos initiales en bas de chaque page. Tracez-les une fois sur chaque page avec l’outil Dessiner. La liste des pages permet de passer d’une page à l’autre."
+        ],
+        [
+          "Quand une signature dessinée ne suffit pas",
+          "Pour beaucoup de contrats courants, une signature dessinée est acceptée. Certains contrats exigent une signature électronique certifiée ou une signature sur papier. Les règles varient selon le pays et le type de contrat. En cas de doute, demandez à l’autre partie."
+        ]
+      ],
+      "faq": [
+        [
+          "Un contrat signé de cette façon est-il valable ?",
+          "Pour beaucoup d’accords courants, oui. Certains types de contrat exigent une signature électronique certifiée ou une signature manuscrite sur papier. Cela dépend de la loi de votre pays."
+        ],
+        [
+          "L’autre partie peut-elle signer le même PDF après moi ?",
+          "Oui. Envoyez-lui le fichier enregistré. Elle peut l’ouvrir ici et ajouter sa signature."
+        ],
+        [
+          "Puis-je signer sur mon téléphone ?",
+          "Oui. Choisissez Dessiner dans la barre du bas et signez au doigt. Tournez le téléphone à l’horizontale pour avoir plus de place."
+        ],
+        [
+          "Le contrat est-il conservé quelque part ?",
+          "Non. Il est ouvert et enregistré sur votre appareil, et nulle part ailleurs."
+        ]
+      ]
+    },
+    "redact-payslip": {
+      "name": "Caviarder une fiche de paie",
+      "title": "Caviarder une fiche de paie PDF gratuitement, sans envoi",
+      "desc": "Masquez numéro fiscal ou compte bancaire sur un bulletin de salaire PDF avant de le fournir comme justificatif de revenus. Gratuit. Rien n’est envoyé.",
+      "h1": "Caviarder une fiche de paie avant de l’envoyer",
+      "lead": "Un propriétaire ou une banque vous demande un justificatif de revenus. Une fiche de paie en dit bien plus que vos revenus. Noircissez ce dont ils n’ont pas besoin. La fiche de paie n’est pas envoyée sur un serveur.",
+      "how": "Comment caviarder une fiche de paie",
+      "steps": [
+        "Choisissez la fiche de paie en PDF.",
+        "L’outil Caviarder est prêt. Faites glisser un rectangle sur chaque donnée qui doit rester privée.",
+        "Cliquez sur Enregistrer. Envoyez le nouveau fichier et gardez l’original."
+      ],
+      "more": [
+        [
+          "Ce que révèle un bulletin de salaire",
+          "Votre numéro fiscal ou de sécurité sociale, votre compte bancaire, votre mutuelle, vos cotisations syndicales, parfois votre religion ou votre situation familiale. Presque rien de tout cela ne concerne une location ou un prêt."
+        ],
+        [
+          "Ce qui reste en général visible",
+          "Votre nom, votre employeur, la période de paie, le salaire brut et le salaire net. Demandez au destinataire ce qu’il doit voir. Ne masquez pas ce qu’il a demandé."
+        ],
+        [
+          "Masquer, pas modifier",
+          "Cet outil retire des informations de la vue. Il ne change ni votre salaire ni aucun autre chiffre, et il ne peut pas modifier le texte d’une fiche de paie. Modifier une fiche de paie pour tromper quelqu’un est une fraude."
+        ]
+      ],
+      "faq": [
+        [
+          "Puis-je masquer mon salaire sur une fiche de paie ?",
+          "Vous le pouvez, mais le destinataire risque alors de refuser le document. Un justificatif de revenus doit montrer les revenus. Masquez les données qui n’ont pas été demandées."
+        ],
+        [
+          "Peut-on retrouver les données masquées ?",
+          "Pas dans un fichier enregistré ici. La page caviardée est enregistrée sous forme d’image : le texte sous le rectangle a disparu."
+        ],
+        [
+          "La fiche de paie est-elle envoyée sur un serveur ?",
+          "Non. Elle est ouverte, caviardée et enregistrée dans votre navigateur."
+        ]
+      ]
+    },
+    "watermark-id-copy": {
+      "name": "Filigrane sur une copie de pièce d’identité",
+      "title": "Filigrane sur une copie de pièce d’identité, sans envoi",
+      "desc": "Inscrivez l’usage prévu en travers du scan de votre carte d’identité ou passeport avant de l’envoyer, pour limiter les abus. Gratuit, sans envoi du scan.",
+      "h1": "Ajouter un filigrane sur une copie de pièce d’identité avant de l’envoyer",
+      "lead": "Hôtels, propriétaires et services en ligne demandent une copie de votre carte d’identité ou de votre passeport. Inscrivez l’usage prévu en travers de la copie : elle ne servira pas à grand-chose d’autre. Le scan reste sur votre appareil.",
+      "pick": "Choisir le scan de la pièce d’identité (PDF)",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment mettre un filigrane sur une copie de pièce d’identité",
+      "steps": [
+        "Choisissez le PDF qui contient le scan de votre carte d’identité ou de votre passeport.",
+        "Écrivez l’usage prévu comme texte du filigrane. Exemple : « Copie pour dossier de location, mai 2026 ». Cochez « Le répéter sur toute la page ».",
+        "Cliquez sur Ajouter le filigrane, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "Pourquoi marquer une copie de pièce d’identité",
+          "Une copie sans aucune mention d’une pièce d’identité peut resservir à toute personne qui la récupère : pour ouvrir des comptes, signer des contrats ou passer un contrôle. Une copie qui indique pour qui elle a été faite et à quelle date est bien moins utile à un voleur."
+        ],
+        [
+          "Un bon texte de filigrane",
+          "Nommez le destinataire et l’usage, et ajoutez la date : « Réservé à l’ouverture d’un compte chez Banque Exemple, 14 mai 2026 ». Placez le texte sur la photo et sur les données, pas dans un coin vide, pour qu’on ne puisse pas le supprimer en rognant."
+        ],
+        [
+          "Votre scan est une image, pas un PDF ?",
+          "Transformez d’abord la photo ou le scan en PDF avec [JPG en PDF](/jpg-to-pdf). Ajoutez ensuite le filigrane ici."
+        ],
+        [
+          "Un scan de pièce d’identité ne doit pas être envoyé sur un site",
+          "C’est le fichier le plus sensible que possèdent la plupart des gens. Ici, il est ouvert et marqué dans votre navigateur. Vous pouvez aussi noircir les champs dont le destinataire n’a pas besoin avec [Caviarder un PDF](/redact-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Le destinataire acceptera-t-il une copie de pièce d’identité avec filigrane ?",
+          "Dans la plupart des cas, oui, tant que la photo et les données restent lisibles. Choisissez une opacité faible : le texte se voit, mais ne cache rien."
+        ],
+        [
+          "Peut-on retirer le filigrane ?",
+          "Une personne équipée d’un logiciel PDF peut essayer. Une mention placée en travers de la photo et des données est difficile à retirer sans laisser de traces."
+        ],
+        [
+          "Ma pièce d’identité est-elle envoyée quelque part ?",
+          "Non. Le fichier est lu sur votre disque, ouvert dans l’onglet du navigateur, puis enregistré de nouveau sur votre disque."
+        ]
+      ]
+    },
+    "redact-medical-records": {
+      "name": "Caviarder des documents médicaux",
+      "title": "Caviarder un document médical PDF gratuitement, sans envoi",
+      "desc": "Masquez diagnostics, noms et numéros dans un PDF médical avant de le transmettre à un assureur, un employeur ou une école. Gratuit. Rien n’est envoyé.",
+      "h1": "Caviarder des documents médicaux sans les envoyer sur un serveur",
+      "lead": "Un assureur, un employeur ou une école vous demande un document médical. Transmettez la partie dont ils ont besoin et noircissez le reste. Le fichier ne quitte pas votre appareil.",
+      "how": "Comment caviarder un document médical",
+      "steps": [
+        "Choisissez le PDF : un courrier médical, un résultat d’analyses ou un compte rendu d’hospitalisation.",
+        "L’outil Caviarder est prêt. Faites glisser un rectangle sur chaque diagnostic, chaque nom ou chaque numéro dont le destinataire n’a pas besoin.",
+        "Cliquez sur Enregistrer. Envoyez le nouveau fichier et gardez l’original."
+      ],
+      "more": [
+        [
+          "Les données de santé méritent le plus grand soin",
+          "Les documents médicaux montrent des diagnostics, des traitements, des résultats d’examens et des numéros d’assuré. Dans de nombreux pays, la loi accorde à ces données une protection particulière. Les déposer sur un serveur inconnu pour noircir deux lignes est un mauvais calcul. Ici, le fichier reste dans votre navigateur."
+        ],
+        [
+          "Partagez moins",
+          "Un club de sport doit savoir que vous êtes apte, pas connaître tout votre dossier médical. Un employeur a besoin des dates d’un arrêt de travail, pas du diagnostic. Masquez ce qui ne répond pas à la question posée. Vous pouvez aussi n’envoyer que les pages utiles avec [Extraire des pages d’un PDF](/extract-pdf-pages)."
+        ],
+        [
+          "Vraiment supprimé",
+          "Chaque page qui porte un rectangle de caviardage est enregistrée sous forme d’image. Les mots sous le rectangle ne sont plus dans le fichier : on ne peut ni les copier ni les retrouver avec la recherche."
+        ]
+      ],
+      "faq": [
+        [
+          "Puis-je masquer un diagnostic sur un courrier médical ?",
+          "Vous pouvez le masquer dans votre copie. Le destinataire l’acceptera ou non selon ce qu’il a demandé. Ne masquez pas ce dont il a besoin pour décider."
+        ],
+        [
+          "Est-ce conforme aux lois sur la vie privée comme le RGPD ou HIPAA ?",
+          "L’outil n’envoie pas votre fichier et ne le conserve pas : il ne crée donc aucune copie en dehors de votre appareil. La conformité de votre propre partage à une loi dépend de votre situation. Un cabinet médical ou une entreprise doit suivre ses propres règles."
+        ],
+        [
+          "Peut-on récupérer le texte caviardé ?",
+          "Pas dans un fichier enregistré ici. La page qui porte un rectangle est enregistrée sous forme d’image."
+        ]
+      ]
+    }
+  },
+  "guides": {
+    "are-online-pdf-tools-safe": {
+      "title": "Les outils PDF en ligne sont-ils sûrs ? Où va votre fichier",
+      "desc": "Ce que devient un PDF quand vous utilisez un outil en ligne, quels documents ne pas envoyer, et comment vérifier qu’un site laisse votre fichier chez vous.",
+      "h1": "Les outils PDF en ligne sont-ils sûrs ?",
+      "html": "<p>En bref : tout dépend de l’endroit où va votre fichier. Certains outils l’envoient sur les serveurs d’une entreprise. D’autres font le travail dans votre navigateur. La différence compte surtout pour les documents privés.</p>\n<h2>Ce qui se passe sur un site qui envoie le fichier sur ses serveurs</h2>\n<p>La plupart des outils PDF en ligne fonctionnent ainsi :</p>\n<ol>\n<li>Vous choisissez un fichier. Le site en envoie une copie par Internet sur son serveur.</li>\n<li>Un logiciel installé sur le serveur modifie le fichier.</li>\n<li>Vous téléchargez le résultat.</li>\n<li>Le service supprime ses copies au bout d’un certain temps, comme l’indique sa politique de confidentialité.</li>\n</ol>\n<p>Entre l’étape 1 et l’étape 4, une copie de votre document se trouve sur un ordinateur que vous ne contrôlez pas. Les services connus protègent le transfert par chiffrement et indiquent sous quel délai ils suppriment les fichiers. Cela convient très bien pour un menu, un prospectus ou un exercice scolaire.</p>\n<h2>Les documents pour lesquels il vaut mieux réfléchir</h2>\n<ul>\n<li>Les contrats et tout ce qui porte votre signature</li>\n<li>Les fiches de paie, les déclarations d’impôts et les relevés bancaires</li>\n<li>Les courriers médicaux et les documents d’assurance</li>\n<li>Les copies d’une carte d’identité, d’un passeport ou d’un permis de conduire</li>\n<li>Les documents de travail que votre employeur considère comme confidentiels</li>\n</ul>\n<p>Pour ces documents, la question n’est pas seulement « cette entreprise est-elle honnête ? ». Une copie sur un serveur peut aussi être exposée par une erreur, un piratage ou une demande des autorités. S’il n’existe aucune copie, rien de tout cela ne peut arriver.</p>\n<h2>Ce qu’il faut vérifier avant d’envoyer un fichier</h2>\n<ul>\n<li><b>La politique de confidentialité.</b> Combien de temps les fichiers sont-ils conservés ? Qui peut y accéder ? Dans quel pays se trouvent les serveurs ?</li>\n<li><b>La barre d’adresse.</b> L’adresse doit commencer par https.</li>\n<li><b>Qui exploite le site.</b> Un site sans nom d’entreprise ni page de contact mérite moins de confiance.</li>\n<li><b>Vos propres règles.</b> Certains employeurs et certaines professions interdisent d’envoyer des documents de clients à des services extérieurs.</li>\n</ul>\n<h2>L’autre catégorie : les outils qui fonctionnent dans votre navigateur</h2>\n<p>Les navigateurs récents peuvent faire tourner eux-mêmes un logiciel PDF. Avec un tel outil, le navigateur lit le fichier sur votre disque, le modifie dans la mémoire de votre ordinateur et enregistre le résultat sur votre disque. Aucune copie n’est envoyée. Les outils de ce site fonctionnent ainsi.</p>\n<h2>Comment tester n’importe quel site en une minute</h2>\n<ol>\n<li>Ouvrez l’outil. Appuyez sur F12 et sélectionnez l’onglet Réseau.</li>\n<li>Choisissez un PDF et lancez l’outil.</li>\n<li>Regardez la liste des requêtes. Un envoi de fichier apparaît comme une grosse requête, émise au moment où vous choisissez le fichier ou lancez l’outil.</li>\n</ol>\n<p>Si vous ne voyez aucune requête de ce genre, le fichier est resté sur votre appareil.</p>\n<h2>Alors, lequel utiliser ?</h2>\n<p>Pour les documents que tout le monde peut voir, n’importe quel outil connu fait l’affaire. Pour les documents privés, utilisez un outil qui n’envoie pas le fichier. Ici, vous pouvez <a href=\"/edit-pdf\">modifier</a>, <a href=\"/sign-pdf\">signer</a>, <a href=\"/redact-pdf\">caviarder</a>, <a href=\"/merge-pdf\">fusionner</a> et <a href=\"/compress-pdf\">compresser</a> des PDF sans les envoyer sur un serveur.</p>"
+    },
+    "private-pdf-editor-for-sensitive-documents": {
+      "title": "Éditeur PDF privé pour documents sensibles, sans envoi",
+      "desc": "Comment modifier, signer, caviarder et fusionner relevés bancaires, factures, contrats, fiches de paie et pièces d’identité sans envoi sur un serveur.",
+      "h1": "Un éditeur PDF privé pour les documents sensibles",
+      "html": "<p>Certains PDF sont privés par nature. Un relevé bancaire, une fiche de paie ou le scan d’un passeport donnent à un inconnu presque tout ce qu’il faut pour se faire passer pour vous. Pourtant, pour modifier un tel fichier en ligne, on l’envoie le plus souvent sur un site dont on n’a jamais entendu parler.</p>\n<p>nocostpdfedit fonctionne autrement. Les outils PDF tournent dans votre navigateur. Votre fichier est lu sur votre disque, modifié dans la mémoire de votre ordinateur, puis enregistré de nouveau sur votre disque. Il n’est jamais envoyé sur un serveur.</p>\n<h2>Les documents concernés</h2>\n<ul>\n<li><b>Relevés bancaires.</b> <a href=\"/redact-bank-statement\">Masquez les numéros de compte et les paiements sans rapport</a> avant de transmettre un relevé, ou <a href=\"/merge-bank-statements\">réunissez plusieurs mois en un seul fichier</a> pour un dossier.</li>\n<li><b>Factures.</b> <a href=\"/edit-invoice-pdf\">Ajoutez une note, un numéro de bon de commande, la mention PAYÉ ou une signature</a>.</li>\n<li><b>Contrats.</b> <a href=\"/sign-contract-pdf\">Signez et datez un contrat</a>, puis renvoyez-le.</li>\n<li><b>Fiches de paie.</b> <a href=\"/redact-payslip\">Masquez le numéro fiscal et les coordonnées bancaires</a> sur un justificatif de revenus.</li>\n<li><b>Documents médicaux.</b> <a href=\"/redact-medical-records\">Noircissez les diagnostics et les numéros</a> dont le destinataire n’a pas besoin.</li>\n<li><b>Cartes d’identité et passeports.</b> <a href=\"/watermark-id-copy\">Inscrivez l’usage prévu en travers de la copie</a>, pour qu’elle soit difficile à détourner.</li>\n<li><b>Formulaires fiscaux et dossiers de demande.</b> <a href=\"/add-text-to-pdf\">Tapez du texte sur un formulaire</a> qui n’a pas de champs à remplir.</li>\n</ul>\n<h2>Ce que devient un fichier sur un site PDF classique</h2>\n<ol>\n<li>Votre fichier est copié par Internet sur le serveur de l’entreprise.</li>\n<li>Un logiciel installé sur le serveur le modifie.</li>\n<li>Vous téléchargez le résultat.</li>\n<li>Les copies présentes sur le serveur sont supprimées plus tard, comme l’indique la politique de l’entreprise.</li>\n</ol>\n<p>Entre la première et la dernière étape, votre document se trouve sur un ordinateur que vous ne contrôlez pas. Les services connus protègent cette étape par le chiffrement et par des règles de suppression. Mais une copie qui n’existe pas ne peut ni fuiter, ni être conservée par erreur, ni être remise à un tiers.</p>\n<h2>Comment vérifier que rien n’est envoyé</h2>\n<ol>\n<li>Ouvrez un outil de ce site. Appuyez sur F12 et ouvrez l’onglet Réseau.</li>\n<li>Choisissez votre PDF et faites votre travail.</li>\n<li>Regardez la liste. Vous ne verrez aucune requête qui transporte votre fichier.</li>\n</ol>\n<h2>Trois habitudes pour vos documents privés</h2>\n<ul>\n<li><b>Partagez moins.</b> N’envoyez que les pages demandées. Noircissez ce dont le destinataire n’a pas besoin.</li>\n<li><b>Caviardez pour de bon.</b> Un rectangle noir tracé dans un logiciel de bureautique ne fait que couvrir le texte. Utilisez un outil qui supprime le contenu sous le rectangle.</li>\n<li><b>Marquez les copies de vos pièces d’identité.</b> Inscrivez en travers de la copie à qui elle est destinée, avec la date.</li>\n</ul>\n<h2>Une limite, en toute franchise</h2>\n<p>Ces outils masquent, marquent, signent et réunissent des documents. Ils ne peuvent pas changer les montants, les dates ou le texte déjà imprimés dans un PDF. Modifier un relevé, une facture ou une fiche de paie pour tromper quelqu’un est une fraude, et ce site n’est pas fait pour cela.</p>\n<h2>Par où commencer</h2>\n<p>Ouvrez l’<a href=\"/edit-pdf\">éditeur PDF</a>, ou choisissez une tâche : <a href=\"/redact-pdf\">caviarder</a>, <a href=\"/sign-pdf\">signer</a>, <a href=\"/merge-pdf\">fusionner</a>, <a href=\"/split-pdf\">diviser</a>, <a href=\"/compress-pdf\">compresser</a>, <a href=\"/watermark-pdf\">ajouter un filigrane</a>. Tous ces outils sont gratuits, ne demandent aucun compte et n’ajoutent aucun filigrane.</p>"
+    }
+  },
+  "pages": {
+    "privacy": {
+      "h1": "Confidentialité",
+      "title": "Confidentialité : vos PDF restent chez vous | {name}",
+      "desc": "Ce que {name} fait de vos fichiers : ils restent dans votre navigateur et ne sont jamais envoyés. Et ce que font les publicités et les cookies.",
+      "html": "<h2>Conservez-vous mes fichiers ?</h2>\n<p>Non. Vos fichiers ne sont jamais envoyés, ni à nous ni à qui que ce soit. Chaque outil ouvre le fichier dans votre navigateur, le modifie dans la mémoire de votre ordinateur et vous donne le résultat sous forme de téléchargement. Nous n’avons aucun serveur qui reçoit des fichiers : nous ne pouvons donc ni les voir, ni les conserver, ni les partager.</p>\n<p>Quand vous commencez sur une page et continuez dans l’éditeur, le navigateur garde une copie du fichier dans son propre espace de stockage, sur votre appareil, pendant les quelques secondes du passage de l’une à l’autre. L’éditeur supprime cette copie dès qu’il ouvre le fichier.</p>\n<h2>Comptes et données personnelles</h2>\n<p>Il n’y a pas de compte. Nous ne demandons ni votre nom ni votre adresse e-mail. Le site retient deux réglages sur votre appareil : le mode clair ou sombre, et votre langue.</p>\n<h2>Les publicités voient-elles mes fichiers ?</h2>\n<p>Non. Le code publicitaire ne peut pas lire les fichiers que vous ouvrez dans les outils.</p>\n<h2>Quels cookies le site utilise-t-il ?</h2>\n<p>Le site lui-même ne dépose aucun cookie. Les publicités de Google AdSense financent ce site. Google et ses partenaires peuvent utiliser des cookies et des technologies similaires pour afficher des publicités et en mesurer l’audience. Les publicités peuvent dépendre de vos visites précédentes sur ce site et sur d’autres sites.</p>\n<ul>\n<li>Modifiez ou désactivez les publicités personnalisées dans les <a href=\"https://adssettings.google.com\" rel=\"noopener\">paramètres des annonces Google</a>.</li>\n<li>Lisez <a href=\"https://policies.google.com/technologies/partner-sites\" rel=\"noopener\">comment Google utilise les données des sites qui font appel à ses services</a>.</li>\n<li>Là où la loi l’exige, un message vous demande votre choix avant le chargement des publicités personnalisées.</li>\n</ul>\n<h2>Hébergement</h2>\n<p>L’entreprise qui héberge ce site enregistre des données techniques standard à chaque demande de page, comme l’adresse IP et le type de navigateur. C’est le cas de tous les sites web. Vos fichiers n’en font pas partie.</p>",
+      "contactH": "Contact",
+      "contactP": "Une question sur la confidentialité : {email}"
+    },
+    "about": {
+      "h1": "À propos de {name}",
+      "title": "À propos de {name} : outils PDF gratuits sans envoi",
+      "desc": "Ce qu’est {name}, pourquoi ses outils fonctionnent dans le navigateur sans envoi de fichier, pourquoi c’est gratuit et ce qu’il ne fait pas encore.",
+      "html": "<p>{name} est un ensemble d’outils PDF gratuits. Il existe pour une raison : la plupart des PDF que l’on doit modifier sont privés. Ce sont des contrats, des fiches de paie, des courriers médicaux et des copies de pièces d’identité. Les envoyer sur un serveur inconnu juste pour ajouter une signature, c’est un mauvais calcul.</p>\n<h2>Comment les outils fonctionnent-ils sans serveur ?</h2>\n<p>Les navigateurs récents sont assez puissants pour faire ce travail seuls. Le logiciel PDF fait partie de chaque page. Il tourne dans l’onglet de votre navigateur, et votre fichier reste sur votre appareil du début à la fin.</p>\n<h2>Pourquoi est-ce gratuit ?</h2>\n<p>Les pages affichent de la publicité. Comme c’est votre appareil qui fait le travail, un fichier ne nous coûte rien. Il n’y a donc ni offre payante, ni compte, ni limite.</p>\n<h2>Ce que vous pouvez faire</h2>\n{toolList}\n<h2>Ce que le site ne fait pas encore</h2>\n<ul>\n<li>Changer le texte déjà présent dans un PDF. Vous pouvez le couvrir et écrire un nouveau texte.</li>\n<li>Lire le texte des documents scannés (OCR).</li>\n<li>Ajouter ou retirer un mot de passe.</li>\n<li>Convertir depuis ou vers des fichiers Word et Excel.</li>\n</ul>\n<h2>Construit avec des logiciels libres</h2>\n<p>Les pages PDF sont affichées par PDF.js, de Mozilla. Les fichiers sont écrits par pdf-lib. Les deux sont open source.</p>"
+    },
+    "terms": {
+      "h1": "Conditions d’utilisation",
+      "title": "Conditions d’utilisation | {name}",
+      "desc": "Les règles d’utilisation des outils PDF gratuits de {name}.",
+      "html": "<p>Ces conditions s’appliquent quand vous utilisez {name}. Si vous ne les acceptez pas, n’utilisez pas le site.</p>\n<h2>Le service</h2>\n<p>{name} vous propose des outils PDF gratuits qui fonctionnent dans votre navigateur. Nous pouvons modifier, ajouter ou retirer des outils à tout moment.</p>\n<h2>Vos fichiers</h2>\n<p>Vos fichiers restent sur votre appareil. Vous êtes responsable des fichiers que vous ouvrez et de ce que vous faites des résultats. N’utilisez les outils que sur des fichiers que vous avez le droit de modifier.</p>\n<h2>Gardez vos originaux</h2>\n<p>Les outils vous donnent de nouveaux fichiers et ne modifient pas vos originaux. Vérifiez chaque résultat avant de vous y fier ou de supprimer un original. C’est surtout important pour le caviardage et la compression.</p>\n<h2>Absence de garantie</h2>\n<p>Le site est fourni tel quel, sans aucune garantie qu’il soit exempt d’erreurs ou adapté à un usage particulier. Dans les limites permises par la loi, nous ne sommes pas responsables des pertes ou des dommages résultant de l’utilisation du site.</p>\n<h2>Usage loyal</h2>\n<p>N’essayez pas d’endommager le site, de le surcharger ou de l’utiliser pour faire quelque chose d’illégal.</p>\n<h2>Publicité</h2>\n<p>Le site affiche des publicités de Google AdSense. La <a href=\"/privacy\">page Confidentialité</a> explique ce que cela implique pour vous.</p>\n<h2>Modifications</h2>\n<p>Nous pouvons mettre à jour ces conditions. La date ci-dessous indique la dernière modification.</p>\n<p class=\"muted\">Dernière mise à jour : {date}</p>"
+    },
+    "contact": {
+      "h1": "Contact",
+      "title": "Contact | {name}",
+      "desc": "Comment joindre l’équipe de {name}.",
+      "html": "<p>Une question, un problème avec un outil ou une idée de nouvel outil ? Écrivez-nous :</p>\n{emailButton}\n<p>Merci de ne pas nous envoyer vos fichiers PDF, sauf si nous vous demandons un exemple. Nous n’en avons jamais besoin pour répondre à une question.</p>"
+    },
+    "notFound": {
+      "h1": "Page introuvable",
+      "title": "Page introuvable | {name}",
+      "desc": "Cette page n’existe pas.",
+      "text": "Il n’y a aucune page à cette adresse. Choisissez un outil pour continuer :",
+      "goHome": "Aller à la page d’accueil"
+    }
+  }
+}
