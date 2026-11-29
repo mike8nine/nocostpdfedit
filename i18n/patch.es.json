@@ -1,0 +1,35 @@
+{
+  "site": {
+    "home.glance.6.1": "Editar, firmar, censurar, unir, dividir, reordenar, girar y eliminar páginas, comprimir, PDF a JPG o PNG, JPG o PNG a PDF, reconocimiento de texto (OCR), marca de agua, números de página, poner o quitar una contraseña.",
+    "home.glance.8.1": "Cambiar el texto que ya está en un PDF y la conversión a o desde Word y Excel.",
+    "tools.merge-pdf.more.1.1": "No limitamos el número de archivos ni su tamaño. El límite es la memoria libre de tu dispositivo. Los archivos protegidos con contraseña no se pueden unir: quita antes la contraseña con [Desbloquear PDF](/unlock-pdf).",
+    "tools.merge-bank-statements.more.2.1": "Algunos bancos protegen sus PDF con una contraseña. Esta herramienta no puede abrir archivos protegidos. Quita antes la contraseña con [Desbloquear PDF](/unlock-pdf). Para hacerlo tienes que saber la contraseña.",
+    "pages.about.html": "<p>{name} es un conjunto de herramientas PDF gratuitas. Existe por una razón: la mayoría de los PDF que la gente necesita modificar son privados. Son contratos, recibos de nómina, informes médicos y documentos de identidad escaneados. Enviarlos a un servidor desconocido solo para añadir una firma es un mal negocio.</p>\n<h2>¿Cómo funcionan las herramientas sin un servidor?</h2>\n<p>Los navegadores modernos tienen potencia de sobra para hacer este trabajo solos. El programa de PDF forma parte de cada página. Funciona dentro de la pestaña de tu navegador, y tu archivo se queda en tu dispositivo de principio a fin.</p>\n<h2>¿Por qué es gratis?</h2>\n<p>Las páginas muestran anuncios. Como el trabajo lo hace tu propio dispositivo, cada archivo no nos cuesta nada. Por eso no hay plan de pago, ni cuentas, ni límites.</p>\n<h2>Qué puedes hacer</h2>\n{toolList}\n<h2>Qué no puede hacer todavía</h2>\n<ul>\n<li>Cambiar el texto que ya está en un PDF. Puedes taparlo y escribir texto nuevo.</li>\n<li>Convertir a archivos de Word y Excel, o a partir de ellos.</li>\n</ul>\n<h2>Hecho con software abierto</h2>\n<p>Las páginas de los PDF las dibuja PDF.js, de Mozilla. Los archivos los escribe pdf-lib. De las contraseñas se encarga qpdf. El texto de los escaneos lo lee Tesseract. Los cuatro son de código abierto.</p>"
+  },
+  "js": {
+    "err.locked": "«{name}» está protegido con contraseña. Esta herramienta no puede abrir archivos protegidos. Quita antes la contraseña con la herramienta Desbloquear PDF e inténtalo de nuevo.",
+    "err.noPassword": "Escribe primero una contraseña.",
+    "err.wrongPassword": "Esa contraseña no es correcta. Inténtalo de nuevo.",
+    "err.needPassword": "Este archivo necesita su contraseña. Escríbela en el campo.",
+    "err.notLocked": "«{name}» no tiene contraseña. No hay nada que quitar.",
+    "pw.password": "Contraseña",
+    "pw.show": "Mostrar la contraseña",
+    "pw.goProtect": "Proteger PDF",
+    "pw.goUnlock": "Desbloquear PDF",
+    "pw.protectNote": "Guarda la contraseña en un lugar seguro. Sin ella, nadie puede abrir el archivo, y nosotros no podemos recuperarla.",
+    "pw.unlockNote": "Escribe la contraseña con la que se abre este archivo. Si el archivo se abre sin contraseña, deja el campo vacío.",
+    "pw.lockedFile": "Protegido con contraseña",
+    "pw.doneProtect": "Tu PDF está protegido",
+    "pw.detailProtect": "Solo se abre con tu contraseña.",
+    "pw.doneUnlock": "Tu PDF está desbloqueado",
+    "pw.detailUnlock": "Ahora se abre sin contraseña.",
+    "ocr.go": "Reconocer texto",
+    "ocr.lang": "Idioma del documento",
+    "ocr.note": "La primera vez se cargan desde este sitio el programa de lectura y los datos del idioma (unos 5 MB). Tu PDF se queda en tu dispositivo.",
+    "ocr.detail": "Páginas con nueva capa de texto: {k} de {n}.",
+    "ocr.hasText": "Este PDF ya tiene texto",
+    "ocr.hasTextDetail": "Ya puedes seleccionar su texto y buscar en él. No ha hecho falta cambiar nada.",
+    "ocr.none": "No se ha encontrado texto en las páginas. Comprueba que has elegido el idioma correcto.",
+    "ocr.txt": "Descargar el texto"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "site": {
+    "home.glance.6.1": "Edycja, podpisywanie, zaczernianie, łączenie, dzielenie, zmiana kolejności, obracanie i usuwanie stron, kompresja, PDF na JPG lub PNG, JPG lub PNG na PDF, rozpoznawanie tekstu (OCR), znak wodny, numery stron, dodawanie i usuwanie hasła.",
+    "home.glance.8.1": "Zmiany tekstu, który już jest w PDF, oraz konwersji do i z formatów Word i Excel.",
+    "tools.merge-pdf.more.1.1": "Nie ograniczamy liczby plików ani ich rozmiaru. Granicą jest wolna pamięć twojego urządzenia. Plików chronionych hasłem nie da się połączyć: najpierw usuń hasło narzędziem [Usuń hasło z PDF](/unlock-pdf).",
+    "tools.merge-bank-statements.more.2.1": "Niektóre banki zabezpieczają pliki PDF hasłem. To narzędzie nie otwiera takich plików. Najpierw usuń hasło narzędziem [Usuń hasło z PDF](/unlock-pdf). Żeby to zrobić, musisz znać hasło.",
+    "pages.about.html": "<p>{name} to zestaw darmowych narzędzi PDF. Powstał z jednego powodu: większość plików PDF, które trzeba zmienić, jest prywatna. To umowy, paski wypłat, dokumentacja medyczna i skany dowodów. Wysyłać je na nieznany serwer tylko po to, żeby dodać podpis, to kiepski interes.</p>\n<h2>Jak narzędzia działają bez serwera?</h2>\n<p>Nowoczesne przeglądarki są wystarczająco mocne, żeby wykonać tę pracę same. Oprogramowanie PDF jest częścią każdej strony. Działa w karcie twojej przeglądarki, a plik od początku do końca zostaje na twoim urządzeniu.</p>\n<h2>Dlaczego to jest darmowe?</h2>\n<p>Na stronach wyświetlają się reklamy. Pracę wykonuje twoje urządzenie, więc żaden plik nic nas nie kosztuje. Dlatego nie ma płatnego planu, konta ani limitu.</p>\n<h2>Co możesz zrobić</h2>\n{toolList}\n<h2>Czego serwis jeszcze nie potrafi</h2>\n<ul>\n<li>Zmieniać tekstu, który już jest w PDF. Możesz go zakryć i wpisać nowy.</li>\n<li>Konwertować plików do formatów Word i Excel ani z tych formatów.</li>\n</ul>\n<h2>Zbudowane na otwartym oprogramowaniu</h2>\n<p>Strony PDF rysuje PDF.js, projekt fundacji Mozilla. Pliki zapisuje pdf-lib. Hasła obsługuje qpdf. Tekst ze skanów odczytuje Tesseract. Wszystkie cztery projekty mają otwarty kod źródłowy.</p>"
+  },
+  "js": {
+    "err.locked": "Plik „{name}” jest chroniony hasłem. To narzędzie nie otwiera takich plików. Najpierw usuń hasło narzędziem „Usuń hasło z PDF”, a potem spróbuj ponownie.",
+    "err.noPassword": "Najpierw wpisz hasło.",
+    "err.wrongPassword": "To hasło jest nieprawidłowe. Spróbuj ponownie.",
+    "err.needPassword": "Ten plik wymaga hasła. Wpisz je w polu.",
+    "err.notLocked": "Plik „{name}” nie ma hasła. Nie ma czego usuwać.",
+    "pw.password": "Hasło",
+    "pw.show": "Pokaż hasło",
+    "pw.goProtect": "Zabezpiecz PDF hasłem",
+    "pw.goUnlock": "Usuń hasło z PDF",
+    "pw.protectNote": "Przechowuj hasło w bezpiecznym miejscu. Bez niego nikt nie otworzy pliku, a my nie możemy go dla ciebie odzyskać.",
+    "pw.unlockNote": "Wpisz hasło, które otwiera ten plik. Jeśli plik otwiera się bez hasła, zostaw pole puste.",
+    "pw.lockedFile": "Chroniony hasłem",
+    "pw.doneProtect": "Twój PDF jest zabezpieczony",
+    "pw.detailProtect": "Otwiera się tylko twoim hasłem.",
+    "pw.doneUnlock": "Hasło zostało usunięte",
+    "pw.detailUnlock": "Plik otwiera się teraz bez hasła.",
+    "ocr.go": "Rozpoznaj tekst",
+    "ocr.lang": "Język dokumentu",
+    "ocr.note": "Przy pierwszym uruchomieniu program do odczytu i dane języka (około 5 MB) wczytują się z tej strony. Twój PDF zostaje na twoim urządzeniu.",
+    "ocr.detail": "Strony z nową warstwą tekstu: {k} z {n}.",
+    "ocr.hasText": "Ten PDF już ma tekst",
+    "ocr.hasTextDetail": "Tekst można już zaznaczać i wyszukiwać. Żadna zmiana nie była potrzebna.",
+    "ocr.none": "Na stronach nie znaleziono tekstu. Sprawdź, czy wybrany jest właściwy język.",
+    "ocr.txt": "Pobierz tekst"
+  }
+}

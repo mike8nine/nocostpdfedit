@@ -1,199 +1,180 @@
 {
-  "home": {
-    "glanceH": "nocostpdfedit en bref",
-    "glance": [
-      ["Ce que c’est", "Un site gratuit avec des outils PDF et un éditeur PDF qui fonctionnent dans votre navigateur."],
-      ["Prix", "Gratuit. Il n’y a pas d’offre payante."],
-      ["Compte", "Aucun. Vous ne vous inscrivez pas et vous ne donnez pas d’adresse e-mail."],
-      ["Où va votre fichier", "Nulle part. Le fichier est ouvert, modifié et enregistré sur votre appareil. Il n’est jamais envoyé sur un serveur."],
-      ["Filigrane", "Aucun. Les outils n’ajoutent rien à votre fichier."],
-      ["Limites", "Pas de limite par jour ni de limite de taille fixée par le site. Pour les très gros fichiers, il faut un appareil avec assez de mémoire libre."],
-      ["Outils", "Modifier, signer, caviarder, fusionner, diviser, réorganiser, faire pivoter et supprimer des pages, compresser, PDF en JPG ou PNG, JPG ou PNG en PDF, filigrane, numéros de page."],
-      ["Fonctionne sur", "Les versions récentes de Chrome, Edge, Firefox et Safari, sur ordinateur et sur téléphone. Rien à installer."],
-      ["Pas encore possible", "Modifier le texte déjà présent dans un PDF, la reconnaissance de texte (OCR), les mots de passe, et la conversion depuis ou vers Word et Excel."],
-      ["Qui paie", "La publicité affichée sur les pages. Le code publicitaire ne peut pas lire vos fichiers."]
-    ],
-    "docsH": "Documents privés",
-    "docsP": "Relevés bancaires, factures, contrats, fiches de paie, documents médicaux et copies de pièces d’identité : ces fichiers n’ont rien à faire sur le serveur de quelqu’un d’autre. Ces pages montrent comment traiter chacun d’eux sans envoi."
-  },
   "tools": {
-    "redact-bank-statement": {
-      "name": "Caviarder un relevé bancaire",
-      "title": "Caviarder un relevé bancaire PDF gratuitement, sans envoi",
-      "desc": "Masquez numéros de compte, soldes et paiements sur un relevé bancaire PDF avant de le transmettre. Gratuit, sans inscription. Le fichier reste chez vous.",
-      "h1": "Caviarder un relevé bancaire sans l’envoyer sur un serveur",
-      "lead": "Un propriétaire, une banque ou une administration vous demande un relevé bancaire. Ils ont besoin de voir quelques lignes, pas toute votre vie financière. Noircissez le reste ici. Le relevé reste sur votre appareil.",
-      "how": "Comment caviarder un relevé bancaire",
-      "steps": [
-        "Choisissez le relevé PDF fourni par votre banque.",
-        "L’outil Caviarder est prêt. Faites glisser un rectangle sur chaque ligne, chaque numéro ou chaque solde dont l’autre personne n’a pas besoin.",
-        "Cliquez sur Enregistrer. Envoyez le nouveau fichier et gardez votre original."
-      ],
-      "more": [
-        ["Pourquoi ne pas envoyer un relevé bancaire sur un site", "Un relevé montre votre numéro de compte, votre adresse, vos revenus, les magasins où vous achetez et les personnes que vous payez. La plupart des sites PDF copient le fichier sur leurs serveurs pour le traiter. Ici, le fichier est lu sur votre disque et ouvert dans l’onglet du navigateur. Rien n’est envoyé."],
-        ["Ce que l’on masque le plus souvent", "Le numéro de compte complet (souvent tout sauf les quatre derniers chiffres), les soldes, les paiements sans rapport avec la demande et les noms d’autres personnes. Laissez votre nom, le nom de la banque, les dates et les lignes demandées. Si vous ne savez pas ce qui doit rester visible, demandez à la personne qui veut le relevé."],
-        ["La partie masquée disparaît vraiment", "Un rectangle noir dessiné dans un logiciel de bureautique ne fait que couvrir les chiffres. On peut toujours les copier. Ici, chaque page qui porte un rectangle est reconstruite sous forme d’image : le contenu sous le rectangle n’est plus dans le fichier."],
-        ["Ce que cet outil ne fait pas", "Il masque des informations. Il ne change ni les montants, ni les dates, ni les noms, et il ne peut pas modifier le texte d’un relevé. Modifier un relevé pour tromper une banque, un propriétaire ou une administration est une fraude."]
-      ],
-      "faq": [
-        ["A-t-on le droit de masquer des parties d’un relevé bancaire ?", "Souvent oui, mais c’est le destinataire qui décide. Beaucoup de propriétaires et d’administrations acceptent un relevé dont les paiements sans rapport sont masqués. Les organismes de prêt veulent souvent le relevé complet. Demandez avant."],
-        ["Peut-on retrouver les chiffres masqués ?", "Pas dans un fichier enregistré ici. La page qui porte un rectangle de caviardage est enregistrée sous forme d’image : les chiffres ne sont plus dans le fichier."],
-        ["Mon relevé est-il envoyé sur un serveur ?", "Non. Il est ouvert, caviardé et enregistré dans votre navigateur. Pour le vérifier, appuyez sur F12 et regardez l’onglet Réseau pendant que vous travaillez."],
-        ["Puis-je caviarder un relevé sur mon téléphone ?", "Oui. Ouvrez cette page sur le téléphone, choisissez le PDF dans les téléchargements de votre application bancaire et faites glisser le doigt sur les lignes."]
-      ]
-    },
-    "merge-bank-statements": {
-      "name": "Fusionner des relevés bancaires",
-      "title": "Fusionner des relevés bancaires en un seul PDF, sans envoi",
-      "desc": "Réunissez vos relevés bancaires mensuels en un seul PDF pour un prêt, un visa ou un dossier de location. Gratuit, sans inscription, sans envoi de fichier.",
-      "h1": "Fusionner des relevés bancaires en un seul PDF",
-      "lead": "Les dossiers demandent souvent les relevés des trois, six ou douze derniers mois dans un seul fichier. Réunissez ici les PDF mensuels dans le bon ordre. Ils ne sont pas envoyés.",
-      "pick": "Choisir les relevés PDF",
-      "dropText": "ou déposez-les ici",
-      "how": "Comment regrouper des relevés bancaires",
-      "steps": [
-        "Choisissez tous les relevés mensuels en PDF.",
-        "Faites glisser les lignes pour mettre les mois dans l’ordre.",
-        "Cliquez sur Fusionner les PDF, puis sur Télécharger."
-      ],
-      "more": [
-        ["Un seul fichier pour un prêt, un visa ou un dossier de location", "Les banques fournissent un PDF par mois. Les formulaires en ligne n’acceptent en général qu’un seul fichier. Un PDF unique, avec les mois dans l’ordre, est aussi plus simple à lire pour la personne qui étudie le dossier."],
-        ["Rester sous la taille autorisée", "Beaucoup de formulaires n’acceptent que quelques mégaoctets. Si le fichier fusionné est trop lourd, réduisez-le avec [Compresser un PDF](/compress-pdf). Les relevés composés de texte, et non de scans, sont déjà légers."],
-        ["Relevés protégés par un mot de passe", "Certaines banques protègent leurs PDF par un mot de passe. Cet outil ne peut pas ouvrir les fichiers protégés. Ouvrez d’abord le relevé dans votre lecteur PDF avec le mot de passe, puis imprimez-le dans un nouveau PDF."]
-      ],
-      "faq": [
-        ["Comment classer les relevés par date ?", "Faites glisser chaque ligne vers le haut ou vers le bas, ou utilisez les flèches. La ligne du haut donne les premières pages."],
-        ["La fusion modifie-t-elle les relevés ?", "Non. Chaque page est copiée telle quelle. Rien n’est ajouté et rien n’est compressé."],
-        ["Mes relevés sont-ils envoyés sur un serveur ?", "Non. Les fichiers sont réunis dans la mémoire de votre ordinateur et enregistrés sur votre disque."]
-      ]
-    },
-    "edit-invoice-pdf": {
-      "name": "Modifier une facture PDF",
-      "title": "Modifier une facture PDF : ajouter une note, sans envoi",
-      "desc": "Ajoutez une note, un numéro de bon de commande, la mention PAYÉ ou une signature sur une facture PDF. Gratuit, sans inscription, sans envoi.",
-      "h1": "Modifier une facture PDF sans l’envoyer sur un serveur",
-      "lead": "Inscrivez un numéro de bon de commande sur une facture, indiquez qu’elle est payée, signez-la pour accord ou surlignez une ligne pour votre comptable. La facture reste sur votre appareil.",
-      "how": "Comment ajouter une mention sur une facture",
-      "steps": [
-        "Choisissez la facture PDF.",
-        "L’outil Texte est prêt. Cliquez à l’endroit où doit figurer la note et tapez. Utilisez Surligner, Dessiner ou Image pour les repères, les signatures et les tampons.",
-        "Cliquez sur Enregistrer. Le nouveau PDF contient vos ajouts, avec la facture d’origine en dessous."
-      ],
-      "more": [
-        ["Les tâches courantes sur une facture", "Ajoutez un numéro de bon de commande ou un centre de coût. Écrivez « PAYÉ » avec la date. Signez pour valider le paiement. Surlignez la ligne que vous contestez. Laissez une note pour la personne qui tient la comptabilité. Réunissez la facture et le justificatif de paiement en un seul fichier avec [Fusionner des PDF](/merge-pdf)."],
-        ["Pourquoi une facture doit rester sur votre appareil", "Une facture contient des prix, des noms de clients, des adresses, des numéros fiscaux et des coordonnées bancaires. Pour une entreprise, ce sont des secrets d’affaires. Pour un client, ce sont des données personnelles. Ici, rien n’est envoyé sur un serveur."],
-        ["Ce que cet outil ne fait pas", "Il ajoute du texte et des marques par-dessus la page. Il ne change ni les montants, ni les dates, ni le texte déjà imprimés sur la facture. Pour corriger une facture, c’est le vendeur qui doit émettre une facture rectificative. Modifier la facture de quelqu’un pour tromper est une fraude."]
-      ],
-      "faq": [
-        ["Puis-je modifier le montant d’une facture ?", "Non. L’éditeur ne peut pas modifier le texte déjà présent dans le PDF. Une facture erronée doit être corrigée par l’entreprise qui l’a émise."],
-        ["Comment indiquer qu’une facture est payée ?", "Choisissez l’outil Texte, cliquez sur la facture et tapez PAYÉ suivi de la date. Prenez une couleur rouge et une grande taille pour que la mention se voie bien."],
-        ["Comment masquer les coordonnées bancaires avant de transférer une facture ?", "Utilisez l’outil Caviarder. Le contenu sous le rectangle est supprimé du fichier. Voir [Caviarder un PDF](/redact-pdf)."],
-        ["La facture est-elle envoyée sur un serveur ?", "Non. Elle est ouverte et enregistrée dans votre navigateur."]
-      ]
-    },
-    "sign-contract-pdf": {
-      "name": "Signer un contrat PDF",
-      "title": "Signer un contrat PDF gratuitement, en privé et sans envoi",
-      "desc": "Signez un bail, un contrat de travail ou de vente en PDF dans votre navigateur. Ajoutez la date et vos initiales. Gratuit, sans compte, sans envoi.",
-      "h1": "Signer un contrat PDF sans l’envoyer sur un serveur",
-      "lead": "Dessinez votre signature sur un bail, un contrat de travail ou un devis, ajoutez la date et renvoyez le document. Le contrat et votre signature restent sur votre appareil.",
-      "how": "Comment signer un contrat",
-      "steps": [
-        "Choisissez le contrat PDF.",
-        "L’outil Dessiner est prêt. Allez à la ligne de signature et signez. Avec l’outil Texte, ajoutez la date, le lieu et votre nom en toutes lettres.",
-        "Cliquez sur Enregistrer, puis envoyez le contrat signé."
-      ],
-      "more": [
-        ["Un contrat est le dernier fichier à envoyer sur un site", "Il contient des noms, des adresses, des salaires ou des prix. Une fois signé, il contient aussi votre signature. Sur ce site, la page et la signature ne quittent jamais l’onglet de votre navigateur."],
-        ["Des initiales sur chaque page", "Certains contrats demandent un paraphe, c’est-à-dire vos initiales en bas de chaque page. Tracez-les une fois sur chaque page avec l’outil Dessiner. La liste des pages permet de passer d’une page à l’autre."],
-        ["Quand une signature dessinée ne suffit pas", "Pour beaucoup de contrats courants, une signature dessinée est acceptée. Certains contrats exigent une signature électronique certifiée ou une signature sur papier. Les règles varient selon le pays et le type de contrat. En cas de doute, demandez à l’autre partie."]
-      ],
-      "faq": [
-        ["Un contrat signé de cette façon est-il valable ?", "Pour beaucoup d’accords courants, oui. Certains types de contrat exigent une signature électronique certifiée ou une signature manuscrite sur papier. Cela dépend de la loi de votre pays."],
-        ["L’autre partie peut-elle signer le même PDF après moi ?", "Oui. Envoyez-lui le fichier enregistré. Elle peut l’ouvrir ici et ajouter sa signature."],
-        ["Puis-je signer sur mon téléphone ?", "Oui. Choisissez Dessiner dans la barre du bas et signez au doigt. Tournez le téléphone à l’horizontale pour avoir plus de place."],
-        ["Le contrat est-il conservé quelque part ?", "Non. Il est ouvert et enregistré sur votre appareil, et nulle part ailleurs."]
-      ]
-    },
-    "redact-payslip": {
-      "name": "Caviarder une fiche de paie",
-      "title": "Caviarder une fiche de paie PDF gratuitement, sans envoi",
-      "desc": "Masquez numéro fiscal ou compte bancaire sur un bulletin de salaire PDF avant de le fournir comme justificatif de revenus. Gratuit. Rien n’est envoyé.",
-      "h1": "Caviarder une fiche de paie avant de l’envoyer",
-      "lead": "Un propriétaire ou une banque vous demande un justificatif de revenus. Une fiche de paie en dit bien plus que vos revenus. Noircissez ce dont ils n’ont pas besoin. La fiche de paie n’est pas envoyée sur un serveur.",
-      "how": "Comment caviarder une fiche de paie",
-      "steps": [
-        "Choisissez la fiche de paie en PDF.",
-        "L’outil Caviarder est prêt. Faites glisser un rectangle sur chaque donnée qui doit rester privée.",
-        "Cliquez sur Enregistrer. Envoyez le nouveau fichier et gardez l’original."
-      ],
-      "more": [
-        ["Ce que révèle un bulletin de salaire", "Votre numéro fiscal ou de sécurité sociale, votre compte bancaire, votre mutuelle, vos cotisations syndicales, parfois votre religion ou votre situation familiale. Presque rien de tout cela ne concerne une location ou un prêt."],
-        ["Ce qui reste en général visible", "Votre nom, votre employeur, la période de paie, le salaire brut et le salaire net. Demandez au destinataire ce qu’il doit voir. Ne masquez pas ce qu’il a demandé."],
-        ["Masquer, pas modifier", "Cet outil retire des informations de la vue. Il ne change ni votre salaire ni aucun autre chiffre, et il ne peut pas modifier le texte d’une fiche de paie. Modifier une fiche de paie pour tromper quelqu’un est une fraude."]
-      ],
-      "faq": [
-        ["Puis-je masquer mon salaire sur une fiche de paie ?", "Vous le pouvez, mais le destinataire risque alors de refuser le document. Un justificatif de revenus doit montrer les revenus. Masquez les données qui n’ont pas été demandées."],
-        ["Peut-on retrouver les données masquées ?", "Pas dans un fichier enregistré ici. La page caviardée est enregistrée sous forme d’image : le texte sous le rectangle a disparu."],
-        ["La fiche de paie est-elle envoyée sur un serveur ?", "Non. Elle est ouverte, caviardée et enregistrée dans votre navigateur."]
-      ]
-    },
-    "watermark-id-copy": {
-      "name": "Filigrane sur une copie de pièce d’identité",
-      "title": "Filigrane sur une copie de pièce d’identité, sans envoi",
-      "desc": "Inscrivez l’usage prévu en travers du scan de votre carte d’identité ou passeport avant de l’envoyer, pour limiter les abus. Gratuit, sans envoi du scan.",
-      "h1": "Ajouter un filigrane sur une copie de pièce d’identité avant de l’envoyer",
-      "lead": "Hôtels, propriétaires et services en ligne demandent une copie de votre carte d’identité ou de votre passeport. Inscrivez l’usage prévu en travers de la copie : elle ne servira pas à grand-chose d’autre. Le scan reste sur votre appareil.",
-      "pick": "Choisir le scan de la pièce d’identité (PDF)",
+    "protect-pdf": {
+      "name": "Protéger un PDF",
+      "short": "Verrouillez un PDF avec un mot de passe.",
+      "title": "Protéger un PDF par mot de passe, gratuit et sans envoi",
+      "desc": "Mettez un mot de passe sur un PDF dans votre navigateur. Chiffrement AES-256. Gratuit, sans compte, et le fichier n’est jamais envoyé sur un serveur.",
+      "h1": "Protéger un PDF par mot de passe, gratuitement",
+      "lead": "Mettez un mot de passe sur un PDF avant de l’envoyer par e-mail ou de le ranger. Le fichier est verrouillé sur votre appareil : ni le fichier ni le mot de passe n’en sortent.",
+      "pick": "Choisir un PDF",
       "dropText": "ou déposez-le ici",
-      "how": "Comment mettre un filigrane sur une copie de pièce d’identité",
+      "how": "Comment protéger un PDF par mot de passe",
       "steps": [
-        "Choisissez le PDF qui contient le scan de votre carte d’identité ou de votre passeport.",
-        "Écrivez l’usage prévu comme texte du filigrane. Exemple : « Copie pour dossier de location, mai 2026 ». Cochez « Le répéter sur toute la page ».",
-        "Cliquez sur Ajouter le filigrane, puis sur Télécharger."
+        "Choisissez votre PDF.",
+        "Saisissez le mot de passe qui servira à ouvrir le fichier.",
+        "Cliquez sur Protéger un PDF, puis sur Télécharger."
       ],
       "more": [
-        ["Pourquoi marquer une copie de pièce d’identité", "Une copie sans aucune mention d’une pièce d’identité peut resservir à toute personne qui la récupère : pour ouvrir des comptes, signer des contrats ou passer un contrôle. Une copie qui indique pour qui elle a été faite et à quelle date est bien moins utile à un voleur."],
-        ["Un bon texte de filigrane", "Nommez le destinataire et l’usage, et ajoutez la date : « Réservé à l’ouverture d’un compte chez Banque Exemple, 14 mai 2026 ». Placez le texte sur la photo et sur les données, pas dans un coin vide, pour qu’on ne puisse pas le supprimer en rognant."],
-        ["Votre scan est une image, pas un PDF ?", "Transformez d’abord la photo ou le scan en PDF avec [JPG en PDF](/jpg-to-pdf). Ajoutez ensuite le filigrane ici."],
-        ["Un scan de pièce d’identité ne doit pas être envoyé sur un site", "C’est le fichier le plus sensible que possèdent la plupart des gens. Ici, il est ouvert et marqué dans votre navigateur. Vous pouvez aussi noircir les champs dont le destinataire n’a pas besoin avec [Caviarder un PDF](/redact-pdf)."]
+        [
+          "À quoi sert le mot de passe",
+          "Le fichier entier est chiffré en AES-256. C’est la protection la plus forte prévue par la norme PDF. Le lecteur PDF demande le mot de passe avant d’afficher la moindre page. Sans le mot de passe, le contenu est illisible."
+        ],
+        [
+          "Choisissez un mot de passe solide",
+          "Un programme peut deviner un mot de passe court ou courant. Utilisez au moins quatre mots pris au hasard, ou au moins 14 caractères variés. Transmettez le mot de passe par un autre moyen que le fichier : par exemple, le fichier par e-mail et le mot de passe par téléphone."
+        ],
+        [
+          "Pourquoi le protéger ici plutôt que sur un site qui reçoit vos fichiers",
+          "Un outil en ligne classique reçoit en même temps votre fichier non protégé et votre nouveau mot de passe. Ici, les deux restent dans l’onglet de votre navigateur. Nous ne les voyons jamais. Cela veut dire aussi que nous ne pouvons pas retrouver un mot de passe perdu."
+        ]
       ],
       "faq": [
-        ["Le destinataire acceptera-t-il une copie de pièce d’identité avec filigrane ?", "Dans la plupart des cas, oui, tant que la photo et les données restent lisibles. Choisissez une opacité faible : le texte se voit, mais ne cache rien."],
-        ["Peut-on retirer le filigrane ?", "Une personne équipée d’un logiciel PDF peut essayer. Une mention placée en travers de la photo et des données est difficile à retirer sans laisser de traces."],
-        ["Ma pièce d’identité est-elle envoyée quelque part ?", "Non. Le fichier est lu sur votre disque, ouvert dans l’onglet du navigateur, puis enregistré de nouveau sur votre disque."]
+        [
+          "Comment mettre un mot de passe sur un PDF gratuitement ?",
+          "Choisissez le PDF ici, saisissez un mot de passe et cliquez sur Protéger un PDF. Téléchargez ensuite la copie protégée. C’est gratuit et sans compte."
+        ],
+        [
+          "Mon PDF ou mon mot de passe sont-ils envoyés quelque part ?",
+          "Non. Le fichier est chiffré dans votre navigateur. Le fichier et le mot de passe ne sont jamais envoyés sur un serveur."
+        ],
+        [
+          "Quel est le niveau de protection ?",
+          "Le fichier est chiffré en AES-256. Avec un mot de passe long et aléatoire, personne ne peut l’ouvrir par essais successifs dans un délai réaliste. Avec un mot de passe court, c’est possible."
+        ],
+        [
+          "Que se passe-t-il si j’oublie le mot de passe ?",
+          "La copie protégée ne peut plus être ouverte. Personne ne peut retrouver le mot de passe, et nous non plus. Gardez votre fichier d’origine ou enregistrez le mot de passe dans un gestionnaire de mots de passe."
+        ],
+        [
+          "Le PDF protégé s’ouvre-t-il dans tous les lecteurs PDF ?",
+          "Il s’ouvre dans les lecteurs actuels : Adobe Acrobat Reader, Chrome, Edge, Firefox, Aperçu sur Mac et les lecteurs des téléphones. Les très vieux lecteurs, d’avant 2010, risquent de ne pas l’ouvrir."
+        ],
+        [
+          "Puis-je retirer le mot de passe plus tard ?",
+          "Oui. Utilisez [Déverrouiller un PDF](/unlock-pdf) et saisissez le mot de passe."
+        ]
       ]
     },
-    "redact-medical-records": {
-      "name": "Caviarder des documents médicaux",
-      "title": "Caviarder un document médical PDF gratuitement, sans envoi",
-      "desc": "Masquez diagnostics, noms et numéros dans un PDF médical avant de le transmettre à un assureur, un employeur ou une école. Gratuit. Rien n’est envoyé.",
-      "h1": "Caviarder des documents médicaux sans les envoyer sur un serveur",
-      "lead": "Un assureur, un employeur ou une école vous demande un document médical. Transmettez la partie dont ils ont besoin et noircissez le reste. Le fichier ne quitte pas votre appareil.",
-      "how": "Comment caviarder un document médical",
+    "unlock-pdf": {
+      "name": "Déverrouiller un PDF",
+      "short": "Retirez un mot de passe que vous connaissez.",
+      "title": "Déverrouiller un PDF : supprimer le mot de passe, gratuit",
+      "desc": "Supprimez le mot de passe d’un PDF que vous savez ouvrir. Tout se fait dans votre navigateur. Gratuit, sans compte, et le fichier n’est jamais envoyé.",
+      "h1": "Supprimer le mot de passe d’un PDF",
+      "lead": "Vous devez saisir un mot de passe chaque fois que vous ouvrez un relevé bancaire ou une fiche de paie ? Saisissez-le une seule fois ici et enregistrez une copie qui s’ouvre sans lui.",
+      "pick": "Choisir un PDF protégé",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment supprimer le mot de passe d’un PDF",
       "steps": [
-        "Choisissez le PDF : un courrier médical, un résultat d’analyses ou un compte rendu d’hospitalisation.",
-        "L’outil Caviarder est prêt. Faites glisser un rectangle sur chaque diagnostic, chaque nom ou chaque numéro dont le destinataire n’a pas besoin.",
-        "Cliquez sur Enregistrer. Envoyez le nouveau fichier et gardez l’original."
+        "Choisissez le PDF protégé.",
+        "Saisissez le mot de passe qui l’ouvre.",
+        "Cliquez sur Déverrouiller un PDF, puis sur Télécharger. La nouvelle copie n’a plus de mot de passe."
       ],
       "more": [
-        ["Les données de santé méritent le plus grand soin", "Les documents médicaux montrent des diagnostics, des traitements, des résultats d’examens et des numéros d’assuré. Dans de nombreux pays, la loi accorde à ces données une protection particulière. Les déposer sur un serveur inconnu pour noircir deux lignes est un mauvais calcul. Ici, le fichier reste dans votre navigateur."],
-        ["Partagez moins", "Un club de sport doit savoir que vous êtes apte, pas connaître tout votre dossier médical. Un employeur a besoin des dates d’un arrêt de travail, pas du diagnostic. Masquez ce qui ne répond pas à la question posée. Vous pouvez aussi n’envoyer que les pages utiles avec [Extraire des pages d’un PDF](/extract-pdf-pages)."],
-        ["Vraiment supprimé", "Chaque page qui porte un rectangle de caviardage est enregistrée sous forme d’image. Les mots sous le rectangle ne sont plus dans le fichier : on ne peut ni les copier ni les retrouver avec la recherche."]
+        [
+          "Vous devez connaître le mot de passe",
+          "Cet outil retire un mot de passe. Il n’en trouve pas. Si vous ne connaissez pas le mot de passe qui ouvre le fichier, demandez-le à la personne ou à l’organisme qui vous l’a envoyé."
+        ],
+        [
+          "Les fichiers qui s’ouvrent mais ne se laissent ni imprimer ni copier",
+          "Certains PDF s’ouvrent sans mot de passe mais bloquent l’impression, la copie ou la modification. Laissez le champ du mot de passe vide et cliquez sur Déverrouiller un PDF. La nouvelle copie n’a plus ces restrictions. Ne le faites qu’avec des documents que vous avez le droit d’utiliser."
+        ],
+        [
+          "Ensuite, les autres outils fonctionnent",
+          "Les autres outils de ce site ne peuvent pas ouvrir les fichiers protégés. Avec la copie déverrouillée, vous pouvez [fusionner](/merge-pdf), [modifier](/edit-pdf) ou [caviarder](/redact-pdf) le document. Pour protéger de nouveau le résultat, utilisez [Protéger un PDF](/protect-pdf)."
+        ]
       ],
       "faq": [
-        ["Puis-je masquer un diagnostic sur un courrier médical ?", "Vous pouvez le masquer dans votre copie. Le destinataire l’acceptera ou non selon ce qu’il a demandé. Ne masquez pas ce dont il a besoin pour décider."],
-        ["Est-ce conforme aux lois sur la vie privée comme le RGPD ou HIPAA ?", "L’outil n’envoie pas votre fichier et ne le conserve pas : il ne crée donc aucune copie en dehors de votre appareil. La conformité de votre propre partage à une loi dépend de votre situation. Un cabinet médical ou une entreprise doit suivre ses propres règles."],
-        ["Peut-on récupérer le texte caviardé ?", "Pas dans un fichier enregistré ici. La page qui porte un rectangle est enregistrée sous forme d’image."]
+        [
+          "Comment enlever le mot de passe d’un PDF ?",
+          "Choisissez le PDF ici, saisissez son mot de passe et cliquez sur Déverrouiller un PDF. Téléchargez ensuite la copie. Elle s’ouvre sans mot de passe."
+        ],
+        [
+          "L’outil peut-il ouvrir un PDF dont j’ai oublié le mot de passe ?",
+          "Non. L’outil ne devine pas les mots de passe et ne les casse pas. Il vous faut le mot de passe qui ouvre le fichier."
+        ],
+        [
+          "Mon fichier ou mon mot de passe sont-ils envoyés quelque part ?",
+          "Non. Le fichier est déverrouillé dans votre navigateur. Le fichier et le mot de passe ne sont jamais envoyés sur un serveur."
+        ],
+        [
+          "Comment enlever le mot de passe d’un relevé bancaire en PDF ?",
+          "Saisissez le mot de passe indiqué par votre banque. Elle explique en général comment il est formé dans le message qui accompagne le relevé ou dans votre espace client. La copie déverrouillée reste sur votre appareil."
+        ],
+        [
+          "Le contenu change-t-il quand le mot de passe est retiré ?",
+          "Non. Les pages, le texte et les images restent les mêmes. Seule la protection est retirée."
+        ],
+        [
+          "Est-il légal de retirer le mot de passe d’un PDF ?",
+          "Si le document est à vous et que vous connaissez le mot de passe, oui, en général. Ne retirez pas la protection de documents que vous n’avez pas le droit d’utiliser."
+        ]
       ]
-    }
-  },
-  "guides": {
-    "private-pdf-editor-for-sensitive-documents": {
-      "title": "Éditeur PDF privé pour documents sensibles, sans envoi",
-      "desc": "Comment modifier, signer, caviarder et fusionner relevés bancaires, factures, contrats, fiches de paie et pièces d’identité sans envoi sur un serveur.",
-      "h1": "Un éditeur PDF privé pour les documents sensibles",
-      "html": "<p>Certains PDF sont privés par nature. Un relevé bancaire, une fiche de paie ou le scan d’un passeport donnent à un inconnu presque tout ce qu’il faut pour se faire passer pour vous. Pourtant, pour modifier un tel fichier en ligne, on l’envoie le plus souvent sur un site dont on n’a jamais entendu parler.</p>\n<p>nocostpdfedit fonctionne autrement. Les outils PDF tournent dans votre navigateur. Votre fichier est lu sur votre disque, modifié dans la mémoire de votre ordinateur, puis enregistré de nouveau sur votre disque. Il n’est jamais envoyé sur un serveur.</p>\n<h2>Les documents concernés</h2>\n<ul>\n<li><b>Relevés bancaires.</b> <a href=\"/redact-bank-statement\">Masquez les numéros de compte et les paiements sans rapport</a> avant de transmettre un relevé, ou <a href=\"/merge-bank-statements\">réunissez plusieurs mois en un seul fichier</a> pour un dossier.</li>\n<li><b>Factures.</b> <a href=\"/edit-invoice-pdf\">Ajoutez une note, un numéro de bon de commande, la mention PAYÉ ou une signature</a>.</li>\n<li><b>Contrats.</b> <a href=\"/sign-contract-pdf\">Signez et datez un contrat</a>, puis renvoyez-le.</li>\n<li><b>Fiches de paie.</b> <a href=\"/redact-payslip\">Masquez le numéro fiscal et les coordonnées bancaires</a> sur un justificatif de revenus.</li>\n<li><b>Documents médicaux.</b> <a href=\"/redact-medical-records\">Noircissez les diagnostics et les numéros</a> dont le destinataire n’a pas besoin.</li>\n<li><b>Cartes d’identité et passeports.</b> <a href=\"/watermark-id-copy\">Inscrivez l’usage prévu en travers de la copie</a>, pour qu’elle soit difficile à détourner.</li>\n<li><b>Formulaires fiscaux et dossiers de demande.</b> <a href=\"/add-text-to-pdf\">Tapez du texte sur un formulaire</a> qui n’a pas de champs à remplir.</li>\n</ul>\n<h2>Ce que devient un fichier sur un site PDF classique</h2>\n<ol>\n<li>Votre fichier est copié par Internet sur le serveur de l’entreprise.</li>\n<li>Un logiciel installé sur le serveur le modifie.</li>\n<li>Vous téléchargez le résultat.</li>\n<li>Les copies présentes sur le serveur sont supprimées plus tard, comme l’indique la politique de l’entreprise.</li>\n</ol>\n<p>Entre la première et la dernière étape, votre document se trouve sur un ordinateur que vous ne contrôlez pas. Les services connus protègent cette étape par le chiffrement et par des règles de suppression. Mais une copie qui n’existe pas ne peut ni fuiter, ni être conservée par erreur, ni être remise à un tiers.</p>\n<h2>Comment vérifier que rien n’est envoyé</h2>\n<ol>\n<li>Ouvrez un outil de ce site. Appuyez sur F12 et ouvrez l’onglet Réseau.</li>\n<li>Choisissez votre PDF et faites votre travail.</li>\n<li>Regardez la liste. Vous ne verrez aucune requête qui transporte votre fichier.</li>\n</ol>\n<h2>Trois habitudes pour vos documents privés</h2>\n<ul>\n<li><b>Partagez moins.</b> N’envoyez que les pages demandées. Noircissez ce dont le destinataire n’a pas besoin.</li>\n<li><b>Caviardez pour de bon.</b> Un rectangle noir tracé dans un logiciel de bureautique ne fait que couvrir le texte. Utilisez un outil qui supprime le contenu sous le rectangle.</li>\n<li><b>Marquez les copies de vos pièces d’identité.</b> Inscrivez en travers de la copie à qui elle est destinée, avec la date.</li>\n</ul>\n<h2>Une limite, en toute franchise</h2>\n<p>Ces outils masquent, marquent, signent et réunissent des documents. Ils ne peuvent pas changer les montants, les dates ou le texte déjà imprimés dans un PDF. Modifier un relevé, une facture ou une fiche de paie pour tromper quelqu’un est une fraude, et ce site n’est pas fait pour cela.</p>\n<h2>Par où commencer</h2>\n<p>Ouvrez l’<a href=\"/edit-pdf\">éditeur PDF</a>, ou choisissez une tâche : <a href=\"/redact-pdf\">caviarder</a>, <a href=\"/sign-pdf\">signer</a>, <a href=\"/merge-pdf\">fusionner</a>, <a href=\"/split-pdf\">diviser</a>, <a href=\"/compress-pdf\">compresser</a>, <a href=\"/watermark-pdf\">ajouter un filigrane</a>. Tous ces outils sont gratuits, ne demandent aucun compte et n’ajoutent aucun filigrane.</p>"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Rendez un scan consultable et copiez son texte.",
+      "title": "OCR PDF gratuit : PDF scanné en texte, sans envoi",
+      "desc": "Transformez un PDF scanné en PDF avec texte sélectionnable et copiez son texte. L’OCR tourne dans votre navigateur. Gratuit, sans envoi du fichier.",
+      "h1": "Rendre un PDF scanné consultable par recherche (OCR)",
+      "lead": "Un scan n’est qu’une image de la page. Cet outil lit les mots dans l’image : vous pouvez ensuite les rechercher, les sélectionner et les copier. Le scan est lu sur votre appareil.",
+      "pick": "Choisir un PDF scanné",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment faire l’OCR d’un PDF",
+      "steps": [
+        "Choisissez votre PDF scanné.",
+        "Choisissez la langue du document.",
+        "Cliquez sur Reconnaître le texte. Téléchargez ensuite le PDF avec texte ou le texte brut."
+      ],
+      "more": [
+        [
+          "Ce que vous obtenez",
+          "Vous obtenez le même PDF, avec une couche de texte invisible par-dessus chaque page scannée. Les pages ont le même aspect qu’avant. Mais vous pouvez maintenant rechercher un mot, sélectionner une ligne et la copier. Vous pouvez aussi télécharger tout le texte dans un fichier texte brut."
+        ],
+        [
+          "Ce que l’outil lit bien, et ce qu’il lit mal",
+          "Le texte imprimé d’un scan propre et bien droit est bien lu. Les petits caractères, les photos de mauvaise qualité, les tampons et les tableaux donnent plus d’erreurs. L’écriture manuscrite n’est pas lue. Vérifiez les chiffres importants sur la page."
+        ],
+        [
+          "Langues",
+          "L’outil lit l’anglais, l’espagnol, l’allemand, le français, le polonais, le tchèque, le russe, le chinois (simplifié), le portugais et l’italien. Choisissez la langue du document, pas celle de ce site."
+        ],
+        [
+          "Les scans privés restent privés",
+          "Les papiers scannés sont souvent les plus privés : pièces d’identité, contrats, courriers médicaux. La plupart des sites d’OCR les lisent sur leurs serveurs. Ici, le programme de lecture est chargé dans votre navigateur et fait le travail sur votre appareil."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment rendre un PDF scanné consultable par recherche, gratuitement ?",
+          "Choisissez le PDF ici, choisissez la langue et cliquez sur Reconnaître le texte. Téléchargez ensuite le PDF avec texte. C’est gratuit et sans compte."
+        ],
+        [
+          "Comment copier le texte d’un PDF scanné ?",
+          "Lancez l’outil, puis cliquez sur Télécharger le texte. Vous recevez un fichier texte brut avec les mots de chaque page. Vous pouvez aussi ouvrir le PDF avec texte et copier depuis ce fichier."
+        ],
+        [
+          "Mon scan est-il envoyé quelque part pour la reconnaissance de texte ?",
+          "Non. Le programme de lecture et les données de langue sont chargés depuis ce site dans votre navigateur. Votre PDF reste sur votre appareil."
+        ],
+        [
+          "L’OCR change-t-il l’aspect de mon PDF ?",
+          "Non. Les images des pages ne sont pas modifiées. Le texte est ajouté sous forme de couche invisible."
+        ],
+        [
+          "Pourquoi la première utilisation est-elle plus longue ?",
+          "La première fois, votre navigateur charge le programme de lecture et les données de votre langue, soit environ 5 Mo. Ensuite, chaque page prend quelques secondes. La durée dépend de votre appareil."
+        ],
+        [
+          "Que deviennent les pages qui contiennent déjà du texte ?",
+          "L’outil les laisse telles quelles. Il lit seulement les pages sans texte sélectionnable."
+        ],
+        [
+          "L’outil lit-il l’écriture manuscrite ?",
+          "Non. Il lit le texte imprimé."
+        ]
+      ]
     }
   }
 }

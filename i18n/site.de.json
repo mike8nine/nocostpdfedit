@@ -139,7 +139,7 @@
       ],
       [
         "Tools",
-        "Bearbeiten, unterschreiben, schwärzen, zusammenfügen, teilen, Seiten ordnen, drehen und löschen, komprimieren, PDF in JPG oder PNG, JPG oder PNG in PDF, Wasserzeichen, Seitenzahlen."
+        "Bearbeiten, unterschreiben, schwärzen, zusammenfügen, teilen, Seiten ordnen, drehen und löschen, komprimieren, PDF in JPG oder PNG, JPG oder PNG in PDF, Texterkennung (OCR), Wasserzeichen, Seitenzahlen, Passwort setzen oder entfernen."
       ],
       [
         "Läuft auf",
@@ -147,7 +147,7 @@
       ],
       [
         "Geht noch nicht",
-        "Text ändern, der schon im PDF steht, Texterkennung (OCR), Passwörter und die Umwandlung von oder in Word und Excel."
+        "Text ändern, der schon im PDF steht, und die Umwandlung von oder in Word und Excel."
       ],
       [
         "Wer das bezahlt",
@@ -318,7 +318,7 @@
         ],
         [
           "Grenzen",
-          "Wir begrenzen weder die Zahl der Dateien noch ihre Größe. Die Grenze ist der freie Arbeitsspeicher deines Geräts. Dateien mit Passwortschutz lassen sich nicht zusammenfügen: Entferne zuerst das Passwort."
+          "Wir begrenzen weder die Zahl der Dateien noch ihre Größe. Die Grenze ist der freie Arbeitsspeicher deines Geräts. Dateien mit Passwortschutz lassen sich nicht zusammenfügen: Entferne zuerst das Passwort mit [PDF entsperren](/unlock-pdf)."
         ]
       ],
       "faq": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "Kontoauszüge mit Passwort",
-          "Manche Banken schützen ihre PDFs mit einem Passwort. Dieses Tool kann geschützte Dateien nicht öffnen. Öffne den Kontoauszug zuerst mit dem Passwort in deinem PDF-Programm und drucke ihn in ein neues PDF."
+          "Manche Banken schützen ihre PDFs mit einem Passwort. Dieses Tool kann geschützte Dateien nicht öffnen. Entferne zuerst das Passwort mit [PDF entsperren](/unlock-pdf). Dafür musst du das Passwort kennen."
         ]
       ],
       "faq": [
@@ -1341,6 +1341,182 @@
           "Nicht in einer Datei, die hier gespeichert wurde. Die Seite unter einem Schwärzungsfeld wird als Bild gespeichert."
         ]
       ]
+    },
+    "protect-pdf": {
+      "name": "PDF schützen",
+      "short": "PDF mit einem Passwort schützen.",
+      "title": "PDF mit Passwort schützen – kostenlos, ohne Upload",
+      "desc": "PDF im Browser mit einem Passwort schützen. Starke AES-256-Verschlüsselung. Kostenlos, ohne Konto. Die Datei wird nie auf einen Server hochgeladen.",
+      "h1": "PDF kostenlos mit Passwort schützen",
+      "lead": "Schütze ein PDF mit einem Passwort, bevor du es per E-Mail schickst oder ablegst. Die Datei wird auf deinem eigenen Gerät verschlüsselt. Datei und Passwort verlassen es nie.",
+      "pick": "PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So schützt du ein PDF mit einem Passwort",
+      "steps": [
+        "Wähle dein PDF aus.",
+        "Gib das Passwort ein, mit dem sich die Datei öffnen soll.",
+        "Klicke auf „PDF schützen“ und dann auf „Herunterladen“."
+      ],
+      "more": [
+        [
+          "Was das Passwort bewirkt",
+          "Die ganze Datei wird mit AES-256 verschlüsselt. Das ist der stärkste Schutz im PDF-Standard. Ein PDF-Programm fragt nach dem Passwort, bevor es eine Seite zeigt. Ohne das Passwort lässt sich der Inhalt nicht lesen."
+        ],
+        [
+          "Wähle ein Passwort, das hält",
+          "Ein kurzes oder häufiges Passwort kann ein Programm erraten. Nimm vier oder mehr zufällige Wörter oder mindestens 14 gemischte Zeichen. Schick das Passwort auf einem anderen Weg als die Datei: zum Beispiel die Datei per E-Mail und das Passwort am Telefon."
+        ],
+        [
+          "Warum hier schützen und nicht auf einer Upload-Seite",
+          "Ein Tool mit Upload bekommt deine ungeschützte Datei und dein neues Passwort gleichzeitig. Hier bleibt beides in diesem Browser-Tab. Wir sehen nichts davon. Das heißt auch: Ein verlorenes Passwort können wir dir nicht zurückholen."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie schütze ich ein PDF kostenlos mit einem Passwort?",
+          "Wähle das PDF hier aus, gib ein Passwort ein und klicke auf „PDF schützen“. Lade dann die geschützte Kopie herunter. Das ist kostenlos und geht ohne Konto."
+        ],
+        [
+          "Wird mein PDF oder mein Passwort hochgeladen?",
+          "Nein. Die Datei wird in deinem Browser verschlüsselt. Datei und Passwort werden nie an einen Server geschickt."
+        ],
+        [
+          "Wie stark ist der Schutz?",
+          "Die Datei wird mit AES-256 verschlüsselt. Mit einem langen, zufälligen Passwort lässt sie sich in absehbarer Zeit nicht durch Raten öffnen. Mit einem kurzen Passwort schon."
+        ],
+        [
+          "Was passiert, wenn ich das Passwort vergesse?",
+          "Dann lässt sich die geschützte Kopie nicht mehr öffnen. Niemand kann das Passwort zurückholen, auch wir nicht. Behalte deine Originaldatei oder speichere das Passwort in einem Passwort-Manager."
+        ],
+        [
+          "Lässt sich das geschützte PDF in jedem PDF-Programm öffnen?",
+          "Es lässt sich in aktuellen Programmen öffnen, zum Beispiel in Adobe Acrobat Reader, Chrome, Edge, Firefox, der Vorschau auf dem Mac und den PDF-Apps auf dem Handy. Sehr alte Programme aus der Zeit vor 2010 öffnen es vielleicht nicht."
+        ],
+        [
+          "Kann ich das Passwort wieder entfernen?",
+          "Ja. Nimm [PDF entsperren](/unlock-pdf) und gib das Passwort ein."
+        ]
+      ]
+    },
+    "unlock-pdf": {
+      "name": "PDF entsperren",
+      "short": "Ein Passwort entfernen, das du kennst.",
+      "title": "PDF entsperren: PDF-Passwort entfernen, ohne Upload",
+      "desc": "Entferne das Passwort aus einem PDF, das du öffnen kannst. Alles läuft in deinem Browser. Kostenlos, ohne Konto. Die Datei wird nie hochgeladen.",
+      "h1": "Passwort aus einem PDF entfernen",
+      "lead": "Tippst du jedes Mal ein Passwort ein, wenn du eine Gehaltsabrechnung oder einen Kontoauszug öffnest? Gib es hier einmal ein und speichere eine Kopie, die sich ohne Passwort öffnet.",
+      "pick": "Geschütztes PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So entfernst du ein PDF-Passwort",
+      "steps": [
+        "Wähle das geschützte PDF aus.",
+        "Gib das Passwort ein, mit dem es sich öffnet.",
+        "Klicke auf „PDF entsperren“ und dann auf „Herunterladen“. Die neue Kopie hat kein Passwort."
+      ],
+      "more": [
+        [
+          "Du musst das Passwort kennen",
+          "Dieses Tool entfernt ein Passwort. Es findet keins heraus. Wenn du das Passwort zum Öffnen nicht kennst, frag die Person oder die Firma, die dir die Datei geschickt hat."
+        ],
+        [
+          "Dateien, die sich öffnen, aber nicht drucken oder kopieren lassen",
+          "Manche PDFs öffnen sich ohne Passwort, sperren aber das Drucken, Kopieren oder Bearbeiten. Lass das Passwortfeld leer und klicke auf „PDF entsperren“. Die neue Kopie hat diese Sperren nicht mehr. Mach das nur mit Dokumenten, die du nutzen darfst."
+        ],
+        [
+          "Danach funktionieren die anderen Tools",
+          "Die anderen Tools auf dieser Seite können geschützte Dateien nicht öffnen. Die entsperrte Kopie kannst du [zusammenfügen](/merge-pdf), [bearbeiten](/edit-pdf) oder [schwärzen](/redact-pdf). Willst du das Ergebnis wieder schützen, nimm [PDF schützen](/protect-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie entferne ich das Passwort aus einem PDF?",
+          "Wähle das PDF hier aus, gib sein Passwort ein und klicke auf „PDF entsperren“. Lade dann die Kopie herunter. Sie öffnet sich ohne Passwort."
+        ],
+        [
+          "Kann das Tool ein PDF öffnen, wenn ich das Passwort vergessen habe?",
+          "Nein. Das Tool errät und knackt keine Passwörter. Du brauchst das Passwort, mit dem sich die Datei öffnet."
+        ],
+        [
+          "Wird meine Datei oder mein Passwort hochgeladen?",
+          "Nein. Die Datei wird in deinem Browser entsperrt. Datei und Passwort werden nie an einen Server geschickt."
+        ],
+        [
+          "Wie entferne ich das Passwort aus einem Kontoauszug als PDF?",
+          "Gib das Passwort ein, das deine Bank dir mitgeteilt hat. Welches es ist, steht meist in der E-Mail der Bank oder im Online-Banking. Die entsperrte Kopie bleibt auf deinem Gerät."
+        ],
+        [
+          "Ändert sich der Inhalt, wenn das Passwort entfernt wird?",
+          "Nein. Seiten, Text und Bilder bleiben gleich. Nur der Schutz wird entfernt."
+        ],
+        [
+          "Ist es erlaubt, ein PDF-Passwort zu entfernen?",
+          "Wenn es dein Dokument ist und du das Passwort kennst: in der Regel ja. Entferne keinen Schutz von Dokumenten, die du nicht nutzen darfst."
+        ]
+      ]
+    },
+    "ocr-pdf": {
+      "name": "PDF-Texterkennung (OCR)",
+      "short": "Scan durchsuchbar machen und Text kopieren.",
+      "title": "PDF durchsuchbar machen: OCR-Texterkennung ohne Upload",
+      "desc": "Mach aus einem gescannten PDF ein durchsuchbares PDF und kopiere den Text. Die Texterkennung läuft im Browser. Kostenlos, die Datei wird nie hochgeladen.",
+      "h1": "Gescanntes PDF durchsuchbar machen (OCR)",
+      "lead": "Ein Scan ist nur ein Bild einer Seite. Dieses Tool liest die Wörter im Bild. Danach kannst du sie durchsuchen, markieren und kopieren. Der Scan wird auf deinem eigenen Gerät gelesen.",
+      "pick": "Gescanntes PDF auswählen",
+      "dropText": "oder hierher ziehen",
+      "how": "So funktioniert die Texterkennung für ein PDF",
+      "steps": [
+        "Wähle dein gescanntes PDF aus.",
+        "Wähle die Sprache des Dokuments.",
+        "Klicke auf „Text erkennen“. Lade dann das durchsuchbare PDF oder den reinen Text herunter."
+      ],
+      "more": [
+        [
+          "Was du bekommst",
+          "Du bekommst dasselbe PDF mit einer unsichtbaren Textschicht über jeder gescannten Seite. Die Seiten sehen aus wie vorher. Aber jetzt kannst du nach einem Wort suchen, eine Zeile markieren und sie kopieren. Du kannst auch den ganzen Text als einfache Textdatei herunterladen."
+        ],
+        [
+          "Was gut erkannt wird und was nicht",
+          "Gedruckter Text auf einem sauberen, geraden Scan wird gut erkannt. Bei kleiner Schrift, schlechten Fotos, Stempeln und Tabellen gibt es mehr Fehler. Handschrift wird nicht erkannt. Vergleiche wichtige Zahlen mit der Seite."
+        ],
+        [
+          "Sprachen",
+          "Das Tool liest Englisch, Spanisch, Deutsch, Französisch, Polnisch, Tschechisch, Russisch, Chinesisch (vereinfacht), Portugiesisch und Italienisch. Wähle die Sprache des Dokuments, nicht die Sprache dieser Website."
+        ],
+        [
+          "Private Scans bleiben privat",
+          "Gescannte Unterlagen sind oft die privatesten: Ausweise, Verträge, Arztbriefe. Die meisten OCR-Seiten lesen sie auf ihren Servern. Hier wird das Leseprogramm in deinen Browser geladen und arbeitet auf deinem Gerät."
+        ]
+      ],
+      "faq": [
+        [
+          "Wie mache ich ein gescanntes PDF kostenlos durchsuchbar?",
+          "Wähle das PDF hier aus, wähle die Sprache und klicke auf „Text erkennen“. Lade dann das durchsuchbare PDF herunter. Das ist kostenlos und geht ohne Konto."
+        ],
+        [
+          "Wie kopiere ich Text aus einem gescannten PDF?",
+          "Lass das Tool laufen und klicke dann auf „Text herunterladen“. Du bekommst eine einfache Textdatei mit den Wörtern aller Seiten. Du kannst auch das durchsuchbare PDF öffnen und daraus kopieren."
+        ],
+        [
+          "Wird mein Scan für die Texterkennung hochgeladen?",
+          "Nein. Das Leseprogramm und die Sprachdaten werden von dieser Website in deinen Browser geladen. Dein PDF bleibt auf deinem Gerät."
+        ],
+        [
+          "Ändert OCR das Aussehen meines PDFs?",
+          "Nein. Die Bilder der Seiten werden nicht verändert. Der Text kommt als unsichtbare Schicht dazu."
+        ],
+        [
+          "Warum dauert der erste Durchlauf länger?",
+          "Beim ersten Durchlauf lädt dein Browser das Leseprogramm und die Daten für deine Sprache, etwa 5 MB. Danach dauert jede Seite ein paar Sekunden. Die Zeit hängt von deinem Gerät ab."
+        ],
+        [
+          "Was passiert mit Seiten, die schon Text haben?",
+          "Das Tool lässt sie, wie sie sind. Es liest nur Seiten ohne Text, den du markieren kannst."
+        ],
+        [
+          "Kann das Tool Handschrift lesen?",
+          "Nein. Es liest gedruckten Text."
+        ]
+      ]
     }
   },
   "guides": {
@@ -1370,7 +1546,7 @@
       "h1": "Über {name}",
       "title": "Über {name} – kostenlose PDF-Tools ohne Upload",
       "desc": "Was {name} ist, warum die Tools ohne Upload im Browser laufen, warum die Seite kostenlos ist und was die Tools können und noch nicht können.",
-      "html": "<p>{name} ist eine Sammlung kostenloser PDF-Tools. Es gibt sie aus einem Grund: Die meisten PDFs, die man ändern muss, sind privat. Es sind Verträge, Gehaltsabrechnungen, Arztbriefe und Ausweiskopien. Sie an einen unbekannten Server zu schicken, nur um eine Unterschrift zu ergänzen, ist ein schlechter Tausch.</p>\n<h2>Wie funktionieren die Tools ohne Server?</h2>\n<p>Moderne Browser sind stark genug, um diese Arbeit allein zu erledigen. Die PDF-Software ist Teil jeder Seite. Sie läuft in deinem Browser-Tab, und deine Datei bleibt von Anfang bis Ende auf deinem Gerät.</p>\n<h2>Warum ist das kostenlos?</h2>\n<p>Auf den Seiten läuft Werbung. Weil dein eigenes Gerät die Arbeit erledigt, kostet uns jede Datei nichts. Deshalb gibt es kein Bezahl-Abo, kein Konto und kein Limit.</p>\n<h2>Was du tun kannst</h2>\n{toolList}\n<h2>Was noch nicht geht</h2>\n<ul>\n<li>Text ändern, der schon im PDF steht. Du kannst ihn abdecken und neuen Text darüber schreiben.</li>\n<li>Text aus Scans erkennen (OCR).</li>\n<li>Ein Passwort setzen oder entfernen.</li>\n<li>In Word- und Excel-Dateien umwandeln oder umgekehrt.</li>\n</ul>\n<h2>Gebaut mit offener Software</h2>\n<p>PDF-Seiten werden von PDF.js von Mozilla dargestellt. Dateien werden mit pdf-lib geschrieben. Beide sind Open Source.</p>"
+      "html": "<p>{name} ist eine Sammlung kostenloser PDF-Tools. Es gibt sie aus einem Grund: Die meisten PDFs, die man ändern muss, sind privat. Es sind Verträge, Gehaltsabrechnungen, Arztbriefe und Ausweiskopien. Sie an einen unbekannten Server zu schicken, nur um eine Unterschrift zu ergänzen, ist ein schlechter Tausch.</p>\n<h2>Wie funktionieren die Tools ohne Server?</h2>\n<p>Moderne Browser sind stark genug, um diese Arbeit allein zu erledigen. Die PDF-Software ist Teil jeder Seite. Sie läuft in deinem Browser-Tab, und deine Datei bleibt von Anfang bis Ende auf deinem Gerät.</p>\n<h2>Warum ist das kostenlos?</h2>\n<p>Auf den Seiten läuft Werbung. Weil dein eigenes Gerät die Arbeit erledigt, kostet uns jede Datei nichts. Deshalb gibt es kein Bezahl-Abo, kein Konto und kein Limit.</p>\n<h2>Was du tun kannst</h2>\n{toolList}\n<h2>Was noch nicht geht</h2>\n<ul>\n<li>Text ändern, der schon im PDF steht. Du kannst ihn abdecken und neuen Text darüber schreiben.</li>\n<li>In Word- und Excel-Dateien umwandeln oder umgekehrt.</li>\n</ul>\n<h2>Gebaut mit offener Software</h2>\n<p>PDF-Seiten werden von PDF.js von Mozilla dargestellt. Dateien werden mit pdf-lib geschrieben. Um Passwörter kümmert sich qpdf. Text in Scans liest Tesseract. Alle vier sind Open Source.</p>"
     },
     "terms": {
       "h1": "Nutzungsbedingungen",

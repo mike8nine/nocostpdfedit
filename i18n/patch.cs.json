@@ -1,0 +1,35 @@
+{
+  "site": {
+    "home.glance.6.1": "Úpravy, podpis, začernění, sloučení, rozdělení, změna pořadí, otočení a mazání stránek, zmenšení, PDF do JPG nebo PNG, JPG nebo PNG do PDF, rozpoznání textu (OCR), vodoznak, čísla stránek, přidání nebo odstranění hesla.",
+    "home.glance.8.1": "Měnit text, který už v PDF je, a převod do Wordu a Excelu nebo z nich.",
+    "tools.merge-pdf.more.1.1": "Počet souborů ani jejich velikost neomezujeme. Limitem je volná paměť vašeho zařízení. Soubory zamčené heslem sloučit nejde: nejdřív heslo odstraňte nástrojem [Odemknout PDF](/unlock-pdf).",
+    "tools.merge-bank-statements.more.2.1": "Některé banky svá PDF zamykají heslem. Tento nástroj zamčené soubory otevřít neumí. Nejdřív heslo odstraňte nástrojem [Odemknout PDF](/unlock-pdf). Heslo k tomu musíte znát.",
+    "pages.about.html": "<p>{name} je sada bezplatných nástrojů pro PDF. Vznikl z jednoho důvodu: většina PDF, která lidé potřebují upravit, je soukromá. Jsou to smlouvy, výplatní pásky, lékařské zprávy a skeny dokladů. Posílat je na neznámý server jen kvůli tomu, abyste přidali podpis, se nevyplatí.</p>\n<h2>Jak nástroje fungují bez serveru?</h2>\n<p>Moderní prohlížeče jsou dost výkonné na to, aby tuhle práci zvládly samy. Software pro PDF je součástí každé stránky. Běží v kartě vašeho prohlížeče a váš soubor zůstává od začátku do konce ve vašem zařízení.</p>\n<h2>Jak to, že je to zdarma?</h2>\n<p>Na stránkách se zobrazují reklamy. Práci odvede vaše vlastní zařízení, takže nás žádný soubor nic nestojí. Proto tu není placený tarif, účet ani limit.</p>\n<h2>Co tu můžete dělat</h2>\n{toolList}\n<h2>Co to zatím neumí</h2>\n<ul>\n<li>Měnit text, který už v PDF je. Můžete ho zakrýt a napsat nový.</li>\n<li>Převádět do souborů Word a Excel nebo z nich.</li>\n</ul>\n<h2>Postaveno na otevřeném softwaru</h2>\n<p>Stránky PDF vykresluje PDF.js od organizace Mozilla. Soubory zapisuje pdf-lib. O hesla se stará qpdf. Text ve skenech čte Tesseract. Všechny čtyři programy jsou open source.</p>"
+  },
+  "js": {
+    "err.locked": "Soubor „{name}“ je zamčený heslem. Tento nástroj zamčené soubory otevřít neumí. Nejdřív heslo odstraňte nástrojem „Odemknout PDF“ a potom to zkuste znovu.",
+    "err.noPassword": "Nejdřív napište heslo.",
+    "err.wrongPassword": "Toto heslo není správné. Zkuste to znovu.",
+    "err.needPassword": "Tento soubor potřebuje heslo. Napište ho do pole.",
+    "err.notLocked": "Soubor „{name}“ nemá heslo. Není co odstraňovat.",
+    "pw.password": "Heslo",
+    "pw.show": "Zobrazit heslo",
+    "pw.goProtect": "Zaheslovat PDF",
+    "pw.goUnlock": "Odemknout PDF",
+    "pw.protectNote": "Heslo si uložte na bezpečné místo. Bez něj soubor nikdo neotevře a my vám ho vrátit nedokážeme.",
+    "pw.unlockNote": "Napište heslo, kterým se tento soubor otevírá. Když se soubor otevírá bez hesla, nechte pole prázdné.",
+    "pw.lockedFile": "Zamčeno heslem",
+    "pw.doneProtect": "Vaše PDF je zamčené",
+    "pw.detailProtect": "Otevře se jen s vaším heslem.",
+    "pw.doneUnlock": "Vaše PDF je odemčené",
+    "pw.detailUnlock": "Teď se otevře bez hesla.",
+    "ocr.go": "Rozpoznat text",
+    "ocr.lang": "Jazyk dokumentu",
+    "ocr.note": "Při prvním spuštění se z tohoto webu načte čtecí program a data jazyka (asi 5 MB). Vaše PDF zůstane ve vašem zařízení.",
+    "ocr.detail": "Stránky s novou vrstvou textu: {k} z {n}.",
+    "ocr.hasText": "Toto PDF už text obsahuje",
+    "ocr.hasTextDetail": "Text v něm už teď můžete označovat a hledat. Žádná změna nebyla potřeba.",
+    "ocr.none": "Na stránkách se nenašel žádný text. Zkontrolujte, že je zvolený správný jazyk.",
+    "ocr.txt": "Stáhnout text"
+  }
+}

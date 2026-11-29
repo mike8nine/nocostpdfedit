@@ -139,7 +139,7 @@
       ],
       [
         "Narzędzia",
-        "Edycja, podpisywanie, zaczernianie, łączenie, dzielenie, zmiana kolejności, obracanie i usuwanie stron, kompresja, PDF na JPG lub PNG, JPG lub PNG na PDF, znak wodny, numery stron."
+        "Edycja, podpisywanie, zaczernianie, łączenie, dzielenie, zmiana kolejności, obracanie i usuwanie stron, kompresja, PDF na JPG lub PNG, JPG lub PNG na PDF, rozpoznawanie tekstu (OCR), znak wodny, numery stron, dodawanie i usuwanie hasła."
       ],
       [
         "Działa w",
@@ -147,7 +147,7 @@
       ],
       [
         "Czego jeszcze nie ma",
-        "Zmiany tekstu, który już jest w PDF, OCR, haseł oraz konwersji do i z formatów Word i Excel."
+        "Zmiany tekstu, który już jest w PDF, oraz konwersji do i z formatów Word i Excel."
       ],
       [
         "Kto za to płaci",
@@ -318,7 +318,7 @@
         ],
         [
           "Ograniczenia",
-          "Nie ograniczamy liczby plików ani ich rozmiaru. Granicą jest wolna pamięć twojego urządzenia. Plików chronionych hasłem nie da się połączyć: najpierw usuń hasło."
+          "Nie ograniczamy liczby plików ani ich rozmiaru. Granicą jest wolna pamięć twojego urządzenia. Plików chronionych hasłem nie da się połączyć: najpierw usuń hasło narzędziem [Usuń hasło z PDF](/unlock-pdf)."
         ]
       ],
       "faq": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "Wyciągi z hasłem",
-          "Niektóre banki zabezpieczają pliki PDF hasłem. To narzędzie nie otwiera takich plików. Najpierw otwórz wyciąg w swoim czytniku PDF, podaj hasło i wydrukuj go do nowego pliku PDF."
+          "Niektóre banki zabezpieczają pliki PDF hasłem. To narzędzie nie otwiera takich plików. Najpierw usuń hasło narzędziem [Usuń hasło z PDF](/unlock-pdf). Żeby to zrobić, musisz znać hasło."
         ]
       ],
       "faq": [
@@ -1341,6 +1341,182 @@
           "Nie z pliku zapisanego tutaj. Strona pod polem jest zapisywana jako obraz."
         ]
       ]
+    },
+    "protect-pdf": {
+      "name": "Zabezpiecz PDF hasłem",
+      "short": "Załóż hasło na plik PDF.",
+      "title": "Zabezpiecz PDF hasłem za darmo – bez wysyłania pliku",
+      "desc": "Załóż hasło na PDF w przeglądarce. Mocne szyfrowanie AES-256. Za darmo, bez konta, a plik nigdy nie jest wysyłany na serwer.",
+      "h1": "Zabezpiecz PDF hasłem za darmo",
+      "lead": "Załóż hasło na PDF, zanim wyślesz go e-mailem albo zapiszesz na dysku. Plik jest szyfrowany na twoim urządzeniu, więc ani plik, ani hasło go nie opuszczają.",
+      "pick": "Wybierz plik PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak zabezpieczyć PDF hasłem",
+      "steps": [
+        "Wybierz plik PDF.",
+        "Wpisz hasło, które ma otwierać plik.",
+        "Kliknij „Zabezpiecz PDF hasłem”, a potem „Pobierz”."
+      ],
+      "more": [
+        [
+          "Co daje hasło",
+          "Cały plik jest szyfrowany algorytmem AES-256. To najmocniejsza ochrona w standardzie PDF. Czytnik PDF pyta o hasło, zanim pokaże choć jedną stronę. Bez hasła nie da się odczytać treści."
+        ],
+        [
+          "Wybierz hasło, które wytrzyma",
+          "Krótkie albo popularne hasło program może odgadnąć. Użyj co najmniej czterech losowych słów albo co najmniej 14 różnych znaków. Hasło przekaż odbiorcy inną drogą niż plik: na przykład plik e-mailem, a hasło przez telefon."
+        ],
+        [
+          "Dlaczego tutaj, a nie w serwisie, który wysyła pliki",
+          "Narzędzie, które wysyła plik na serwer, dostaje jednocześnie twój niezabezpieczony plik i nowe hasło. Tutaj jedno i drugie zostaje w tej karcie przeglądarki. Nigdy ich nie widzimy. To oznacza też, że nie możemy odzyskać dla ciebie zgubionego hasła."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak założyć hasło na PDF za darmo?",
+          "Wybierz tutaj plik PDF, wpisz hasło i kliknij „Zabezpiecz PDF hasłem”. Potem pobierz zabezpieczoną kopię. To nic nie kosztuje i nie wymaga konta."
+        ],
+        [
+          "Czy mój PDF albo moje hasło są gdzieś wysyłane?",
+          "Nie. Plik jest szyfrowany w twojej przeglądarce. Plik i hasło nigdy nie są wysyłane na serwer."
+        ],
+        [
+          "Jak mocne jest to zabezpieczenie?",
+          "Plik jest szyfrowany algorytmem AES-256. Przy długim, losowym haśle nie da się go otworzyć zgadywaniem w rozsądnym czasie. Przy krótkim haśle się da."
+        ],
+        [
+          "Co się stanie, jeśli zapomnę hasła?",
+          "Wtedy zabezpieczonej kopii nie da się otworzyć. Nikt nie odzyska hasła, my też nie. Zachowaj oryginalny plik albo zapisz hasło w menedżerze haseł."
+        ],
+        [
+          "Czy zabezpieczony PDF otworzy się w każdym czytniku PDF?",
+          "Otworzy się w aktualnych czytnikach, takich jak Adobe Acrobat Reader, Chrome, Edge, Firefox, Podgląd na Macu i czytniki w telefonach. Bardzo stare czytniki sprzed 2010 roku mogą go nie otworzyć."
+        ],
+        [
+          "Czy mogę potem usunąć hasło?",
+          "Tak. Użyj narzędzia [Usuń hasło z PDF](/unlock-pdf) i wpisz hasło."
+        ]
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Usuń hasło z PDF",
+      "short": "Usuń hasło, które znasz.",
+      "title": "Usuń hasło z PDF za darmo – odblokuj PDF bez wysyłania",
+      "desc": "Usuń hasło z pliku PDF, który potrafisz otworzyć. Wszystko dzieje się w przeglądarce. Za darmo, bez konta, a plik nigdy nie jest wysyłany.",
+      "h1": "Usuń hasło z pliku PDF",
+      "lead": "Wpisujesz hasło za każdym razem, gdy otwierasz wyciąg bankowy albo pasek wypłaty? Wpisz je tutaj raz i zapisz kopię, która otwiera się bez hasła.",
+      "pick": "Wybierz plik PDF z hasłem",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak usunąć hasło z PDF",
+      "steps": [
+        "Wybierz plik PDF chroniony hasłem.",
+        "Wpisz hasło, które go otwiera.",
+        "Kliknij „Usuń hasło z PDF”, a potem „Pobierz”. Nowa kopia nie ma hasła."
+      ],
+      "more": [
+        [
+          "Musisz znać hasło",
+          "To narzędzie usuwa hasło. Nie potrafi go znaleźć. Jeśli nie znasz hasła, które otwiera plik, zapytaj osobę albo firmę, która go wysłała."
+        ],
+        [
+          "Pliki, które się otwierają, ale nie pozwalają drukować ani kopiować",
+          "Niektóre pliki PDF otwierają się bez hasła, ale blokują drukowanie, kopiowanie lub edycję. Zostaw pole hasła puste i kliknij „Usuń hasło z PDF”. Nowa kopia nie ma tych ograniczeń. Rób to tylko z dokumentami, z których masz prawo korzystać."
+        ],
+        [
+          "Potem działają pozostałe narzędzia",
+          "Pozostałe narzędzia w tym serwisie nie otwierają plików chronionych hasłem. Kopię bez hasła możesz [połączyć](/merge-pdf) z innymi plikami, [edytować](/edit-pdf) albo [zaczernić](/redact-pdf) w niej dane. Żeby znów zabezpieczyć wynik, użyj narzędzia [Zabezpiecz PDF hasłem](/protect-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak usunąć hasło z pliku PDF?",
+          "Wybierz tutaj plik PDF, wpisz jego hasło i kliknij „Usuń hasło z PDF”. Potem pobierz kopię. Otwiera się ona bez hasła."
+        ],
+        [
+          "Czy narzędzie otworzy PDF, jeśli nie pamiętam hasła?",
+          "Nie. Narzędzie nie zgaduje ani nie łamie haseł. Potrzebujesz hasła, które otwiera plik."
+        ],
+        [
+          "Czy mój plik albo moje hasło są gdzieś wysyłane?",
+          "Nie. Hasło jest usuwane w twojej przeglądarce. Plik i hasło nigdy nie są wysyłane na serwer."
+        ],
+        [
+          "Jak usunąć hasło z wyciągu bankowego w PDF?",
+          "Wpisz hasło do wyciągów ze swojego banku. Zależnie od banku ustalasz je samodzielnie albo dostajesz je od banku, na przykład SMS-em. Czasem jest to część numeru PESEL lub data urodzenia. Kopia bez hasła zostaje na twoim urządzeniu."
+        ],
+        [
+          "Czy po usunięciu hasła zmienia się treść?",
+          "Nie. Strony, tekst i obrazy zostają takie same. Znika tylko zabezpieczenie."
+        ],
+        [
+          "Czy usuwanie hasła z PDF jest legalne?",
+          "Jeśli to twój dokument i znasz hasło, to co do zasady tak. Nie usuwaj zabezpieczeń z dokumentów, z których nie masz prawa korzystać."
+        ]
+      ]
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Zamień skan w PDF z tekstem do wyszukiwania i kopiowania.",
+      "title": "OCR PDF za darmo – tekst ze skanu, przeszukiwalny PDF",
+      "desc": "Zamień skan PDF w przeszukiwalny PDF i skopiuj z niego tekst. Rozpoznawanie tekstu działa w przeglądarce. Za darmo, a plik nigdy nie jest wysyłany.",
+      "h1": "Zamień skan PDF w przeszukiwalny PDF (OCR)",
+      "lead": "Skan to tylko zdjęcie strony. To narzędzie odczytuje słowa ze zdjęcia, więc możesz je wyszukiwać, zaznaczać i kopiować. Skan jest odczytywany na twoim urządzeniu.",
+      "pick": "Wybierz zeskanowany PDF",
+      "dropText": "albo upuść go tutaj",
+      "how": "Jak zrobić OCR pliku PDF",
+      "steps": [
+        "Wybierz zeskanowany plik PDF.",
+        "Wybierz język dokumentu.",
+        "Kliknij „Rozpoznaj tekst”. Potem pobierz przeszukiwalny PDF albo sam tekst."
+      ],
+      "more": [
+        [
+          "Co dostajesz",
+          "Dostajesz ten sam PDF z niewidoczną warstwą tekstu na każdej zeskanowanej stronie. Strony wyglądają tak samo jak wcześniej. Ale teraz możesz wyszukać słowo, zaznaczyć wiersz i go skopiować. Możesz też pobrać cały tekst jako zwykły plik tekstowy."
+        ],
+        [
+          "Co narzędzie odczytuje dobrze, a co nie",
+          "Dobrze odczytuje drukowany tekst na czystym, prostym skanie. Drobny tekst, słabe zdjęcia, pieczątki i tabele dają więcej błędów. Pisma odręcznego nie odczytuje. Ważne liczby porównaj ze stroną."
+        ],
+        [
+          "Języki",
+          "Narzędzie odczytuje języki: angielski, hiszpański, niemiecki, francuski, polski, czeski, rosyjski, chiński (uproszczony), portugalski i włoski. Wybierz język dokumentu, a nie język tej strony."
+        ],
+        [
+          "Prywatne skany pozostają prywatne",
+          "Skanuje się często najbardziej prywatne papiery: dowody osobiste, umowy, dokumentację medyczną. Większość serwisów OCR odczytuje je na swoich serwerach. Tutaj program do odczytu wczytuje się do twojej przeglądarki i wykonuje pracę na twoim urządzeniu."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak za darmo zamienić skan PDF w przeszukiwalny PDF?",
+          "Wybierz tutaj plik PDF, wybierz język i kliknij „Rozpoznaj tekst”. Potem pobierz przeszukiwalny PDF. To nic nie kosztuje i nie wymaga konta."
+        ],
+        [
+          "Jak skopiować tekst ze skanu PDF?",
+          "Uruchom narzędzie, a potem kliknij „Pobierz tekst”. Dostaniesz zwykły plik tekstowy ze słowami z każdej strony. Możesz też otworzyć przeszukiwalny PDF i kopiować z niego."
+        ],
+        [
+          "Czy mój skan jest gdzieś wysyłany do rozpoznania tekstu?",
+          "Nie. Program do odczytu i dane języka wczytują się z tej strony do twojej przeglądarki. Twój PDF zostaje na twoim urządzeniu."
+        ],
+        [
+          "Czy OCR zmienia wygląd mojego PDF?",
+          "Nie. Obrazy stron się nie zmieniają. Tekst jest dodawany jako niewidoczna warstwa."
+        ],
+        [
+          "Dlaczego pierwsze uruchomienie trwa dłużej?",
+          "Przy pierwszym uruchomieniu przeglądarka wczytuje program do odczytu i dane twojego języka, około 5 MB. Potem każda strona zajmuje kilka sekund. Czas zależy od twojego urządzenia."
+        ],
+        [
+          "Co się dzieje ze stronami, które już mają tekst?",
+          "Narzędzie zostawia je bez zmian. Odczytuje tylko strony, na których nie ma tekstu do zaznaczenia."
+        ],
+        [
+          "Czy narzędzie odczytuje pismo odręczne?",
+          "Nie. Odczytuje tekst drukowany."
+        ]
+      ]
     }
   },
   "guides": {
@@ -1370,7 +1546,7 @@
       "h1": "O {name}",
       "title": "O {name} – darmowe narzędzia PDF bez wysyłania plików",
       "desc": "Czym jest {name}, dlaczego narzędzia działają w przeglądarce bez wysyłania plików, dlaczego są darmowe i co już potrafią, a czego nie.",
-      "html": "<p>{name} to zestaw darmowych narzędzi PDF. Powstał z jednego powodu: większość plików PDF, które trzeba zmienić, jest prywatna. To umowy, paski wypłat, dokumentacja medyczna i skany dowodów. Wysyłać je na nieznany serwer tylko po to, żeby dodać podpis, to kiepski interes.</p>\n<h2>Jak narzędzia działają bez serwera?</h2>\n<p>Nowoczesne przeglądarki są wystarczająco mocne, żeby wykonać tę pracę same. Oprogramowanie PDF jest częścią każdej strony. Działa w karcie twojej przeglądarki, a plik od początku do końca zostaje na twoim urządzeniu.</p>\n<h2>Dlaczego to jest darmowe?</h2>\n<p>Na stronach wyświetlają się reklamy. Pracę wykonuje twoje urządzenie, więc żaden plik nic nas nie kosztuje. Dlatego nie ma płatnego planu, konta ani limitu.</p>\n<h2>Co możesz zrobić</h2>\n{toolList}\n<h2>Czego serwis jeszcze nie potrafi</h2>\n<ul>\n<li>Zmieniać tekstu, który już jest w PDF. Możesz go zakryć i wpisać nowy.</li>\n<li>Odczytywać tekstu ze skanów (OCR).</li>\n<li>Dodawać ani usuwać hasła.</li>\n<li>Konwertować plików do formatów Word i Excel ani z tych formatów.</li>\n</ul>\n<h2>Zbudowane na otwartym oprogramowaniu</h2>\n<p>Strony PDF rysuje PDF.js, projekt fundacji Mozilla. Pliki zapisuje pdf-lib. Oba projekty mają otwarty kod źródłowy.</p>"
+      "html": "<p>{name} to zestaw darmowych narzędzi PDF. Powstał z jednego powodu: większość plików PDF, które trzeba zmienić, jest prywatna. To umowy, paski wypłat, dokumentacja medyczna i skany dowodów. Wysyłać je na nieznany serwer tylko po to, żeby dodać podpis, to kiepski interes.</p>\n<h2>Jak narzędzia działają bez serwera?</h2>\n<p>Nowoczesne przeglądarki są wystarczająco mocne, żeby wykonać tę pracę same. Oprogramowanie PDF jest częścią każdej strony. Działa w karcie twojej przeglądarki, a plik od początku do końca zostaje na twoim urządzeniu.</p>\n<h2>Dlaczego to jest darmowe?</h2>\n<p>Na stronach wyświetlają się reklamy. Pracę wykonuje twoje urządzenie, więc żaden plik nic nas nie kosztuje. Dlatego nie ma płatnego planu, konta ani limitu.</p>\n<h2>Co możesz zrobić</h2>\n{toolList}\n<h2>Czego serwis jeszcze nie potrafi</h2>\n<ul>\n<li>Zmieniać tekstu, który już jest w PDF. Możesz go zakryć i wpisać nowy.</li>\n<li>Konwertować plików do formatów Word i Excel ani z tych formatów.</li>\n</ul>\n<h2>Zbudowane na otwartym oprogramowaniu</h2>\n<p>Strony PDF rysuje PDF.js, projekt fundacji Mozilla. Pliki zapisuje pdf-lib. Hasła obsługuje qpdf. Tekst ze skanów odczytuje Tesseract. Wszystkie cztery projekty mają otwarty kod źródłowy.</p>"
     },
     "terms": {
       "h1": "Warunki korzystania",

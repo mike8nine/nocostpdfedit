@@ -139,7 +139,7 @@
       ],
       [
         "Outils",
-        "Modifier, signer, caviarder, fusionner, diviser, réorganiser, faire pivoter et supprimer des pages, compresser, PDF en JPG ou PNG, JPG ou PNG en PDF, filigrane, numéros de page."
+        "Modifier, signer, caviarder, fusionner, diviser, réorganiser, faire pivoter et supprimer des pages, compresser, PDF en JPG ou PNG, JPG ou PNG en PDF, reconnaissance de texte (OCR), filigrane, numéros de page, ajouter ou retirer un mot de passe."
       ],
       [
         "Fonctionne sur",
@@ -147,7 +147,7 @@
       ],
       [
         "Pas encore possible",
-        "Modifier le texte déjà présent dans un PDF, la reconnaissance de texte (OCR), les mots de passe, et la conversion depuis ou vers Word et Excel."
+        "Modifier le texte déjà présent dans un PDF, et la conversion depuis ou vers Word et Excel."
       ],
       [
         "Qui paie",
@@ -318,7 +318,7 @@
         ],
         [
           "Limites",
-          "Nous ne limitons ni le nombre de fichiers ni leur taille. La seule limite est la mémoire libre de votre appareil. Les fichiers protégés par un mot de passe ne peuvent pas être fusionnés : retirez d’abord le mot de passe."
+          "Nous ne limitons ni le nombre de fichiers ni leur taille. La seule limite est la mémoire libre de votre appareil. Les fichiers protégés par un mot de passe ne peuvent pas être fusionnés : retirez d’abord le mot de passe avec [Déverrouiller un PDF](/unlock-pdf)."
         ]
       ],
       "faq": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "Relevés protégés par un mot de passe",
-          "Certaines banques protègent leurs PDF par un mot de passe. Cet outil ne peut pas ouvrir les fichiers protégés. Ouvrez d’abord le relevé dans votre lecteur PDF avec le mot de passe, puis imprimez-le dans un nouveau PDF."
+          "Certaines banques protègent leurs PDF par un mot de passe. Cet outil ne peut pas ouvrir les fichiers protégés. Retirez d’abord le mot de passe avec [Déverrouiller un PDF](/unlock-pdf). Pour cela, vous devez connaître le mot de passe."
         ]
       ],
       "faq": [
@@ -1341,6 +1341,182 @@
           "Pas dans un fichier enregistré ici. La page qui porte un rectangle est enregistrée sous forme d’image."
         ]
       ]
+    },
+    "protect-pdf": {
+      "name": "Protéger un PDF",
+      "short": "Verrouillez un PDF avec un mot de passe.",
+      "title": "Protéger un PDF par mot de passe, gratuit et sans envoi",
+      "desc": "Mettez un mot de passe sur un PDF dans votre navigateur. Chiffrement AES-256. Gratuit, sans compte, et le fichier n’est jamais envoyé sur un serveur.",
+      "h1": "Protéger un PDF par mot de passe, gratuitement",
+      "lead": "Mettez un mot de passe sur un PDF avant de l’envoyer par e-mail ou de le ranger. Le fichier est verrouillé sur votre appareil : ni le fichier ni le mot de passe n’en sortent.",
+      "pick": "Choisir un PDF",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment protéger un PDF par mot de passe",
+      "steps": [
+        "Choisissez votre PDF.",
+        "Saisissez le mot de passe qui servira à ouvrir le fichier.",
+        "Cliquez sur Protéger un PDF, puis sur Télécharger."
+      ],
+      "more": [
+        [
+          "À quoi sert le mot de passe",
+          "Le fichier entier est chiffré en AES-256. C’est la protection la plus forte prévue par la norme PDF. Le lecteur PDF demande le mot de passe avant d’afficher la moindre page. Sans le mot de passe, le contenu est illisible."
+        ],
+        [
+          "Choisissez un mot de passe solide",
+          "Un programme peut deviner un mot de passe court ou courant. Utilisez au moins quatre mots pris au hasard, ou au moins 14 caractères variés. Transmettez le mot de passe par un autre moyen que le fichier : par exemple, le fichier par e-mail et le mot de passe par téléphone."
+        ],
+        [
+          "Pourquoi le protéger ici plutôt que sur un site qui reçoit vos fichiers",
+          "Un outil en ligne classique reçoit en même temps votre fichier non protégé et votre nouveau mot de passe. Ici, les deux restent dans l’onglet de votre navigateur. Nous ne les voyons jamais. Cela veut dire aussi que nous ne pouvons pas retrouver un mot de passe perdu."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment mettre un mot de passe sur un PDF gratuitement ?",
+          "Choisissez le PDF ici, saisissez un mot de passe et cliquez sur Protéger un PDF. Téléchargez ensuite la copie protégée. C’est gratuit et sans compte."
+        ],
+        [
+          "Mon PDF ou mon mot de passe sont-ils envoyés quelque part ?",
+          "Non. Le fichier est chiffré dans votre navigateur. Le fichier et le mot de passe ne sont jamais envoyés sur un serveur."
+        ],
+        [
+          "Quel est le niveau de protection ?",
+          "Le fichier est chiffré en AES-256. Avec un mot de passe long et aléatoire, personne ne peut l’ouvrir par essais successifs dans un délai réaliste. Avec un mot de passe court, c’est possible."
+        ],
+        [
+          "Que se passe-t-il si j’oublie le mot de passe ?",
+          "La copie protégée ne peut plus être ouverte. Personne ne peut retrouver le mot de passe, et nous non plus. Gardez votre fichier d’origine ou enregistrez le mot de passe dans un gestionnaire de mots de passe."
+        ],
+        [
+          "Le PDF protégé s’ouvre-t-il dans tous les lecteurs PDF ?",
+          "Il s’ouvre dans les lecteurs actuels : Adobe Acrobat Reader, Chrome, Edge, Firefox, Aperçu sur Mac et les lecteurs des téléphones. Les très vieux lecteurs, d’avant 2010, risquent de ne pas l’ouvrir."
+        ],
+        [
+          "Puis-je retirer le mot de passe plus tard ?",
+          "Oui. Utilisez [Déverrouiller un PDF](/unlock-pdf) et saisissez le mot de passe."
+        ]
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Déverrouiller un PDF",
+      "short": "Retirez un mot de passe que vous connaissez.",
+      "title": "Déverrouiller un PDF : supprimer le mot de passe, gratuit",
+      "desc": "Supprimez le mot de passe d’un PDF que vous savez ouvrir. Tout se fait dans votre navigateur. Gratuit, sans compte, et le fichier n’est jamais envoyé.",
+      "h1": "Supprimer le mot de passe d’un PDF",
+      "lead": "Vous devez saisir un mot de passe chaque fois que vous ouvrez un relevé bancaire ou une fiche de paie ? Saisissez-le une seule fois ici et enregistrez une copie qui s’ouvre sans lui.",
+      "pick": "Choisir un PDF protégé",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment supprimer le mot de passe d’un PDF",
+      "steps": [
+        "Choisissez le PDF protégé.",
+        "Saisissez le mot de passe qui l’ouvre.",
+        "Cliquez sur Déverrouiller un PDF, puis sur Télécharger. La nouvelle copie n’a plus de mot de passe."
+      ],
+      "more": [
+        [
+          "Vous devez connaître le mot de passe",
+          "Cet outil retire un mot de passe. Il n’en trouve pas. Si vous ne connaissez pas le mot de passe qui ouvre le fichier, demandez-le à la personne ou à l’organisme qui vous l’a envoyé."
+        ],
+        [
+          "Les fichiers qui s’ouvrent mais ne se laissent ni imprimer ni copier",
+          "Certains PDF s’ouvrent sans mot de passe mais bloquent l’impression, la copie ou la modification. Laissez le champ du mot de passe vide et cliquez sur Déverrouiller un PDF. La nouvelle copie n’a plus ces restrictions. Ne le faites qu’avec des documents que vous avez le droit d’utiliser."
+        ],
+        [
+          "Ensuite, les autres outils fonctionnent",
+          "Les autres outils de ce site ne peuvent pas ouvrir les fichiers protégés. Avec la copie déverrouillée, vous pouvez [fusionner](/merge-pdf), [modifier](/edit-pdf) ou [caviarder](/redact-pdf) le document. Pour protéger de nouveau le résultat, utilisez [Protéger un PDF](/protect-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment enlever le mot de passe d’un PDF ?",
+          "Choisissez le PDF ici, saisissez son mot de passe et cliquez sur Déverrouiller un PDF. Téléchargez ensuite la copie. Elle s’ouvre sans mot de passe."
+        ],
+        [
+          "L’outil peut-il ouvrir un PDF dont j’ai oublié le mot de passe ?",
+          "Non. L’outil ne devine pas les mots de passe et ne les casse pas. Il vous faut le mot de passe qui ouvre le fichier."
+        ],
+        [
+          "Mon fichier ou mon mot de passe sont-ils envoyés quelque part ?",
+          "Non. Le fichier est déverrouillé dans votre navigateur. Le fichier et le mot de passe ne sont jamais envoyés sur un serveur."
+        ],
+        [
+          "Comment enlever le mot de passe d’un relevé bancaire en PDF ?",
+          "Saisissez le mot de passe indiqué par votre banque. Elle explique en général comment il est formé dans le message qui accompagne le relevé ou dans votre espace client. La copie déverrouillée reste sur votre appareil."
+        ],
+        [
+          "Le contenu change-t-il quand le mot de passe est retiré ?",
+          "Non. Les pages, le texte et les images restent les mêmes. Seule la protection est retirée."
+        ],
+        [
+          "Est-il légal de retirer le mot de passe d’un PDF ?",
+          "Si le document est à vous et que vous connaissez le mot de passe, oui, en général. Ne retirez pas la protection de documents que vous n’avez pas le droit d’utiliser."
+        ]
+      ]
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Rendez un scan consultable et copiez son texte.",
+      "title": "OCR PDF gratuit : PDF scanné en texte, sans envoi",
+      "desc": "Transformez un PDF scanné en PDF avec texte sélectionnable et copiez son texte. L’OCR tourne dans votre navigateur. Gratuit, sans envoi du fichier.",
+      "h1": "Rendre un PDF scanné consultable par recherche (OCR)",
+      "lead": "Un scan n’est qu’une image de la page. Cet outil lit les mots dans l’image : vous pouvez ensuite les rechercher, les sélectionner et les copier. Le scan est lu sur votre appareil.",
+      "pick": "Choisir un PDF scanné",
+      "dropText": "ou déposez-le ici",
+      "how": "Comment faire l’OCR d’un PDF",
+      "steps": [
+        "Choisissez votre PDF scanné.",
+        "Choisissez la langue du document.",
+        "Cliquez sur Reconnaître le texte. Téléchargez ensuite le PDF avec texte ou le texte brut."
+      ],
+      "more": [
+        [
+          "Ce que vous obtenez",
+          "Vous obtenez le même PDF, avec une couche de texte invisible par-dessus chaque page scannée. Les pages ont le même aspect qu’avant. Mais vous pouvez maintenant rechercher un mot, sélectionner une ligne et la copier. Vous pouvez aussi télécharger tout le texte dans un fichier texte brut."
+        ],
+        [
+          "Ce que l’outil lit bien, et ce qu’il lit mal",
+          "Le texte imprimé d’un scan propre et bien droit est bien lu. Les petits caractères, les photos de mauvaise qualité, les tampons et les tableaux donnent plus d’erreurs. L’écriture manuscrite n’est pas lue. Vérifiez les chiffres importants sur la page."
+        ],
+        [
+          "Langues",
+          "L’outil lit l’anglais, l’espagnol, l’allemand, le français, le polonais, le tchèque, le russe, le chinois (simplifié), le portugais et l’italien. Choisissez la langue du document, pas celle de ce site."
+        ],
+        [
+          "Les scans privés restent privés",
+          "Les papiers scannés sont souvent les plus privés : pièces d’identité, contrats, courriers médicaux. La plupart des sites d’OCR les lisent sur leurs serveurs. Ici, le programme de lecture est chargé dans votre navigateur et fait le travail sur votre appareil."
+        ]
+      ],
+      "faq": [
+        [
+          "Comment rendre un PDF scanné consultable par recherche, gratuitement ?",
+          "Choisissez le PDF ici, choisissez la langue et cliquez sur Reconnaître le texte. Téléchargez ensuite le PDF avec texte. C’est gratuit et sans compte."
+        ],
+        [
+          "Comment copier le texte d’un PDF scanné ?",
+          "Lancez l’outil, puis cliquez sur Télécharger le texte. Vous recevez un fichier texte brut avec les mots de chaque page. Vous pouvez aussi ouvrir le PDF avec texte et copier depuis ce fichier."
+        ],
+        [
+          "Mon scan est-il envoyé quelque part pour la reconnaissance de texte ?",
+          "Non. Le programme de lecture et les données de langue sont chargés depuis ce site dans votre navigateur. Votre PDF reste sur votre appareil."
+        ],
+        [
+          "L’OCR change-t-il l’aspect de mon PDF ?",
+          "Non. Les images des pages ne sont pas modifiées. Le texte est ajouté sous forme de couche invisible."
+        ],
+        [
+          "Pourquoi la première utilisation est-elle plus longue ?",
+          "La première fois, votre navigateur charge le programme de lecture et les données de votre langue, soit environ 5 Mo. Ensuite, chaque page prend quelques secondes. La durée dépend de votre appareil."
+        ],
+        [
+          "Que deviennent les pages qui contiennent déjà du texte ?",
+          "L’outil les laisse telles quelles. Il lit seulement les pages sans texte sélectionnable."
+        ],
+        [
+          "L’outil lit-il l’écriture manuscrite ?",
+          "Non. Il lit le texte imprimé."
+        ]
+      ]
     }
   },
   "guides": {
@@ -1370,7 +1546,7 @@
       "h1": "À propos de {name}",
       "title": "À propos de {name} : outils PDF gratuits sans envoi",
       "desc": "Ce qu’est {name}, pourquoi ses outils fonctionnent dans le navigateur sans envoi de fichier, pourquoi c’est gratuit et ce qu’il ne fait pas encore.",
-      "html": "<p>{name} est un ensemble d’outils PDF gratuits. Il existe pour une raison : la plupart des PDF que l’on doit modifier sont privés. Ce sont des contrats, des fiches de paie, des courriers médicaux et des copies de pièces d’identité. Les envoyer sur un serveur inconnu juste pour ajouter une signature, c’est un mauvais calcul.</p>\n<h2>Comment les outils fonctionnent-ils sans serveur ?</h2>\n<p>Les navigateurs récents sont assez puissants pour faire ce travail seuls. Le logiciel PDF fait partie de chaque page. Il tourne dans l’onglet de votre navigateur, et votre fichier reste sur votre appareil du début à la fin.</p>\n<h2>Pourquoi est-ce gratuit ?</h2>\n<p>Les pages affichent de la publicité. Comme c’est votre appareil qui fait le travail, un fichier ne nous coûte rien. Il n’y a donc ni offre payante, ni compte, ni limite.</p>\n<h2>Ce que vous pouvez faire</h2>\n{toolList}\n<h2>Ce que le site ne fait pas encore</h2>\n<ul>\n<li>Changer le texte déjà présent dans un PDF. Vous pouvez le couvrir et écrire un nouveau texte.</li>\n<li>Lire le texte des documents scannés (OCR).</li>\n<li>Ajouter ou retirer un mot de passe.</li>\n<li>Convertir depuis ou vers des fichiers Word et Excel.</li>\n</ul>\n<h2>Construit avec des logiciels libres</h2>\n<p>Les pages PDF sont affichées par PDF.js, de Mozilla. Les fichiers sont écrits par pdf-lib. Les deux sont open source.</p>"
+      "html": "<p>{name} est un ensemble d’outils PDF gratuits. Il existe pour une raison : la plupart des PDF que l’on doit modifier sont privés. Ce sont des contrats, des fiches de paie, des courriers médicaux et des copies de pièces d’identité. Les envoyer sur un serveur inconnu juste pour ajouter une signature, c’est un mauvais calcul.</p>\n<h2>Comment les outils fonctionnent-ils sans serveur ?</h2>\n<p>Les navigateurs récents sont assez puissants pour faire ce travail seuls. Le logiciel PDF fait partie de chaque page. Il tourne dans l’onglet de votre navigateur, et votre fichier reste sur votre appareil du début à la fin.</p>\n<h2>Pourquoi est-ce gratuit ?</h2>\n<p>Les pages affichent de la publicité. Comme c’est votre appareil qui fait le travail, un fichier ne nous coûte rien. Il n’y a donc ni offre payante, ni compte, ni limite.</p>\n<h2>Ce que vous pouvez faire</h2>\n{toolList}\n<h2>Ce que le site ne fait pas encore</h2>\n<ul>\n<li>Changer le texte déjà présent dans un PDF. Vous pouvez le couvrir et écrire un nouveau texte.</li>\n<li>Convertir depuis ou vers des fichiers Word et Excel.</li>\n</ul>\n<h2>Construit avec des logiciels libres</h2>\n<p>Les pages PDF sont affichées par PDF.js, de Mozilla. Les fichiers sont écrits par pdf-lib. Les mots de passe sont gérés par qpdf. Le texte des scans est lu par Tesseract. Les quatre sont open source.</p>"
     },
     "terms": {
       "h1": "Conditions d’utilisation",

@@ -139,7 +139,7 @@
       ],
       [
         "Ferramentas",
-        "Editar, assinar, censurar, juntar, dividir, reordenar, girar e excluir páginas, comprimir, PDF para JPG ou PNG, JPG ou PNG para PDF, marca d'água, números de página."
+        "Editar, assinar, censurar, juntar, dividir, reordenar, girar e excluir páginas, comprimir, PDF para JPG ou PNG, JPG ou PNG para PDF, reconhecimento de texto (OCR), marca d'água, números de página, colocar ou remover senha."
       ],
       [
         "Onde funciona",
@@ -147,7 +147,7 @@
       ],
       [
         "Ainda não é possível",
-        "Alterar o texto que já está no PDF, OCR, senhas e conversão de ou para Word e Excel."
+        "Alterar o texto que já está no PDF e conversão de ou para Word e Excel."
       ],
       [
         "Quem paga o site",
@@ -318,7 +318,7 @@
         ],
         [
           "Limites",
-          "Não impomos limite de quantidade nem de tamanho de arquivos. O limite é a memória livre do seu dispositivo. Arquivos protegidos por senha não podem ser unidos: remova a senha antes."
+          "Não impomos limite de quantidade nem de tamanho de arquivos. O limite é a memória livre do seu dispositivo. Arquivos protegidos por senha não podem ser unidos: remova a senha antes com [Desbloquear PDF](/unlock-pdf)."
         ]
       ],
       "faq": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "Extratos com senha",
-          "Alguns bancos protegem os PDFs com senha. Esta ferramenta não abre arquivos protegidos. Antes, abra o extrato no seu leitor de PDF com a senha e use Imprimir para salvar como um novo PDF."
+          "Alguns bancos protegem os PDFs com senha. Esta ferramenta não abre arquivos protegidos. Remova a senha antes com [Desbloquear PDF](/unlock-pdf). Para isso, você precisa saber a senha."
         ]
       ],
       "faq": [
@@ -1341,6 +1341,182 @@
           "Não de um arquivo salvo aqui. A página debaixo de uma tarja é salva como imagem."
         ]
       ]
+    },
+    "protect-pdf": {
+      "name": "Proteger PDF",
+      "short": "Coloque uma senha no PDF.",
+      "title": "Proteger PDF com senha grátis: sem upload, sem cadastro",
+      "desc": "Coloque senha em um PDF no navegador. Criptografia forte AES-256. Grátis, sem conta, e o arquivo nunca é enviado a um servidor.",
+      "h1": "Colocar senha em PDF grátis",
+      "lead": "Coloque uma senha no PDF antes de mandar por e-mail ou guardar. O arquivo é protegido no seu próprio dispositivo. O arquivo e a senha nunca saem dele.",
+      "pick": "Escolher um PDF",
+      "dropText": "ou solte o arquivo aqui",
+      "how": "Como colocar senha em um PDF",
+      "steps": [
+        "Escolha seu PDF.",
+        "Digite a senha que vai abrir o arquivo.",
+        "Clique em Proteger PDF e depois em Baixar."
+      ],
+      "more": [
+        [
+          "O que a senha faz",
+          "O arquivo inteiro é criptografado com AES-256. É a proteção mais forte do padrão PDF. O leitor de PDF pede a senha antes de mostrar qualquer página. Sem a senha, não dá para ler o conteúdo."
+        ],
+        [
+          "Escolha uma senha que aguente",
+          "Um programa consegue adivinhar uma senha curta ou comum. Use quatro ou mais palavras aleatórias, ou 14 ou mais caracteres misturados. Mande a senha para a outra pessoa por um caminho diferente do arquivo: por exemplo, o arquivo por e-mail e a senha por telefone."
+        ],
+        [
+          "Por que proteger aqui e não em um site com upload",
+          "Uma ferramenta que faz upload recebe seu arquivo aberto e sua senha nova ao mesmo tempo. Aqui os dois ficam nesta aba do navegador. Nós nunca vemos nenhum deles. Por isso também não conseguimos recuperar uma senha perdida."
+        ]
+      ],
+      "faq": [
+        [
+          "Como colocar senha em um PDF de graça?",
+          "Escolha o PDF aqui, digite uma senha e clique em Proteger PDF. Depois baixe a cópia protegida. É grátis e não precisa de conta."
+        ],
+        [
+          "Meu PDF ou minha senha são enviados?",
+          "Não. O arquivo é criptografado dentro do seu navegador. O arquivo e a senha nunca são enviados a um servidor."
+        ],
+        [
+          "A proteção é forte?",
+          "O arquivo é criptografado com AES-256. Com uma senha longa e aleatória, ninguém consegue abri-lo por tentativa em um tempo viável. Com uma senha curta, consegue."
+        ],
+        [
+          "O que acontece se eu esquecer a senha?",
+          "Aí não dá para abrir a cópia protegida. Ninguém consegue recuperar a senha, nem nós. Guarde o arquivo original ou salve a senha em um gerenciador de senhas."
+        ],
+        [
+          "O PDF protegido abre em qualquer leitor de PDF?",
+          "Ele abre nos leitores atuais, como Adobe Acrobat Reader, Chrome, Edge, Firefox, Pré-Visualização no Mac e os leitores de celular. Leitores muito antigos, de antes de 2010, podem não abrir."
+        ],
+        [
+          "Posso remover a senha depois?",
+          "Sim. Use [Desbloquear PDF](/unlock-pdf) e digite a senha."
+        ]
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Desbloquear PDF",
+      "short": "Remova uma senha que você conhece.",
+      "title": "Desbloquear PDF grátis: remover senha de PDF sem upload",
+      "desc": "Remova a senha de um PDF que você consegue abrir. Tudo acontece no seu navegador. Grátis, sem conta, e o arquivo nunca é enviado.",
+      "h1": "Remover a senha de um PDF",
+      "lead": "Você digita uma senha toda vez que abre um extrato bancário ou um contracheque? Digite uma vez aqui e salve uma cópia que abre sem senha.",
+      "pick": "Escolher um PDF com senha",
+      "dropText": "ou solte o arquivo aqui",
+      "how": "Como remover a senha de um PDF",
+      "steps": [
+        "Escolha o PDF com senha.",
+        "Digite a senha que abre o arquivo.",
+        "Clique em Desbloquear PDF e depois em Baixar. A nova cópia não tem senha."
+      ],
+      "more": [
+        [
+          "Você precisa saber a senha",
+          "Esta ferramenta remove uma senha. Ela não descobre senhas. Se você não sabe a senha que abre o arquivo, peça à pessoa ou à empresa que o enviou."
+        ],
+        [
+          "Arquivos que abrem, mas não deixam imprimir nem copiar",
+          "Alguns PDFs abrem sem senha, mas bloqueiam a impressão, a cópia ou a edição. Deixe o campo da senha vazio e clique em Desbloquear PDF. A nova cópia não tem esses limites. Faça isso só com documentos que você tem o direito de usar."
+        ],
+        [
+          "Depois disso, as outras ferramentas funcionam",
+          "As outras ferramentas deste site não abrem arquivos protegidos por senha. Com a cópia desbloqueada, você pode [juntar](/merge-pdf), [editar](/edit-pdf) ou [censurar](/redact-pdf) o documento. Para proteger o resultado de novo, use [Proteger PDF](/protect-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Como remover a senha de um PDF?",
+          "Escolha o PDF aqui, digite a senha dele e clique em Desbloquear PDF. Depois baixe a cópia. Ela abre sem senha."
+        ],
+        [
+          "Dá para abrir um PDF se eu esqueci a senha?",
+          "Não. A ferramenta não adivinha nem quebra senhas. Você precisa da senha que abre o arquivo."
+        ],
+        [
+          "Meu arquivo ou minha senha são enviados?",
+          "Não. O arquivo é desbloqueado dentro do seu navegador. O arquivo e a senha nunca são enviados a um servidor."
+        ],
+        [
+          "Como remover a senha do PDF de um extrato bancário?",
+          "Digite a senha que o seu banco informou. Muitas vezes ela é uma parte do número de um documento seu, do número da conta ou da sua data de nascimento. A cópia desbloqueada fica no seu dispositivo."
+        ],
+        [
+          "O conteúdo muda quando a senha é removida?",
+          "Não. As páginas, o texto e as imagens continuam iguais. Só a proteção é removida."
+        ],
+        [
+          "É permitido por lei remover a senha de um PDF?",
+          "Se o documento é seu e você sabe a senha, em geral sim. Não remova a proteção de documentos que você não tem o direito de usar."
+        ]
+      ]
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Deixe um documento digitalizado pesquisável e copie o texto.",
+      "title": "OCR PDF grátis: PDF digitalizado pesquisável, sem upload",
+      "desc": "Transforme um PDF digitalizado em PDF pesquisável e copie o texto. O reconhecimento de texto roda no navegador. Grátis, e o arquivo nunca é enviado.",
+      "h1": "Deixar um PDF digitalizado pesquisável (OCR)",
+      "lead": "Um documento digitalizado é só uma foto da página. Esta ferramenta lê as palavras da imagem, e você passa a poder pesquisar, selecionar e copiar o texto. A leitura é feita no seu próprio dispositivo.",
+      "pick": "Escolher um PDF digitalizado",
+      "dropText": "ou solte o arquivo aqui",
+      "how": "Como fazer OCR em um PDF",
+      "steps": [
+        "Escolha seu PDF digitalizado.",
+        "Escolha o idioma do documento.",
+        "Clique em Reconhecer texto. Depois baixe o PDF pesquisável ou o texto simples."
+      ],
+      "more": [
+        [
+          "O que você recebe",
+          "Você recebe o mesmo PDF com uma camada invisível de texto por cima de cada página digitalizada. As páginas ficam com a mesma aparência de antes. Mas agora você pode pesquisar uma palavra, selecionar uma linha e copiar. Você também pode baixar todo o texto em um arquivo de texto simples."
+        ],
+        [
+          "O que ela lê bem e o que não lê",
+          "Texto impresso em uma digitalização limpa e reta é lido bem. Letras pequenas, fotos ruins, carimbos e tabelas geram mais erros. Texto escrito à mão não é lido. Confira os números importantes com a página."
+        ],
+        [
+          "Idiomas",
+          "A ferramenta lê inglês, espanhol, alemão, francês, polonês, tcheco, russo, chinês (simplificado), português e italiano. Escolha o idioma do documento, não o idioma deste site."
+        ],
+        [
+          "Documentos pessoais continuam só com você",
+          "Os papéis digitalizados costumam ser os mais pessoais: documentos de identidade, contratos, laudos médicos. A maioria dos sites de OCR lê esses arquivos nos servidores deles. Aqui o programa de leitura é carregado no seu navegador e faz o trabalho no seu dispositivo."
+        ]
+      ],
+      "faq": [
+        [
+          "Como deixar um PDF digitalizado pesquisável de graça?",
+          "Escolha o PDF aqui, escolha o idioma e clique em Reconhecer texto. Depois baixe o PDF pesquisável. É grátis e não precisa de conta."
+        ],
+        [
+          "Como copiar o texto de um PDF digitalizado?",
+          "Use a ferramenta e depois clique em Baixar o texto. Você recebe um arquivo de texto simples com as palavras de todas as páginas. Você também pode abrir o PDF pesquisável e copiar dele."
+        ],
+        [
+          "Meu documento é enviado para o reconhecimento de texto?",
+          "Não. O programa de leitura e os dados do idioma são carregados deste site para o seu navegador. Seu PDF fica no seu dispositivo."
+        ],
+        [
+          "O OCR muda a aparência do meu PDF?",
+          "Não. As imagens das páginas não são alteradas. O texto é acrescentado como uma camada invisível."
+        ],
+        [
+          "Por que a primeira vez demora mais?",
+          "Na primeira vez, seu navegador carrega o programa de leitura e os dados do seu idioma, cerca de 5 MB. Depois disso, cada página leva alguns segundos. O tempo depende do seu dispositivo."
+        ],
+        [
+          "O que acontece com as páginas que já têm texto?",
+          "A ferramenta deixa essas páginas como estão. Ela só lê as páginas que não têm texto selecionável."
+        ],
+        [
+          "Ela lê texto escrito à mão?",
+          "Não. Ela lê texto impresso."
+        ]
+      ]
     }
   },
   "guides": {
@@ -1370,7 +1546,7 @@
       "h1": "Sobre o {name}",
       "title": "Sobre o {name}: ferramentas de PDF grátis sem upload",
       "desc": "O que é o {name}, por que as ferramentas rodam no navegador sem upload, como o site é grátis e o que as ferramentas fazem e ainda não fazem.",
-      "html": "<p>O {name} é um conjunto de ferramentas de PDF grátis. Ele existe por um motivo: a maioria dos PDFs que as pessoas precisam alterar é pessoal. São contratos, contracheques, laudos médicos e cópias de documentos. Mandar tudo isso para um servidor desconhecido só para colocar uma assinatura é um mau negócio.</p>\n<h2>Como as ferramentas funcionam sem servidor?</h2>\n<p>Os navegadores modernos têm capacidade para fazer esse trabalho sozinhos. O programa de PDF faz parte de cada página. Ele roda dentro da aba do navegador, e seu arquivo fica no seu dispositivo do começo ao fim.</p>\n<h2>Como pode ser grátis?</h2>\n<p>As páginas mostram anúncios. Como é o seu próprio dispositivo que faz o trabalho, cada arquivo não nos custa nada. Por isso não há plano pago, conta nem limite.</p>\n<h2>O que você pode fazer</h2>\n{toolList}\n<h2>O que ainda não dá para fazer</h2>\n<ul>\n<li>Alterar o texto que já está em um PDF. Você pode cobri-lo e escrever um texto novo.</li>\n<li>Ler o texto de documentos digitalizados (OCR).</li>\n<li>Colocar ou remover uma senha.</li>\n<li>Converter de ou para arquivos do Word e do Excel.</li>\n</ul>\n<h2>Feito com software aberto</h2>\n<p>As páginas dos PDFs são desenhadas pelo PDF.js, da Mozilla. Os arquivos são gravados pelo pdf-lib. Os dois são de código aberto.</p>"
+      "html": "<p>O {name} é um conjunto de ferramentas de PDF grátis. Ele existe por um motivo: a maioria dos PDFs que as pessoas precisam alterar é pessoal. São contratos, contracheques, laudos médicos e cópias de documentos. Mandar tudo isso para um servidor desconhecido só para colocar uma assinatura é um mau negócio.</p>\n<h2>Como as ferramentas funcionam sem servidor?</h2>\n<p>Os navegadores modernos têm capacidade para fazer esse trabalho sozinhos. O programa de PDF faz parte de cada página. Ele roda dentro da aba do navegador, e seu arquivo fica no seu dispositivo do começo ao fim.</p>\n<h2>Como pode ser grátis?</h2>\n<p>As páginas mostram anúncios. Como é o seu próprio dispositivo que faz o trabalho, cada arquivo não nos custa nada. Por isso não há plano pago, conta nem limite.</p>\n<h2>O que você pode fazer</h2>\n{toolList}\n<h2>O que ainda não dá para fazer</h2>\n<ul>\n<li>Alterar o texto que já está em um PDF. Você pode cobri-lo e escrever um texto novo.</li>\n<li>Converter de ou para arquivos do Word e do Excel.</li>\n</ul>\n<h2>Feito com software aberto</h2>\n<p>As páginas dos PDFs são desenhadas pelo PDF.js, da Mozilla. Os arquivos são gravados pelo pdf-lib. As senhas ficam por conta do qpdf. O texto dos documentos digitalizados é lido pelo Tesseract. Os quatro são de código aberto.</p>"
     },
     "terms": {
       "h1": "Termos de uso",

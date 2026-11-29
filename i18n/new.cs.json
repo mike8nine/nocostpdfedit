@@ -1,370 +1,180 @@
 {
-  "home": {
-    "glanceH": "nocostpdfedit v kostce",
-    "glance": [
-      [
-        "Co to je",
-        "Bezplatný web s nástroji pro PDF a s PDF editorem, které běží přímo ve vašem webovém prohlížeči."
-      ],
-      [
-        "Cena",
-        "Zdarma. Žádný placený tarif tu není."
-      ],
-      [
-        "Účet",
-        "Žádný. Neregistrujete se a nezadáváte e-mailovou adresu."
-      ],
-      [
-        "Kam se soubor dostane",
-        "Nikam. Soubor se otevře, upraví a uloží ve vašem zařízení. Na žádný server se nenahrává."
-      ],
-      [
-        "Vodoznak",
-        "Žádný. Nástroje do vašeho souboru nic nepřidávají."
-      ],
-      [
-        "Limity",
-        "Web nenastavuje žádný denní limit ani limit velikosti souboru. Velmi velké soubory potřebují zařízení s dostatkem volné paměti."
-      ],
-      [
-        "Nástroje",
-        "Úpravy, podpis, začernění, sloučení, rozdělení, změna pořadí, otočení a mazání stránek, zmenšení, PDF do JPG nebo PNG, JPG nebo PNG do PDF, vodoznak, čísla stránek."
-      ],
-      [
-        "Kde to funguje",
-        "V aktuálních verzích prohlížečů Chrome, Edge, Firefox a Safari, v počítači i v mobilu. Nic neinstalujete."
-      ],
-      [
-        "Co zatím nejde",
-        "Měnit text, který už v PDF je, OCR, hesla a převod do Wordu a Excelu nebo z nich."
-      ],
-      [
-        "Kdo to platí",
-        "Reklamy na stránkách. Reklamní kód vaše soubory číst nemůže."
-      ]
-    ],
-    "docsH": "Soukromé dokumenty",
-    "docsP": "Výpisy z účtu, faktury, smlouvy, výplatní pásky, lékařské zprávy a kopie dokladů jsou soubory, které nemají ležet na cizím serveru. Tyto stránky ukazují, jak s každým z nich pracovat bez nahrávání."
-  },
   "tools": {
-    "redact-bank-statement": {
-      "name": "Začernit výpis z účtu",
-      "title": "Začernit výpis z účtu v PDF zdarma – bez nahrávání",
-      "desc": "Začerněte ve výpisu z účtu v PDF čísla účtů, zůstatky a platby, než ho někomu pošlete. Zdarma, bez registrace. Soubor neopustí vaše zařízení.",
-      "h1": "Začerněte výpis z účtu bez nahrávání",
-      "lead": "Pronajímatel, banka nebo úřad po vás chce výpis z účtu. Potřebují vidět několik řádků, ne celý váš finanční život. Zbytek začerněte tady. Výpis zůstane ve vašem zařízení.",
-      "how": "Jak začernit údaje ve výpisu z účtu",
-      "steps": [
-        "Vyberte PDF s výpisem z vaší banky.",
-        "Nástroj Začernit je připravený. Táhněte přes každý řádek, číslo nebo zůstatek, který druhá strana nepotřebuje vidět.",
-        "Klikněte na „Uložit“. Pošlete nový soubor a originál si nechte."
-      ],
-      "more": [
-        [
-          "Proč výpis z účtu nikam nenahrávat",
-          "Výpis ukazuje číslo vašeho účtu, adresu, příjem, kde nakupujete a komu platíte. Většina webů pro PDF si soubor zkopíruje na své servery, aby s ním mohla pracovat. Tady se soubor načte z vašeho disku do karty prohlížeče a nic se neodesílá."
-        ],
-        [
-          "Co lidé obvykle začerňují",
-          "Celé číslo účtu (často všechno kromě posledních čtyř číslic), zůstatky, platby, které s žádostí nesouvisejí, a jména dalších lidí. Nechte vidět své jméno, název banky, data a řádky, o které vás požádali. Když nevíte, co musí zůstat vidět, zeptejte se toho, kdo výpis chce."
-        ],
-        [
-          "Skrytá část opravdu zmizí",
-          "Černý obdélník nakreslený v kancelářském programu čísla jen zakryje. Pořád je jde zkopírovat. Tady se každá stránka s obdélníkem znovu vytvoří jako obrázek, takže obsah pod obdélníkem už v souboru není."
-        ],
-        [
-          "K čemu tento nástroj není",
-          "Skrývá údaje. Nemění částky, data ani jména a text výpisu upravit neumí. Změnit výpis tak, aby uvedl v omyl banku, pronajímatele nebo úřad, je podvod."
-        ]
-      ],
-      "faq": [
-        [
-          "Můžu ve výpisu z účtu něco začernit?",
-          "Často ano, ale rozhoduje příjemce. Mnoho pronajímatelů a úřadů přijme výpis, ve kterém jsou skryté platby, které s věcí nesouvisejí. Poskytovatelé úvěrů často chtějí celý výpis. Nejdřív se zeptejte."
-        ],
-        [
-          "Dají se začerněná čísla obnovit?",
-          "Ze souboru uloženého tady ne. Stránka pod začerněním se uloží jako obrázek, takže čísla už v souboru nejsou."
-        ],
-        [
-          "Posílá se můj výpis na server?",
-          "Ne. Otevře se, začerní a uloží přímo ve vašem prohlížeči. Chcete si to ověřit? Stiskněte F12 a při práci sledujte panel Síť."
-        ],
-        [
-          "Můžu výpis začernit v mobilu?",
-          "Ano. Otevřete tuto stránku v mobilu, vyberte PDF mezi soubory staženými z bankovní aplikace a přes řádky táhněte prstem."
-        ]
-      ]
-    },
-    "merge-bank-statements": {
-      "name": "Sloučit výpisy z účtu",
-      "title": "Sloučit výpisy z účtu do jednoho PDF – bez nahrávání",
-      "desc": "Spojte měsíční výpisy z účtu v PDF do jednoho souboru k žádosti o úvěr, vízum nebo nájem. Zdarma, bez registrace. Soubory neopustí vaše zařízení.",
-      "h1": "Sloučit výpisy z účtu do jednoho PDF",
-      "lead": "Žádosti často chtějí výpisy za tři, šest nebo dvanáct měsíců v jednom souboru. Spojte tady měsíční PDF ve správném pořadí. Nikam se nenahrávají.",
-      "pick": "Vybrat výpisy v PDF",
-      "dropText": "nebo je přetáhněte sem",
-      "how": "Jak spojit výpisy z účtu",
-      "steps": [
-        "Vyberte všechny měsíční výpisy v PDF.",
-        "Přetahujte řádky, dokud nebudou měsíce ve správném pořadí.",
-        "Klikněte na „Sloučit PDF“ a potom na „Stáhnout“."
-      ],
-      "more": [
-        [
-          "Jeden soubor k žádosti o úvěr, vízum nebo nájem",
-          "Banka vám dá jedno PDF za každý měsíc. Formuláře pro nahrání příloh obvykle berou jeden soubor. Jedno PDF s měsíci za sebou se také lépe čte tomu, kdo ho musí projít."
-        ],
-        [
-          "Aby se soubor vešel do limitu velikosti",
-          "Mnoho formulářů přijme jen několik megabajtů. Když je sloučený soubor moc velký, zmenšete ho nástrojem [Zmenšit PDF](/compress-pdf). Výpisy, které jsou text a ne skeny, jsou malé už teď."
-        ],
-        [
-          "Výpisy s heslem",
-          "Některé banky svá PDF zamykají heslem. Tento nástroj zamčené soubory otevřít neumí. Otevřete výpis s heslem ve svém prohlížeči PDF a nejdřív ho vytiskněte do nového PDF."
-        ]
-      ],
-      "faq": [
-        [
-          "Jak seřadit výpisy podle data?",
-          "Přetáhněte každý řádek nahoru nebo dolů, nebo použijte tlačítka se šipkami. Z horního řádku budou první stránky."
-        ],
-        [
-          "Změní sloučení moje výpisy?",
-          "Ne. Každá stránka se zkopíruje přesně tak, jak je. Nic se nepřidává a nic se nekomprimuje."
-        ],
-        [
-          "Nahrávají se moje výpisy někam?",
-          "Ne. Soubory se spojí v paměti vašeho počítače a uloží se na váš disk."
-        ]
-      ]
-    },
-    "edit-invoice-pdf": {
-      "name": "Upravit fakturu v PDF",
-      "title": "Upravit fakturu v PDF zdarma – poznámky bez nahrávání",
-      "desc": "Doplňte do faktury v PDF poznámku, číslo objednávky, nápis ZAPLACENO nebo podpis. Zdarma, bez registrace. Faktura se nenahrává na žádný server.",
-      "h1": "Upravte fakturu v PDF bez nahrávání",
-      "lead": "Napište na fakturu číslo objednávky, označte ji jako zaplacenou, přidejte schvalovací podpis nebo zvýrazněte řádek pro účetní. Faktura zůstane ve vašem zařízení.",
-      "how": "Jak něco doplnit do faktury v PDF",
-      "steps": [
-        "Vyberte PDF s fakturou.",
-        "Nástroj Text je připravený. Klikněte tam, kde má poznámka být, a pište. Na značky, podpisy a razítka použijte nástroje Zvýraznit, Kreslit nebo Obrázek.",
-        "Klikněte na „Uložit“. V novém PDF jsou vaše doplňky a pod nimi původní faktura."
-      ],
-      "more": [
-        [
-          "Běžná práce s fakturou",
-          "Doplňte číslo objednávky nebo nákladové středisko. Napište „ZAPLACENO“ a datum. Podpisem schvalte platbu. Zvýrazněte řádek, který se vám nezdá. Připište poznámku pro účetní. Fakturu a doklad o zaplacení spojte do jednoho souboru nástrojem [Sloučit PDF](/merge-pdf)."
-        ],
-        [
-          "Proč mají faktury zůstat ve vašem zařízení",
-          "Na fakturách jsou ceny, jména zákazníků, adresy, IČO, DIČ a bankovní spojení. Pro firmu je to obchodní tajemství. Pro zákazníka jsou to osobní údaje. Tady se na server nic neposílá."
-        ],
-        [
-          "Co tento nástroj nedělá",
-          "Přidává nový text a značky nad stránku. Nemění částky, data ani text, které už na faktuře jsou. Když je faktura špatně, musí dodavatel vystavit opravnou fakturu. Změnit cizí fakturu tak, aby někoho uvedla v omyl, je podvod."
-        ]
-      ],
-      "faq": [
-        [
-          "Můžu na faktuře změnit částku?",
-          "Ne. Editor neumí měnit text, který už v PDF je. Chybnou fakturu musí opravit firma, která ji vystavila."
-        ],
-        [
-          "Jak označit fakturu jako zaplacenou?",
-          "Zvolte nástroj Text, klikněte na fakturu a napište ZAPLACENO a datum. Když má nápis vyniknout, zvolte červenou barvu a velké písmo."
-        ],
-        [
-          "Jak začernit bankovní údaje, než fakturu přepošlu?",
-          "Použijte nástroj Začernit. Obsah pod obdélníkem se ze souboru odstraní. Více na stránce [Začernit PDF](/redact-pdf)."
-        ],
-        [
-          "Nahrává se faktura někam?",
-          "Ne. Otevře se a uloží přímo ve vašem prohlížeči."
-        ]
-      ]
-    },
-    "sign-contract-pdf": {
-      "name": "Podepsat smlouvu v PDF",
-      "title": "Podepsat smlouvu v PDF zdarma – soukromě, bez nahrávání",
-      "desc": "Podepište nájemní, pracovní nebo kupní smlouvu v PDF přímo v prohlížeči. Doplňte datum a parafu. Zdarma, bez účtu. Smlouva se nikam nenahrává.",
-      "h1": "Podepište smlouvu v PDF bez nahrávání",
-      "lead": "Nakreslete svůj podpis na nájemní smlouvu, pracovní smlouvu nebo nabídku, doplňte datum a pošlete ji zpátky. Smlouva i váš podpis zůstanou ve vašem zařízení.",
-      "how": "Jak podepsat smlouvu v PDF",
-      "steps": [
-        "Vyberte PDF se smlouvou.",
-        "Nástroj Kreslit je připravený. Přejděte na řádek pro podpis a podepište se. Datum, místo a jméno hůlkovým písmem doplňte nástrojem Text.",
-        "Klikněte na „Uložit“ a podepsanou smlouvu odešlete."
-      ],
-      "more": [
-        [
-          "Smlouva je to poslední, co někam nahrávat",
-          "Jsou v ní jména, adresy, platy nebo ceny a po podepsání i váš podpis. Na tomto webu stránka ani podpis kartu vašeho prohlížeče nikdy neopustí."
-        ],
-        [
-          "Parafa na každé stránce",
-          "Některé smlouvy chtějí vaši parafu dole na každé stránce. Nakreslete ji na každou stránku nástrojem Kreslit. Mezi stránkami přeskakujte pomocí seznamu stránek."
-        ],
-        [
-          "Kdy nakreslený podpis nestačí",
-          "U mnoha běžných smluv se nakreslený podpis přijímá. Některé smlouvy vyžadují elektronický podpis s certifikátem nebo podpis na papíře. Pravidla se liší podle země a druhu smlouvy. V případě pochybností se zeptejte druhé strany."
-        ]
-      ],
-      "faq": [
-        [
-          "Je takto podepsaná smlouva platná?",
-          "U mnoha běžných dohod ano. Některé druhy smluv vyžadují elektronický podpis s certifikátem nebo vlastnoruční podpis na papíře. Záleží na právu vaší země."
-        ],
-        [
-          "Může druhá strana podepsat stejné PDF po mně?",
-          "Ano. Pošlete jí uložený soubor. Může ho tady otevřít a přidat svůj podpis."
-        ],
-        [
-          "Můžu smlouvu podepsat v mobilu?",
-          "Ano. V dolní liště zvolte Kreslit a podepište se prstem. Mobil otočte na šířku, získáte víc místa."
-        ],
-        [
-          "Ukládá se smlouva někam?",
-          "Ne. Otevře se a uloží jen ve vašem zařízení."
-        ]
-      ]
-    },
-    "redact-payslip": {
-      "name": "Začernit výplatní pásku",
-      "title": "Začernit výplatní pásku v PDF zdarma – bez nahrávání",
-      "desc": "Skryjte na výplatní pásce v PDF rodné číslo, číslo účtu a další údaje, než ji pošlete jako potvrzení o příjmu. Zdarma. Soubor zůstane u vás.",
-      "h1": "Začerněte výplatní pásku, než ji pošlete",
-      "lead": "Pronajímatel nebo banka po vás chce potvrzení o příjmu. Výplatní páska ale ukazuje mnohem víc než váš příjem. Začerněte, co nepotřebují. Výplatní páska se nikam nenahrává.",
-      "how": "Jak začernit údaje na výplatní pásce",
-      "steps": [
-        "Vyberte PDF s výplatní páskou.",
-        "Nástroj Začernit je připravený. Táhněte přes každý údaj, který má zůstat soukromý.",
-        "Klikněte na „Uložit“. Pošlete nový soubor a originál si nechte."
-      ],
-      "more": [
-        [
-          "Co výplatní páska prozradí",
-          "Vaše rodné nebo daňové číslo, číslo účtu, zdravotní pojišťovnu, příspěvky odborům, někdy i vyznání nebo rodinný stav. Většina z toho s nájmem ani s úvěrem nesouvisí."
-        ],
-        [
-          "Co obvykle zůstává vidět",
-          "Vaše jméno, zaměstnavatel, výplatní období a hrubá a čistá mzda. Zeptejte se příjemce, co potřebuje vidět. Neskrývejte to, o co požádal."
-        ],
-        [
-          "Skrýt, ne změnit",
-          "Tento nástroj údaje skrývá. Nemění vaši mzdu ani žádné jiné číslo a text výplatní pásky upravit neumí. Změnit výplatní pásku tak, aby někoho uvedla v omyl, je podvod."
-        ]
-      ],
-      "faq": [
-        [
-          "Můžu na výplatní pásce začernit výši mzdy?",
-          "Můžete, ale příjemce pak může doklad odmítnout. Potvrzení o příjmu musí příjem ukazovat. Skryjte údaje, o které nikdo nežádal."
-        ],
-        [
-          "Dají se skryté údaje obnovit?",
-          "Ze souboru uloženého tady ne. Začerněná stránka se uloží jako obrázek, takže text pod obdélníkem je pryč."
-        ],
-        [
-          "Posílá se výplatní páska na server?",
-          "Ne. Otevře se, začerní a uloží přímo ve vašem prohlížeči."
-        ]
-      ]
-    },
-    "watermark-id-copy": {
-      "name": "Vodoznak na kopii občanky",
-      "title": "Kopie občanky nebo pasu s vodoznakem – bez nahrávání",
-      "desc": "Napište přes sken občanky nebo pasu účel kopie, než ho pošlete, aby se kopie dala těžko zneužít. Zdarma. Sken se nikam nenahrává.",
-      "h1": "Dejte na kopii občanky vodoznak, než ji pošlete",
-      "lead": "Hotely, pronajímatelé a různé služby chtějí kopii občanského průkazu nebo pasu. Napište přes kopii její účel, aby se k ničemu jinému moc nehodila. Sken zůstane ve vašem zařízení.",
-      "pick": "Vybrat sken dokladu (PDF)",
+    "protect-pdf": {
+      "name": "Zaheslovat PDF",
+      "short": "Zamkněte PDF heslem.",
+      "title": "Zaheslovat PDF zdarma – zamknout heslem bez nahrávání",
+      "desc": "Zamkněte PDF heslem přímo v prohlížeči. Silné šifrování AES-256. Zdarma, bez registrace a soubor se nenahrává na žádný server.",
+      "h1": "Zaheslovat PDF zdarma",
+      "lead": "Dejte na PDF heslo, než ho pošlete e-mailem nebo uložíte. Soubor se zamkne ve vašem zařízení, takže soubor ani heslo ho nikdy neopustí.",
+      "pick": "Vybrat PDF",
       "dropText": "nebo ho přetáhněte sem",
-      "how": "Jak přidat vodoznak na kopii občanky",
+      "how": "Jak zaheslovat PDF",
       "steps": [
-        "Vyberte PDF se skenem občanky nebo pasu.",
-        "Jako text vodoznaku napište účel. Příklad: „Kopie k žádosti o nájem, květen 2026“. Zaškrtněte „Opakovat po celé stránce“.",
-        "Klikněte na „Přidat vodoznak“ a potom na „Stáhnout“."
+        "Vyberte PDF.",
+        "Napište heslo, kterým se má soubor otevírat.",
+        "Klikněte na „Zaheslovat PDF“ a potom na „Stáhnout“."
       ],
       "more": [
         [
-          "Proč kopii dokladu označit",
-          "Čistou kopii dokladu může znovu použít kdokoli, komu se dostane do ruky: k založení účtu, k podpisu smlouvy, k ověření totožnosti. Kopie, na které stojí, pro koho je a kdy vznikla, je pro zloděje mnohem méně užitečná."
+          "Co heslo dělá",
+          "Celý soubor se zašifruje pomocí AES-256. To je nejsilnější ochrana, kterou standard PDF nabízí. Prohlížeč PDF se zeptá na heslo dřív, než ukáže jedinou stránku. Bez hesla se obsah přečíst nedá."
         ],
         [
-          "Dobrý text vodoznaku",
-          "Uveďte příjemce a účel a přidejte datum: „Pouze pro založení účtu u Vzorové banky, 14. 5. 2026“. Text dejte přes fotku a údaje, ne do prázdného rohu, aby nešel odstřihnout."
+          "Zvolte heslo, které vydrží",
+          "Krátké nebo běžné heslo dokáže program uhodnout. Použijte aspoň čtyři náhodná slova nebo aspoň 14 různých znaků. Heslo pošlete druhému člověku jinou cestou než soubor: třeba soubor e-mailem a heslo po telefonu."
         ],
         [
-          "Máte sken jako obrázek, ne jako PDF?",
-          "Fotku nebo sken nejdřív převeďte do PDF nástrojem [JPG do PDF](/jpg-to-pdf). Potom tady přidejte vodoznak."
-        ],
-        [
-          "Sken dokladu se nemá nikam nahrávat",
-          "Je to nejcitlivější soubor, jaký většina lidí má. Tady se otevře a označí přímo ve vašem prohlížeči. Pole, která příjemce nepotřebuje, můžete také začernit nástrojem [Začernit PDF](/redact-pdf)."
+          "Proč zamykat tady, a ne na webu, který soubory nahrává",
+          "Nástroj, který soubory nahrává, dostane váš nezamčený soubor a zároveň i nové heslo. Tady obojí zůstane v této kartě prohlížeče. My je nikdy nevidíme. Proto vám také nedokážeme vrátit ztracené heslo."
         ]
       ],
       "faq": [
         [
-          "Přijme příjemce kopii občanky s vodoznakem?",
-          "Většinou ano, pokud jsou fotka a údaje pořád čitelné. Nastavte nízkou sytost, aby byl text vidět, ale nic nezakrýval."
+          "Jak zdarma zaheslovat PDF?",
+          "Vyberte tady PDF, napište heslo a klikněte na „Zaheslovat PDF“. Potom si zamčenou kopii stáhněte. Je to zdarma a bez registrace."
         ],
         [
-          "Dá se vodoznak odstranit?",
-          "Kdo má software pro PDF, může to zkusit. Vodoznak přes fotku a údaje se ale těžko odstraňuje beze stop."
+          "Nahrává se někam moje PDF nebo moje heslo?",
+          "Ne. Soubor se šifruje ve vašem prohlížeči. Soubor ani heslo se na žádný server neposílají."
         ],
         [
-          "Posílá se můj doklad někam?",
-          "Ne. Soubor se načte z vašeho disku do karty prohlížeče a uloží se zpátky na váš disk."
+          "Jak silná je ochrana?",
+          "Soubor se šifruje pomocí AES-256. S dlouhým náhodným heslem ho hádáním v rozumném čase nikdo neotevře. S krátkým heslem to jde."
+        ],
+        [
+          "Co když heslo zapomenu?",
+          "Potom zamčenou kopii nejde otevřít. Heslo nedokáže obnovit nikdo, ani my. Nechte si původní soubor nebo si heslo uložte do správce hesel."
+        ],
+        [
+          "Otevře se zamčené PDF v každém prohlížeči PDF?",
+          "Otevře se v aktuálních programech, jako je Adobe Acrobat Reader, Chrome, Edge, Firefox, Náhled na Macu a prohlížeče PDF v mobilech. Velmi staré programy z doby před rokem 2010 ho otevřít nemusí."
+        ],
+        [
+          "Můžu heslo zase odstranit?",
+          "Ano. Použijte nástroj [Odemknout PDF](/unlock-pdf) a zadejte heslo."
         ]
       ]
     },
-    "redact-medical-records": {
-      "name": "Začernit lékařskou zprávu",
-      "title": "Začernit lékařskou zprávu v PDF zdarma – bez nahrávání",
-      "desc": "Začerněte v lékařských zprávách v PDF diagnózy, jména a čísla, než je pošlete pojišťovně, zaměstnavateli nebo škole. Zdarma. Nic se nenahrává.",
-      "h1": "Začerněte lékařskou zprávu bez nahrávání",
-      "lead": "Pojišťovna, zaměstnavatel nebo škola po vás chce lékařský dokument. Pošlete část, kterou potřebují, a zbytek začerněte. Soubor neopustí vaše zařízení.",
-      "how": "Jak začernit údaje v lékařské zprávě",
+    "unlock-pdf": {
+      "name": "Odemknout PDF",
+      "short": "Odstraňte heslo, které znáte.",
+      "title": "Odemknout PDF zdarma – odstranit heslo z PDF bez nahrávání",
+      "desc": "Odstraňte heslo z PDF, které umíte otevřít. Vše proběhne ve vašem prohlížeči. Zdarma, bez registrace a soubor se nikam nenahrává.",
+      "h1": "Odstranit heslo z PDF",
+      "lead": "Píšete heslo pokaždé, když otevíráte výpis z účtu nebo výplatní pásku? Zadejte ho tady jednou a uložte si kopii, která se otevře bez něj.",
+      "pick": "Vybrat zamčené PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak odstranit heslo z PDF",
       "steps": [
-        "Vyberte PDF: lékařskou zprávu, výsledky z laboratoře nebo propouštěcí zprávu.",
-        "Nástroj Začernit je připravený. Táhněte přes každou diagnózu, jméno nebo číslo, které příjemce nepotřebuje.",
-        "Klikněte na „Uložit“. Pošlete nový soubor a originál si nechte."
+        "Vyberte zamčené PDF.",
+        "Napište heslo, kterým se otevírá.",
+        "Klikněte na „Odemknout PDF“ a potom na „Stáhnout“. Nová kopie je bez hesla."
       ],
       "more": [
         [
-          "Údaje o zdraví si zaslouží největší opatrnost",
-          "V lékařských dokumentech jsou diagnózy, léky, výsledky vyšetření a čísla pojištěnce. V mnoha zemích zákon tyto údaje zvlášť chrání. Dát je na neznámý server kvůli začernění dvou řádků se nevyplatí. Tady soubor zůstává ve vašem prohlížeči."
+          "Heslo musíte znát",
+          "Tento nástroj heslo odstraňuje. Nehledá ho. Když heslo k souboru neznáte, zeptejte se člověka nebo firmy, která vám soubor poslala."
         ],
         [
-          "Sdílejte méně",
-          "Sportovní klub potřebuje vědět, že vám zdraví dovoluje sportovat, ne celou vaši anamnézu. Zaměstnavatel potřebuje data pracovní neschopnosti, ne diagnózu. Skryjte, co neodpovídá na otázku, kterou vám položili. Můžete také poslat jen důležité stránky nástrojem [Extrahovat stránky z PDF](/extract-pdf-pages)."
+          "Soubory, které jdou otevřít, ale nejdou tisknout ani kopírovat",
+          "Některá PDF se otevřou bez hesla, ale nedovolí tisk, kopírování nebo úpravy. Nechte pole pro heslo prázdné a klikněte na „Odemknout PDF“. Nová kopie tato omezení nemá. Dělejte to jen s dokumenty, které máte právo používat."
         ],
         [
-          "Opravdu odstraněno",
-          "Každá stránka se začerněním se uloží jako obrázek. Slova pod obdélníkem už v souboru nejsou, takže je nejde zkopírovat ani vyhledat."
+          "Potom už fungují i ostatní nástroje",
+          "Ostatní nástroje na tomto webu zamčené soubory otevřít neumí. Odemčenou kopii už můžete [sloučit](/merge-pdf), [upravit](/edit-pdf) nebo [začernit](/redact-pdf). Když chcete výsledek znovu zamknout, použijte nástroj [Zaheslovat PDF](/protect-pdf)."
         ]
       ],
       "faq": [
         [
-          "Můžu v lékařské zprávě začernit diagnózu?",
-          "Ve své kopii ji skrýt můžete. Jestli to příjemce přijme, záleží na tom, o co žádal. Neskrývejte to, co potřebuje k rozhodnutí."
+          "Jak odstranit heslo z PDF?",
+          "Vyberte tady PDF, napište jeho heslo a klikněte na „Odemknout PDF“. Potom si kopii stáhněte. Otevře se bez hesla."
         ],
         [
-          "Splňuje to zákony o ochraně soukromí, jako je HIPAA nebo GDPR?",
-          "Nástroj váš soubor nenahrává ani neukládá, takže mimo vaše zařízení nevzniká žádná kopie. Jestli vaše vlastní sdílení vyhovuje zákonu, záleží na vaší situaci. Ordinace nebo firma se musí řídit vlastními pravidly."
+          "Otevře nástroj PDF, ke kterému jsem zapomněl heslo?",
+          "Ne. Nástroj hesla nehádá ani neprolamuje. Potřebujete heslo, kterým se soubor otevírá."
         ],
         [
-          "Dá se začerněný text obnovit?",
-          "Ze souboru uloženého tady ne. Stránka pod začerněním se uloží jako obrázek."
+          "Nahrává se někam můj soubor nebo moje heslo?",
+          "Ne. Soubor se odemyká ve vašem prohlížeči. Soubor ani heslo se na žádný server neposílají."
+        ],
+        [
+          "Jak odstranit heslo z výpisu z účtu v PDF?",
+          "Zadejte heslo, které jste si pro výpisy nastavili v bance nebo které vám banka sdělila. Když ho neznáte, podívejte se do pokynů své banky. Odemčená kopie zůstane ve vašem zařízení."
+        ],
+        [
+          "Změní se obsah, když heslo odstraním?",
+          "Ne. Stránky, text i obrázky zůstanou stejné. Odstraní se jen zámek."
+        ],
+        [
+          "Je odstranění hesla z PDF legální?",
+          "Když je dokument váš a heslo znáte, pak obecně ano. Neodstraňujte ochranu z dokumentů, které nemáte právo používat."
         ]
       ]
-    }
-  },
-  "guides": {
-    "private-pdf-editor-for-sensitive-documents": {
-      "title": "Soukromý PDF editor pro citlivé dokumenty – bez nahrávání",
-      "desc": "Jak upravit, podepsat, začernit a sloučit výpisy z účtu, faktury, smlouvy, výplatní pásky, lékařské zprávy a kopie dokladů bez odesílání na server.",
-      "h1": "Soukromý PDF editor pro citlivé dokumenty",
-      "html": "<p>Některá PDF jsou soukromá už svou povahou. Výpis z účtu, výplatní páska nebo sken pasu řekne cizímu člověku skoro všechno, co potřebuje, aby se za vás mohl vydávat. Přesto se takový soubor online obvykle upravuje tak, že ho nahrajete na web, o kterém jste nikdy neslyšeli.</p>\n<p>nocostpdfedit funguje jinak. Nástroje pro PDF běží ve vašem prohlížeči. Soubor se načte z vašeho disku, upraví se v paměti vašeho počítače a uloží se zpátky. Na žádný server se neposílá.</p>\n<h2>U kterých dokumentů na tom záleží</h2>\n<ul>\n<li><b>Výpisy z účtu.</b> <a href=\"/redact-bank-statement\">Začerněte čísla účtů a platby, které s věcí nesouvisejí</a>, než výpis někomu pošlete, nebo <a href=\"/merge-bank-statements\">spojte několik měsíců do jednoho souboru</a> k žádosti.</li>\n<li><b>Faktury.</b> <a href=\"/edit-invoice-pdf\">Doplňte poznámku, číslo objednávky, nápis ZAPLACENO nebo podpis</a>.</li>\n<li><b>Smlouvy.</b> <a href=\"/sign-contract-pdf\">Podepište smlouvu, doplňte datum</a> a pošlete ji zpátky.</li>\n<li><b>Výplatní pásky.</b> <a href=\"/redact-payslip\">Skryjte rodné číslo a číslo účtu</a> na potvrzení o příjmu.</li>\n<li><b>Lékařské zprávy.</b> <a href=\"/redact-medical-records\">Začerněte diagnózy a čísla</a>, která příjemce nepotřebuje.</li>\n<li><b>Občanské průkazy a pasy.</b> <a href=\"/watermark-id-copy\">Napište přes kopii její účel</a>, aby se dala těžko zneužít.</li>\n<li><b>Daňové formuláře a žádosti.</b> <a href=\"/add-text-to-pdf\">Pište do formuláře</a>, který nemá vyplnitelná pole.</li>\n</ul>\n<h2>Co se se souborem děje na běžném webu pro PDF</h2>\n<ol>\n<li>Váš soubor se přes internet zkopíruje na server firmy.</li>\n<li>Software na serveru ho upraví.</li>\n<li>Stáhnete si výsledek.</li>\n<li>Kopie na serveru se smažou později, podle pravidel té firmy.</li>\n</ol>\n<p>Mezi prvním a posledním krokem je váš dokument v počítači, který nemáte pod kontrolou. Známé služby to chrání šifrováním a pravidly pro mazání. Ale kopie, která nikdy nevznikla, nemůže uniknout, zůstat někde omylem ani být někomu vydána.</p>\n<h2>Jak si ověřit, že se nic nenahrává</h2>\n<ol>\n<li>Otevřete některý nástroj na tomto webu. Stiskněte F12 a zvolte panel Síť.</li>\n<li>Vyberte své PDF a udělejte, co potřebujete.</li>\n<li>Podívejte se na seznam. Neuvidíte žádný požadavek, který by váš soubor odesílal.</li>\n</ol>\n<h2>Tři návyky pro soukromé dokumenty</h2>\n<ul>\n<li><b>Sdílejte méně.</b> Pošlete jen stránky, o které vás požádali. Začerněte, co příjemce nepotřebuje.</li>\n<li><b>Začerňujte doopravdy.</b> Černý obdélník z kancelářského programu text jen zakryje. Použijte nástroj, který obsah pod obdélníkem odstraní.</li>\n<li><b>Označujte kopie svých dokladů.</b> Napište přes kopii, pro koho je, a datum.</li>\n</ul>\n<h2>Poctivě o tom, co to neumí</h2>\n<p>Tyto nástroje dokumenty skrývají, označují, podepisují a spojují. Nemůžou změnit částky, data ani text, které už v PDF jsou. Změnit výpis, fakturu nebo výplatní pásku tak, aby někoho uvedly v omyl, je podvod a tento web k tomu neslouží.</p>\n<h2>Začněte tady</h2>\n<p>Otevřete <a href=\"/edit-pdf\">PDF editor</a>, nebo si vyberte jeden úkol: <a href=\"/redact-pdf\">začernit</a>, <a href=\"/sign-pdf\">podepsat</a>, <a href=\"/merge-pdf\">sloučit</a>, <a href=\"/split-pdf\">rozdělit</a>, <a href=\"/compress-pdf\">zmenšit</a>, <a href=\"/watermark-pdf\">přidat vodoznak</a>. Všechny jsou zdarma, nepotřebují účet a nepřidávají žádný vodoznak.</p>"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Udělejte ze skenu PDF, ve kterém jde hledat, a zkopírujte text.",
+      "title": "OCR PDF zdarma – převod skenu na prohledávatelné PDF",
+      "desc": "Převeďte naskenované PDF na prohledávatelné PDF a zkopírujte z něj text. Rozpoznání textu běží ve vašem prohlížeči. Zdarma a bez nahrávání souboru.",
+      "h1": "Převést naskenované PDF na prohledávatelné (OCR)",
+      "lead": "Sken je jen obrázek stránky. Tento nástroj přečte slova v obrázku, takže v nich můžete hledat, označovat je a kopírovat. Sken se čte ve vašem zařízení.",
+      "pick": "Vybrat naskenované PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak udělat OCR u PDF",
+      "steps": [
+        "Vyberte naskenované PDF.",
+        "Zvolte jazyk dokumentu.",
+        "Klikněte na „Rozpoznat text“. Potom si stáhněte prohledávatelné PDF nebo prostý text."
+      ],
+      "more": [
+        [
+          "Co dostanete",
+          "Dostanete stejné PDF, jen s neviditelnou vrstvou textu na každé naskenované stránce. Stránky vypadají stejně jako předtím. Teď v nich ale můžete vyhledat slovo, označit řádek a zkopírovat ho. Celý text si také můžete stáhnout jako obyčejný textový soubor."
+        ],
+        [
+          "Co přečte dobře a co ne",
+          "Tištěný text na čistém a rovném skenu přečte dobře. U drobného písma, nekvalitních fotek, razítek a tabulek je chyb víc. Ručně psaný text nepřečte. Důležitá čísla si zkontrolujte podle stránky."
+        ],
+        [
+          "Jazyky",
+          "Nástroj čte angličtinu, španělštinu, němčinu, francouzštinu, polštinu, češtinu, ruštinu, čínštinu (zjednodušenou), portugalštinu a italštinu. Zvolte jazyk dokumentu, ne jazyk tohoto webu."
+        ],
+        [
+          "Soukromé skeny zůstanou soukromé",
+          "Naskenované papíry bývají ty nejsoukromější: občanské průkazy, smlouvy, lékařské zprávy. Většina webů s OCR je čte na svých serverech. Tady se čtecí program načte do vašeho prohlížeče a práci odvede vaše zařízení."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zdarma převést naskenované PDF na prohledávatelné?",
+          "Vyberte tady PDF, zvolte jazyk a klikněte na „Rozpoznat text“. Potom si stáhněte prohledávatelné PDF. Je to zdarma a bez registrace."
+        ],
+        [
+          "Jak zkopírovat text z naskenovaného PDF?",
+          "Spusťte nástroj a potom klikněte na „Stáhnout text“. Dostanete obyčejný textový soubor se slovy ze všech stránek. Můžete také otevřít prohledávatelné PDF a kopírovat z něj."
+        ],
+        [
+          "Nahrává se můj sken kvůli rozpoznání textu na server?",
+          "Ne. Čtecí program a data jazyka se načtou z tohoto webu do vašeho prohlížeče. Vaše PDF zůstane ve vašem zařízení."
+        ],
+        [
+          "Změní OCR vzhled mého PDF?",
+          "Ne. Obrázky stránek se nemění. Text se přidá jako neviditelná vrstva."
+        ],
+        [
+          "Proč první spuštění trvá déle?",
+          "Při prvním spuštění prohlížeč načte čtecí program a data pro váš jazyk, asi 5 MB. Potom trvá každá stránka několik sekund. Čas záleží na vašem zařízení."
+        ],
+        [
+          "Co se stane se stránkami, které už text mají?",
+          "Nástroj je nechá tak, jak jsou. Čte jen stránky, na kterých není žádný text, který jde označit."
+        ],
+        [
+          "Umí přečíst ručně psaný text?",
+          "Ne. Čte tištěný text."
+        ]
+      ]
     }
   }
 }

@@ -139,7 +139,7 @@
       ],
       [
         "Tools",
-        "Edit, sign, redact, merge, split, reorder, rotate and delete pages, compress, PDF to JPG or PNG, JPG or PNG to PDF, watermark, page numbers."
+        "Edit, sign, redact, merge, split, reorder, rotate and delete pages, compress, PDF to JPG or PNG, JPG or PNG to PDF, text recognition (OCR), watermark, page numbers, add or remove a password."
       ],
       [
         "Works on",
@@ -147,7 +147,7 @@
       ],
       [
         "Not possible yet",
-        "Changing text that is already in a PDF, OCR, passwords, and conversion to or from Word and Excel."
+        "Changing text that is already in a PDF, and conversion to or from Word and Excel."
       ],
       [
         "Who pays for it",
@@ -318,7 +318,7 @@
         ],
         [
           "Limits",
-          "We set no limit on the number of files or on their size. The limit is the free memory of your device. Files that are locked with a password cannot be merged: remove the password first."
+          "We set no limit on the number of files or on their size. The limit is the free memory of your device. Files that are locked with a password cannot be merged: remove the password first with [Unlock PDF](/unlock-pdf)."
         ]
       ],
       "faq": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "Statements with a password",
-          "Some banks lock their PDFs with a password. This tool cannot open locked files. Open the statement in your PDF viewer with the password and print it to a new PDF first."
+          "Some banks lock their PDFs with a password. This tool cannot open locked files. Remove the password first with [Unlock PDF](/unlock-pdf). You must know the password to do that."
         ]
       ],
       "faq": [
@@ -1341,6 +1341,182 @@
           "Not from a file saved here. The page under a box is saved as a picture."
         ]
       ]
+    },
+    "protect-pdf": {
+      "name": "Protect PDF",
+      "short": "Lock a PDF with a password.",
+      "title": "Password Protect PDF Free - No Upload, No Sign-Up",
+      "desc": "Lock a PDF with a password in your browser. Strong AES-256 encryption. Free, no account, and the file is never uploaded to a server.",
+      "h1": "Password protect a PDF for free",
+      "lead": "Put a password on a PDF before you email it or store it. The file is locked on your own device, so the file and the password never leave it.",
+      "pick": "Choose a PDF",
+      "dropText": "or drop it here",
+      "how": "How to password protect a PDF",
+      "steps": [
+        "Choose your PDF.",
+        "Type the password that must open the file.",
+        "Select Protect PDF, then Download."
+      ],
+      "more": [
+        [
+          "What the password does",
+          "The whole file is encrypted with AES-256. That is the strongest protection in the PDF standard. A PDF reader asks for the password before it shows a page. Without the password, the content cannot be read."
+        ],
+        [
+          "Pick a password that holds",
+          "A short or common password can be guessed by a program. Use four or more random words, or 14 or more mixed characters. Send the password to the other person in a different way than the file: for example, the file by email and the password by phone."
+        ],
+        [
+          "Why lock it here and not on an upload site",
+          "A tool that uploads gets your unlocked file and your new password at the same time. Here both stay in this browser tab. We never see them, and that also means we cannot get a lost password back for you."
+        ]
+      ],
+      "faq": [
+        [
+          "How do I put a password on a PDF for free?",
+          "Choose the PDF here, type a password and select Protect PDF. Then download the locked copy. It is free and needs no account."
+        ],
+        [
+          "Is my PDF or my password uploaded?",
+          "No. The file is encrypted inside your browser. The file and the password are never sent to a server."
+        ],
+        [
+          "How strong is the protection?",
+          "The file is encrypted with AES-256. With a long, random password it cannot be opened by guessing in a practical time. With a short password it can."
+        ],
+        [
+          "What happens if I forget the password?",
+          "Then the locked copy cannot be opened. Nobody can get the password back, and we cannot either. Keep your original file or store the password in a password manager."
+        ],
+        [
+          "Will the locked PDF open in every PDF reader?",
+          "It opens in current readers such as Adobe Acrobat Reader, Chrome, Edge, Firefox, Preview on Mac and the readers on phones. Very old readers from before 2010 may not open it."
+        ],
+        [
+          "Can I remove the password again?",
+          "Yes. Use [Unlock PDF](/unlock-pdf) and type the password."
+        ]
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Unlock PDF",
+      "short": "Remove a password that you know.",
+      "title": "Unlock PDF Free: Remove PDF Password, No Upload",
+      "desc": "Remove the password from a PDF that you can open. The work happens in your browser. Free, no account, and the file is never uploaded.",
+      "h1": "Remove the password from a PDF",
+      "lead": "Do you type a password each time you open a bank statement or a payslip? Type it once here and save a copy that opens without it.",
+      "pick": "Choose a locked PDF",
+      "dropText": "or drop it here",
+      "how": "How to remove a PDF password",
+      "steps": [
+        "Choose the locked PDF.",
+        "Type the password that opens it.",
+        "Select Unlock PDF, then Download. The new copy has no password."
+      ],
+      "more": [
+        [
+          "You must know the password",
+          "This tool removes a password. It does not find one. If you do not know the password that opens the file, ask the person or the company that sent it."
+        ],
+        [
+          "Files that open but do not let you print or copy",
+          "Some PDFs open without a password but block printing, copying or editing. Leave the password box empty and select Unlock PDF. The new copy has no such limits. Do this only with documents that you have the right to use."
+        ],
+        [
+          "After that, the other tools work",
+          "The other tools on this site cannot open locked files. With the unlocked copy you can [merge](/merge-pdf), [edit](/edit-pdf) or [redact](/redact-pdf) the document. To lock the result again, use [Protect PDF](/protect-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "How do I remove a password from a PDF?",
+          "Choose the PDF here, type its password and select Unlock PDF. Then download the copy. It opens without a password."
+        ],
+        [
+          "Can it open a PDF if I forgot the password?",
+          "No. The tool does not guess or break passwords. You need the password that opens the file."
+        ],
+        [
+          "Is my file or my password uploaded?",
+          "No. The file is unlocked inside your browser. The file and the password are never sent to a server."
+        ],
+        [
+          "How do I remove the password from a bank statement PDF?",
+          "Type the password that your bank gave you. It is often a part of your account number or your date of birth. The unlocked copy stays on your device."
+        ],
+        [
+          "Does the content change when the password is removed?",
+          "No. The pages, the text and the pictures stay the same. Only the lock is removed."
+        ],
+        [
+          "Is it legal to remove a PDF password?",
+          "It is your document and you know the password: then yes, in general. Do not remove protection from documents that you have no right to use."
+        ]
+      ]
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Make a scan searchable and copy its text.",
+      "title": "OCR PDF Free: Make a Scan Searchable, No Upload",
+      "desc": "Turn a scanned PDF into a searchable PDF and copy its text. Text recognition runs in your browser. Free, and the file is never uploaded.",
+      "h1": "Make a scanned PDF searchable (OCR)",
+      "lead": "A scan is only a picture of a page. This tool reads the words in the picture, so you can search, select and copy them. The scan is read on your own device.",
+      "pick": "Choose a scanned PDF",
+      "dropText": "or drop it here",
+      "how": "How to OCR a PDF",
+      "steps": [
+        "Choose your scanned PDF.",
+        "Pick the language of the document.",
+        "Select Recognise text. Then download the searchable PDF or the plain text."
+      ],
+      "more": [
+        [
+          "What you get",
+          "You get the same PDF with an invisible layer of text on top of each scanned page. The pages look the same as before. But now you can search for a word, select a line and copy it. You can also download all the text as a plain text file."
+        ],
+        [
+          "What it reads well, and what it does not",
+          "Printed text on a clean, straight scan is read well. Small text, poor photos, stamps and tables give more mistakes. Handwriting is not read. Check important numbers against the page."
+        ],
+        [
+          "Languages",
+          "The tool reads English, Spanish, German, French, Polish, Czech, Russian, Chinese (simplified), Portuguese and Italian. Pick the language of the document, not the language of this website."
+        ],
+        [
+          "Private scans stay private",
+          "Scanned papers are often the most private ones: ID cards, contracts, medical letters. Most OCR sites read them on their servers. Here the reading program is loaded into your browser and does the work on your device."
+        ]
+      ],
+      "faq": [
+        [
+          "How do I make a scanned PDF searchable for free?",
+          "Choose the PDF here, pick the language and select Recognise text. Then download the searchable PDF. It is free and needs no account."
+        ],
+        [
+          "How do I copy text from a scanned PDF?",
+          "Run the tool, then select Download the text. You get a plain text file with the words of every page. You can also open the searchable PDF and copy from it."
+        ],
+        [
+          "Is my scan uploaded for the text recognition?",
+          "No. The reading program and the language data are loaded from this site into your browser. Your PDF stays on your device."
+        ],
+        [
+          "Does OCR change how my PDF looks?",
+          "No. The page pictures are not changed. The text is added as an invisible layer."
+        ],
+        [
+          "Why does the first run take longer?",
+          "On the first run, your browser loads the reading program and the data for your language, about 5 MB. After that, each page takes a few seconds. The time depends on your device."
+        ],
+        [
+          "What happens with pages that already have text?",
+          "The tool leaves them as they are. It only reads pages that have no text you can select."
+        ],
+        [
+          "Can it read handwriting?",
+          "No. It reads printed text."
+        ]
+      ]
     }
   },
   "guides": {
@@ -1370,7 +1546,7 @@
       "h1": "About {name}",
       "title": "About {name} - Free PDF Tools With No Upload",
       "desc": "What {name} is, why the tools run in your browser with no upload, how the site is free, and what the tools can and cannot do yet.",
-      "html": "<p>{name} is a set of free PDF tools. It exists for one reason: most PDFs that people need to change are private. They are contracts, payslips, medical letters and ID scans. Sending them to an unknown server only to add a signature is a bad trade.</p>\n<h2>How do the tools work without a server?</h2>\n<p>Modern browsers are strong enough to do this work alone. The PDF software is part of each page. It runs inside your browser tab, and your file stays on your device from start to finish.</p>\n<h2>How is it free?</h2>\n<p>The pages show ads. Because your own device does the work, each file costs us nothing. So there is no paid plan, no account and no limit.</p>\n<h2>What you can do</h2>\n{toolList}\n<h2>What it cannot do yet</h2>\n<ul>\n<li>Change text that is already in a PDF. You can cover it and type new text.</li>\n<li>Read text from scans (OCR).</li>\n<li>Add or remove a password.</li>\n<li>Convert to or from Word and Excel files.</li>\n</ul>\n<h2>Built with open software</h2>\n<p>PDF pages are drawn by PDF.js from Mozilla. Files are written by pdf-lib. Both are open source.</p>"
+      "html": "<p>{name} is a set of free PDF tools. It exists for one reason: most PDFs that people need to change are private. They are contracts, payslips, medical letters and ID scans. Sending them to an unknown server only to add a signature is a bad trade.</p>\n<h2>How do the tools work without a server?</h2>\n<p>Modern browsers are strong enough to do this work alone. The PDF software is part of each page. It runs inside your browser tab, and your file stays on your device from start to finish.</p>\n<h2>How is it free?</h2>\n<p>The pages show ads. Because your own device does the work, each file costs us nothing. So there is no paid plan, no account and no limit.</p>\n<h2>What you can do</h2>\n{toolList}\n<h2>What it cannot do yet</h2>\n<ul>\n<li>Change text that is already in a PDF. You can cover it and type new text.</li>\n<li>Convert to or from Word and Excel files.</li>\n</ul>\n<h2>Built with open software</h2>\n<p>PDF pages are drawn by PDF.js from Mozilla. Files are written by pdf-lib. Passwords are handled by qpdf. Text in scans is read by Tesseract. All four are open source.</p>"
     },
     "terms": {
       "h1": "Terms of use",

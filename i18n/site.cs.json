@@ -139,7 +139,7 @@
       ],
       [
         "Nástroje",
-        "Úpravy, podpis, začernění, sloučení, rozdělení, změna pořadí, otočení a mazání stránek, zmenšení, PDF do JPG nebo PNG, JPG nebo PNG do PDF, vodoznak, čísla stránek."
+        "Úpravy, podpis, začernění, sloučení, rozdělení, změna pořadí, otočení a mazání stránek, zmenšení, PDF do JPG nebo PNG, JPG nebo PNG do PDF, rozpoznání textu (OCR), vodoznak, čísla stránek, přidání nebo odstranění hesla."
       ],
       [
         "Kde to funguje",
@@ -147,7 +147,7 @@
       ],
       [
         "Co zatím nejde",
-        "Měnit text, který už v PDF je, OCR, hesla a převod do Wordu a Excelu nebo z nich."
+        "Měnit text, který už v PDF je, a převod do Wordu a Excelu nebo z nich."
       ],
       [
         "Kdo to platí",
@@ -318,7 +318,7 @@
         ],
         [
           "Omezení",
-          "Počet souborů ani jejich velikost neomezujeme. Limitem je volná paměť vašeho zařízení. Soubory zamčené heslem sloučit nejde: nejdřív heslo odstraňte."
+          "Počet souborů ani jejich velikost neomezujeme. Limitem je volná paměť vašeho zařízení. Soubory zamčené heslem sloučit nejde: nejdřív heslo odstraňte nástrojem [Odemknout PDF](/unlock-pdf)."
         ]
       ],
       "faq": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "Výpisy s heslem",
-          "Některé banky svá PDF zamykají heslem. Tento nástroj zamčené soubory otevřít neumí. Otevřete výpis s heslem ve svém prohlížeči PDF a nejdřív ho vytiskněte do nového PDF."
+          "Některé banky svá PDF zamykají heslem. Tento nástroj zamčené soubory otevřít neumí. Nejdřív heslo odstraňte nástrojem [Odemknout PDF](/unlock-pdf). Heslo k tomu musíte znát."
         ]
       ],
       "faq": [
@@ -1341,6 +1341,182 @@
           "Ze souboru uloženého tady ne. Stránka pod začerněním se uloží jako obrázek."
         ]
       ]
+    },
+    "protect-pdf": {
+      "name": "Zaheslovat PDF",
+      "short": "Zamkněte PDF heslem.",
+      "title": "Zaheslovat PDF zdarma – zamknout heslem bez nahrávání",
+      "desc": "Zamkněte PDF heslem přímo v prohlížeči. Silné šifrování AES-256. Zdarma, bez registrace a soubor se nenahrává na žádný server.",
+      "h1": "Zaheslovat PDF zdarma",
+      "lead": "Dejte na PDF heslo, než ho pošlete e-mailem nebo uložíte. Soubor se zamkne ve vašem zařízení, takže soubor ani heslo ho nikdy neopustí.",
+      "pick": "Vybrat PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak zaheslovat PDF",
+      "steps": [
+        "Vyberte PDF.",
+        "Napište heslo, kterým se má soubor otevírat.",
+        "Klikněte na „Zaheslovat PDF“ a potom na „Stáhnout“."
+      ],
+      "more": [
+        [
+          "Co heslo dělá",
+          "Celý soubor se zašifruje pomocí AES-256. To je nejsilnější ochrana, kterou standard PDF nabízí. Prohlížeč PDF se zeptá na heslo dřív, než ukáže jedinou stránku. Bez hesla se obsah přečíst nedá."
+        ],
+        [
+          "Zvolte heslo, které vydrží",
+          "Krátké nebo běžné heslo dokáže program uhodnout. Použijte aspoň čtyři náhodná slova nebo aspoň 14 různých znaků. Heslo pošlete druhému člověku jinou cestou než soubor: třeba soubor e-mailem a heslo po telefonu."
+        ],
+        [
+          "Proč zamykat tady, a ne na webu, který soubory nahrává",
+          "Nástroj, který soubory nahrává, dostane váš nezamčený soubor a zároveň i nové heslo. Tady obojí zůstane v této kartě prohlížeče. My je nikdy nevidíme. Proto vám také nedokážeme vrátit ztracené heslo."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zdarma zaheslovat PDF?",
+          "Vyberte tady PDF, napište heslo a klikněte na „Zaheslovat PDF“. Potom si zamčenou kopii stáhněte. Je to zdarma a bez registrace."
+        ],
+        [
+          "Nahrává se někam moje PDF nebo moje heslo?",
+          "Ne. Soubor se šifruje ve vašem prohlížeči. Soubor ani heslo se na žádný server neposílají."
+        ],
+        [
+          "Jak silná je ochrana?",
+          "Soubor se šifruje pomocí AES-256. S dlouhým náhodným heslem ho hádáním v rozumném čase nikdo neotevře. S krátkým heslem to jde."
+        ],
+        [
+          "Co když heslo zapomenu?",
+          "Potom zamčenou kopii nejde otevřít. Heslo nedokáže obnovit nikdo, ani my. Nechte si původní soubor nebo si heslo uložte do správce hesel."
+        ],
+        [
+          "Otevře se zamčené PDF v každém prohlížeči PDF?",
+          "Otevře se v aktuálních programech, jako je Adobe Acrobat Reader, Chrome, Edge, Firefox, Náhled na Macu a prohlížeče PDF v mobilech. Velmi staré programy z doby před rokem 2010 ho otevřít nemusí."
+        ],
+        [
+          "Můžu heslo zase odstranit?",
+          "Ano. Použijte nástroj [Odemknout PDF](/unlock-pdf) a zadejte heslo."
+        ]
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Odemknout PDF",
+      "short": "Odstraňte heslo, které znáte.",
+      "title": "Odemknout PDF zdarma – odstranit heslo z PDF bez nahrávání",
+      "desc": "Odstraňte heslo z PDF, které umíte otevřít. Vše proběhne ve vašem prohlížeči. Zdarma, bez registrace a soubor se nikam nenahrává.",
+      "h1": "Odstranit heslo z PDF",
+      "lead": "Píšete heslo pokaždé, když otevíráte výpis z účtu nebo výplatní pásku? Zadejte ho tady jednou a uložte si kopii, která se otevře bez něj.",
+      "pick": "Vybrat zamčené PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak odstranit heslo z PDF",
+      "steps": [
+        "Vyberte zamčené PDF.",
+        "Napište heslo, kterým se otevírá.",
+        "Klikněte na „Odemknout PDF“ a potom na „Stáhnout“. Nová kopie je bez hesla."
+      ],
+      "more": [
+        [
+          "Heslo musíte znát",
+          "Tento nástroj heslo odstraňuje. Nehledá ho. Když heslo k souboru neznáte, zeptejte se člověka nebo firmy, která vám soubor poslala."
+        ],
+        [
+          "Soubory, které jdou otevřít, ale nejdou tisknout ani kopírovat",
+          "Některá PDF se otevřou bez hesla, ale nedovolí tisk, kopírování nebo úpravy. Nechte pole pro heslo prázdné a klikněte na „Odemknout PDF“. Nová kopie tato omezení nemá. Dělejte to jen s dokumenty, které máte právo používat."
+        ],
+        [
+          "Potom už fungují i ostatní nástroje",
+          "Ostatní nástroje na tomto webu zamčené soubory otevřít neumí. Odemčenou kopii už můžete [sloučit](/merge-pdf), [upravit](/edit-pdf) nebo [začernit](/redact-pdf). Když chcete výsledek znovu zamknout, použijte nástroj [Zaheslovat PDF](/protect-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak odstranit heslo z PDF?",
+          "Vyberte tady PDF, napište jeho heslo a klikněte na „Odemknout PDF“. Potom si kopii stáhněte. Otevře se bez hesla."
+        ],
+        [
+          "Otevře nástroj PDF, ke kterému jsem zapomněl heslo?",
+          "Ne. Nástroj hesla nehádá ani neprolamuje. Potřebujete heslo, kterým se soubor otevírá."
+        ],
+        [
+          "Nahrává se někam můj soubor nebo moje heslo?",
+          "Ne. Soubor se odemyká ve vašem prohlížeči. Soubor ani heslo se na žádný server neposílají."
+        ],
+        [
+          "Jak odstranit heslo z výpisu z účtu v PDF?",
+          "Zadejte heslo, které jste si pro výpisy nastavili v bance nebo které vám banka sdělila. Když ho neznáte, podívejte se do pokynů své banky. Odemčená kopie zůstane ve vašem zařízení."
+        ],
+        [
+          "Změní se obsah, když heslo odstraním?",
+          "Ne. Stránky, text i obrázky zůstanou stejné. Odstraní se jen zámek."
+        ],
+        [
+          "Je odstranění hesla z PDF legální?",
+          "Když je dokument váš a heslo znáte, pak obecně ano. Neodstraňujte ochranu z dokumentů, které nemáte právo používat."
+        ]
+      ]
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Udělejte ze skenu PDF, ve kterém jde hledat, a zkopírujte text.",
+      "title": "OCR PDF zdarma – převod skenu na prohledávatelné PDF",
+      "desc": "Převeďte naskenované PDF na prohledávatelné PDF a zkopírujte z něj text. Rozpoznání textu běží ve vašem prohlížeči. Zdarma a bez nahrávání souboru.",
+      "h1": "Převést naskenované PDF na prohledávatelné (OCR)",
+      "lead": "Sken je jen obrázek stránky. Tento nástroj přečte slova v obrázku, takže v nich můžete hledat, označovat je a kopírovat. Sken se čte ve vašem zařízení.",
+      "pick": "Vybrat naskenované PDF",
+      "dropText": "nebo ho přetáhněte sem",
+      "how": "Jak udělat OCR u PDF",
+      "steps": [
+        "Vyberte naskenované PDF.",
+        "Zvolte jazyk dokumentu.",
+        "Klikněte na „Rozpoznat text“. Potom si stáhněte prohledávatelné PDF nebo prostý text."
+      ],
+      "more": [
+        [
+          "Co dostanete",
+          "Dostanete stejné PDF, jen s neviditelnou vrstvou textu na každé naskenované stránce. Stránky vypadají stejně jako předtím. Teď v nich ale můžete vyhledat slovo, označit řádek a zkopírovat ho. Celý text si také můžete stáhnout jako obyčejný textový soubor."
+        ],
+        [
+          "Co přečte dobře a co ne",
+          "Tištěný text na čistém a rovném skenu přečte dobře. U drobného písma, nekvalitních fotek, razítek a tabulek je chyb víc. Ručně psaný text nepřečte. Důležitá čísla si zkontrolujte podle stránky."
+        ],
+        [
+          "Jazyky",
+          "Nástroj čte angličtinu, španělštinu, němčinu, francouzštinu, polštinu, češtinu, ruštinu, čínštinu (zjednodušenou), portugalštinu a italštinu. Zvolte jazyk dokumentu, ne jazyk tohoto webu."
+        ],
+        [
+          "Soukromé skeny zůstanou soukromé",
+          "Naskenované papíry bývají ty nejsoukromější: občanské průkazy, smlouvy, lékařské zprávy. Většina webů s OCR je čte na svých serverech. Tady se čtecí program načte do vašeho prohlížeče a práci odvede vaše zařízení."
+        ]
+      ],
+      "faq": [
+        [
+          "Jak zdarma převést naskenované PDF na prohledávatelné?",
+          "Vyberte tady PDF, zvolte jazyk a klikněte na „Rozpoznat text“. Potom si stáhněte prohledávatelné PDF. Je to zdarma a bez registrace."
+        ],
+        [
+          "Jak zkopírovat text z naskenovaného PDF?",
+          "Spusťte nástroj a potom klikněte na „Stáhnout text“. Dostanete obyčejný textový soubor se slovy ze všech stránek. Můžete také otevřít prohledávatelné PDF a kopírovat z něj."
+        ],
+        [
+          "Nahrává se můj sken kvůli rozpoznání textu na server?",
+          "Ne. Čtecí program a data jazyka se načtou z tohoto webu do vašeho prohlížeče. Vaše PDF zůstane ve vašem zařízení."
+        ],
+        [
+          "Změní OCR vzhled mého PDF?",
+          "Ne. Obrázky stránek se nemění. Text se přidá jako neviditelná vrstva."
+        ],
+        [
+          "Proč první spuštění trvá déle?",
+          "Při prvním spuštění prohlížeč načte čtecí program a data pro váš jazyk, asi 5 MB. Potom trvá každá stránka několik sekund. Čas záleží na vašem zařízení."
+        ],
+        [
+          "Co se stane se stránkami, které už text mají?",
+          "Nástroj je nechá tak, jak jsou. Čte jen stránky, na kterých není žádný text, který jde označit."
+        ],
+        [
+          "Umí přečíst ručně psaný text?",
+          "Ne. Čte tištěný text."
+        ]
+      ]
     }
   },
   "guides": {
@@ -1370,7 +1546,7 @@
       "h1": "O webu {name}",
       "title": "O webu {name} – PDF nástroje zdarma bez nahrávání",
       "desc": "Co je {name}, proč nástroje běží v prohlížeči bez nahrávání, díky čemu je web zdarma a co nástroje umějí a co zatím ne.",
-      "html": "<p>{name} je sada bezplatných nástrojů pro PDF. Vznikl z jednoho důvodu: většina PDF, která lidé potřebují upravit, je soukromá. Jsou to smlouvy, výplatní pásky, lékařské zprávy a skeny dokladů. Posílat je na neznámý server jen kvůli tomu, abyste přidali podpis, se nevyplatí.</p>\n<h2>Jak nástroje fungují bez serveru?</h2>\n<p>Moderní prohlížeče jsou dost výkonné na to, aby tuhle práci zvládly samy. Software pro PDF je součástí každé stránky. Běží v kartě vašeho prohlížeče a váš soubor zůstává od začátku do konce ve vašem zařízení.</p>\n<h2>Jak to, že je to zdarma?</h2>\n<p>Na stránkách se zobrazují reklamy. Práci odvede vaše vlastní zařízení, takže nás žádný soubor nic nestojí. Proto tu není placený tarif, účet ani limit.</p>\n<h2>Co tu můžete dělat</h2>\n{toolList}\n<h2>Co to zatím neumí</h2>\n<ul>\n<li>Měnit text, který už v PDF je. Můžete ho zakrýt a napsat nový.</li>\n<li>Číst text ze skenů (OCR).</li>\n<li>Přidat nebo odstranit heslo.</li>\n<li>Převádět do souborů Word a Excel nebo z nich.</li>\n</ul>\n<h2>Postaveno na otevřeném softwaru</h2>\n<p>Stránky PDF vykresluje PDF.js od organizace Mozilla. Soubory zapisuje pdf-lib. Obojí je open source.</p>"
+      "html": "<p>{name} je sada bezplatných nástrojů pro PDF. Vznikl z jednoho důvodu: většina PDF, která lidé potřebují upravit, je soukromá. Jsou to smlouvy, výplatní pásky, lékařské zprávy a skeny dokladů. Posílat je na neznámý server jen kvůli tomu, abyste přidali podpis, se nevyplatí.</p>\n<h2>Jak nástroje fungují bez serveru?</h2>\n<p>Moderní prohlížeče jsou dost výkonné na to, aby tuhle práci zvládly samy. Software pro PDF je součástí každé stránky. Běží v kartě vašeho prohlížeče a váš soubor zůstává od začátku do konce ve vašem zařízení.</p>\n<h2>Jak to, že je to zdarma?</h2>\n<p>Na stránkách se zobrazují reklamy. Práci odvede vaše vlastní zařízení, takže nás žádný soubor nic nestojí. Proto tu není placený tarif, účet ani limit.</p>\n<h2>Co tu můžete dělat</h2>\n{toolList}\n<h2>Co to zatím neumí</h2>\n<ul>\n<li>Měnit text, který už v PDF je. Můžete ho zakrýt a napsat nový.</li>\n<li>Převádět do souborů Word a Excel nebo z nich.</li>\n</ul>\n<h2>Postaveno na otevřeném softwaru</h2>\n<p>Stránky PDF vykresluje PDF.js od organizace Mozilla. Soubory zapisuje pdf-lib. O hesla se stará qpdf. Text ve skenech čte Tesseract. Všechny čtyři programy jsou open source.</p>"
     },
     "terms": {
       "h1": "Podmínky použití",

@@ -1,199 +1,180 @@
 {
-  "home": {
-    "glanceH": "nocostpdfedit de un vistazo",
-    "glance": [
-      ["Qué es", "Un sitio web gratuito con herramientas PDF y un editor de PDF que funcionan dentro de tu navegador."],
-      ["Precio", "Gratis. No hay ningún plan de pago."],
-      ["Cuenta", "Ninguna. No te registras y no das ningún correo electrónico."],
-      ["Adónde va tu archivo", "A ningún sitio. El archivo se abre, se modifica y se guarda en tu propio dispositivo. Nunca se sube a un servidor."],
-      ["Marca de agua", "Ninguna. Las herramientas no añaden nada a tu archivo."],
-      ["Límites", "El sitio no pone ningún límite diario ni de tamaño de archivo. Los archivos muy grandes necesitan un dispositivo con suficiente memoria libre."],
-      ["Herramientas", "Editar, firmar, censurar, unir, dividir, reordenar, girar y eliminar páginas, comprimir, PDF a JPG o PNG, JPG o PNG a PDF, marca de agua, números de página."],
-      ["Funciona en", "Las versiones actuales de Chrome, Edge, Firefox y Safari, en equipos de escritorio, portátiles y teléfonos. No hay que instalar nada."],
-      ["Todavía no es posible", "Cambiar el texto que ya está en un PDF, OCR, contraseñas y conversión a o desde Word y Excel."],
-      ["Quién lo paga", "Los anuncios de las páginas. El código de los anuncios no puede leer tus archivos."]
-    ],
-    "docsH": "Papeles privados",
-    "docsP": "Los extractos bancarios, las facturas, los contratos, las nóminas, los informes médicos y las copias del documento de identidad son archivos que no deberían estar en el servidor de otro. Estas páginas explican cómo trabajar con cada uno sin subirlo."
-  },
   "tools": {
-    "redact-bank-statement": {
-      "name": "Censurar un extracto bancario",
-      "title": "Censurar un extracto bancario en PDF gratis, sin subirlo",
-      "desc": "Tacha números de cuenta, saldos y pagos de un extracto bancario en PDF antes de enviarlo. Gratis, sin registro. El archivo no sale de tu dispositivo.",
-      "h1": "Censurar un extracto bancario sin subirlo",
-      "lead": "Un propietario, un banco o una oficina te pide tu extracto bancario. Necesitan ver algunas líneas, no toda tu vida financiera. Tacha el resto aquí. El extracto se queda en tu dispositivo.",
-      "how": "Cómo censurar un extracto bancario",
-      "steps": [
-        "Elige el PDF del extracto de tu banco.",
-        "La herramienta Censurar ya está lista. Arrastra un recuadro sobre cada línea, número o saldo que la otra persona no necesita.",
-        "Pulsa Guardar. Envía el archivo nuevo y conserva el original."
-      ],
-      "more": [
-        ["Por qué no conviene subir un extracto bancario", "Un extracto muestra tu número de cuenta, tu dirección, tus ingresos, dónde compras y a quién pagas. La mayoría de los sitios de PDF copian el archivo a sus servidores para trabajar con él. Aquí el archivo se lee de tu disco, se carga en la pestaña del navegador y no se envía nada."],
-        ["Qué se suele tachar", "El número de cuenta completo (a menudo todo menos las cuatro últimas cifras), los saldos, los pagos que no tienen nada que ver con la solicitud y los nombres de otras personas. Deja tu nombre, el nombre del banco, las fechas y las líneas que te han pedido. Si no sabes qué debe quedar visible, pregunta a quien te pide el extracto."],
-        ["Lo que tapas desaparece de verdad", "Un recuadro negro dibujado en un programa de oficina solo tapa los números. Se pueden seguir copiando. Aquí cada página con un recuadro se reconstruye como una imagen, así que el contenido que hay bajo el recuadro ya no está en el archivo."],
-        ["Para qué no sirve esta herramienta", "Oculta información. No cambia importes, fechas ni nombres, y no puede editar el texto de un extracto. Modificar un extracto para engañar a un banco, a un propietario o a una administración es fraude."]
-      ],
-      "faq": [
-        ["¿Está permitido tachar partes de un extracto bancario?", "Muchas veces sí, pero decide quien lo recibe. Muchos propietarios y oficinas aceptan un extracto con los pagos no relacionados ocultos. Los bancos que conceden préstamos suelen querer el extracto completo. Pregunta antes."],
-        ["¿Se pueden recuperar los números ocultos?", "No de un archivo guardado aquí. La página que tiene un recuadro de censura se guarda como imagen, así que los números ya no están en el archivo."],
-        ["¿Mi extracto se envía a un servidor?", "No. Se abre, se censura y se guarda dentro de tu navegador. Para comprobarlo, pulsa F12 y mira el panel de red mientras trabajas."],
-        ["¿Puedo censurar un extracto en el teléfono?", "Sí. Abre esta página en el teléfono, elige el PDF en las descargas de la aplicación de tu banco y arrastra el dedo sobre las líneas."]
-      ]
-    },
-    "merge-bank-statements": {
-      "name": "Unir extractos bancarios",
-      "title": "Unir extractos bancarios en un solo PDF gratis, sin subir",
-      "desc": "Junta los extractos bancarios mensuales en un solo PDF para un préstamo, un visado o un alquiler. Gratis, sin registro. Los archivos no se suben.",
-      "h1": "Unir extractos bancarios en un solo PDF",
-      "lead": "Muchas solicitudes piden los extractos de tres, seis o doce meses en un solo archivo. Une aquí los PDF mensuales en el orden correcto. No se suben.",
-      "pick": "Elegir los PDF de los extractos",
-      "dropText": "o suéltalos aquí",
-      "how": "Cómo juntar extractos bancarios",
-      "steps": [
-        "Elige todos los PDF de los extractos mensuales.",
-        "Arrastra las filas hasta que los meses estén en orden.",
-        "Pulsa Unir PDF y después Descargar."
-      ],
-      "more": [
-        ["Un solo archivo para préstamos, visados y alquileres", "Los bancos te dan un PDF por mes. Los formularios de envío suelen aceptar un solo archivo. Un único PDF con los meses en orden también es más cómodo para quien tiene que leerlo."],
-        ["Mantén el archivo por debajo del límite de tamaño", "Muchos formularios de solicitud solo aceptan unos pocos megabytes. Si el archivo unido es demasiado grande, redúcelo con [Comprimir PDF](/compress-pdf). Los extractos que son texto, y no escaneos, ya pesan poco."],
-        ["Extractos con contraseña", "Algunos bancos protegen sus PDF con una contraseña. Esta herramienta no puede abrir archivos protegidos. Abre antes el extracto en tu visor de PDF con la contraseña e imprímelo como un PDF nuevo."]
-      ],
-      "faq": [
-        ["¿Cómo pongo los extractos en orden de fecha?", "Arrastra cada fila hacia arriba o hacia abajo, o usa los botones de flecha. La fila de arriba pasa a ser las primeras páginas."],
-        ["¿Al unirlos cambian los extractos?", "No. Cada página se copia exactamente como está. No se añade nada y no se comprime nada."],
-        ["¿Mis extractos se suben?", "No. Los archivos se unen en la memoria de tu dispositivo y se guardan en tu disco."]
-      ]
-    },
-    "edit-invoice-pdf": {
-      "name": "Editar una factura en PDF",
-      "title": "Editar una factura en PDF gratis: añade notas, sin subir",
-      "desc": "Añade una nota, un número de pedido, la marca PAGADO o una firma a una factura en PDF. Gratis, sin registro. La factura nunca se sube a un servidor.",
-      "h1": "Editar una factura en PDF sin subirla",
-      "lead": "Escribe un número de pedido en una factura, márcala como pagada, añade una firma de aprobación o resalta una línea para tu contable. La factura se queda en tu dispositivo.",
-      "how": "Cómo añadir algo a una factura",
-      "steps": [
-        "Elige el PDF de la factura.",
-        "La herramienta Texto ya está lista. Haz clic donde debe ir la nota y escribe. Usa Resaltar, Dibujar o Imagen para marcas, firmas y sellos.",
-        "Pulsa Guardar. El PDF nuevo lleva lo que has añadido y, debajo, la factura original."
-      ],
-      "more": [
-        ["Tareas del día a día con una factura", "Añade un número de pedido o un centro de costos. Escribe «PAGADO» con la fecha. Firma para aprobar el pago. Resalta la línea que no te cuadra. Ponle una nota para quien lleva la contabilidad. Junta la factura y el comprobante de pago en un solo archivo con [Unir PDF](/merge-pdf)."],
-        ["Por qué las facturas deben quedarse en tu dispositivo", "Las facturas llevan precios, nombres de clientes, direcciones, números de identificación fiscal y datos bancarios. Para una empresa son secretos comerciales. Para un cliente son datos personales. Aquí no se envía nada a ningún servidor."],
-        ["Lo que esta herramienta no hace", "Añade texto y marcas nuevos encima de la página. No cambia los importes, las fechas ni el texto que ya están impresos en la factura. Para corregir una factura, el vendedor tiene que emitir una factura rectificativa. Modificar la factura de otro para engañar es fraude."]
-      ],
-      "faq": [
-        ["¿Puedo cambiar el importe de una factura?", "No. El editor no puede cambiar el texto que ya está en el PDF. Una factura con errores la tiene que corregir la empresa que la emitió."],
-        ["¿Cómo marco una factura como pagada?", "Elige la herramienta Texto, haz clic en la factura y escribe PAGADO y la fecha. Elige el color rojo y un tamaño grande si quieres que destaque."],
-        ["¿Cómo tacho los datos bancarios antes de reenviar una factura?", "Usa la herramienta Censurar. El contenido que hay bajo el recuadro se elimina del archivo. Mira [Censurar PDF](/redact-pdf)."],
-        ["¿La factura se sube?", "No. Se abre y se guarda dentro de tu navegador."]
-      ]
-    },
-    "sign-contract-pdf": {
-      "name": "Firmar un contrato en PDF",
-      "title": "Firmar un contrato en PDF gratis, privado y sin subirlo",
-      "desc": "Firma un contrato de alquiler, de trabajo o de compraventa en PDF. Añade la fecha y tus iniciales. Gratis, sin cuenta. El contrato nunca se sube.",
-      "h1": "Firmar un contrato en PDF sin subirlo",
-      "lead": "Dibuja tu firma en un contrato de alquiler, un contrato de trabajo o una oferta, añade la fecha y envíalo de vuelta. El contrato y tu firma se quedan en tu dispositivo.",
-      "how": "Cómo firmar un contrato",
-      "steps": [
-        "Elige el PDF del contrato.",
-        "La herramienta Dibujar ya está lista. Ve a la línea de firma y firma. Usa la herramienta Texto para la fecha, el lugar y tu nombre en letra de imprenta.",
-        "Pulsa Guardar y envía el contrato firmado."
-      ],
-      "more": [
-        ["Un contrato es el último archivo que deberías subir", "Lleva nombres, direcciones, sueldos o precios, y después de firmarlo lleva también tu firma. En este sitio la página y la firma nunca salen de la pestaña de tu navegador."],
-        ["Iniciales en cada página", "Algunos contratos piden tus iniciales al pie de cada página. Dibújalas una vez en cada página con la herramienta Dibujar. Usa la lista de páginas para saltar de una a otra."],
-        ["Cuando una firma dibujada no basta", "En muchos contratos del día a día se acepta una firma dibujada. Algunos contratos exigen una firma digital certificada o una firma en papel. Las normas dependen del país y del tipo de contrato. Si tienes dudas, pregunta a la otra parte."]
-      ],
-      "faq": [
-        ["¿Es válido un contrato firmado así?", "En muchos acuerdos del día a día, sí. Algunos tipos de contrato exigen una firma digital certificada o una firma manuscrita en papel. Depende de la ley de tu país."],
-        ["¿Puede la otra parte firmar el mismo PDF después de mí?", "Sí. Envíale el archivo guardado. Puede abrirlo aquí y añadir su firma."],
-        ["¿Puedo firmar en el teléfono?", "Sí. Elige Dibujar en la barra de abajo y firma con el dedo. Pon el teléfono en horizontal para tener más espacio."],
-        ["¿El contrato se guarda en algún sitio?", "No. Se abre y se guarda solo en tu dispositivo."]
-      ]
-    },
-    "redact-payslip": {
-      "name": "Censurar una nómina",
-      "title": "Censurar una nómina en PDF gratis, sin subirla",
-      "desc": "Oculta tu número fiscal, tu cuenta bancaria y otros datos de una nómina en PDF antes de enviarla como comprobante de ingresos. Gratis y sin subirla.",
-      "h1": "Censurar una nómina antes de enviarla",
-      "lead": "Un propietario o un banco te pide un comprobante de ingresos. Una nómina muestra mucho más que tus ingresos. Tacha lo que no necesitan. La nómina no se sube.",
-      "how": "Cómo censurar una nómina",
-      "steps": [
-        "Elige el PDF de la nómina.",
-        "La herramienta Censurar ya está lista. Arrastra un recuadro sobre cada dato que deba seguir siendo privado.",
-        "Pulsa Guardar. Envía el archivo nuevo y conserva el original."
-      ],
-      "more": [
-        ["Lo que revela una nómina", "Tu número fiscal o de la seguridad social, tu cuenta bancaria, tu seguro de salud, tus cuotas sindicales y, a veces, tu religión o tu situación familiar. Casi nada de esto tiene que ver con un alquiler o un préstamo."],
-        ["Qué suele quedar visible", "Tu nombre, tu empresa, el periodo de pago y el sueldo bruto y neto. Pregunta a quien la recibe qué necesita ver. No ocultes lo que te han pedido."],
-        ["Ocultar, no cambiar", "Esta herramienta quita información de la vista. No cambia tu sueldo ni ninguna otra cifra, y no puede editar el texto de una nómina. Modificar una nómina para engañar a alguien es fraude."]
-      ],
-      "faq": [
-        ["¿Puedo tachar mi sueldo en una nómina?", "Puedes, pero entonces quien la recibe puede rechazar el documento. Un comprobante de ingresos necesita los ingresos. Oculta los datos que no te han pedido."],
-        ["¿Se pueden recuperar los datos ocultos?", "No de un archivo guardado aquí. La página censurada se guarda como imagen, así que el texto que había bajo el recuadro ya no está."],
-        ["¿La nómina se envía a un servidor?", "No. Se abre, se censura y se guarda dentro de tu navegador."]
-      ]
-    },
-    "watermark-id-copy": {
-      "name": "Marca de agua en la copia del DNI",
-      "title": "Marca de agua en la copia de tu DNI o pasaporte, gratis",
-      "desc": "Escribe la finalidad sobre el escaneo de tu DNI o pasaporte antes de enviarlo, para que sea difícil darle otro uso. Gratis. El escaneo nunca se sube.",
-      "h1": "Pon una marca de agua en la copia de tu DNI antes de enviarla",
-      "lead": "Hoteles, propietarios y servicios piden una copia de tu documento de identidad o de tu pasaporte. Escribe la finalidad sobre la copia para que sirva de poco para cualquier otra cosa. El escaneo se queda en tu dispositivo.",
-      "pick": "Elegir el escaneo del documento (PDF)",
+    "protect-pdf": {
+      "name": "Proteger PDF",
+      "short": "Pon una contraseña a un PDF.",
+      "title": "Proteger PDF con contraseña gratis, sin subirlo",
+      "desc": "Pon una contraseña a un PDF en tu navegador. Cifrado fuerte AES-256. Gratis, sin cuenta, y el archivo nunca se sube a un servidor.",
+      "h1": "Proteger un PDF con contraseña, gratis",
+      "lead": "Pon una contraseña a un PDF antes de enviarlo por correo o de guardarlo. El archivo se protege en tu propio dispositivo: ni el archivo ni la contraseña salen de él.",
+      "pick": "Elegir un PDF",
       "dropText": "o suéltalo aquí",
-      "how": "Cómo poner una marca de agua en la copia del DNI",
+      "how": "Cómo poner contraseña a un PDF",
       "steps": [
-        "Elige el PDF con el escaneo de tu documento de identidad o de tu pasaporte.",
-        "Escribe la finalidad como texto de la marca de agua. Ejemplo: «Copia para solicitud de alquiler, mayo de 2026». Marca «Repetirla por toda la página».",
-        "Pulsa Añadir marca de agua y después Descargar."
+        "Elige tu PDF.",
+        "Escribe la contraseña que hará falta para abrir el archivo.",
+        "Pulsa Proteger PDF y después Descargar."
       ],
       "more": [
-        ["Por qué marcar la copia de un documento de identidad", "Una copia limpia de un documento de identidad la puede volver a usar cualquiera que la consiga: para abrir cuentas, para firmar contratos, para pasar una verificación. Una copia que dice para quién es y de cuándo le sirve de mucho menos a un ladrón."],
-        ["Un buen texto para la marca de agua", "Nombra a quien la recibe y la finalidad, y añade la fecha: «Solo para apertura de cuenta en Banco Ejemplo, 14 de mayo de 2026». Pon el texto sobre la foto y los datos, no en una esquina vacía, para que no se pueda recortar."],
-        ["¿Tu escaneo es una imagen y no un PDF?", "Convierte antes la foto o el escaneo en un PDF con [JPG a PDF](/jpg-to-pdf). Después añade aquí la marca de agua."],
-        ["El escaneo de un documento de identidad no se debe subir", "Es el archivo más delicado que tiene la mayoría de la gente. Aquí se abre y se marca dentro de tu navegador. También puedes tachar los campos que quien lo recibe no necesita con [Censurar PDF](/redact-pdf)."]
+        [
+          "Qué hace la contraseña",
+          "Todo el archivo se cifra con AES-256. Es la protección más fuerte del estándar PDF. El visor de PDF pide la contraseña antes de mostrar ninguna página. Sin la contraseña, el contenido no se puede leer."
+        ],
+        [
+          "Elige una contraseña que aguante",
+          "Un programa puede adivinar una contraseña corta o común. Usa cuatro o más palabras al azar, o 14 o más caracteres mezclados. Envía la contraseña a la otra persona por un camino distinto al del archivo: por ejemplo, el archivo por correo y la contraseña por teléfono."
+        ],
+        [
+          "Por qué protegerlo aquí y no en un sitio que sube archivos",
+          "Una herramienta que sube archivos recibe a la vez tu archivo sin proteger y tu nueva contraseña. Aquí los dos se quedan en esta pestaña del navegador. Nunca los vemos, y por eso tampoco podemos recuperar una contraseña perdida."
+        ]
       ],
       "faq": [
-        ["¿Aceptarán una copia del DNI con marca de agua?", "La mayoría sí, siempre que la foto y los datos se puedan seguir leyendo. Usa una intensidad baja para que el texto se vea pero no tape nada."],
-        ["¿Se puede quitar la marca de agua?", "Una persona con un programa de PDF puede intentarlo. Una marca sobre la foto y los datos es difícil de quitar sin dejar rastro."],
-        ["¿Mi documento de identidad se envía a algún sitio?", "No. El archivo se lee de tu disco, se carga en la pestaña del navegador y se vuelve a guardar en tu disco."]
+        [
+          "¿Cómo pongo una contraseña a un PDF gratis?",
+          "Elige el PDF aquí, escribe una contraseña y pulsa Proteger PDF. Después descarga la copia protegida. Es gratis y no hace falta ninguna cuenta."
+        ],
+        [
+          "¿Se sube mi PDF o mi contraseña?",
+          "No. El archivo se cifra dentro de tu navegador. Ni el archivo ni la contraseña se envían a ningún servidor."
+        ],
+        [
+          "¿Qué tan fuerte es la protección?",
+          "El archivo se cifra con AES-256. Con una contraseña larga y al azar, no se puede abrir probando contraseñas en un tiempo razonable. Con una contraseña corta, sí."
+        ],
+        [
+          "¿Qué pasa si olvido la contraseña?",
+          "Entonces la copia protegida no se puede abrir. Nadie puede recuperar la contraseña, y nosotros tampoco. Conserva tu archivo original o guarda la contraseña en un gestor de contraseñas."
+        ],
+        [
+          "¿El PDF protegido se abre en cualquier visor de PDF?",
+          "Se abre en los visores actuales, como Adobe Acrobat Reader, Chrome, Edge, Firefox, Vista Previa en Mac y los visores de los teléfonos. Puede que los visores muy antiguos, de antes de 2010, no lo abran."
+        ],
+        [
+          "¿Puedo volver a quitar la contraseña?",
+          "Sí. Usa [Desbloquear PDF](/unlock-pdf) y escribe la contraseña."
+        ]
       ]
     },
-    "redact-medical-records": {
-      "name": "Censurar informes médicos",
-      "title": "Censurar informes médicos en PDF gratis, sin subirlos",
-      "desc": "Tacha diagnósticos, nombres y números de un informe médico en PDF antes de enviarlo a una aseguradora, tu empresa o un colegio. Gratis. No se sube nada.",
-      "h1": "Censurar informes médicos sin subirlos",
-      "lead": "Una aseguradora, tu empresa o un colegio te pide un documento médico. Comparte la parte que necesitan y tacha el resto. El archivo nunca sale de tu dispositivo.",
-      "how": "Cómo censurar un documento médico",
+    "unlock-pdf": {
+      "name": "Desbloquear PDF",
+      "short": "Quita una contraseña que conoces.",
+      "title": "Desbloquear PDF gratis: quitar contraseña de PDF sin subir",
+      "desc": "Quita la contraseña de un PDF que puedes abrir. El trabajo se hace en tu navegador. Gratis, sin cuenta, y el archivo nunca se sube.",
+      "h1": "Quitar la contraseña de un PDF",
+      "lead": "¿Escribes una contraseña cada vez que abres un extracto bancario o una nómina? Escríbela aquí una sola vez y guarda una copia que se abre sin ella.",
+      "pick": "Elegir un PDF protegido",
+      "dropText": "o suéltalo aquí",
+      "how": "Cómo quitar la contraseña de un PDF",
       "steps": [
-        "Elige el PDF: un informe del médico, un análisis de laboratorio o un informe de alta.",
-        "La herramienta Censurar ya está lista. Arrastra un recuadro sobre cada diagnóstico, nombre o número que quien lo recibe no necesita.",
-        "Pulsa Guardar. Envía el archivo nuevo y conserva el original."
+        "Elige el PDF protegido.",
+        "Escribe la contraseña con la que se abre.",
+        "Pulsa Desbloquear PDF y después Descargar. La copia nueva no tiene contraseña."
       ],
       "more": [
-        ["Los datos de salud merecen el máximo cuidado", "Los documentos médicos muestran diagnósticos, medicación, resultados de pruebas y números del seguro. En muchos países la ley da una protección especial a este tipo de datos. Ponerlos en un servidor desconocido para tachar dos líneas es un mal negocio. Aquí el archivo se queda en tu navegador."],
-        ["Comparte menos", "Un club deportivo necesita saber que estás en forma, no todo tu historial. Tu empresa necesita las fechas de una baja médica, no el diagnóstico. Oculta lo que no responde a la pregunta que te han hecho. También puedes enviar solo las páginas que importan con [Extraer páginas de un PDF](/extract-pdf-pages)."],
-        ["Eliminado de verdad", "Cada página con un recuadro de censura se guarda como imagen. Las palabras que había bajo el recuadro ya no están en el archivo, así que no se pueden copiar ni buscar."]
+        [
+          "Tienes que saber la contraseña",
+          "Esta herramienta quita una contraseña. No la averigua. Si no sabes la contraseña con la que se abre el archivo, pídesela a la persona o a la empresa que te lo envió."
+        ],
+        [
+          "Archivos que se abren pero no dejan imprimir ni copiar",
+          "Algunos PDF se abren sin contraseña, pero no dejan imprimir, copiar ni editar. Deja vacío el campo de la contraseña y pulsa Desbloquear PDF. La copia nueva no tiene esos límites. Hazlo solo con documentos que tienes derecho a usar."
+        ],
+        [
+          "Después, las otras herramientas ya funcionan",
+          "Las otras herramientas de este sitio no pueden abrir archivos protegidos. Con la copia desbloqueada puedes [unir](/merge-pdf), [editar](/edit-pdf) o [censurar](/redact-pdf) el documento. Para volver a proteger el resultado, usa [Proteger PDF](/protect-pdf)."
+        ]
       ],
       "faq": [
-        ["¿Puedo tachar un diagnóstico en un informe médico?", "Puedes ocultarlo en tu copia. Que quien lo recibe lo acepte depende de lo que te haya pedido. No ocultes lo que necesita para decidir."],
-        ["¿Cumple leyes de privacidad como la HIPAA o el GDPR (RGPD)?", "La herramienta no sube ni guarda tu archivo, así que no crea ninguna copia fuera de tu dispositivo. Que tu forma de compartirlo cumpla una ley depende de tu situación. Una clínica o una empresa debe seguir sus propias normas."],
-        ["¿Se puede recuperar el texto censurado?", "No de un archivo guardado aquí. La página que tiene un recuadro se guarda como imagen."]
+        [
+          "¿Cómo quito la contraseña de un PDF?",
+          "Elige el PDF aquí, escribe su contraseña y pulsa Desbloquear PDF. Después descarga la copia. Se abre sin contraseña."
+        ],
+        [
+          "¿Puede abrir un PDF si he olvidado la contraseña?",
+          "No. La herramienta no adivina ni rompe contraseñas. Necesitas la contraseña con la que se abre el archivo."
+        ],
+        [
+          "¿Se sube mi archivo o mi contraseña?",
+          "No. El archivo se desbloquea dentro de tu navegador. Ni el archivo ni la contraseña se envían a ningún servidor."
+        ],
+        [
+          "¿Cómo quito la contraseña del PDF de un extracto bancario?",
+          "Escribe la contraseña que te dio tu banco. Muchas veces es tu número de documento de identidad, tu fecha de nacimiento o una parte de tu número de cuenta. El banco suele explicarlo en el mensaje con el que envía el extracto. La copia desbloqueada se queda en tu dispositivo."
+        ],
+        [
+          "¿Cambia el contenido al quitar la contraseña?",
+          "No. Las páginas, el texto y las imágenes quedan igual. Solo se quita la protección."
+        ],
+        [
+          "¿Es legal quitar la contraseña de un PDF?",
+          "Si el documento es tuyo y sabes la contraseña, en general sí. No quites la protección de documentos que no tienes derecho a usar."
+        ]
       ]
-    }
-  },
-  "guides": {
-    "private-pdf-editor-for-sensitive-documents": {
-      "title": "Editor de PDF privado para documentos sensibles, sin subir",
-      "desc": "Cómo editar, firmar, censurar y unir extractos bancarios, facturas, contratos, nóminas, informes médicos y copias del DNI sin enviarlos a un servidor.",
-      "h1": "Un editor de PDF privado para documentos sensibles",
-      "html": "<p>Algunos PDF son privados por naturaleza. Un extracto bancario, una nómina o el escaneo de un pasaporte le dicen a un desconocido casi todo lo que necesita para hacerse pasar por ti. Aun así, la forma habitual de modificar un archivo así por internet es subirlo a un sitio web del que nunca has oído hablar.</p>\n<p>nocostpdfedit funciona de otra manera. Las herramientas PDF funcionan dentro de tu navegador. Tu archivo se lee de tu disco, se modifica en la memoria de tu dispositivo y se vuelve a guardar. Nunca se envía a un servidor.</p>\n<h2>Con qué documentos importa</h2>\n<ul>\n<li><b>Extractos bancarios.</b> <a href=\"/redact-bank-statement\">Tacha números de cuenta y pagos no relacionados</a> antes de compartir un extracto, o <a href=\"/merge-bank-statements\">une varios meses en un solo archivo</a> para una solicitud.</li>\n<li><b>Facturas.</b> <a href=\"/edit-invoice-pdf\">Añade una nota, un número de pedido, la marca PAGADO o una firma</a>.</li>\n<li><b>Contratos.</b> <a href=\"/sign-contract-pdf\">Firma un contrato, ponle la fecha</a> y envíalo de vuelta.</li>\n<li><b>Nóminas.</b> <a href=\"/redact-payslip\">Oculta números fiscales y datos bancarios</a> en un comprobante de ingresos.</li>\n<li><b>Informes médicos.</b> <a href=\"/redact-medical-records\">Tacha diagnósticos y números</a> que quien los recibe no necesita.</li>\n<li><b>Documentos de identidad y pasaportes.</b> <a href=\"/watermark-id-copy\">Escribe la finalidad sobre la copia</a> para que sea difícil usarla para otra cosa.</li>\n<li><b>Formularios de impuestos y solicitudes.</b> <a href=\"/add-text-to-pdf\">Escribe en un formulario</a> que no tiene campos rellenables.</li>\n</ul>\n<h2>Qué le pasa a un archivo en un sitio de PDF normal</h2>\n<ol>\n<li>Tu archivo se copia por internet al servidor de la empresa.</li>\n<li>Un programa en el servidor lo modifica.</li>\n<li>Descargas el resultado.</li>\n<li>Las copias del servidor se borran más tarde, según indica la política de la empresa.</li>\n</ol>\n<p>Entre el primer paso y el último, tu documento está en un equipo que no controlas. Los servicios conocidos lo protegen con cifrado y normas de borrado. Pero una copia que nunca existe no se puede filtrar, no se puede conservar por error y no se puede entregar a nadie.</p>\n<h2>Cómo comprobar que no se sube nada</h2>\n<ol>\n<li>Abre una herramienta de este sitio. Pulsa F12 y elige el panel Red (Network).</li>\n<li>Elige tu PDF y haz el trabajo.</li>\n<li>Mira la lista. No verás ninguna petición que lleve tu archivo.</li>\n</ol>\n<h2>Tres costumbres para los papeles privados</h2>\n<ul>\n<li><b>Comparte menos.</b> Envía solo las páginas que te han pedido. Tacha lo que quien las recibe no necesita.</li>\n<li><b>Censura de verdad.</b> Un rectángulo negro hecho en un programa de oficina solo tapa el texto. Usa una herramienta que elimine el contenido que hay bajo el recuadro.</li>\n<li><b>Marca las copias de tu documento de identidad.</b> Escribe encima para quién es la copia y la fecha.</li>\n</ul>\n<h2>Un límite, dicho con honestidad</h2>\n<p>Estas herramientas ocultan, marcan, firman y unen documentos. No pueden cambiar los importes, las fechas ni el texto que ya están impresos en un PDF. Modificar un extracto, una factura o una nómina para engañar a alguien es fraude, y este sitio no está hecho para eso.</p>\n<h2>Empieza aquí</h2>\n<p>Abre el <a href=\"/edit-pdf\">editor de PDF</a> o elige una tarea: <a href=\"/redact-pdf\">censurar</a>, <a href=\"/sign-pdf\">firmar</a>, <a href=\"/merge-pdf\">unir</a>, <a href=\"/split-pdf\">dividir</a>, <a href=\"/compress-pdf\">comprimir</a>, <a href=\"/watermark-pdf\">marca de agua</a>. Todas son gratis, no piden cuenta y no añaden ninguna marca de agua.</p>"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Busca y copia el texto de un escaneo.",
+      "title": "OCR PDF gratis: pasa un PDF escaneado a texto, sin subir",
+      "desc": "Convierte un PDF escaneado en un PDF con texto que puedes buscar y copiar. El OCR funciona en tu navegador. Gratis, y el archivo nunca se sube.",
+      "h1": "Convertir un PDF escaneado en un PDF con texto (OCR)",
+      "lead": "Un escaneo es solo una imagen de una página. Esta herramienta lee las palabras de la imagen para que puedas buscarlas, seleccionarlas y copiarlas. El escaneo se lee en tu propio dispositivo.",
+      "pick": "Elegir un PDF escaneado",
+      "dropText": "o suéltalo aquí",
+      "how": "Cómo hacer OCR a un PDF",
+      "steps": [
+        "Elige tu PDF escaneado.",
+        "Elige el idioma del documento.",
+        "Pulsa Reconocer texto. Después descarga el PDF con texto o el texto solo."
+      ],
+      "more": [
+        [
+          "Qué recibes",
+          "Recibes el mismo PDF con una capa de texto invisible encima de cada página escaneada. Las páginas se ven igual que antes. Pero ahora puedes buscar una palabra, seleccionar una línea y copiarla. También puedes descargar todo el texto como un archivo de texto sin formato."
+        ],
+        [
+          "Qué lee bien y qué no",
+          "El texto impreso de un escaneo limpio y derecho se lee bien. El texto pequeño, las fotos malas, los sellos y las tablas dan más errores. La letra escrita a mano no se lee. Comprueba los números importantes con la página."
+        ],
+        [
+          "Idiomas",
+          "La herramienta lee inglés, español, alemán, francés, polaco, checo, ruso, chino (simplificado), portugués e italiano. Elige el idioma del documento, no el idioma de este sitio web."
+        ],
+        [
+          "Los escaneos privados siguen siendo privados",
+          "Los papeles escaneados suelen ser los más privados: documentos de identidad, contratos, informes médicos. La mayoría de los sitios de OCR los leen en sus servidores. Aquí el programa de lectura se carga en tu navegador y hace el trabajo en tu dispositivo."
+        ]
+      ],
+      "faq": [
+        [
+          "¿Cómo puedo buscar texto en un PDF escaneado, gratis?",
+          "Elige el PDF aquí, elige el idioma y pulsa Reconocer texto. Después descarga el PDF con texto: ya puedes buscar en él. Es gratis y no hace falta ninguna cuenta."
+        ],
+        [
+          "¿Cómo copio el texto de un PDF escaneado?",
+          "Usa la herramienta y después pulsa Descargar el texto. Recibes un archivo de texto sin formato con las palabras de todas las páginas. También puedes abrir el PDF con texto y copiar desde él."
+        ],
+        [
+          "¿Se sube mi escaneo para reconocer el texto?",
+          "No. El programa de lectura y los datos del idioma se cargan desde este sitio en tu navegador. Tu PDF se queda en tu dispositivo."
+        ],
+        [
+          "¿El OCR cambia el aspecto de mi PDF?",
+          "No. Las imágenes de las páginas no cambian. El texto se añade como una capa invisible."
+        ],
+        [
+          "¿Por qué la primera vez tarda más?",
+          "La primera vez, tu navegador carga el programa de lectura y los datos de tu idioma, unos 5 MB. Después, cada página tarda unos segundos. El tiempo depende de tu dispositivo."
+        ],
+        [
+          "¿Qué pasa con las páginas que ya tienen texto?",
+          "La herramienta las deja como están. Solo lee las páginas que no tienen texto que se pueda seleccionar."
+        ],
+        [
+          "¿Puede leer letra escrita a mano?",
+          "No. Lee texto impreso."
+        ]
+      ]
     }
   }
 }

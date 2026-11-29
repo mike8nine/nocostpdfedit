@@ -1,4 +1,4 @@
-// nocostpdfedit – the single-purpose tools (merge, split, organize, compress, convert, watermark, page numbers).
+// nocostpdfedit – the single-purpose tools (merge, split, organize, compress, convert, watermark, page numbers, passwords, OCR).
 // Everything here runs in this browser tab. No file, and no part of a file, is sent anywhere.
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -28,12 +28,21 @@ const fontkit = () => _fontkit ||= new Promise((res, rej) => {
   document.head.appendChild(s);
 });
 const lockedMsg = name => t("err.locked", { name });
+// Text recognition (Tesseract) and password work (qpdf). Both are loaded from this site and run in this tab.
+let _tess;
+const tesseract = () => _tess ||= import("/vendor/tesseract/tesseract.esm.min.js").then(m => m.default || m);
+const qpdf = (bytes, args) => new Promise((res, rej) => {
+  const w = new Worker("/assets/qpdf-worker.js");
+  w.onmessage = e => { w.terminate(); e.data.code === -1 ? rej(new Error(t("err.load"))) : res(e.data); };
+  w.onerror = () => { w.terminate(); rej(new Error(t("err.load"))); };
+  w.postMessage({ bytes, args });
+});
 
 async function openJs(bytes, name) {
   const js = await pdfJs();
   try { return await js.getDocument({ ...PDFJS_OPTS, data: bytes.slice() }).promise; }
   catch (e) {
-    if (e && e.name === "PasswordException") throw new Error(lockedMsg(name));
+    if (e && e.name === "PasswordException") { const x = new Error(lockedMsg(name)); x.locked = true; throw x; }
     throw new Error(t("err.open", { name }));
   }
 }
@@ -147,6 +156,20 @@ const NUMBERS_FORM = () => `<div class="fields">
   </div>
   <label class="check"><input type="checkbox" name="skip"> ${t("num.skip")}</label>
 </div>`;
+const PASSWORD_FORM = note => `<div class="fields">
+  <label><span class="lab">${t("pw.password")}</span><input class="input" type="password" name="password" maxlength="127" autocomplete="new-password" autocapitalize="off" spellcheck="false"></label>
+  <label class="check"><input type="checkbox" data-show> ${t("pw.show")}</label>
+</div>
+<p class="note">${note}</p>`;
+// Languages that the text recognition can read: site language code -> Tesseract data file.
+const OCR_LANGS = { en: "eng", es: "spa", de: "deu", fr: "fra", pl: "pol", cs: "ces", ru: "rus", zh: "chi_sim", pt: "por", it: "ita" };
+const OCR_FORM = () => {
+  let names; try { names = new Intl.DisplayNames([I.lang], { type: "language" }); } catch {}
+  const label = c => { const n = names ? names.of(c === "zh" ? "zh-Hans" : c) : c; return n.charAt(0).toUpperCase() + n.slice(1); };
+  return `<div class="fields"><label><span class="lab">${t("ocr.lang")}</span><select class="input" name="lang">
+    ${Object.entries(OCR_LANGS).map(([c, v]) => `<option value="${v}"${c === I.lang ? " selected" : ""}>${esc(label(c))}</option>`).join("")}</select></label></div>
+  <p class="note">${t("ocr.note")}</p>`;
+};
 const numLabel = (fmt, n, total) => ({ n: `${n}`, "n/t": `${n} / ${total}`, p: t("num.fmtPage", { n }), pt: t("num.fmtPageOf", { n, t: total }) }[fmt]);
 
 /* ------------------------------------------------------------------ the tools */
@@ -339,6 +362,80 @@ const TOOLS = {
       return { name: `${baseName(it.name)}-numbered.pdf`, bytes: await doc.save(), detail: tn("n.pages", pages.length) };
     },
   },
+
+  protect: {
+    kind: "pdf", get go() { return t("pw.goProtect"); },
+    opts: () => PASSWORD_FORM(t("pw.protectNote")),
+    async run([it], o, tick) {
+      const pw = o.password || "";
+      if (!pw) throw new Error(t("err.noPassword"));
+      const r = await qpdf(it.bytes, ["/in.pdf", "--encrypt", "--user-password=" + pw, "--owner-password=" + pw, "--bits=256", "--", "/out.pdf"]);
+      if (!r.out) throw new Error(t("err.generic"));
+      tick(1, 1);
+      return { name: `${baseName(it.name)}-protected.pdf`, bytes: r.out, title: t("pw.doneProtect"), detail: t("pw.detailProtect") };
+    },
+  },
+
+  unlock: {
+    kind: "pdf", locked: true, get go() { return t("pw.goUnlock"); },
+    opts: () => PASSWORD_FORM(t("pw.unlockNote")),
+    async run([it], o, tick) {
+      const pw = o.password || "", pass = pw ? ["--password=" + pw] : [];
+      const chk = await qpdf(it.bytes, [...pass, "--is-encrypted", "/in.pdf"]);
+      if (/invalid password/i.test(chk.err)) throw new Error(t(pw ? "err.wrongPassword" : "err.needPassword"));
+      if (chk.code !== 0) throw new Error(chk.err.trim() ? t("err.open", { name: it.name }) : t("err.notLocked", { name: it.name }));
+      const r = await qpdf(it.bytes, [...pass, "--decrypt", "/in.pdf", "/out.pdf"]);
+      if (!r.out) throw new Error(t("err.generic"));
+      tick(1, 1);
+      return { name: `${baseName(it.name)}-unlocked.pdf`, bytes: r.out, title: t("pw.doneUnlock"), detail: t("pw.detailUnlock") };
+    },
+  },
+
+  ocr: {
+    kind: "pdf", get go() { return t("ocr.go"); },
+    opts: () => OCR_FORM(),
+    async run([it], o, tick) {
+      const lib = await pdfLib(), doc = await openLib(it), pages = doc.getPages(), n = pages.length;
+      const lang = Object.values(OCR_LANGS).includes(o.lang) ? o.lang : "eng";
+      let worker;
+      try {
+        const Tess = await tesseract();
+        // Russian and Chinese papers often hold Latin words and numbers too, so English is loaded with them.
+        worker = await Tess.createWorker(lang === "rus" || lang === "chi_sim" ? [lang, "eng"] : lang, 1, { workerPath: "/vendor/tesseract/worker.min.js", corePath: "/vendor/tesseract", langPath: "/vendor/tesseract/lang", gzip: true, workerBlobURL: false });
+      } catch (e) { console.error(e); throw new Error(t("err.load")); }
+      const texts = [];
+      let added = 0, had = 0;
+      try {
+        for (let k = 1; k <= n; k++) {
+          // A page that has real text already is left as it is.
+          const items = (await (await it.doc.getPage(k)).getTextContent()).items;
+          const own = items.map(x => (x.str || "") + (x.hasEOL ? "\n" : "")).join("").trim();
+          if (own.replace(/\s/g, "").length > 15) { had++; texts.push(own); tick(k, n); continue; }
+          const { canvas } = await renderPage(it.doc, k, 200 / 72, 3600);
+          const { data } = await worker.recognize(canvas, { pdfTitle: "text", pdfTextOnly: true }, { text: true, pdf: true });
+          canvas.width = canvas.height = 0;
+          let text = (data.text || "").trim();
+          // Tesseract puts a space between Chinese characters. Take those spaces out of the plain text.
+          if (lang === "chi_sim") text = text.replace(/(?<=[　-〿㐀-鿿＀-￯]) (?=[　-〿㐀-鿿＀-￯])/g, "");
+          if (text && data.pdf) {
+            // Tesseract gives a page with invisible text only. It is laid over the original page, which stays untouched.
+            const [layer] = await doc.embedPdf(new Uint8Array(data.pdf), [0]);
+            const page = pages[k - 1], b = page.getCropBox(), r = ((page.getRotation().angle % 360) + 360) % 360, [W, H] = shownSize(page);
+            const at = r === 90 ? [b.x + b.width, b.y] : r === 180 ? [b.x + b.width, b.y + b.height] : r === 270 ? [b.x, b.y + b.height] : [b.x, b.y];
+            page.drawPage(layer, { x: at[0], y: at[1], width: W, height: H, rotate: lib.degrees(r) });
+            added++;
+          }
+          texts.push(text);
+          tick(k, n);
+        }
+      } finally { worker.terminate().catch(() => {}); }
+      if (!added && had) return { name: it.name, bytes: it.bytes, title: t("ocr.hasText"), detail: t("ocr.hasTextDetail"), noDownload: true };
+      if (!added) throw new Error(t("ocr.none"));
+      const txt = texts.map((x, i) => n > 1 ? `--- ${t("num.fmtPage", { n: i + 1 })} ---\n${x}` : x).join("\n\n") + "\n";
+      return { name: `${baseName(it.name)}-searchable.pdf`, bytes: await doc.save(), detail: t("ocr.detail", { k: added, n }),
+        extra: { name: `${baseName(it.name)}.txt`, blob: new Blob([txt], { type: "text/plain;charset=utf-8" }), label: t("ocr.txt") } };
+    },
+  },
 };
 
 /* ------------------------------------------------------------------ page wiring */
@@ -347,7 +444,7 @@ if (T) init();
 
 function init() {
   const drop = $("#drop"), stage = $("#stage"), fileIn = $("#fileIn");
-  let items = [], resultUrl = null, busy = false, dragFrom = -1;
+  let items = [], resultUrl = null, extraUrl = null, busy = false, dragFrom = -1;
 
   stage.innerHTML = `
     ${T.hint ? `<p class="muted" style="margin:2px 4px 12px">${T.hint}</p>` : ""}
@@ -392,8 +489,8 @@ function init() {
       try {
         if (T.kind === "pdf") {
           it.bytes = new Uint8Array(await f.arrayBuffer());
-          it.doc = await openJs(it.bytes, f.name);
-          it.n = it.doc.numPages;
+          try { it.doc = await openJs(it.bytes, f.name); it.n = it.doc.numPages; }
+          catch (e) { if (!(T.locked && e.locked)) throw e; it.locked = true; }   // the unlock tool takes locked files
           if (T.grid) it.pages = Array.from({ length: it.n }, (_, p) => ({ id: uid(), p, rot: 0, gone: false }));
         } else it.url = URL.createObjectURL(f);
         items.push(it);
@@ -410,7 +507,8 @@ function init() {
   }
   function showStage(on) { drop.hidden = on; stage.hidden = !on; done.hidden = true; }
   function reset() {
-    clearItems(); say(""); if (resultUrl) { URL.revokeObjectURL(resultUrl); resultUrl = null; }
+    clearItems(); say(""); if (resultUrl) { URL.revokeObjectURL(resultUrl); resultUrl = null; } if (extraUrl) { URL.revokeObjectURL(extraUrl); extraUrl = null; }
+    if (opts && opts.elements.password) opts.elements.password.value = "";
     list.innerHTML = ""; showStage(false);
   }
 
@@ -420,7 +518,7 @@ function init() {
     items.forEach((it, i) => {
       const li = document.createElement("li");
       li.className = "file" + (T.many ? "" : " solo");
-      const meta = T.kind === "pdf" ? `${tn("n.pages", it.n)}, ${fmtSize(it.size)}` : fmtSize(it.size);
+      const meta = it.locked ? `${t("pw.lockedFile")}, ${fmtSize(it.size)}` : T.kind === "pdf" ? `${tn("n.pages", it.n)}, ${fmtSize(it.size)}` : fmtSize(it.size);
       li.innerHTML = `${T.many ? `<span class="grip" title="${esc(t("ui.dragToMove"))}">${icon("grip")}</span>` : ""}
         <span class="pic">${it.url ? `<img src="${it.url}" alt="">` : ""}</span>
         <span><div class="name">${esc(it.name)}</div><div class="meta">${meta}</div></span>
@@ -519,6 +617,8 @@ function init() {
   function drawPreview() { if (pv) { pv.layer.innerHTML = ""; T.drawPreview(readOpts(), pv.layer, pv.w, pv.h, pv.k, pv.total); } }
   if (T.preview) opts.addEventListener("input", drawPreview);
   if (opts) opts.addEventListener("submit", e => { e.preventDefault(); run(); });
+  const showPw = opts && opts.querySelector("[data-show]");
+  if (showPw) showPw.addEventListener("change", () => { opts.elements.password.type = showPw.checked ? "text" : "password"; });
 
   /* ---- running */
   async function run() {
@@ -531,12 +631,15 @@ function init() {
       const blob = r.blob || new Blob([r.bytes], { type: "application/pdf" });
       if (resultUrl) URL.revokeObjectURL(resultUrl);
       resultUrl = URL.createObjectURL(blob);
+      if (extraUrl) URL.revokeObjectURL(extraUrl);
+      extraUrl = r.extra ? URL.createObjectURL(r.extra.blob) : null;
       done.innerHTML = `<div class="done">
         ${icon(r.noDownload ? "info" : "check")}
         <h2>${esc(r.title || t("done.ready"))}</h2>
         <p>${r.noDownload ? esc(r.detail) : `${esc(r.name)}, ${fmtSize(blob.size)}. ${esc(r.detail || "")}`}</p>
         <div class="row">
           ${r.noDownload ? "" : `<a class="btn primary big" id="dl" href="${resultUrl}" download="${esc(r.name)}">${icon("download")}${t("done.download")}</a>`}
+          ${r.extra ? `<a class="btn" href="${extraUrl}" download="${esc(r.extra.name)}">${icon("download")}${esc(r.extra.label)}</a>` : ""}
           <button type="button" class="btn" id="back">${t("done.change")}</button>
           <button type="button" class="btn" id="again">${t("ui.startAgain")}</button>
         </div></div>`;

@@ -1,199 +1,180 @@
 {
-  "home": {
-    "glanceH": "nocostpdfedit at a glance",
-    "glance": [
-      ["What it is", "A free website with PDF tools and a PDF editor that run inside your web browser."],
-      ["Price", "Free. There is no paid plan."],
-      ["Account", "None. You do not sign up and you do not give an email address."],
-      ["Where your file goes", "Nowhere. The file is opened, changed and saved on your own device. It is never uploaded to a server."],
-      ["Watermark", "None. The tools add nothing to your file."],
-      ["Limits", "No daily limit and no file size limit set by the site. Very large files need a device with enough free memory."],
-      ["Tools", "Edit, sign, redact, merge, split, reorder, rotate and delete pages, compress, PDF to JPG or PNG, JPG or PNG to PDF, watermark, page numbers."],
-      ["Works on", "Current versions of Chrome, Edge, Firefox and Safari, on computers and phones. Nothing to install."],
-      ["Not possible yet", "Changing text that is already in a PDF, OCR, passwords, and conversion to or from Word and Excel."],
-      ["Who pays for it", "Ads on the pages. The ad code cannot read your files."]
-    ],
-    "docsH": "Private papers",
-    "docsP": "Bank statements, invoices, contracts, payslips, medical records and ID copies are the files that should not sit on someone else's server. These pages show how to handle each of them without an upload."
-  },
   "tools": {
-    "redact-bank-statement": {
-      "name": "Redact a bank statement",
-      "title": "Redact a Bank Statement PDF Free - Without Uploading It",
-      "desc": "Black out account numbers, balances and payments on a bank statement PDF before you share it. Free, no sign-up. The file never leaves your device.",
-      "h1": "Redact a bank statement without uploading it",
-      "lead": "A landlord, a lender or an office asks for your bank statement. They need to see some lines, not your whole financial life. Black out the rest here. The statement stays on your device.",
-      "how": "How to redact a bank statement",
-      "steps": [
-        "Choose the statement PDF from your bank.",
-        "The Redact tool is ready. Drag a box over each line, number or balance that the other person does not need.",
-        "Select Save. Send the new file and keep your original."
-      ],
-      "more": [
-        ["Why a bank statement should not be uploaded", "A statement shows your account number, your address, your income, where you shop and who you pay. Most PDF websites copy the file to their servers to work on it. Here the file is read from your disk into the browser tab and nothing is sent."],
-        ["What people usually black out", "The full account number (often all but the last four digits), balances, payments that have nothing to do with the request, and the names of other people. Leave your name, the bank's name, the dates and the lines that were asked for. If you are not sure what must stay visible, ask the person who wants the statement."],
-        ["The hidden part is really gone", "A black box drawn in an office program only covers the numbers. They can still be copied out. Here each page with a box is rebuilt as a picture, so the content under the box is no longer in the file."],
-        ["What this tool is not for", "It hides information. It does not change amounts, dates or names, and it cannot edit the text of a statement. Changing a statement to mislead a bank, a landlord or an authority is fraud."]
-      ],
-      "faq": [
-        ["Is it okay to black out parts of a bank statement?", "Often yes, but the receiver decides. Many landlords and offices accept a statement with unrelated payments hidden. Lenders often want the full statement. Ask first."],
-        ["Can the hidden numbers be recovered?", "Not from a file saved here. The page under a redaction box is saved as a picture, so the numbers are no longer in the file."],
-        ["Is my statement sent to a server?", "No. It is opened, redacted and saved inside your browser. To check, press F12 and watch the network panel while you work."],
-        ["Can I redact a statement on my phone?", "Yes. Open this page on the phone, choose the PDF from your banking app's downloads, and drag over the lines with your finger."]
-      ]
-    },
-    "merge-bank-statements": {
-      "name": "Merge bank statements",
-      "title": "Merge Bank Statements Into One PDF - Free, No Upload",
-      "desc": "Combine monthly bank statement PDFs into one file for a loan, visa or rental application. Free, no sign-up. The files never leave your device.",
-      "h1": "Merge bank statements into one PDF",
-      "lead": "Applications often ask for three, six or twelve months of statements in one file. Join the monthly PDFs here in the right order. They are not uploaded.",
-      "pick": "Choose statement PDFs",
-      "dropText": "or drop them here",
-      "how": "How to combine bank statements",
-      "steps": [
-        "Choose all the monthly statement PDFs.",
-        "Drag the rows so that the months are in order.",
-        "Select Merge PDFs, then Download."
-      ],
-      "more": [
-        ["One file for loan, visa and rental applications", "Banks give you one PDF per month. Upload forms usually take one file. A single PDF with the months in order is also easier for the person who must read it."],
-        ["Keep the file under the size limit", "Many application forms accept only a few megabytes. If the merged file is too large, shrink it with [Compress PDF](/compress-pdf). Statements that are text, not scans, are small already."],
-        ["Statements with a password", "Some banks lock their PDFs with a password. This tool cannot open locked files. Open the statement in your PDF viewer with the password and print it to a new PDF first."]
-      ],
-      "faq": [
-        ["How do I put the statements in date order?", "Drag each row up or down, or use the arrow buttons. The top row becomes the first pages."],
-        ["Does merging change the statements?", "No. Every page is copied exactly as it is. Nothing is added and nothing is compressed."],
-        ["Are my statements uploaded?", "No. The files are joined in your computer's memory and saved to your disk."]
-      ]
-    },
-    "edit-invoice-pdf": {
-      "name": "Edit an invoice PDF",
-      "title": "Edit an Invoice PDF Free - Add Notes, No Upload",
-      "desc": "Add a note, a PO number, a PAID mark or a signature to an invoice PDF. Free, no sign-up. The invoice is never uploaded to a server.",
-      "h1": "Edit an invoice PDF without uploading it",
-      "lead": "Write a purchase order number on an invoice, mark it as paid, add an approval signature or highlight a line for your accountant. The invoice stays on your device.",
-      "how": "How to add something to an invoice",
-      "steps": [
-        "Choose the invoice PDF.",
-        "The Text tool is ready. Click where the note must go and type. Use Highlight, Draw or Image for marks, signatures and stamps.",
-        "Select Save. The new PDF has your additions and the original invoice under them."
-      ],
-      "more": [
-        ["Everyday jobs on an invoice", "Add a purchase order number or a cost centre. Write “PAID” with the date. Sign to approve the payment. Highlight the line that you question. Put a note on it for the bookkeeper. Join the invoice and the payment receipt into one file with [Merge PDF](/merge-pdf)."],
-        ["Why invoices should stay on your device", "Invoices carry prices, customer names, addresses, tax numbers and bank details. For a company these are business secrets. For a customer they are personal data. Here nothing is sent to a server."],
-        ["What this tool does not do", "It adds new text and marks on top of the page. It does not change the amounts, dates or text that are already printed on the invoice. To correct an invoice, the seller must issue a corrected invoice. Changing someone's invoice to mislead is fraud."]
-      ],
-      "faq": [
-        ["Can I change the amount on an invoice?", "No. The editor cannot change text that is already in the PDF. A wrong invoice must be corrected by the company that wrote it."],
-        ["How do I mark an invoice as paid?", "Pick the Text tool, click on the invoice and type PAID and the date. Pick a red colour and a large size if you want it to stand out."],
-        ["How do I black out bank details before I forward an invoice?", "Use the Redact tool. The content under the box is removed from the file. See [Redact PDF](/redact-pdf)."],
-        ["Is the invoice uploaded?", "No. It is opened and saved inside your browser."]
-      ]
-    },
-    "sign-contract-pdf": {
-      "name": "Sign a contract PDF",
-      "title": "Sign a Contract PDF Free - Private, Without Uploading",
-      "desc": "Sign a rental, work or sales contract PDF in your browser. Add the date and your initials. Free, no account. The contract is never uploaded.",
-      "h1": "Sign a contract PDF without uploading it",
-      "lead": "Draw your signature on a rental agreement, a work contract or an offer, add the date and send it back. The contract and your signature stay on your device.",
-      "how": "How to sign a contract",
-      "steps": [
-        "Choose the contract PDF.",
-        "The Draw tool is ready. Go to the signature line and sign. Use the Text tool for the date, the place and your printed name.",
-        "Select Save and send the signed contract."
-      ],
-      "more": [
-        ["A contract is the last file to upload", "It holds names, addresses, salaries or prices, and after you sign it also holds your signature. On this site the page and the signature never leave your browser tab."],
-        ["Initials on every page", "Some contracts want your initials at the bottom of each page. Draw them once on each page with the Draw tool. Use the page list to jump between pages."],
-        ["When a drawn signature is not enough", "For many everyday contracts a drawn signature is accepted. Some contracts need a certified digital signature or a signature on paper. The rules depend on the country and the kind of contract. Ask the other party when you are not sure."]
-      ],
-      "faq": [
-        ["Is a contract signed like this valid?", "For many everyday agreements, yes. Some kinds of contract need a certified digital signature or a handwritten one on paper. This depends on the law in your country."],
-        ["Can the other party sign the same PDF after me?", "Yes. Send them the saved file. They can open it here and add their signature."],
-        ["Can I sign on my phone?", "Yes. Pick Draw in the bar at the bottom and sign with your finger. Turn the phone sideways for more room."],
-        ["Is the contract stored anywhere?", "No. It is opened and saved on your device only."]
-      ]
-    },
-    "redact-payslip": {
-      "name": "Redact a payslip",
-      "title": "Redact a Payslip PDF Free - Without Uploading It",
-      "desc": "Hide your tax number, bank account or other details on a payslip PDF before you send it as proof of income. Free. The file stays on your device.",
-      "h1": "Redact a payslip before you send it",
-      "lead": "A landlord or a lender asks for proof of income. A payslip shows much more than your income. Black out what they do not need. The payslip is not uploaded.",
-      "how": "How to redact a payslip",
-      "steps": [
-        "Choose the payslip PDF.",
-        "The Redact tool is ready. Drag a box over each detail that must stay private.",
-        "Select Save. Send the new file and keep the original."
-      ],
-      "more": [
-        ["What a payslip gives away", "Your tax or social security number, your bank account, your health insurance, your union fees, sometimes your religion or family status. Most of this has nothing to do with a rental or a loan."],
-        ["What usually stays visible", "Your name, your employer, the pay period, and gross and net pay. Ask the receiver what they must see. Do not hide what they asked for."],
-        ["Hide, not change", "This tool removes information from view. It does not change your pay or any other figure, and it cannot edit the text of a payslip. Changing a payslip to mislead someone is fraud."]
-      ],
-      "faq": [
-        ["Can I black out my salary on a payslip?", "You can, but the receiver may then reject the document. A proof of income needs the income. Hide the details that were not asked for."],
-        ["Can the hidden details be recovered?", "Not from a file saved here. The redacted page is saved as a picture, so the text under the box is gone."],
-        ["Is the payslip sent to a server?", "No. It is opened, redacted and saved inside your browser."]
-      ]
-    },
-    "watermark-id-copy": {
-      "name": "Watermark an ID copy",
-      "title": "Watermark a Copy of Your ID or Passport - Free, No Upload",
-      "desc": "Write the purpose across a scan of your ID or passport before you send it, so the copy is hard to misuse. Free. The scan is never uploaded.",
-      "h1": "Watermark a copy of your ID before you send it",
-      "lead": "Hotels, landlords and services ask for a copy of your ID or passport. Write the purpose across the copy, so that it is of little use for anything else. The scan stays on your device.",
-      "pick": "Choose the ID scan (PDF)",
+    "protect-pdf": {
+      "name": "Protect PDF",
+      "short": "Lock a PDF with a password.",
+      "title": "Password Protect PDF Free - No Upload, No Sign-Up",
+      "desc": "Lock a PDF with a password in your browser. Strong AES-256 encryption. Free, no account, and the file is never uploaded to a server.",
+      "h1": "Password protect a PDF for free",
+      "lead": "Put a password on a PDF before you email it or store it. The file is locked on your own device, so the file and the password never leave it.",
+      "pick": "Choose a PDF",
       "dropText": "or drop it here",
-      "how": "How to watermark an ID copy",
+      "how": "How to password protect a PDF",
       "steps": [
-        "Choose the PDF with the scan of your ID or passport.",
-        "Write the purpose as the watermark text. Example: “Copy for rental application, May 2026”. Tick “Repeat it across the page”.",
-        "Select Add watermark, then Download."
+        "Choose your PDF.",
+        "Type the password that must open the file.",
+        "Select Protect PDF, then Download."
       ],
       "more": [
-        ["Why mark an ID copy", "A clean copy of an ID can be used again by anyone who gets it: to open accounts, to sign contracts, to pass a check. A copy that says who it is for and when is far less useful to a thief."],
-        ["Good watermark text", "Name the receiver and the purpose, and add the date: “For Example Bank account opening only, 14 May 2026”. Put the text across the photo and the data, not in an empty corner, so that it cannot be cut away."],
-        ["Your scan is a picture, not a PDF?", "Turn the photo or scan into a PDF first with [JPG to PDF](/jpg-to-pdf). Then add the watermark here."],
-        ["An ID scan must not be uploaded", "It is the most sensitive file most people have. Here it is opened and marked inside your browser. You can also black out fields that the receiver does not need with [Redact PDF](/redact-pdf)."]
+        [
+          "What the password does",
+          "The whole file is encrypted with AES-256. That is the strongest protection in the PDF standard. A PDF reader asks for the password before it shows a page. Without the password, the content cannot be read."
+        ],
+        [
+          "Pick a password that holds",
+          "A short or common password can be guessed by a program. Use four or more random words, or 14 or more mixed characters. Send the password to the other person in a different way than the file: for example, the file by email and the password by phone."
+        ],
+        [
+          "Why lock it here and not on an upload site",
+          "A tool that uploads gets your unlocked file and your new password at the same time. Here both stay in this browser tab. We never see them, and that also means we cannot get a lost password back for you."
+        ]
       ],
       "faq": [
-        ["Will the receiver accept a watermarked ID copy?", "Most do, as long as the photo and the data can still be read. Use a light setting so that the text is visible but does not hide anything."],
-        ["Can the watermark be removed?", "A person with PDF software can try. A mark across the photo and the data is hard to remove without leaving traces."],
-        ["Is my ID sent anywhere?", "No. The file is read from your disk into the browser tab and saved back to your disk."]
+        [
+          "How do I put a password on a PDF for free?",
+          "Choose the PDF here, type a password and select Protect PDF. Then download the locked copy. It is free and needs no account."
+        ],
+        [
+          "Is my PDF or my password uploaded?",
+          "No. The file is encrypted inside your browser. The file and the password are never sent to a server."
+        ],
+        [
+          "How strong is the protection?",
+          "The file is encrypted with AES-256. With a long, random password it cannot be opened by guessing in a practical time. With a short password it can."
+        ],
+        [
+          "What happens if I forget the password?",
+          "Then the locked copy cannot be opened. Nobody can get the password back, and we cannot either. Keep your original file or store the password in a password manager."
+        ],
+        [
+          "Will the locked PDF open in every PDF reader?",
+          "It opens in current readers such as Adobe Acrobat Reader, Chrome, Edge, Firefox, Preview on Mac and the readers on phones. Very old readers from before 2010 may not open it."
+        ],
+        [
+          "Can I remove the password again?",
+          "Yes. Use [Unlock PDF](/unlock-pdf) and type the password."
+        ]
       ]
     },
-    "redact-medical-records": {
-      "name": "Redact medical records",
-      "title": "Redact Medical Records PDF Free - Without Uploading",
-      "desc": "Black out diagnoses, names and numbers in medical PDFs before you share them with an insurer, employer or school. Free. Nothing is uploaded.",
-      "h1": "Redact medical records without uploading them",
-      "lead": "An insurer, an employer or a school asks for a medical document. Share the part they need and black out the rest. The file never leaves your device.",
-      "how": "How to redact a medical document",
+    "unlock-pdf": {
+      "name": "Unlock PDF",
+      "short": "Remove a password that you know.",
+      "title": "Unlock PDF Free: Remove PDF Password, No Upload",
+      "desc": "Remove the password from a PDF that you can open. The work happens in your browser. Free, no account, and the file is never uploaded.",
+      "h1": "Remove the password from a PDF",
+      "lead": "Do you type a password each time you open a bank statement or a payslip? Type it once here and save a copy that opens without it.",
+      "pick": "Choose a locked PDF",
+      "dropText": "or drop it here",
+      "how": "How to remove a PDF password",
       "steps": [
-        "Choose the PDF: a doctor's letter, a lab report or a discharge summary.",
-        "The Redact tool is ready. Drag a box over each diagnosis, name or number that the receiver does not need.",
-        "Select Save. Send the new file and keep the original."
+        "Choose the locked PDF.",
+        "Type the password that opens it.",
+        "Select Unlock PDF, then Download. The new copy has no password."
       ],
       "more": [
-        ["Health data deserves the most care", "Medical documents show diagnoses, medication, test results and insurance numbers. In many countries the law gives this kind of data special protection. Putting it on an unknown server to black out two lines is a poor trade. Here the file stays in your browser."],
-        ["Share less", "A sports club needs to know that you are fit, not your full history. An employer needs the dates of a sick note, not the diagnosis. Hide what does not answer the question that was asked. You can also send only the pages that matter with [Extract PDF pages](/extract-pdf-pages)."],
-        ["Really removed", "Each page with a redaction box is saved as a picture. The words under the box are no longer in the file, so they cannot be copied or searched."]
+        [
+          "You must know the password",
+          "This tool removes a password. It does not find one. If you do not know the password that opens the file, ask the person or the company that sent it."
+        ],
+        [
+          "Files that open but do not let you print or copy",
+          "Some PDFs open without a password but block printing, copying or editing. Leave the password box empty and select Unlock PDF. The new copy has no such limits. Do this only with documents that you have the right to use."
+        ],
+        [
+          "After that, the other tools work",
+          "The other tools on this site cannot open locked files. With the unlocked copy you can [merge](/merge-pdf), [edit](/edit-pdf) or [redact](/redact-pdf) the document. To lock the result again, use [Protect PDF](/protect-pdf)."
+        ]
       ],
       "faq": [
-        ["Can I black out a diagnosis on a doctor's letter?", "You can hide it in your copy. Whether the receiver accepts that depends on what they asked for. Do not hide what they need to decide."],
-        ["Does this meet privacy laws such as HIPAA or GDPR?", "The tool does not upload or store your file, so it creates no copy outside your device. Whether your own sharing meets a law depends on your situation. A clinic or a company must follow its own rules."],
-        ["Can redacted text be recovered?", "Not from a file saved here. The page under a box is saved as a picture."]
+        [
+          "How do I remove a password from a PDF?",
+          "Choose the PDF here, type its password and select Unlock PDF. Then download the copy. It opens without a password."
+        ],
+        [
+          "Can it open a PDF if I forgot the password?",
+          "No. The tool does not guess or break passwords. You need the password that opens the file."
+        ],
+        [
+          "Is my file or my password uploaded?",
+          "No. The file is unlocked inside your browser. The file and the password are never sent to a server."
+        ],
+        [
+          "How do I remove the password from a bank statement PDF?",
+          "Type the password that your bank gave you. It is often a part of your account number or your date of birth. The unlocked copy stays on your device."
+        ],
+        [
+          "Does the content change when the password is removed?",
+          "No. The pages, the text and the pictures stay the same. Only the lock is removed."
+        ],
+        [
+          "Is it legal to remove a PDF password?",
+          "It is your document and you know the password: then yes, in general. Do not remove protection from documents that you have no right to use."
+        ]
       ]
-    }
-  },
-  "guides": {
-    "private-pdf-editor-for-sensitive-documents": {
-      "title": "Private PDF Editor for Sensitive Documents - No Upload",
-      "desc": "How to edit, sign, redact and merge bank statements, invoices, contracts, payslips, medical records and ID copies without sending them to a server.",
-      "h1": "A private PDF editor for sensitive documents",
-      "html": "<p>Some PDFs are private by nature. A bank statement, a payslip or a passport scan tells a stranger almost everything needed to pretend to be you. Yet the usual way to change such a file online is to upload it to a website you have never heard of.</p>\n<p>nocostpdfedit works differently. The PDF tools run inside your browser. Your file is read from your disk, changed in your computer's memory and saved back. It is never sent to a server.</p>\n<h2>Which documents this matters for</h2>\n<ul>\n<li><b>Bank statements.</b> <a href=\"/redact-bank-statement\">Black out account numbers and unrelated payments</a> before you share a statement, or <a href=\"/merge-bank-statements\">join several months into one file</a> for an application.</li>\n<li><b>Invoices.</b> <a href=\"/edit-invoice-pdf\">Add a note, a PO number, a PAID mark or a signature</a>.</li>\n<li><b>Contracts.</b> <a href=\"/sign-contract-pdf\">Sign and date a contract</a> and send it back.</li>\n<li><b>Payslips.</b> <a href=\"/redact-payslip\">Hide tax numbers and bank details</a> on a proof of income.</li>\n<li><b>Medical records.</b> <a href=\"/redact-medical-records\">Black out diagnoses and numbers</a> that the receiver does not need.</li>\n<li><b>ID cards and passports.</b> <a href=\"/watermark-id-copy\">Write the purpose across a copy</a>, so that it is hard to misuse.</li>\n<li><b>Tax forms and applications.</b> <a href=\"/add-text-to-pdf\">Type on a form</a> that has no fillable fields.</li>\n</ul>\n<h2>What happens to a file on a normal PDF website</h2>\n<ol>\n<li>Your file is copied over the internet to the company's server.</li>\n<li>Software on the server changes it.</li>\n<li>You download the result.</li>\n<li>The copies on the server are deleted later, as the company's policy says.</li>\n</ol>\n<p>Between the first and the last step, your document is on a computer that you do not control. Well-known services protect this with encryption and deletion rules. But a copy that never exists cannot leak, be kept by mistake or be handed over.</p>\n<h2>How to check that nothing is uploaded</h2>\n<ol>\n<li>Open a tool on this site. Press F12 and select the Network panel.</li>\n<li>Choose your PDF and do the work.</li>\n<li>Look at the list. You will see no request that carries your file.</li>\n</ol>\n<h2>Three habits for private papers</h2>\n<ul>\n<li><b>Share less.</b> Send only the pages that were asked for. Black out what the receiver does not need.</li>\n<li><b>Redact for real.</b> A black rectangle from an office program only covers text. Use a tool that removes the content under the box.</li>\n<li><b>Mark copies of your ID.</b> Write who the copy is for and the date across it.</li>\n</ul>\n<h2>An honest limit</h2>\n<p>These tools hide, mark, sign and combine documents. They cannot change the amounts, dates or text that are already printed in a PDF. Changing a statement, an invoice or a payslip to mislead someone is fraud, and this site is not made for it.</p>\n<h2>Start here</h2>\n<p>Open the <a href=\"/edit-pdf\">PDF editor</a>, or pick one job: <a href=\"/redact-pdf\">redact</a>, <a href=\"/sign-pdf\">sign</a>, <a href=\"/merge-pdf\">merge</a>, <a href=\"/split-pdf\">split</a>, <a href=\"/compress-pdf\">compress</a>, <a href=\"/watermark-pdf\">watermark</a>. All of them are free, need no account and add no watermark.</p>"
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Make a scan searchable and copy its text.",
+      "title": "OCR PDF Free: Make a Scan Searchable, No Upload",
+      "desc": "Turn a scanned PDF into a searchable PDF and copy its text. Text recognition runs in your browser. Free, and the file is never uploaded.",
+      "h1": "Make a scanned PDF searchable (OCR)",
+      "lead": "A scan is only a picture of a page. This tool reads the words in the picture, so you can search, select and copy them. The scan is read on your own device.",
+      "pick": "Choose a scanned PDF",
+      "dropText": "or drop it here",
+      "how": "How to OCR a PDF",
+      "steps": [
+        "Choose your scanned PDF.",
+        "Pick the language of the document.",
+        "Select Recognise text. Then download the searchable PDF or the plain text."
+      ],
+      "more": [
+        [
+          "What you get",
+          "You get the same PDF with an invisible layer of text on top of each scanned page. The pages look the same as before. But now you can search for a word, select a line and copy it. You can also download all the text as a plain text file."
+        ],
+        [
+          "What it reads well, and what it does not",
+          "Printed text on a clean, straight scan is read well. Small text, poor photos, stamps and tables give more mistakes. Handwriting is not read. Check important numbers against the page."
+        ],
+        [
+          "Languages",
+          "The tool reads English, Spanish, German, French, Polish, Czech, Russian, Chinese (simplified), Portuguese and Italian. Pick the language of the document, not the language of this website."
+        ],
+        [
+          "Private scans stay private",
+          "Scanned papers are often the most private ones: ID cards, contracts, medical letters. Most OCR sites read them on their servers. Here the reading program is loaded into your browser and does the work on your device."
+        ]
+      ],
+      "faq": [
+        [
+          "How do I make a scanned PDF searchable for free?",
+          "Choose the PDF here, pick the language and select Recognise text. Then download the searchable PDF. It is free and needs no account."
+        ],
+        [
+          "How do I copy text from a scanned PDF?",
+          "Run the tool, then select Download the text. You get a plain text file with the words of every page. You can also open the searchable PDF and copy from it."
+        ],
+        [
+          "Is my scan uploaded for the text recognition?",
+          "No. The reading program and the language data are loaded from this site into your browser. Your PDF stays on your device."
+        ],
+        [
+          "Does OCR change how my PDF looks?",
+          "No. The page pictures are not changed. The text is added as an invisible layer."
+        ],
+        [
+          "Why does the first run take longer?",
+          "On the first run, your browser loads the reading program and the data for your language, about 5 MB. After that, each page takes a few seconds. The time depends on your device."
+        ],
+        [
+          "What happens with pages that already have text?",
+          "The tool leaves them as they are. It only reads pages that have no text you can select."
+        ],
+        [
+          "Can it read handwriting?",
+          "No. It reads printed text."
+        ]
+      ]
     }
   }
 }

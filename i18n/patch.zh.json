@@ -1,0 +1,35 @@
+{
+  "site": {
+    "home.glance.6.1": "编辑、签名、涂黑、合并、拆分、调整页面顺序、旋转和删除页面、压缩、PDF转JPG或PNG、JPG或PNG转PDF、文字识别（OCR）、加水印、添加页码、添加或去掉密码。",
+    "home.glance.8.1": "修改PDF里原有的文字，以及与Word、Excel互相转换。",
+    "tools.merge-pdf.more.1.1": "我们不限制文件的数量和大小，真正的上限是你设备的可用内存。设有密码的文件无法合并，请先用[解锁PDF](/unlock-pdf)去掉密码。",
+    "tools.merge-bank-statements.more.2.1": "有些银行会给PDF加密码。本工具打不开加密文件。请先用[解锁PDF](/unlock-pdf)去掉密码。你必须知道密码才能这样做。",
+    "pages.about.html": "<p>{name}是一套免费的PDF工具。它存在的理由只有一个：人们需要修改的PDF大多很私密，是合同、工资条、病历和证件扫描件。只为了加个签名，就把它们发到一台陌生的服务器上，实在不划算。</p>\n<h2>没有服务器，工具是怎么工作的？</h2>\n<p>现在的浏览器足够强大，可以独自完成这些工作。PDF软件是每个页面的一部分，在你的浏览器标签页里运行，你的文件从头到尾都留在你的设备上。</p>\n<h2>为什么能免费？</h2>\n<p>页面上有广告。因为活儿是你自己的设备干的，每个文件对我们来说没有成本。所以这里没有付费套餐，没有账号，也没有限制。</p>\n<h2>你可以做什么</h2>\n{toolList}\n<h2>目前还不能做什么</h2>\n<ul>\n<li>修改PDF里原有的文字。你可以把它盖住，再打上新文字。</li>\n<li>与Word、Excel文件互相转换。</li>\n</ul>\n<h2>基于开源软件构建</h2>\n<p>PDF页面由Mozilla的PDF.js渲染，文件由pdf-lib生成，密码由qpdf处理，扫描件里的文字由Tesseract识别。四者都是开源软件。</p>"
+  },
+  "js": {
+    "err.locked": "“{name}”设有密码。本工具无法打开加密文件。请先用“解锁PDF”工具去掉密码，再试一次。",
+    "err.noPassword": "请先输入密码。",
+    "err.wrongPassword": "密码不正确。请再试一次。",
+    "err.needPassword": "这个文件需要密码。请在框里输入。",
+    "err.notLocked": "“{name}”没有密码，不需要去除。",
+    "pw.password": "密码",
+    "pw.show": "显示密码",
+    "pw.goProtect": "加密PDF",
+    "pw.goUnlock": "解锁PDF",
+    "pw.protectNote": "请把密码保存在安全的地方。没有密码，谁也打不开这个文件，我们也没法帮你找回。",
+    "pw.unlockNote": "输入打开这个文件的密码。如果文件不用密码就能打开，就把框留空。",
+    "pw.lockedFile": "设有密码",
+    "pw.doneProtect": "你的PDF已加密",
+    "pw.detailProtect": "只有用你的密码才能打开。",
+    "pw.doneUnlock": "你的PDF已解锁",
+    "pw.detailUnlock": "现在不用密码就能打开了。",
+    "ocr.go": "识别文字",
+    "ocr.lang": "文档的语言",
+    "ocr.note": "第一次运行时，会从本站加载识别程序和语言数据（约5 MB）。你的PDF留在你的设备上。",
+    "ocr.detail": "新加文字层的页面：{k}/{n}。",
+    "ocr.hasText": "这个PDF已经有文字了",
+    "ocr.hasTextDetail": "它的文字本来就能选中和搜索，不需要改动。",
+    "ocr.none": "页面上没有找到文字。请检查选的语言对不对。",
+    "ocr.txt": "下载文字"
+  }
+}

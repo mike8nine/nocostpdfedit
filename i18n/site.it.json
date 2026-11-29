@@ -139,7 +139,7 @@
       ],
       [
         "Strumenti",
-        "Modifica, firma, oscura, unisci, dividi, riordina, ruota ed elimina pagine, comprimi, PDF in JPG o PNG, JPG o PNG in PDF, filigrana, numeri di pagina."
+        "Modifica, firma, oscura, unisci, dividi, riordina, ruota ed elimina pagine, comprimi, PDF in JPG o PNG, JPG o PNG in PDF, riconoscimento del testo (OCR), filigrana, numeri di pagina, aggiungi o togli una password."
       ],
       [
         "Funziona su",
@@ -147,7 +147,7 @@
       ],
       [
         "Non ancora possibile",
-        "Modificare il testo già presente in un PDF, OCR, password e conversione da o verso Word ed Excel."
+        "Modificare il testo già presente in un PDF e conversione da o verso Word ed Excel."
       ],
       [
         "Chi lo paga",
@@ -318,7 +318,7 @@
         ],
         [
           "Limiti",
-          "Non mettiamo limiti né al numero di file né alla loro dimensione. Il limite è la memoria libera del tuo dispositivo. I file protetti da password non si possono unire: rimuovi prima la password."
+          "Non mettiamo limiti né al numero di file né alla loro dimensione. Il limite è la memoria libera del tuo dispositivo. I file protetti da password non si possono unire: rimuovi prima la password con [Sblocca PDF](/unlock-pdf)."
         ]
       ],
       "faq": [
@@ -1105,7 +1105,7 @@
         ],
         [
           "Estratti conto con password",
-          "Alcune banche proteggono i loro PDF con una password. Questo strumento non può aprire file protetti. Apri prima l'estratto conto nel tuo lettore PDF con la password e stampalo in un nuovo PDF."
+          "Alcune banche proteggono i loro PDF con una password. Questo strumento non può aprire file protetti. Rimuovi prima la password con [Sblocca PDF](/unlock-pdf). Per farlo devi conoscere la password."
         ]
       ],
       "faq": [
@@ -1341,6 +1341,182 @@
           "Non da un file salvato qui. La pagina sotto un riquadro viene salvata come immagine."
         ]
       ]
+    },
+    "protect-pdf": {
+      "name": "Proteggi PDF",
+      "short": "Metti una password a un PDF.",
+      "title": "Proteggere PDF con password gratis, senza caricare file",
+      "desc": "Metti una password a un PDF nel tuo browser. Crittografia forte AES-256. Gratis, senza account, e il file non viene mai caricato su un server.",
+      "h1": "Proteggi un PDF con una password, gratis",
+      "lead": "Metti una password a un PDF prima di inviarlo per email o di archiviarlo. Il file viene protetto sul tuo dispositivo: né il file né la password escono da lì.",
+      "pick": "Scegli un PDF",
+      "dropText": "oppure trascinalo qui",
+      "how": "Come proteggere un PDF con una password",
+      "steps": [
+        "Scegli il tuo PDF.",
+        "Scrivi la password che servirà per aprire il file.",
+        "Premi Proteggi PDF, poi Scarica."
+      ],
+      "more": [
+        [
+          "A cosa serve la password",
+          "Tutto il file viene cifrato con AES-256. È la protezione più forte prevista dallo standard PDF. Il lettore PDF chiede la password prima di mostrare una pagina. Senza la password il contenuto non si può leggere."
+        ],
+        [
+          "Scegli una password che regge",
+          "Un programma può indovinare una password corta o comune. Usa quattro o più parole a caso, oppure almeno 14 caratteri di tipo diverso. Manda la password all'altra persona per una via diversa da quella del file: per esempio il file per email e la password per telefono."
+        ],
+        [
+          "Perché proteggerlo qui e non su un sito che carica i file",
+          "Uno strumento che carica i file riceve insieme il tuo file non protetto e la tua nuova password. Qui restano entrambi in questa scheda del browser. Noi non li vediamo mai. Per lo stesso motivo non possiamo recuperare una password persa."
+        ]
+      ],
+      "faq": [
+        [
+          "Come si mette una password a un PDF gratis?",
+          "Scegli il PDF qui, scrivi una password e premi Proteggi PDF. Poi scarica la copia protetta. È gratis e non serve un account."
+        ],
+        [
+          "Il mio PDF o la mia password vengono caricati?",
+          "No. Il file viene cifrato dentro il tuo browser. Il file e la password non vengono mai inviati a un server."
+        ],
+        [
+          "Quanto è forte la protezione?",
+          "Il file viene cifrato con AES-256. Con una password lunga e casuale non si riesce ad aprirlo per tentativi in un tempo ragionevole. Con una password corta sì."
+        ],
+        [
+          "Cosa succede se dimentico la password?",
+          "La copia protetta non si può più aprire. Nessuno può recuperare la password, nemmeno noi. Conserva il file originale oppure salva la password in un gestore di password."
+        ],
+        [
+          "Il PDF protetto si apre in tutti i lettori PDF?",
+          "Si apre nei lettori attuali, come Adobe Acrobat Reader, Chrome, Edge, Firefox, Anteprima su Mac e i lettori dei telefoni. I lettori molto vecchi, precedenti al 2010, potrebbero non aprirlo."
+        ],
+        [
+          "Posso togliere di nuovo la password?",
+          "Sì. Usa [Sblocca PDF](/unlock-pdf) e scrivi la password."
+        ]
+      ]
+    },
+    "unlock-pdf": {
+      "name": "Sblocca PDF",
+      "short": "Togli una password che conosci.",
+      "title": "Sbloccare PDF gratis: togli la password senza caricarlo",
+      "desc": "Rimuovi la password da un PDF che sai aprire. Tutto avviene nel tuo browser. Gratis, senza account, e il file non viene mai caricato.",
+      "h1": "Rimuovi la password da un PDF",
+      "lead": "Scrivi una password ogni volta che apri un estratto conto o una busta paga? Scrivila qui una volta sola e salva una copia che si apre senza.",
+      "pick": "Scegli un PDF protetto",
+      "dropText": "oppure trascinalo qui",
+      "how": "Come togliere la password da un PDF",
+      "steps": [
+        "Scegli il PDF protetto.",
+        "Scrivi la password che lo apre.",
+        "Premi Sblocca PDF, poi Scarica. La nuova copia non ha password."
+      ],
+      "more": [
+        [
+          "Devi conoscere la password",
+          "Questo strumento toglie una password. Non la trova. Se non conosci la password che apre il file, chiedila alla persona o all'azienda che te l'ha inviato."
+        ],
+        [
+          "File che si aprono ma non si possono stampare o copiare",
+          "Alcuni PDF si aprono senza password ma bloccano la stampa, la copia o la modifica. Lascia vuota la casella della password e premi Sblocca PDF. La nuova copia non ha questi limiti. Fallo solo con documenti che hai il diritto di usare."
+        ],
+        [
+          "Dopo funzionano anche gli altri strumenti",
+          "Gli altri strumenti di questo sito non possono aprire file protetti. Con la copia sbloccata puoi [unire](/merge-pdf), [modificare](/edit-pdf) o [oscurare](/redact-pdf) il documento. Per proteggere di nuovo il risultato usa [Proteggi PDF](/protect-pdf)."
+        ]
+      ],
+      "faq": [
+        [
+          "Come si toglie la password da un PDF?",
+          "Scegli il PDF qui, scrivi la sua password e premi Sblocca PDF. Poi scarica la copia. Si apre senza password."
+        ],
+        [
+          "Può aprire un PDF se ho dimenticato la password?",
+          "No. Lo strumento non indovina e non forza le password. Ti serve la password che apre il file."
+        ],
+        [
+          "Il mio file o la mia password vengono caricati?",
+          "No. Il file viene sbloccato dentro il tuo browser. Il file e la password non vengono mai inviati a un server."
+        ],
+        [
+          "Come tolgo la password dal PDF di un estratto conto?",
+          "Scrivi la password che ti ha indicato la banca. Spesso è un tuo dato personale, per esempio il codice fiscale o la data di nascita: la regola è scritta nel messaggio della banca. La copia sbloccata resta sul tuo dispositivo."
+        ],
+        [
+          "Il contenuto cambia quando si toglie la password?",
+          "No. Le pagine, il testo e le immagini restano uguali. Viene tolta solo la protezione."
+        ],
+        [
+          "È legale togliere la password da un PDF?",
+          "Se il documento è tuo e conosci la password, in generale sì. Non togliere la protezione da documenti che non hai il diritto di usare."
+        ]
+      ]
+    },
+    "ocr-pdf": {
+      "name": "OCR PDF",
+      "short": "Rendi ricercabile una scansione e copiane il testo.",
+      "title": "OCR PDF gratis: da PDF scansionato a PDF ricercabile",
+      "desc": "Trasforma un PDF scansionato in un PDF ricercabile e copiane il testo. Il riconoscimento del testo avviene nel tuo browser. Gratis, senza caricare il file.",
+      "h1": "Rendi ricercabile un PDF scansionato (OCR)",
+      "lead": "Una scansione è solo la foto di una pagina. Questo strumento legge le parole nell'immagine, così puoi cercarle, selezionarle e copiarle. La scansione viene letta sul tuo dispositivo.",
+      "pick": "Scegli un PDF scansionato",
+      "dropText": "oppure trascinalo qui",
+      "how": "Come fare l'OCR di un PDF",
+      "steps": [
+        "Scegli il tuo PDF scansionato.",
+        "Scegli la lingua del documento.",
+        "Premi Riconosci testo. Poi scarica il PDF ricercabile o il testo semplice."
+      ],
+      "more": [
+        [
+          "Cosa ottieni",
+          "Ottieni lo stesso PDF con uno strato di testo invisibile sopra ogni pagina scansionata. Le pagine hanno lo stesso aspetto di prima. Ma ora puoi cercare una parola, selezionare una riga e copiarla. Puoi anche scaricare tutto il testo come file di testo semplice."
+        ],
+        [
+          "Cosa legge bene e cosa no",
+          "Il testo stampato su una scansione pulita e dritta viene letto bene. Con testo piccolo, foto scadenti, timbri e tabelle gli errori aumentano. La scrittura a mano non viene letta. Controlla i numeri importanti sulla pagina."
+        ],
+        [
+          "Lingue",
+          "Lo strumento legge inglese, spagnolo, tedesco, francese, polacco, ceco, russo, cinese (semplificato), portoghese e italiano. Scegli la lingua del documento, non quella di questo sito."
+        ],
+        [
+          "Le scansioni private restano private",
+          "I documenti scansionati sono spesso i più privati: documenti d'identità, contratti, referti medici. Quasi tutti i siti di OCR li leggono sui propri server. Qui il programma di lettura viene caricato nel tuo browser e lavora sul tuo dispositivo."
+        ]
+      ],
+      "faq": [
+        [
+          "Come rendo ricercabile un PDF scansionato, gratis?",
+          "Scegli il PDF qui, scegli la lingua e premi Riconosci testo. Poi scarica il PDF ricercabile. È gratis e non serve un account."
+        ],
+        [
+          "Come copio il testo da un PDF scansionato?",
+          "Avvia lo strumento, poi premi Scarica il testo. Ricevi un file di testo semplice con le parole di ogni pagina. Puoi anche aprire il PDF ricercabile e copiare da lì."
+        ],
+        [
+          "La mia scansione viene caricata per il riconoscimento del testo?",
+          "No. Il programma di lettura e i dati della lingua vengono caricati da questo sito nel tuo browser. Il tuo PDF resta sul tuo dispositivo."
+        ],
+        [
+          "L'OCR cambia l'aspetto del mio PDF?",
+          "No. Le immagini delle pagine non cambiano. Il testo viene aggiunto come strato invisibile."
+        ],
+        [
+          "Perché la prima volta ci vuole più tempo?",
+          "La prima volta il browser carica il programma di lettura e i dati della tua lingua, circa 5 MB. Dopo, ogni pagina richiede pochi secondi. Il tempo dipende dal tuo dispositivo."
+        ],
+        [
+          "Cosa succede alle pagine che hanno già del testo?",
+          "Lo strumento le lascia come sono. Legge solo le pagine senza testo selezionabile."
+        ],
+        [
+          "Può leggere la scrittura a mano?",
+          "No. Legge il testo stampato."
+        ]
+      ]
     }
   },
   "guides": {
@@ -1370,7 +1546,7 @@
       "h1": "Informazioni su {name}",
       "title": "{name}: strumenti PDF gratis senza caricare file",
       "desc": "Cos'è {name}, perché gli strumenti funzionano nel browser senza caricare file, perché il sito è gratis e cosa gli strumenti non fanno ancora.",
-      "html": "<p>{name} è una raccolta di strumenti PDF gratuiti. Esiste per un motivo: la maggior parte dei PDF che le persone devono modificare è privata. Sono contratti, buste paga, referti medici e scansioni di documenti d'identità. Inviarli a un server sconosciuto solo per aggiungere una firma è un pessimo scambio.</p>\n<h2>Come funzionano gli strumenti senza un server?</h2>\n<p>I browser moderni sono abbastanza potenti da fare questo lavoro da soli. Il software per PDF fa parte di ogni pagina. Gira dentro la scheda del tuo browser, e il tuo file resta sul tuo dispositivo dall'inizio alla fine.</p>\n<h2>Come fa a essere gratis?</h2>\n<p>Le pagine mostrano pubblicità. Dato che il lavoro lo fa il tuo dispositivo, ogni file a noi non costa nulla. Quindi non ci sono piani a pagamento, account o limiti.</p>\n<h2>Cosa puoi fare</h2>\n{toolList}\n<h2>Cosa non può ancora fare</h2>\n<ul>\n<li>Cambiare il testo già presente in un PDF. Puoi coprirlo e scrivere testo nuovo.</li>\n<li>Leggere il testo dalle scansioni (OCR).</li>\n<li>Aggiungere o rimuovere una password.</li>\n<li>Convertire da o verso file Word ed Excel.</li>\n</ul>\n<h2>Realizzato con software aperto</h2>\n<p>Le pagine dei PDF vengono disegnate da PDF.js di Mozilla. I file vengono scritti da pdf-lib. Entrambi sono open source.</p>"
+      "html": "<p>{name} è una raccolta di strumenti PDF gratuiti. Esiste per un motivo: la maggior parte dei PDF che le persone devono modificare è privata. Sono contratti, buste paga, referti medici e scansioni di documenti d'identità. Inviarli a un server sconosciuto solo per aggiungere una firma è un pessimo scambio.</p>\n<h2>Come funzionano gli strumenti senza un server?</h2>\n<p>I browser moderni sono abbastanza potenti da fare questo lavoro da soli. Il software per PDF fa parte di ogni pagina. Gira dentro la scheda del tuo browser, e il tuo file resta sul tuo dispositivo dall'inizio alla fine.</p>\n<h2>Come fa a essere gratis?</h2>\n<p>Le pagine mostrano pubblicità. Dato che il lavoro lo fa il tuo dispositivo, ogni file a noi non costa nulla. Quindi non ci sono piani a pagamento, account o limiti.</p>\n<h2>Cosa puoi fare</h2>\n{toolList}\n<h2>Cosa non può ancora fare</h2>\n<ul>\n<li>Cambiare il testo già presente in un PDF. Puoi coprirlo e scrivere testo nuovo.</li>\n<li>Convertire da o verso file Word ed Excel.</li>\n</ul>\n<h2>Realizzato con software aperto</h2>\n<p>Le pagine dei PDF vengono disegnate da PDF.js di Mozilla. I file vengono scritti da pdf-lib. Le password vengono gestite da qpdf. Il testo nelle scansioni viene letto da Tesseract. Tutti e quattro sono open source.</p>"
     },
     "terms": {
       "h1": "Condizioni d'uso",

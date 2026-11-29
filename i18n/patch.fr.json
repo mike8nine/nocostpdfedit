@@ -1,0 +1,35 @@
+{
+  "site": {
+    "home.glance.6.1": "Modifier, signer, caviarder, fusionner, diviser, réorganiser, faire pivoter et supprimer des pages, compresser, PDF en JPG ou PNG, JPG ou PNG en PDF, reconnaissance de texte (OCR), filigrane, numéros de page, ajouter ou retirer un mot de passe.",
+    "home.glance.8.1": "Modifier le texte déjà présent dans un PDF, et la conversion depuis ou vers Word et Excel.",
+    "tools.merge-pdf.more.1.1": "Nous ne limitons ni le nombre de fichiers ni leur taille. La seule limite est la mémoire libre de votre appareil. Les fichiers protégés par un mot de passe ne peuvent pas être fusionnés : retirez d’abord le mot de passe avec [Déverrouiller un PDF](/unlock-pdf).",
+    "tools.merge-bank-statements.more.2.1": "Certaines banques protègent leurs PDF par un mot de passe. Cet outil ne peut pas ouvrir les fichiers protégés. Retirez d’abord le mot de passe avec [Déverrouiller un PDF](/unlock-pdf). Pour cela, vous devez connaître le mot de passe.",
+    "pages.about.html": "<p>{name} est un ensemble d’outils PDF gratuits. Il existe pour une raison : la plupart des PDF que l’on doit modifier sont privés. Ce sont des contrats, des fiches de paie, des courriers médicaux et des copies de pièces d’identité. Les envoyer sur un serveur inconnu juste pour ajouter une signature, c’est un mauvais calcul.</p>\n<h2>Comment les outils fonctionnent-ils sans serveur ?</h2>\n<p>Les navigateurs récents sont assez puissants pour faire ce travail seuls. Le logiciel PDF fait partie de chaque page. Il tourne dans l’onglet de votre navigateur, et votre fichier reste sur votre appareil du début à la fin.</p>\n<h2>Pourquoi est-ce gratuit ?</h2>\n<p>Les pages affichent de la publicité. Comme c’est votre appareil qui fait le travail, un fichier ne nous coûte rien. Il n’y a donc ni offre payante, ni compte, ni limite.</p>\n<h2>Ce que vous pouvez faire</h2>\n{toolList}\n<h2>Ce que le site ne fait pas encore</h2>\n<ul>\n<li>Changer le texte déjà présent dans un PDF. Vous pouvez le couvrir et écrire un nouveau texte.</li>\n<li>Convertir depuis ou vers des fichiers Word et Excel.</li>\n</ul>\n<h2>Construit avec des logiciels libres</h2>\n<p>Les pages PDF sont affichées par PDF.js, de Mozilla. Les fichiers sont écrits par pdf-lib. Les mots de passe sont gérés par qpdf. Le texte des scans est lu par Tesseract. Les quatre sont open source.</p>"
+  },
+  "js": {
+    "err.locked": "« {name} » est protégé par un mot de passe. Cet outil ne peut pas ouvrir les fichiers protégés. Retirez d’abord le mot de passe avec l’outil Déverrouiller un PDF, puis réessayez.",
+    "err.noPassword": "Saisissez d’abord un mot de passe.",
+    "err.wrongPassword": "Ce mot de passe n’est pas le bon. Réessayez.",
+    "err.needPassword": "Ce fichier demande son mot de passe. Saisissez-le dans le champ.",
+    "err.notLocked": "« {name} » n’a pas de mot de passe. Il n’y a rien à retirer.",
+    "pw.password": "Mot de passe",
+    "pw.show": "Afficher le mot de passe",
+    "pw.goProtect": "Protéger un PDF",
+    "pw.goUnlock": "Déverrouiller un PDF",
+    "pw.protectNote": "Gardez le mot de passe en lieu sûr. Sans lui, personne ne peut ouvrir le fichier, et nous ne pouvons pas le retrouver pour vous.",
+    "pw.unlockNote": "Saisissez le mot de passe qui ouvre ce fichier. Si le fichier s’ouvre sans mot de passe, laissez le champ vide.",
+    "pw.lockedFile": "Protégé par un mot de passe",
+    "pw.doneProtect": "Votre PDF est protégé",
+    "pw.detailProtect": "Il ne s’ouvre qu’avec votre mot de passe.",
+    "pw.doneUnlock": "Votre PDF est déverrouillé",
+    "pw.detailUnlock": "Il s’ouvre maintenant sans mot de passe.",
+    "ocr.go": "Reconnaître le texte",
+    "ocr.lang": "Langue du document",
+    "ocr.note": "La première fois, le programme de lecture et les données de langue (environ 5 Mo) sont chargés depuis ce site. Votre PDF reste sur votre appareil.",
+    "ocr.detail": "Pages avec une nouvelle couche de texte : {k} sur {n}.",
+    "ocr.hasText": "Ce PDF contient déjà du texte",
+    "ocr.hasTextDetail": "Vous pouvez déjà sélectionner et rechercher son texte. Aucune modification n’était nécessaire.",
+    "ocr.none": "Aucun texte n’a été trouvé sur les pages. Vérifiez que la bonne langue est sélectionnée.",
+    "ocr.txt": "Télécharger le texte"
+  }
+}

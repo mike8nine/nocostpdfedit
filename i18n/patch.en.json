@@ -1,0 +1,35 @@
+{
+  "site": {
+    "home.glance.6.1": "Edit, sign, redact, merge, split, reorder, rotate and delete pages, compress, PDF to JPG or PNG, JPG or PNG to PDF, text recognition (OCR), watermark, page numbers, add or remove a password.",
+    "home.glance.8.1": "Changing text that is already in a PDF, and conversion to or from Word and Excel.",
+    "tools.merge-pdf.more.1.1": "We set no limit on the number of files or on their size. The limit is the free memory of your device. Files that are locked with a password cannot be merged: remove the password first with [Unlock PDF](/unlock-pdf).",
+    "tools.merge-bank-statements.more.2.1": "Some banks lock their PDFs with a password. This tool cannot open locked files. Remove the password first with [Unlock PDF](/unlock-pdf). You must know the password to do that.",
+    "pages.about.html": "<p>{name} is a set of free PDF tools. It exists for one reason: most PDFs that people need to change are private. They are contracts, payslips, medical letters and ID scans. Sending them to an unknown server only to add a signature is a bad trade.</p>\n<h2>How do the tools work without a server?</h2>\n<p>Modern browsers are strong enough to do this work alone. The PDF software is part of each page. It runs inside your browser tab, and your file stays on your device from start to finish.</p>\n<h2>How is it free?</h2>\n<p>The pages show ads. Because your own device does the work, each file costs us nothing. So there is no paid plan, no account and no limit.</p>\n<h2>What you can do</h2>\n{toolList}\n<h2>What it cannot do yet</h2>\n<ul>\n<li>Change text that is already in a PDF. You can cover it and type new text.</li>\n<li>Convert to or from Word and Excel files.</li>\n</ul>\n<h2>Built with open software</h2>\n<p>PDF pages are drawn by PDF.js from Mozilla. Files are written by pdf-lib. Passwords are handled by qpdf. Text in scans is read by Tesseract. All four are open source.</p>"
+  },
+  "js": {
+    "err.locked": "“{name}” is locked with a password. This tool cannot open locked files. Remove the password first with the Unlock PDF tool, then try again.",
+    "err.noPassword": "Type a password first.",
+    "err.wrongPassword": "That password is not correct. Try again.",
+    "err.needPassword": "This file needs its password. Type it in the box.",
+    "err.notLocked": "“{name}” has no password. There is nothing to remove.",
+    "pw.password": "Password",
+    "pw.show": "Show the password",
+    "pw.goProtect": "Protect PDF",
+    "pw.goUnlock": "Unlock PDF",
+    "pw.protectNote": "Keep the password in a safe place. Without it, nobody can open the file, and we cannot get it back for you.",
+    "pw.unlockNote": "Type the password that opens this file. If the file opens without a password, leave the box empty.",
+    "pw.lockedFile": "Locked with a password",
+    "pw.doneProtect": "Your PDF is locked",
+    "pw.detailProtect": "It opens only with your password.",
+    "pw.doneUnlock": "Your PDF is unlocked",
+    "pw.detailUnlock": "It opens without a password now.",
+    "ocr.go": "Recognise text",
+    "ocr.lang": "Language of the document",
+    "ocr.note": "The first run loads the reading program and the language data (about 5 MB) from this site. Your PDF stays on your device.",
+    "ocr.detail": "Pages with new text layer: {k} of {n}.",
+    "ocr.hasText": "This PDF already has text",
+    "ocr.hasTextDetail": "You can select and search its text already. No change was necessary.",
+    "ocr.none": "No text was found on the pages. Check that the right language is selected.",
+    "ocr.txt": "Download the text"
+  }
+}
