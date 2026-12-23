@@ -39,6 +39,8 @@ const TAG = { "Edit and sign": "editor", "Pages": "pages", "Convert and shrink":
 const ad = (name, cls, label, size = "") => `<div class="ad ${cls}" data-ad="${name}"${size ? ` data-ad-size="${size}"` : ""}><span class="ad-label">${esc(label)}</span></div>`;
 const ld = o => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003c")}</script>`;
 const sitemap = [];
+// Google's own snippet, in the <head> of every page. Empty until ads.client is set.
+const adHead = cfg.ads.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${cfg.ads.client}" crossorigin="anonymous"></script>\n` : "";
 
 for (const L of ACTIVE) buildLanguage(L);
 
@@ -135,7 +137,7 @@ ${url ? `<meta property="og:url" content="${url}">\n<meta property="og:image" co
 <script src="/assets/i18n/${code}.js"></script>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/ads.js" defer></script>
+${adHead}<script src="/assets/ads.js" defer></script>
 <script type="module" src="/assets/site.js"></script>
 ${scripts}
 ${jsonld}
@@ -317,6 +319,7 @@ ${SPRITE}
   /* ---------------------------------------------------------------- editor page and the texts that the scripts use */
   const tpl = readFileSync(join(here, "src/editor.html"), "utf8");
   let ed = tpl.replace('lang="{{lang}}"', `lang="${S.meta.htmlLang}"`).replaceAll("{{lang}}", code);
+  ed = ed.replace("</head>", adHead + "</head>");
   if (!ed.includes('name="robots"')) ed = ed.replace("<title>", '<meta name="robots" content="noindex">\n<title>');   // /edit-pdf is the page that ranks
   out(dir + "editor/index.html", ed);
   out(`assets/i18n/${code}.js`, `window.I18N=${JSON.stringify({ lang: code, base, js, editor })};\n`);

@@ -1,4 +1,4 @@
-window.FOLIO_ADS={"client":"","slots":{"top":"","side":"","inline":"","editor-rail":"","editor-foot":""}};
+window.FOLIO_ADS={"client":"ca-pub-6169331047791232","slots":{"top":"","side":"","inline":"","editor-rail":"","editor-foot":""}};
 // Fills every <div class="ad" data-ad="name"> with an AdSense unit.
 // The build puts `window.FOLIO_ADS = {client, slots}` above this code (values come from site.config.mjs).
 //
@@ -13,16 +13,11 @@ window.FOLIO_ADS={"client":"","slots":{"top":"","side":"","inline":"","editor-ra
   var slots = document.querySelectorAll(".ad[data-ad]");
   if (!slots.length) return;
 
-  if (!cfg.client) {
+  // No ad units yet: show no empty boxes. The snippet in <head> still loads for Google's site check.
+  if (!cfg.client || !Object.values(cfg.slots || {}).some(Boolean)) {
     if (local) root.classList.add("ads-demo"); else root.classList.add("no-ads");
     return;
   }
-
-  var s = document.createElement("script");
-  s.async = true;
-  s.crossOrigin = "anonymous";
-  s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(cfg.client);
-  document.head.appendChild(s);
 
   slots.forEach(function (box) {
     var id = (cfg.slots || {})[box.dataset.ad];
