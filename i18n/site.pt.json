@@ -178,7 +178,7 @@
         ],
         [
           "O que o editor faz e o que não faz",
-          "Você pode adicionar texto, destacar, sublinhar, riscar, desenhar, adicionar retângulos e elipses, adicionar notas, inserir imagens, cobrir conteúdo com tarja preta, e reordenar, girar ou excluir páginas. Não dá para alterar as palavras que já estão no PDF. Para trocar uma palavra, cubra-a e escreva a nova por cima."
+          "Você pode adicionar texto, destacar, sublinhar, riscar, desenhar, adicionar retângulos e elipses, adicionar notas, inserir imagens, cobrir conteúdo com tarja preta, e reordenar, girar ou excluir páginas. Não dá para alterar as palavras que já estão no PDF."
         ]
       ],
       "faq": [
@@ -188,7 +188,7 @@
         ],
         [
           "Posso alterar o texto que já está no PDF?",
-          "Ainda não. Você pode cobrir o texto antigo com uma tarja e depois escrever o texto novo por cima com a ferramenta Texto. Dá para adicionar quanto texto novo você quiser."
+          "Não. Você pode adicionar texto ao lado da tarja. A tarja preta também cobre o texto e as imagens que você adicionar depois."
         ],
         [
           "O editor coloca marca d'água no meu arquivo?",
@@ -270,7 +270,7 @@
         ],
         [
           "Como esta ferramenta remove o conteúdo",
-          "Cada página que tem uma tarja é refeita como imagem, com a tarja já pintada. A camada de texto dessa página deixa de existir, então não há nada debaixo da tarja para recuperar. As páginas sem tarja ficam como estão e mantêm o texto."
+          "Ao salvar, as páginas com tarjas viram imagens. As tarjas são aplicadas por último e qualquer nota cujo ícone toque uma tarja é removida. Para evitar copiar conteúdo oculto, páginas que compartilham imagens ou links com uma página com tarjas também podem virar imagens."
         ]
       ],
       "faq": [
@@ -288,7 +288,7 @@
         ],
         [
           "Como conferir se a censura funcionou?",
-          "Abra o arquivo salvo. Tente selecionar o texto debaixo da tarja preta e pesquise uma palavra que estava ali. Você não vai encontrar nada."
+          "Reabra a cópia salva, amplie cada página e confira também os dados repetidos e as notas. Pesquise as palavras ocultas. Só a pesquisa não basta para conferir uma digitalização."
         ],
         [
           "Posso desfazer uma censura?",

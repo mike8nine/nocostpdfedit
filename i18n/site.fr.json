@@ -178,7 +178,7 @@
         ],
         [
           "Ce que l’éditeur sait faire, et ce qu’il ne fait pas",
-          "Vous pouvez ajouter du texte, surligner, souligner, barrer, dessiner, tracer des rectangles et des ellipses, ajouter des notes, placer des images, caviarder du contenu, et réorganiser, faire pivoter ou supprimer des pages. Vous ne pouvez pas changer les mots déjà présents dans le PDF. Pour remplacer un mot, couvrez-le et écrivez le nouveau par-dessus."
+          "Vous pouvez ajouter du texte, surligner, souligner, barrer, dessiner, tracer des rectangles et des ellipses, ajouter des notes, placer des images, caviarder du contenu, et réorganiser, faire pivoter ou supprimer des pages. Vous ne pouvez pas changer les mots déjà présents dans le PDF."
         ]
       ],
       "faq": [
@@ -188,7 +188,7 @@
         ],
         [
           "Puis-je changer le texte déjà présent dans le PDF ?",
-          "Pas encore. Vous pouvez couvrir l’ancien texte avec un rectangle de caviardage, puis écrire le nouveau par-dessus avec l’outil Texte. Vous pouvez ajouter autant de texte que vous voulez."
+          "Non. Vous pouvez ajouter du texte à côté d’une zone caviardée. Le rectangle noir masque aussi le texte et les images ajoutés par la suite."
         ],
         [
           "L’éditeur ajoute-t-il un filigrane à mon fichier ?",
@@ -270,7 +270,7 @@
         ],
         [
           "Comment cet outil supprime le contenu",
-          "Chaque page qui porte un rectangle de caviardage est reconstruite sous forme d’image, rectangle compris. La couche de texte de cette page disparaît : il n’y a plus rien à récupérer sous le rectangle. Les pages sans rectangle ne changent pas et gardent leur texte."
+          "À l’enregistrement, les pages caviardées deviennent des images. Les rectangles noirs sont appliqués en dernier. Toute note dont l’icône touche un rectangle est supprimée. Les pages qui partagent des images ou des liens avec une page caviardée peuvent aussi être converties en images pour éviter de copier du contenu masqué."
         ]
       ],
       "faq": [
@@ -288,7 +288,7 @@
         ],
         [
           "Comment vérifier que le caviardage a fonctionné ?",
-          "Ouvrez le fichier enregistré. Essayez de sélectionner le texte sous le rectangle noir, et cherchez un mot qui s’y trouvait. Vous ne trouverez rien."
+          "Rouvrez la copie enregistrée, agrandissez chaque page et vérifiez aussi les données répétées et les notes. Recherchez les mots masqués. La recherche seule ne suffit pas pour vérifier un document numérisé."
         ],
         [
           "Puis-je annuler un caviardage ?",

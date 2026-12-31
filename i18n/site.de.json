@@ -178,7 +178,7 @@
         ],
         [
           "Was der Editor kann und was nicht",
-          "Du kannst Text einfügen, hervorheben, unterstreichen, durchstreichen, zeichnen, Rechtecke und Ellipsen einfügen, Notizen anbringen, Bilder platzieren, Inhalte schwärzen sowie Seiten neu ordnen, drehen oder löschen. Den Text, der schon im PDF steht, kannst du nicht ändern. Um ein Wort zu ersetzen, deckst du es ab und schreibst das neue Wort darüber."
+          "Du kannst Text einfügen, hervorheben, unterstreichen, durchstreichen, zeichnen, Rechtecke und Ellipsen einfügen, Notizen anbringen, Bilder platzieren, Inhalte schwärzen sowie Seiten neu ordnen, drehen oder löschen. Den Text, der schon im PDF steht, kannst du nicht ändern."
         ]
       ],
       "faq": [
@@ -188,7 +188,7 @@
         ],
         [
           "Kann ich den Text ändern, der schon im PDF steht?",
-          "Noch nicht. Du kannst alten Text mit einem Schwärzungsfeld abdecken und mit dem Werkzeug „Text“ neuen Text darüber schreiben. Neuen Text kannst du so viel einfügen, wie du willst."
+          "Nein. Du kannst Text neben einer Schwärzung einfügen. Der schwarze Balken verdeckt auch später eingefügte Texte und Bilder."
         ],
         [
           "Setzt der Editor ein Wasserzeichen auf meine Datei?",
@@ -270,7 +270,7 @@
         ],
         [
           "So entfernt dieses Tool den Inhalt",
-          "Jede Seite mit einem Schwärzungsfeld wird als Bild neu aufgebaut, der Balken ist darin fest eingezeichnet. Die Textebene dieser Seite ist weg. Unter dem Balken gibt es also nichts, was sich wiederherstellen ließe. Seiten ohne Balken bleiben, wie sie sind, und behalten ihren Text."
+          "Beim Speichern werden geschwärzte Seiten zu Bildern. Die schwarzen Balken werden zuletzt angewendet. Notizen, deren Symbol einen Balken berührt, werden entfernt. Auch Seiten mit gemeinsamen Bildern oder Verknüpfungen können zum Schutz verborgener Inhalte in Bilder umgewandelt werden."
         ]
       ],
       "faq": [
@@ -288,7 +288,7 @@
         ],
         [
           "Wie prüfe ich, ob die Schwärzung funktioniert hat?",
-          "Öffne die gespeicherte Datei. Versuch, den Text unter dem schwarzen Balken auszuwählen, und such nach einem Wort, das dort stand. Du wirst nichts finden."
+          "Öffne die gespeicherte Kopie erneut und prüfe jede Seite vergrößert, auch wiederholte Angaben und Notizen. Suche zusätzlich nach den geschwärzten Wörtern. Bei Scans reicht die Suche allein nicht aus."
         ],
         [
           "Kann ich eine Schwärzung rückgängig machen?",

@@ -178,7 +178,7 @@
         ],
         [
           "What the editor can and cannot do",
-          "You can add text, highlight, underline, strike out, draw, add boxes and ellipses, add notes, place pictures, black out content, and reorder, rotate or delete pages. You cannot change the words that are already in the PDF. To replace a word, cover it and type the new word on top."
+          "You can add text, highlight, underline, strike out, draw, add boxes and ellipses, add notes, place pictures, black out content, and reorder, rotate or delete pages. You cannot change the words that are already in the PDF."
         ]
       ],
       "faq": [
@@ -188,7 +188,7 @@
         ],
         [
           "Can I change the text that is already in the PDF?",
-          "Not yet. You can cover old text with a redaction box, then type new text on top with the Text tool. You can add as much new text as you want."
+          "No. You can add text beside a redaction. The black box also covers any text or pictures you add later."
         ],
         [
           "Does the editor put a watermark on my file?",
@@ -270,7 +270,7 @@
         ],
         [
           "How this tool removes the content",
-          "Each page that has a redaction box is rebuilt as a picture with the box painted in. The text layer of that page is gone, so there is nothing under the box to recover. Pages with no box stay as they are and keep their text."
+          "When you save, marked pages become images. The editor applies the black boxes last and removes any note whose icon touches a box. Pages that share images or links with a marked page may also become images to avoid copying hidden content."
         ]
       ],
       "faq": [
@@ -288,7 +288,7 @@
         ],
         [
           "How do I check that my redaction worked?",
-          "Open the saved file. Try to select the text under the black box, and search for a word that was there. You will find nothing."
+          "Reopen the saved copy, zoom in and check every page, including repeated details and notes. Try searching for the hidden words too. Search alone cannot check a scan."
         ],
         [
           "Can I undo a redaction?",

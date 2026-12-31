@@ -178,7 +178,7 @@
         ],
         [
           "Cosa può fare l'editor e cosa no",
-          "Puoi aggiungere testo, evidenziare, sottolineare, barrare, disegnare, aggiungere rettangoli, ellissi e note, inserire immagini, oscurare contenuti e riordinare, ruotare o eliminare pagine. Non puoi cambiare le parole già presenti nel PDF. Per sostituire una parola, coprila e scrivi sopra quella nuova."
+          "Puoi aggiungere testo, evidenziare, sottolineare, barrare, disegnare, aggiungere rettangoli, ellissi e note, inserire immagini, oscurare contenuti e riordinare, ruotare o eliminare pagine. Non puoi cambiare le parole già presenti nel PDF."
         ]
       ],
       "faq": [
@@ -188,7 +188,7 @@
         ],
         [
           "Posso cambiare il testo già presente nel PDF?",
-          "Non ancora. Puoi coprire il vecchio testo con un riquadro di oscuramento e poi scriverci sopra il nuovo con lo strumento Testo. Di testo nuovo puoi aggiungerne quanto vuoi."
+          "No. Puoi aggiungere testo accanto a una parte oscurata. Il riquadro nero copre anche il testo e le immagini aggiunti in seguito."
         ],
         [
           "L'editor mette una filigrana sul mio file?",
@@ -270,7 +270,7 @@
         ],
         [
           "Come questo strumento rimuove il contenuto",
-          "Ogni pagina con un riquadro di oscuramento viene ricostruita come immagine, con il riquadro già dipinto sopra. Il livello di testo di quella pagina non c'è più, quindi sotto il riquadro non resta nulla da recuperare. Le pagine senza riquadri restano come sono e conservano il loro testo."
+          "Al salvataggio, le pagine oscurate diventano immagini. I riquadri neri vengono applicati per ultimi. Le note la cui icona tocca un riquadro vengono eliminate. Per evitare di copiare contenuti nascosti, anche le pagine con immagini o collegamenti in comune con una pagina oscurata possono diventare immagini."
         ]
       ],
       "faq": [
@@ -288,7 +288,7 @@
         ],
         [
           "Come verifico che l'oscuramento abbia funzionato?",
-          "Apri il file salvato. Prova a selezionare il testo sotto il riquadro nero e cerca una parola che si trovava lì. Non troverai nulla."
+          "Riapri la copia salvata, ingrandisci ogni pagina e controlla anche i dati ripetuti e le note. Prova a cercare le parole oscurate. La sola ricerca non basta per verificare una scansione."
         ],
         [
           "Posso annullare un oscuramento?",

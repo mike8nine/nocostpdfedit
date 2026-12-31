@@ -178,7 +178,7 @@
         ],
         [
           "Co edytor potrafi, a czego nie",
-          "Możesz dodawać tekst, zakreślać, podkreślać, przekreślać, rysować, dodawać prostokąty i elipsy, wstawiać notatki i obrazy, zaczerniać treść, a także zmieniać kolejność stron, obracać je i usuwać. Nie możesz zmienić słów, które już są w PDF. Żeby zastąpić słowo, zakryj je i wpisz nowe na wierzchu."
+          "Możesz dodawać tekst, zakreślać, podkreślać, przekreślać, rysować, dodawać prostokąty i elipsy, wstawiać notatki i obrazy, zaczerniać treść, a także zmieniać kolejność stron, obracać je i usuwać. Nie możesz zmienić słów, które już są w PDF."
         ]
       ],
       "faq": [
@@ -188,7 +188,7 @@
         ],
         [
           "Czy mogę zmienić tekst, który już jest w PDF?",
-          "Jeszcze nie. Możesz zakryć stary tekst polem zaczernienia, a potem wpisać na nim nowy narzędziem „Tekst”. Nowego tekstu możesz dodać, ile chcesz."
+          "Nie. Obok zaczernionego obszaru możesz dodać tekst. Czarne pole zakrywa też tekst i obrazy dodane później."
         ],
         [
           "Czy edytor dodaje do pliku znak wodny?",
@@ -270,7 +270,7 @@
         ],
         [
           "Jak to narzędzie usuwa treść",
-          "Każda strona z polem zaczernienia jest tworzona od nowa jako obraz z namalowanym polem. Warstwa tekstowa tej strony znika, więc pod polem nie ma czego odzyskiwać. Strony bez pola zostają bez zmian i zachowują tekst."
+          "Podczas zapisu strony z zaczernieniami stają się obrazami. Czarne pola są nakładane na końcu. Notatka zostaje usunięta, jeśli jej ikona dotyka pola. Aby nie skopiować ukrytych treści, edytor może też zamienić na obrazy strony, które współdzielą obrazy lub odnośniki z zaczernioną stroną."
         ]
       ],
       "faq": [
@@ -288,7 +288,7 @@
         ],
         [
           "Jak sprawdzić, czy zaczernienie zadziałało?",
-          "Otwórz zapisany plik. Spróbuj zaznaczyć tekst pod czarnym polem i wyszukaj słowo, które tam było. Niczego nie znajdziesz."
+          "Otwórz zapisaną kopię, powiększ każdą stronę i sprawdź też powtarzające się dane oraz notatki. Wyszukaj zaczernione słowa. Samo wyszukiwanie nie wystarczy do sprawdzenia skanu."
         ],
         [
           "Czy mogę cofnąć zaczernienie?",

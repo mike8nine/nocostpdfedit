@@ -178,7 +178,7 @@
         ],
         [
           "Qué puede hacer el editor y qué no",
-          "Puedes añadir texto, resaltar, subrayar, tachar, dibujar, añadir rectángulos y elipses, añadir notas, colocar imágenes, censurar contenido y reordenar, girar o eliminar páginas. No puedes cambiar las palabras que ya están en el PDF. Para sustituir una palabra, tápala y escribe la nueva encima."
+          "Puedes añadir texto, resaltar, subrayar, tachar, dibujar, añadir rectángulos y elipses, añadir notas, colocar imágenes, censurar contenido y reordenar, girar o eliminar páginas. No puedes cambiar las palabras que ya están en el PDF."
         ]
       ],
       "faq": [
@@ -188,7 +188,7 @@
         ],
         [
           "¿Puedo cambiar el texto que ya está en el PDF?",
-          "Todavía no. Puedes tapar el texto antiguo con un recuadro de censura y escribir el texto nuevo encima con la herramienta Texto. Puedes añadir todo el texto nuevo que quieras."
+          "No. Puedes añadir texto al lado de una zona censurada. El recuadro negro también tapa el texto y las imágenes que añadas después."
         ],
         [
           "¿El editor pone una marca de agua en mi archivo?",
@@ -270,7 +270,7 @@
         ],
         [
           "Cómo elimina el contenido esta herramienta",
-          "Cada página que tiene un recuadro de censura se reconstruye como una imagen con el recuadro ya pintado. La capa de texto de esa página desaparece, así que debajo del recuadro no queda nada que recuperar. Las páginas sin recuadro se quedan como están y conservan su texto."
+          "Al guardar, las páginas censuradas se convierten en imágenes. Los recuadros negros se aplican al final y se elimina cualquier nota cuyo icono toque un recuadro. Para evitar copiar contenido oculto, las páginas que compartan imágenes o enlaces con una página censurada también pueden convertirse en imágenes."
         ]
       ],
       "faq": [
@@ -288,7 +288,7 @@
         ],
         [
           "¿Cómo compruebo que la censura ha funcionado?",
-          "Abre el archivo guardado. Intenta seleccionar el texto que había bajo el recuadro negro y busca una palabra que estaba ahí. No encontrarás nada."
+          "Vuelve a abrir la copia guardada, amplía cada página y revisa también los datos repetidos y las notas. Busca las palabras censuradas. La búsqueda por sí sola no basta para comprobar un escaneo."
         ],
         [
           "¿Puedo deshacer una censura?",

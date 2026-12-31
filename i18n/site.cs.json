@@ -178,7 +178,7 @@
         ],
         [
           "Co editor umí a co ne",
-          "Můžete přidávat text, zvýrazňovat, podtrhávat, přeškrtávat, kreslit, přidávat obdélníky, elipsy a poznámky, vkládat obrázky, začerňovat obsah a stránky přesouvat, otáčet nebo mazat. Slova, která už v PDF jsou, změnit nejde. Když chcete nějaké slovo nahradit, zakryjte ho a nové napište přes něj."
+          "Můžete přidávat text, zvýrazňovat, podtrhávat, přeškrtávat, kreslit, přidávat obdélníky, elipsy a poznámky, vkládat obrázky, začerňovat obsah a stránky přesouvat, otáčet nebo mazat. Slova, která už v PDF jsou, změnit nejde."
         ]
       ],
       "faq": [
@@ -188,7 +188,7 @@
         ],
         [
           "Můžu změnit text, který už v PDF je?",
-          "Zatím ne. Starý text můžete zakrýt začerněním a nástrojem Text přes něj napsat nový. Nového textu můžete přidat, kolik chcete."
+          "Ne. Vedle začerněné oblasti můžete přidat text. Černé pole zakryje i text a obrázky, které přidáte později."
         ],
         [
           "Přidá editor do mého souboru vodoznak?",
@@ -270,7 +270,7 @@
         ],
         [
           "Jak tento nástroj obsah odstraňuje",
-          "Každá stránka se začerněním se znovu vytvoří jako obrázek, do kterého je černý obdélník přímo vykreslený. Textová vrstva té stránky zmizí, takže pod obdélníkem není co obnovit. Stránky bez začernění zůstanou beze změny a text si ponechají."
+          "Při uložení se stránky se začerněním převedou na obrázky. Černá pole se nanesou jako poslední. Poznámky, jejichž ikona se dotýká pole, se odstraní. Aby se nezkopíroval skrytý obsah, mohou se na obrázky převést i stránky, které se začerněnou stránkou sdílejí obrázky nebo odkazy."
         ]
       ],
       "faq": [
@@ -288,7 +288,7 @@
         ],
         [
           "Jak si ověřím, že začernění funguje?",
-          "Otevřete uložený soubor. Zkuste označit text pod černým obdélníkem a vyhledat slovo, které tam bylo. Nenajdete nic."
+          "Znovu otevřete uloženou kopii, zvětšete každou stránku a zkontrolujte i opakující se údaje a poznámky. Zkuste vyhledat začerněná slova. Ke kontrole skenu samotné vyhledávání nestačí."
         ],
         [
           "Můžu začernění vrátit zpět?",

@@ -7,6 +7,7 @@
 //   sprite.mjs             icons               src/editor.html      editor page template
 // English is served at the root (/merge-pdf). Other languages are served under their code (/es/merge-pdf).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import cfg from "./site.config.mjs";
@@ -14,6 +15,9 @@ import { TOOLS, GUIDES, LANGS } from "./content.mjs";
 import { SPRITE } from "./sprite.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
+// A returning browser can cache editor.js for hours after a Pages deployment.
+// Change its URL on every editor code change, including redaction fixes.
+const editorVersion = createHash("sha256").update(readFileSync(join(here, "public/editor/editor.js"))).digest("hex").slice(0, 16);
 const out = (p, s) => { const f = join(here, "public", p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -317,7 +321,7 @@ ${SPRITE}
   textPage("404", P.notFound, `<p>${tx(P.notFound.text)}</p>\n${chips(MAIN)}\n<p style="margin-top:1.4em"><a class="btn" href="${base}/">${tx(P.notFound.goHome)}</a></p>`, { noindex: true });
 
   /* ---------------------------------------------------------------- editor page and the texts that the scripts use */
-  const tpl = readFileSync(join(here, "src/editor.html"), "utf8");
+  const tpl = readFileSync(join(here, "src/editor.html"), "utf8").replace("{{editorVersion}}", editorVersion);
   let ed = tpl.replace('lang="{{lang}}"', `lang="${S.meta.htmlLang}"`).replaceAll("{{lang}}", code);
   ed = ed.replace("</head>", adHead + "</head>");
   if (!ed.includes('name="robots"')) ed = ed.replace("<title>", '<meta name="robots" content="noindex">\n<title>');   // /edit-pdf is the page that ranks

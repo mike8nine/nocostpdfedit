@@ -1,7 +1,7 @@
 // nocostpdfedit – a PDF editor that runs entirely in the browser.
 // No file is ever uploaded: reading, editing and saving all happen on this device.
 import * as pdfjsLib from "/vendor/pdf.min.mjs";
-import { PDFDocument, rgb, degrees, BlendMode, LineCapStyle, PDFName, PDFHexString, PDFNumber, PDFArray } from "/vendor/pdf-lib.esm.min.js";
+import { PDFDocument, rgb, degrees, BlendMode, LineCapStyle, PDFHexString, PDFName, PDFArray, PDFDict, PDFStream, PDFRef, PDFPageLeaf } from "/vendor/pdf-lib.esm.min.js";
 
 const I = window.I18N || {lang: "en", base: "", editor: {}};
 const T = (k, v) => { let s = I.editor[k] ?? k; if (v) for (const [a, b] of Object.entries(v)) s = s.replaceAll("{" + a + "}", String(b)); return s; };
@@ -236,7 +236,7 @@ async function textRuns(m) {
 
 /* ================================================================== document lifecycle */
 function newState(name) {
-  return {name, handle: null, srcs: [], pages: [], images: {}, undo: [], redo: [], dirty: false};
+  return {name, handle: null, srcs: [], pages: [], images: {}, undo: [], redo: [], dirty: false, revision: 0};
 }
 async function openFile(file, handle = null) {
   if (!(await guardUnsaved())) return;
@@ -285,7 +285,12 @@ async function guardUnsaved() {
   if (!D || !D.dirty) return true;
   return !!(await confirmBox(T("modal.unsaved.title"), T("modal.unsaved.body"), T("modal.unsaved.ok"), true));
 }
-function setDirty(v = true) { if (D) { D.dirty = v; updateChrome(); } }
+function setDirty(v = true) {
+  if (!D) return;
+  if (v) D.revision++;
+  D.dirty = v;
+  updateChrome();
+}
 
 /* ================================================================== undo */
 function checkpoint() {
@@ -377,10 +382,26 @@ async function renderPage(i) {
   } catch (e) { if (e && e.name !== "RenderingCancelledException") console.warn(e); }
 }
 
+// Redactions are always the top layer, even if a new item was placed afterwards.
+// A note's contents cannot be partially masked. Discard the whole annotation if
+// any part of its icon touches the mask, and show that same result in the editor.
+const hasRedactions = m => m.items.some(it => it.t === "redact");
+function touchesMask(it, masks) {
+  const [l, t, r, b] = bbox(it);
+  return masks.some(({r: [x0, y0, x1, y1]}) => l <= x1 && t <= y1 && r >= x0 && b >= y0);
+}
+function pageLayers(m) {
+  const masks = m.items.filter(it => it.t === "redact");
+  if (!masks.length) return {edits: m.items, masks};
+  const edits = m.items.filter(it => it.t !== "redact" && (it.t !== "note" || !touchesMask(it, masks)));
+  return {edits, masks};
+}
 function itemsSVG(m) {
   let s = "";
-  for (const it of m.items) {
-    s += `<g data-id="${it.id}">`;
+  const {edits, masks} = pageLayers(m);
+  for (const it of [...edits, ...masks]) {
+    const hideText = masks.length && it.t === "text" && touchesMask(it, masks);
+    s += `<g data-id="${it.id}"${hideText ? ' aria-hidden="true"' : ""}>`;
     switch (it.t) {
       case "text": {
         const lines = it.text.split("\n");
@@ -532,9 +553,10 @@ function select(i, id) {
 }
 function setRect(el, r) { el.setAttribute("x", r[0]); el.setAttribute("y", r[1]); el.setAttribute("width", Math.max(0, r[2] - r[0])); el.setAttribute("height", Math.max(0, r[3] - r[1])); }
 function hitItem(m, p) {
-  for (let k = m.items.length - 1; k >= 0; k--) {
-    const b = bbox(m.items[k]);
-    if (p[0] >= b[0] - 3 && p[0] <= b[2] + 3 && p[1] >= b[1] - 3 && p[1] <= b[3] + 3) return m.items[k];
+  const {edits, masks} = pageLayers(m), stack = [...edits, ...masks];
+  for (let k = stack.length - 1; k >= 0; k--) {
+    const b = bbox(stack[k]);
+    if (p[0] >= b[0] - 3 && p[0] <= b[2] + 3 && p[1] >= b[1] - 3 && p[1] <= b[3] + 3) return stack[k];
   }
   return null;
 }
@@ -717,7 +739,7 @@ window.addEventListener("pointerup", async e => {
   else if (t === "strike") markup(i, "st", r, unPt(i, d.start));
   else if (t === "rect" || t === "ellipse") { if (!small) addItem(i, {t: t === "rect" ? "rect" : "ell", r, color: S.colors[t], w: S.width}); }
   else if (t === "redact") {
-    if (small) return;
+    if (small || r[2] <= r[0] || r[3] <= r[1]) return;
     addItem(i, {t: "redact", r});
     if (!S.redactTold) { S.redactTold = true; toast(T("toast.redactinfo")); }
   } else if (t === "image" && S.pendingImage) {
@@ -762,23 +784,139 @@ $("#imgIn").onchange = async e => {
 
 /* ================================================================== building the output PDF */
 const dataBytes = d => Uint8Array.from(atob(d.split(",")[1]), c => c.charCodeAt(0));
-async function rasterize(m, redacts) {
-  const pg = await getPage(m);
-  const scale = Math.min(3, 5000 / Math.max(m.W, m.H));
-  const vp = pg.getViewport({scale, rotation: 0});
-  const c = document.createElement("canvas"); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
-  const ctx = c.getContext("2d");
-  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
-  await pg.render({canvasContext: ctx, viewport: vp, intent: "print", annotationMode: pdfjsLib.AnnotationMode.ENABLE}).promise;
-  ctx.fillStyle = "#000";
-  for (const r of redacts) ctx.fillRect(r[0] * scale, r[1] * scale, (r[2] - r[0]) * scale, (r[3] - r[1]) * scale);
-  const blob = await new Promise(res => c.toBlob(res, "image/jpeg", 0.92));
-  return new Uint8Array(await blob.arrayBuffer());
+// Draw visible edits directly into pixels. Embedding the original text or image
+// in the output, even behind an opaque PDF drawing, would leave it recoverable.
+async function paintEdit(ctx, it, images) {
+  ctx.save();
+  try {
+    ctx.fillStyle = ctx.strokeStyle = it.color || "#000";
+    ctx.lineWidth = it.w || 1;
+    ctx.lineCap = ctx.lineJoin = "round";
+    if (it.t === "text") {
+      const font = `${it.size}px ${FONTS[it.font].css}`;
+      await document.fonts.load(font);
+      ctx.font = font;
+      ctx.translate(it.x, it.y);
+      ctx.rotate(-it.rot * Math.PI / 180);
+      it.text.split("\n").forEach((line, k) => ctx.fillText(line, 0, it.size * (ASC + k * LINE)));
+    } else if (it.t === "img") {
+      const [x, y, right, bottom] = it.r;
+      const img = new Image();
+      img.src = images[it.img].data;
+      await img.decode();
+      ctx.drawImage(img, x, y, right - x, bottom - y);
+    } else if (it.t === "hl") {
+      ctx.globalCompositeOperation = "multiply";
+      ctx.globalAlpha = 0.45;
+      for (const [x, y, right, bottom] of it.rects) ctx.fillRect(x, y, right - x, bottom - y);
+    } else if (it.t === "ul" || it.t === "st") {
+      for (const [left, top, right, bottom] of it.rects) {
+        const h = bottom - top, y = it.t === "ul" ? bottom - h * 0.1 : top + h * 0.55;
+        ctx.lineWidth = Math.max(0.8, h * 0.08);
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+      }
+    } else if (it.t === "ink") {
+      ctx.beginPath();
+      for (const [x, y] of it.pts) ctx.lineTo(x, y);
+      ctx.stroke();
+    } else if (it.t === "rect" || it.t === "ell") {
+      const [x, y, right, bottom] = it.r, w = right - x, h = bottom - y;
+      if (it.t === "rect") ctx.strokeRect(x, y, w, h);
+      else {
+        ctx.beginPath(); ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 2 * Math.PI); ctx.stroke();
+      }
+    } else throw new Error("Unsupported page edit");
+  } finally { ctx.restore(); }
+}
+async function rasterize(m, edits, masks, images) {
+  // The SVG overlay uses unrotated crop-box coordinates. PDF.js also applies
+  // /UserUnit, so use the actual viewport and map both layers to identical pixels.
+  const scale = Math.min(3, 5000 / Math.max(m.W, m.H), Math.sqrt(15e6 / (m.W * m.H)));
+  const c = document.createElement("canvas");
+  c.width = Math.ceil(m.W * scale); c.height = Math.ceil(m.H * scale);
+  const sx = c.width / m.W, sy = c.height / m.H;
+  try {
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    if (m.s >= 0) {
+      const pg = await getPage(m);
+      const vp = pg.getViewport({scale: scale / pg.userUnit, rotation: 0});
+      await pg.render({canvasContext: ctx, viewport: vp, intent: "display",
+        transform: [c.width / vp.width, 0, 0, c.height / vp.height, 0, 0]}).promise;
+    }
+    ctx.setTransform(sx, 0, 0, sy, 0, 0);
+    for (const it of edits) if (it.t !== "note") await paintEdit(ctx, it, images);
+    ctx.resetTransform();
+    ctx.fillStyle = "#000";
+    // Outward rounding prevents anti-aliased edges retaining partial source pixels.
+    for (const {r} of masks) {
+      const [l, t, right, bottom] = r;
+      if (!r.every(Number.isFinite) || !(right > l && bottom > t && right > 0 && bottom > 0 && l < m.W && t < m.H))
+        throw new Error("Invalid redaction area");
+      const x = Math.floor(l * sx), y = Math.floor(t * sy);
+      ctx.fillRect(x, y, Math.ceil(right * sx) - x, Math.ceil(bottom * sy) - y);
+    }
+    const blob = await new Promise(res => c.toBlob(res, "image/jpeg", 0.92));
+    if (!blob || ctx.isContextLost?.()) throw new Error("Page rendering failed");
+    return new Uint8Array(await blob.arrayBuffer());
+  } finally { c.width = c.height = 0; }
+}
+// copyPages follows indirect references. An ordinary page's link, widget or
+// shared image dictionary can otherwise pull the original masked page back
+// into the file. Flatten that page too if the copy would include such data.
+function unsafePageCopy(doc, marked) {
+  if (!marked.size) return () => false;
+  const protectedObjects = new Set();
+  const protectImages = resources => {
+    const objects = resources?.lookup(PDFName.of("XObject"));
+    if (objects instanceof PDFDict) for (const key of objects.keys()) protect(objects.lookup(key));
+  };
+  const protect = value => {
+    if (!value || protectedObjects.has(value)) return;
+    protectedObjects.add(value);
+    if (value instanceof PDFArray) for (let i = 0; i < value.size(); i++) protect(value.lookup(i));
+    if (value instanceof PDFStream) {
+      // Scans can be inside nested Form XObjects, or split into an image and a mask.
+      protectImages(value.dict.lookup(PDFName.of("Resources")));
+      for (const k of ["Mask", "SMask"]) {
+        const mask = value.dict.lookup(PDFName.of(k));
+        if (mask instanceof PDFStream) protect(mask);
+      }
+    }
+  };
+  for (const index of marked) {
+    const node = doc.getPage(index).node;
+    protect(node);
+    for (const key of ["Contents", "Annots", "Thumb", "Metadata"]) protect(node.lookup(PDFName.of(key)));
+    protectImages(node.Resources());
+  }
+  const cache = new Map();
+  return index => {
+    if (cache.has(index)) return cache.get(index);
+    const seen = new Set(), stack = [doc.getPage(index).node];
+    while (stack.length) {
+      const current = stack.pop();
+      const obj = current instanceof PDFRef ? doc.context.lookup(current) : current;
+      if (!obj || seen.has(obj)) continue;
+      if (protectedObjects.has(obj)) { cache.set(index, true); return true; }
+      seen.add(obj);
+      if (obj instanceof PDFStream) stack.push(obj.dict);
+      else if (obj instanceof PDFArray) {
+        for (let i = 0; i < obj.size(); i++) stack.push(obj.get(i));
+      } else if (obj instanceof PDFDict) {
+        // Match PDFObjectCopier: pages inherit resources but omit the page tree.
+        const isPage = obj instanceof PDFPageLeaf;
+        if (isPage) stack.push(obj.Resources());
+        for (const [k, value] of obj.entries()) if (!isPage || k !== PDFName.of("Parent")) stack.push(value);
+      }
+    }
+    cache.set(index, false); return false;
+  };
 }
 async function buildPdf(pages) {
   const out = await PDFDocument.create();
   out.registerFontkit(window.fontkit);
-  const libs = {}, fonts = {}, imgs = {};
+  const libs = {}, unsafe = {}, fonts = {}, imgs = {};
   const lib = async s => {
     if (!(s in libs)) {
       try {
@@ -786,6 +924,7 @@ async function buildPdf(pages) {
         libs[s] = d.isEncrypted ? null : d;
       } catch { libs[s] = null; }
       if (!libs[s]) toast(T("toast.protected"));
+      else unsafe[s] = unsafePageCopy(libs[s], new Set(D.pages.filter(m => m.s === s && hasRedactions(m)).map(m => m.p)));
     }
     return libs[s];
   };
@@ -793,22 +932,26 @@ async function buildPdf(pages) {
   const image = async id => imgs[id] ||= (D.images[id].type === "jpg" ? out.embedJpg(dataBytes(D.images[id].data)) : out.embedPng(dataBytes(D.images[id].data)));
 
   for (const m of pages) {
-    const redacts = m.items.filter(x => x.t === "redact").map(x => x.r);
+    const {edits, masks} = pageLayers(m);
     let page, view = m.view;
-    const L = m.s >= 0 ? await lib(m.s) : null;
-    if (m.s < 0) {
-      page = out.addPage([m.W, m.H]); view = [0, 0, m.W, m.H];
-    } else if (redacts.length || !L) {
-      const jpg = await out.embedJpg(await rasterize(m, redacts));
+    const L = m.s >= 0 && !masks.length ? await lib(m.s) : null;
+    if (masks.length || (m.s >= 0 && (!L || unsafe[m.s](m.p)))) {
+      const jpg = await out.embedJpg(await rasterize(m, masks.length ? edits : [], masks, D.images));
       page = out.addPage([m.W, m.H]); view = [0, 0, m.W, m.H];
       page.drawImage(jpg, {x: 0, y: 0, width: m.W, height: m.H});
+      const unit = m.s >= 0 ? (await getPage(m)).userUnit : 1;
+      if (unit !== 1) page.node.set(PDFName.of("UserUnit"), out.context.obj(unit));
+    } else if (m.s < 0) {
+      page = out.addPage([m.W, m.H]); view = [0, 0, m.W, m.H];
     } else {
       [page] = await out.copyPages(L, [m.p]);
       out.addPage(page);
     }
     page.setRotation(degrees(totalRot(m)));
     const X = x => view[0] + x, Y = y => view[3] - y;
-    for (const it of m.items) {
+    for (const it of edits) {
+      // Only notes entirely outside all masks can remain interactive.
+      if (masks.length && it.t !== "note") continue;
       const col = it.color ? pdfRgb(it.color) : undefined;
       if (it.t === "text") {
         const f = await font(it.font);
@@ -845,7 +988,6 @@ async function buildPdf(pages) {
         });
         page.node.addAnnot(out.context.register(annot));
       }
-      // redact: already burned into the page image above
     }
   }
   out.setProducer("nocostpdfedit"); out.setCreator("nocostpdfedit");
@@ -859,17 +1001,31 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(u), 10000);
 }
 async function makeBlob(pages = D.pages) {
+  const doc = D, revision = D.revision;
   busy(true);
-  try { return new Blob([await buildPdf(pages)], {type: "application/pdf"}); }
+  try {
+    // Never hand out a stale or partially updated copy if a mark changed mid-export.
+    if (drag) throw new Error("Finish the current edit before saving.");
+    const bytes = await buildPdf(pages);
+    if (doc !== D || doc.revision !== revision || drag) throw new Error("Document changed. Save again.");
+    return new Blob([bytes], {type: "application/pdf"});
+  }
   catch (e) { console.error(e); toast(T("toast.savefailed", {error: e.message || e}), true); return null; }
   finally { busy(false); }
 }
-async function writeTo(handle, blob) {
+async function writeTo(handle, blob, redacted = false) {
+  const doc = D, revision = D.revision;
   const w = await handle.createWritable(); await w.write(blob); await w.close();
-  D.name = handle.name; setDirty(false); toast(T("toast.saved", {name: handle.name}));
+  if (doc !== D) return;
+  // An Undo in the original editing session must not overwrite a redacted copy.
+  D.handle = redacted ? null : handle;
+  if (!redacted) D.name = handle.name;
+  if (revision === D.revision) setDirty(false);
+  toast(T("toast.saved", {name: handle.name}));
 }
 async function save() {
   if (!D) return;
+  if (D.pages.some(hasRedactions)) return saveAs();
   if (D.handle && D.handle.createWritable) {
     const blob = await makeBlob(); if (!blob) return;
     try { return await writeTo(D.handle, blob); } catch (e) { if (e.name === "AbortError" || e.name === "NotAllowedError") return; }
@@ -878,14 +1034,19 @@ async function save() {
 }
 async function saveAs() {
   if (!D) return;
+  const doc = D, revision = D.revision;
+  const redacted = D.pages.some(hasRedactions);
+  const suggestedName = redacted ? D.name.replace(/(?:-redacted)?\.pdf$/i, "") + "-redacted.pdf" : D.name;
   let handle = null;
   if (window.showSaveFilePicker) {
-    try { handle = await showSaveFilePicker({suggestedName: D.name, types: [{description: "PDF", accept: {"application/pdf": [".pdf"]}}]}); }
+    try { handle = await showSaveFilePicker({suggestedName, types: [{description: "PDF", accept: {"application/pdf": [".pdf"]}}]}); }
     catch (e) { if (e.name === "AbortError") return; }
   }
+  if (doc !== D || doc.revision !== revision) return;
   const blob = await makeBlob(); if (!blob) return;
-  if (handle) { D.handle = handle; return writeTo(handle, blob); }
-  download(blob, D.name); setDirty(false); toast(T("toast.downloading"));
+  if (handle) return writeTo(handle, blob, redacted);
+  if (redacted) D.handle = null;
+  download(blob, suggestedName); setDirty(false); toast(T("toast.downloading"));
 }
 async function extractPages() {
   const n = D.pages.length;
@@ -1066,9 +1227,6 @@ window.addEventListener("resize", () => { if (D) S.els.forEach(el => { el._key =
 
 buildRail();
 updateChrome();
-// test hook (used only by automated checks; harmless for users)
-window.__folio = {openBytes: (bytes, name) => openFile(new File([bytes], name || "test.pdf", {type: "application/pdf"})), buildPdf: () => buildPdf(D.pages), get D() { return D; }, S};
-
 /* ================================================================== hand-off from the home page */
 // The home page can leave a file in IndexedDB (db "folio", store "handoff", key "pending").
 // Take it once, then open it like a dropped file. Fails silently if anything is missing.
