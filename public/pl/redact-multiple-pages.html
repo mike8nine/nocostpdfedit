@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Zaczernianie wielu stron PDF · nocostpdfedit</title>
+<meta name="description" content="Zaznacz raz powtarzające się nazwisko, numer lub nagłówek. Porównaj każdą stronę i sprawdź kopię w przeglądarce.">
+<link rel="canonical" href="https://nocostpdfedit.com/pl/redact-multiple-pages">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-multiple-pages">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-multiple-pages">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-multiple-pages">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-multiple-pages">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-multiple-pages">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-multiple-pages">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-multiple-pages">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-multiple-pages">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-multiple-pages">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-multiple-pages">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=6affa29064fbefc8">
+<link rel="stylesheet" href="/batch/workspace.css?v=6affa29064fbefc8">
+<script type="module" src="/batch/app.js?v=6affa29064fbefc8"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/pl/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/pl/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Krótka instrukcja ↗</a><a href="/pl/#tools">Narzędzia</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Prywatny obszar · Pliki zostają na tej karcie</div>
+<div class="line between"><h1>Zaczernianie wielu stron PDF</h1><button id="clear" hidden>Wyczyść wszystko</button></div>
+<p class="lead" id="lead">Zaznacz raz powtarzające się nazwisko, numer lub nagłówek. Porównaj każdą stronę i sprawdź kopię w przeglądarce.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".pdf,application/pdf" hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="29" y="24" width="75" height="94" rx="6" transform="rotate(-17 62 70)"/>
+        <rect x="106" y="24" width="75" height="94" rx="6" transform="rotate(17 148 70)"/>
+        <rect x="64" y="8" width="82" height="105" rx="6" stroke="#837469"/>
+      </g>
+      <path d="M78 26h31M78 41h54M78 53h34M78 77h54M78 89h43" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <rect x="94" y="36" width="42" height="10" rx="2" fill="#171716"/>
+      <rect x="76" y="72" width="43" height="10" rx="2" fill="#171716"/>
+      <circle cx="148" cy="90" r="20" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M139 90l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Upuść tutaj plik PDF</h2>
+    <div class="line buttons"><button class="primary" id="open" disabled>Otwórz plik PDF</button><button id="demo" disabled>Wypróbuj przykład</button></div>
+    <small>Jeden PDF · Do 100 stron, 64 MiB danych wejściowych i 32 obszarów. Przy dużych plikach może zabraknąć pamięci.</small>
+  </div>
+  <div class="panel intro"><h2>Jak to działa</h2><ol><li>Narysuj ramkę lub dotknij dwóch rogów. Powtórz ją na wszystkich stronach, parzystych, nieparzystych lub w podanym zakresie.</li><li>Porównaj każdy wycinek z oryginałem. Popraw przesunięte ramki i sprawdź strony bez oznaczeń.</li><li>Utwórz kopię z samych obrazów. Przed pobraniem otworzymy ją ponownie i sprawdzimy piksele oraz ukryte dane.</li></ol></div>
+</section>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Tylko przykłady. Bez dokumentów osobistych. Powtórz M1 na wszystkich czterech stronach. Na stronie 3 numer konta jest przesunięty w prawo.</p>
+  <ol class="steps"><li id="s1">Zaznacz obszary</li><li id="s2">Przejrzyj strony</li><li id="s3">Sprawdź kopię</li></ol>
+</div>
+<p id="status" role="status" tabindex="-1">Otwieranie…</p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Strona −">←</button><select id="page" aria-label="Strona"></select><button id="next" aria-label="Strona +">→</button></div>
+      <label class="line">Powiększenie <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Strona"></canvas></div>
+    <p class="hint" id="tip">Przeciągnij lub dotknij dwóch rogów. Aby zmienić oznaczenie, wybierz je po prawej lub poniżej.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2>Zaznacz obszary</h2><button id="undo" class="link">Cofnij (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw">Narysuj ponownie</button><button id="remove">Usuń tutaj</button></div>
+    <details id="numbers">
+      <summary>Położenie i rozmiar (%)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="x"></label><label>Y<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="h"></label></div>
+      <div class="line"><button id="apply">Zmień tutaj</button><button id="create">＋ Zaczernienie</button></div>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>Powtórz obszar</legend>
+      <select id="mode" aria-label="Powtórz obszar"><option value="all">Wszystkie strony</option><option value="odd">Strony nieparzyste</option><option value="even">Strony parzyste</option><option value="range">Zakres stron</option></select>
+      <input id="range" placeholder="2-5, 8" aria-label="Zakres stron" hidden autocomplete="off">
+      <label class="line">Pomiń<input id="except" placeholder="3, 5-7" autocomplete="off"></label>
+      <p class="hint">Dodaje tylko brakujące oznaczenia. Pominięte strony zachowują swoje oznaczenia.</p>
+      <button id="repeat" class="full">Powtórz obszar</button>
+    </fieldset>
+    <button id="review" class="primary full">Przejrzyj strony →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Sprawdź kopię</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Sprawdź widoczne szczegóły. Automatyczna kontrola może przeoczyć niektóre wystąpienia.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">Po sprawdzeniu kopii chcę ją pobrać.</label>
+    <a class="button full primary" id="download" download="redacted-copy.pdf" hidden>Pobierz PDF</a>
+    <button class="full" id="revise">Zaznacz obszary</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Przejrzyj strony</h2><button id="back">← Zaznacz obszary</button></div>
+  <p class="hint">Sprawdź ramki. Otwórz całe strony, aby znaleźć inne wystąpienia. Treść może zmienić położenie.</p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier">← Strona</button><b id="progress"></b><button class="primary" id="approve">Potwierdzam sprawdzenie tych stron →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">Zgadzam się na kopię wszystkich stron w formie obrazów. Zniknie wyszukiwanie tekstu, tekst dla czytników ekranu, linki, notatki i załączniki. Plik może być większy.</label>
+    <button class="primary full" id="prepare" disabled>Utwórz i sprawdź kopię →</button>
+  </div>
+</section>
+<button id="cancel" hidden>Anuluj</button>
+<p class="footnote">Pliki podpisane, zaszyfrowane, z warstwami lub formularzami interaktywnymi nie są obsługiwane. Zachowaj oryginał.</p>
+<details id="assistant" class="panel">
+  <summary>Korzystanie z asystenta AI</summary>
+  <p>Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.</p><p class="hint">Opcjonalne narzędzia udostępniają numery stron, identyfikatory oznaczeń i wyniki kontroli. Asystent może powtórzyć oznaczenie. To Ty wybierasz, co ukryć, zatwierdzasz strony i pobierasz kopię.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Włącz narzędzia asystenta na tej karcie</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definicje narzędzi ↗</a>
+</details>
+<footer class="line between"><a href="/pl/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Krótka instrukcja ↗</a><a href="/pl/privacy" target="_blank" rel="noopener noreferrer">Prywatność ↗</a></footer>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Prywatny obszar · Pliki zostają na tej karcie&quot;,&quot;help&quot;:&quot;Krótka instrukcja&quot;,&quot;tools&quot;:&quot;Narzędzia&quot;,&quot;privacy&quot;:&quot;Prywatność&quot;,&quot;clear&quot;:&quot;Wyczyść wszystko&quot;,&quot;demo&quot;:&quot;Wypróbuj przykład&quot;,&quot;cancel&quot;:&quot;Anuluj&quot;,&quot;download&quot;:&quot;Pobierz PDF&quot;,&quot;page&quot;:&quot;Strona&quot;,&quot;zoom&quot;:&quot;Powiększenie&quot;,&quot;before&quot;:&quot;Oryginał&quot;,&quot;loading&quot;:&quot;Otwieranie…&quot;,&quot;checking&quot;:&quot;Sprawdzanie PDF&quot;,&quot;cancelled&quot;:&quot;Anulowano. Pliki są nadal tutaj.&quot;,&quot;failure&quot;:&quot;Nie można zweryfikować PDF. Spróbuj mniejszych plików lub innego dokumentu.&quot;,&quot;startup&quot;:&quot;Nie udało się załadować narzędzia. Odśwież stronę.&quot;,&quot;invalid&quot;:&quot;Nie można otworzyć pliku.&quot;,&quot;encrypted&quot;:&quot;PDF chroniony hasłem. Wybierz odblokowaną kopię.&quot;,&quot;signed&quot;:&quot;Podpisany PDF. Zachowaj oryginał oddzielnie.&quot;,&quot;form&quot;:&quot;Formularz interaktywny. Wybierz nieinteraktywną kopię.&quot;,&quot;unsupported&quot;:&quot;Nieobsługiwany plik lub osadzona zawartość.&quot;,&quot;assistant&quot;:&quot;Korzystanie z asystenta AI&quot;,&quot;observe&quot;:&quot;Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.&quot;,&quot;enable&quot;:&quot;Włącz narzędzia asystenta na tej karcie&quot;,&quot;on&quot;:&quot;Narzędzia włączone. Zmiany zobaczysz tutaj.&quot;,&quot;off&quot;:&quot;Narzędzia asystenta wyłączone.&quot;,&quot;fallback&quot;:&quot;Ta przeglądarka nie obsługuje narzędzi bezpośrednich. Użyj zwykłych przycisków.&quot;,&quot;commands&quot;:&quot;Definicje narzędzi&quot;,&quot;exampleNote&quot;:&quot;Tylko przykłady. Bez dokumentów osobistych.&quot;,&quot;overlay&quot;:&quot;Adnotacje mogą zasłaniać treść. Użyj kopii bez nakładek, aby nie ujawnić ukrytych danych.&quot;,&quot;title&quot;:&quot;Zaczernianie wielu stron PDF&quot;,&quot;lead&quot;:&quot;Zaznacz raz powtarzające się nazwisko, numer lub nagłówek. Porównaj każdą stronę i sprawdź kopię w przeglądarce.&quot;,&quot;capacity&quot;:&quot;Jeden PDF · Do 100 stron, 64 MiB danych wejściowych i 32 obszarów. Przy dużych plikach może zabraknąć pamięci.&quot;,&quot;one&quot;:&quot;Wybierz jeden plik PDF.&quot;,&quot;how&quot;:&quot;Jak to działa&quot;,&quot;step1&quot;:&quot;Narysuj ramkę lub dotknij dwóch rogów. Powtórz ją na wszystkich stronach, parzystych, nieparzystych lub w podanym zakresie.&quot;,&quot;step2&quot;:&quot;Porównaj każdy wycinek z oryginałem. Popraw przesunięte ramki i sprawdź strony bez oznaczeń.&quot;,&quot;step3&quot;:&quot;Utwórz kopię z samych obrazów. Przed pobraniem otworzymy ją ponownie i sprawdzimy piksele oraz ukryte dane.&quot;,&quot;mark&quot;:&quot;Zaznacz obszary&quot;,&quot;review&quot;:&quot;Przejrzyj strony&quot;,&quot;check&quot;:&quot;Sprawdź kopię&quot;,&quot;draw&quot;:&quot;Przeciągnij lub dotknij dwóch rogów. Aby zmienić oznaczenie, wybierz je po prawej lub poniżej.&quot;,&quot;second&quot;:&quot;Wybierz przeciwległy róg. Esc anuluje.&quot;,&quot;adjust&quot;:&quot;Narysuj obszar ponownie na tej stronie. Esc anuluje.&quot;,&quot;mismatch&quot;:&quot;Inny układ. Narysuj oznaczenie ponownie lub je usuń.&quot;,&quot;edge&quot;:&quot;Ślady przy krawędzi. Sprawdź, czy widać znaki.&quot;,&quot;bounds&quot;:&quot;Dokończ ramkę wewnątrz strony lub anuluj.&quot;,&quot;count&quot;:&quot;Oznaczenia · {0}   /   Strony · {1}&quot;,&quot;redraw&quot;:&quot;Narysuj ponownie&quot;,&quot;remove&quot;:&quot;Usuń tutaj&quot;,&quot;position&quot;:&quot;Położenie i rozmiar&quot;,&quot;apply&quot;:&quot;Zmień tutaj&quot;,&quot;repeat&quot;:&quot;Powtórz obszar&quot;,&quot;all&quot;:&quot;Wszystkie strony&quot;,&quot;odd&quot;:&quot;Strony nieparzyste&quot;,&quot;even&quot;:&quot;Strony parzyste&quot;,&quot;range&quot;:&quot;Zakres stron&quot;,&quot;except&quot;:&quot;Pomiń&quot;,&quot;keep&quot;:&quot;Dodaje tylko brakujące oznaczenia. Pominięte strony zachowują swoje oznaczenia.&quot;,&quot;rangeError&quot;:&quot;Sprawdź numery stron. Przykład 1-3, 5.&quot;,&quot;noChange&quot;:&quot;Nie wybrano nowych stron.&quot;,&quot;inspect&quot;:&quot;Sprawdź ramki. Otwórz całe strony, aby znaleźć inne wystąpienia. Treść może zmienić położenie.&quot;,&quot;adjustPage&quot;:&quot;Edytuj stronę&quot;,&quot;unmarked&quot;:&quot;Brak oznaczeń. Ta strona pozostanie widoczna.&quot;,&quot;after&quot;:&quot;Z oznaczeniami&quot;,&quot;approve&quot;:&quot;Potwierdzam sprawdzenie tych stron&quot;,&quot;loss&quot;:&quot;Zgadzam się na kopię wszystkich stron w formie obrazów. Zniknie wyszukiwanie tekstu, tekst dla czytników ekranu, linki, notatki i załączniki. Plik może być większy.&quot;,&quot;prepare&quot;:&quot;Utwórz i sprawdź kopię&quot;,&quot;building&quot;:&quot;Tworzenie kopii&quot;,&quot;passed&quot;:&quot;Ponownie otwarte strony · {0}. Sprawdzone zaczernienia · {1}.&quot;,&quot;noText&quot;:&quot;Nie wykryto warstwy tekstowej&quot;,&quot;noNotes&quot;:&quot;Nie wykryto adnotacji ani załączników&quot;,&quot;noMeta&quot;:&quot;Nie wykryto metadanych źródłowych&quot;,&quot;warning&quot;:&quot;Sprawdź widoczne szczegóły. Automatyczna kontrola może przeoczyć niektóre wystąpienia.&quot;,&quot;final&quot;:&quot;Po sprawdzeniu kopii chcę ją pobrać.&quot;,&quot;limits&quot;:&quot;Pliki podpisane, zaszyfrowane, z warstwami lub formularzami interaktywnymi nie są obsługiwane. Zachowaj oryginał.&quot;,&quot;demoTip&quot;:&quot;Powtórz M1 na wszystkich czterech stronach. Na stronie 3 numer konta jest przesunięty w prawo.&quot;,&quot;aiNote&quot;:&quot;Opcjonalne narzędzia udostępniają numery stron, identyfikatory oznaczeń i wyniki kontroli. Asystent może powtórzyć oznaczenie. To Ty wybierasz, co ukryć, zatwierdzasz strony i pobierasz kopię.&quot;,&quot;drop&quot;:&quot;Upuść tutaj plik PDF&quot;,&quot;open&quot;:&quot;Otwórz plik PDF&quot;,&quot;undo&quot;:&quot;Cofnij (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Zaczernienie&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

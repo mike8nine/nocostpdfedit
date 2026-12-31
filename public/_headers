@@ -38,3 +38,18 @@
   Content-Type: text/markdown; charset=utf-8
 /:locale/help/*.md
   Content-Type: text/markdown; charset=utf-8
+
+# Local batch redaction uses only preloaded first-party assets.
+/redact-multiple-pages
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/redact-multiple-pages
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/batch/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'

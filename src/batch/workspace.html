@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{title}} · nocostpdfedit</title>
+<meta name="description" content="{{lead}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v={{version}}">
+<link rel="stylesheet" href="/batch/workspace.css?v={{version}}">
+<script type="module" src="/batch/app.js?v={{version}}"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="{{base}}/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/#tools">{{tools}}</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>{{private}}</div>
+<div class="line between"><h1>{{title}}</h1><button id="clear" hidden>{{clear}}</button></div>
+<p class="lead" id="lead">{{lead}}</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".pdf,application/pdf" hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="29" y="24" width="75" height="94" rx="6" transform="rotate(-17 62 70)"/>
+        <rect x="106" y="24" width="75" height="94" rx="6" transform="rotate(17 148 70)"/>
+        <rect x="64" y="8" width="82" height="105" rx="6" stroke="#837469"/>
+      </g>
+      <path d="M78 26h31M78 41h54M78 53h34M78 77h54M78 89h43" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <rect x="94" y="36" width="42" height="10" rx="2" fill="#171716"/>
+      <rect x="76" y="72" width="43" height="10" rx="2" fill="#171716"/>
+      <circle cx="148" cy="90" r="20" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M139 90l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>{{drop}}</h2>
+    <div class="line buttons"><button class="primary" id="open" disabled>{{open}}</button><button id="demo" disabled>{{demo}}</button></div>
+    <small>{{capacity}}</small>
+  </div>
+  <div class="panel intro"><h2>{{how}}</h2><ol>{{steps}}</ol></div>
+</section>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>{{exampleNote}} {{demoTip}}</p>
+  <ol class="steps"><li id="s1">{{mark}}</li><li id="s2">{{review}}</li><li id="s3">{{check}}</li></ol>
+</div>
+<p id="status" role="status" tabindex="-1">{{loading}}</p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="{{page}} −">←</button><select id="page" aria-label="{{page}}"></select><button id="next" aria-label="{{page}} +">→</button></div>
+      <label class="line">{{zoom}} <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="{{page}}"></canvas></div>
+    <p class="hint" id="tip">{{draw}}</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2>{{mark}}</h2><button id="undo" class="link">{{undo}}</button></div>
+    <p id="count" class="hint"></p>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw">{{redraw}}</button><button id="remove">{{remove}}</button></div>
+    <details id="numbers">
+      <summary>{{position}} (%)</summary>
+      <div class="coords">{{coordinates}}</div>
+      <div class="line"><button id="apply">{{apply}}</button><button id="create">＋ {{area}}</button></div>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>{{repeat}}</legend>
+      <select id="mode" aria-label="{{repeat}}"><option value="all">{{all}}</option><option value="odd">{{odd}}</option><option value="even">{{even}}</option><option value="range">{{range}}</option></select>
+      <input id="range" placeholder="2-5, 8" aria-label="{{range}}" hidden autocomplete="off">
+      <label class="line">{{except}}<input id="except" placeholder="3, 5-7" autocomplete="off"></label>
+      <p class="hint">{{keep}}</p>
+      <button id="repeat" class="full">{{repeat}}</button>
+    </fieldset>
+    <button id="review" class="primary full">{{review}} →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>{{check}}</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">{{warning}}</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">{{final}}</label>
+    <a class="button full primary" id="download" download="redacted-copy.pdf" hidden>{{download}}</a>
+    <button class="full" id="revise">{{mark}}</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>{{review}}</h2><button id="back">← {{mark}}</button></div>
+  <p class="hint">{{inspect}}</p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier">← {{page}}</button><b id="progress"></b><button class="primary" id="approve">{{approve}} →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">{{loss}}</label>
+    <button class="primary full" id="prepare" disabled>{{prepare}} →</button>
+  </div>
+</section>
+<button id="cancel" hidden>{{cancel}}</button>
+<p class="footnote">{{limits}}</p>
+<details id="assistant" class="panel">
+  <summary>{{assistant}}</summary>
+  <p>{{observe}}</p><p class="hint">{{aiNote}}</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>{{enable}}</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">{{commands}} ↗</a>
+</details>
+<footer class="line between"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/privacy" target="_blank" rel="noopener noreferrer">{{privacy}} ↗</a></footer>
+</main>
+<template id="strings">{{strings}}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

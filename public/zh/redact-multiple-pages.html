@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>批量遮盖 PDF 多页内容 · nocostpdfedit</title>
+<meta name="description" content="只需框选一次，即可遮盖重复出现的姓名、号码或页眉。在浏览器中逐页对比并检查导出副本。">
+<link rel="canonical" href="https://nocostpdfedit.com/zh/redact-multiple-pages">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-multiple-pages">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-multiple-pages">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-multiple-pages">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-multiple-pages">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-multiple-pages">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-multiple-pages">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-multiple-pages">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-multiple-pages">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-multiple-pages">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-multiple-pages">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=6affa29064fbefc8">
+<link rel="stylesheet" href="/batch/workspace.css?v=6affa29064fbefc8">
+<script type="module" src="/batch/app.js?v=6affa29064fbefc8"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<div class="line between"><h1>批量遮盖 PDF 多页内容</h1><button id="clear" hidden>全部清除</button></div>
+<p class="lead" id="lead">只需框选一次，即可遮盖重复出现的姓名、号码或页眉。在浏览器中逐页对比并检查导出副本。</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".pdf,application/pdf" hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="29" y="24" width="75" height="94" rx="6" transform="rotate(-17 62 70)"/>
+        <rect x="106" y="24" width="75" height="94" rx="6" transform="rotate(17 148 70)"/>
+        <rect x="64" y="8" width="82" height="105" rx="6" stroke="#837469"/>
+      </g>
+      <path d="M78 26h31M78 41h54M78 53h34M78 77h54M78 89h43" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <rect x="94" y="36" width="42" height="10" rx="2" fill="#171716"/>
+      <rect x="76" y="72" width="43" height="10" rx="2" fill="#171716"/>
+      <circle cx="148" cy="90" r="20" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M139 90l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>把PDF文件拖到这里</h2>
+    <div class="line buttons"><button class="primary" id="open" disabled>打开PDF</button><button id="demo" disabled>试用示例</button></div>
+    <small>一次处理一个 PDF，最多 100 页、64 MiB 输入文件、32 个区域。大文件可能超出内存限制。</small>
+  </div>
+  <div class="panel intro"><h2>使用方法</h2><ol><li>拖出矩形框或点按两个对角。可重复到所有页、奇数页、偶数页或指定页码。</li><li>对照原文逐一检查局部图像。调整错位的遮盖框，并检查未标记的页面。</li><li>创建纯图像副本。下载前，我们会重新打开副本并检查像素和隐藏数据。</li></ol></div>
+</section>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>仅含示例文件，没有个人文档。 将 M1 重复到所有四页。第 3 页的账号向右偏移了。</p>
+  <ol class="steps"><li id="s1">标记区域</li><li id="s2">逐页检查</li><li id="s3">验证副本</li></ol>
+</div>
+<p id="status" role="status" tabindex="-1">正在打开…</p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="页 −">←</button><select id="page" aria-label="页"></select><button id="next" aria-label="页 +">→</button></div>
+      <label class="line">缩放 <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="页"></canvas></div>
+    <p class="hint" id="tip">拖动或点按两个对角来添加区域。选择右侧或下方的标记即可修改。</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2>标记区域</h2><button id="undo" class="link">撤销（Ctrl+Z）</button></div>
+    <p id="count" class="hint"></p>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw">在本页重画</button><button id="remove">从本页移除</button></div>
+    <details id="numbers">
+      <summary>位置和大小 (%)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="x"></label><label>Y<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="h"></label></div>
+      <div class="line"><button id="apply">更新本页</button><button id="create">＋ 涂黑框</button></div>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>重复遮盖区域</legend>
+      <select id="mode" aria-label="重复遮盖区域"><option value="all">所有页</option><option value="odd">奇数页</option><option value="even">偶数页</option><option value="range">页码范围</option></select>
+      <input id="range" placeholder="2-5, 8" aria-label="页码范围" hidden autocomplete="off">
+      <label class="line">跳过<input id="except" placeholder="3, 5-7" autocomplete="off"></label>
+      <p class="hint">只添加缺少的标记。跳过的页面仍保留已有标记。</p>
+      <button id="repeat" class="full">重复遮盖区域</button>
+    </fieldset>
+    <button id="review" class="primary full">逐页检查 →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>验证副本</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">我已检查副本，准备下载。</label>
+    <a class="button full primary" id="download" download="redacted-copy.pdf" hidden>下载 PDF</a>
+    <button class="full" id="revise">标记区域</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>逐页检查</h2><button id="back">← 标记区域</button></div>
+  <p class="hint">检查所有遮盖框。打开完整页面查看其他出现位置。相同位置的内容可能不同。</p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier">← 页</button><b id="progress"></b><button class="primary" id="approve">这些页面已检查 →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">我同意将所有页面转为纯图像。副本将失去文本搜索、屏幕阅读器文本、链接、批注及附件。文件可能变大。</label>
+    <button class="primary full" id="prepare" disabled>创建并验证副本 →</button>
+  </div>
+</section>
+<button id="cancel" hidden>取消</button>
+<p class="footnote">不支持已签名、已加密、带图层或交互表单的 PDF。请保留原件。</p>
+<details id="assistant" class="panel">
+  <summary>使用 AI 助手</summary>
+  <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p class="hint">可选工具会分享页码、标记编号和检查结果。助手可重复已有标记。由您选择遮盖内容、确认页面并下载副本。</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>在此标签页启用助手工具</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a>
+</details>
+<footer class="line between"><a href="/zh/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/privacy" target="_blank" rel="noopener noreferrer">隐私 ↗</a></footer>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载 PDF&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;cancelled&quot;:&quot;已取消。文件仍在这里。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;signed&quot;:&quot;已签名的 PDF。请单独保留签名原件。&quot;,&quot;form&quot;:&quot;交互式表单。请使用非交互式副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;overlay&quot;:&quot;此 PDF 中的批注可能遮住了内容。请使用不含覆盖层的副本，以免露出隐藏信息。&quot;,&quot;title&quot;:&quot;批量遮盖 PDF 多页内容&quot;,&quot;lead&quot;:&quot;只需框选一次，即可遮盖重复出现的姓名、号码或页眉。在浏览器中逐页对比并检查导出副本。&quot;,&quot;capacity&quot;:&quot;一次处理一个 PDF，最多 100 页、64 MiB 输入文件、32 个区域。大文件可能超出内存限制。&quot;,&quot;one&quot;:&quot;请一次选择一个 PDF。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;step1&quot;:&quot;拖出矩形框或点按两个对角。可重复到所有页、奇数页、偶数页或指定页码。&quot;,&quot;step2&quot;:&quot;对照原文逐一检查局部图像。调整错位的遮盖框，并检查未标记的页面。&quot;,&quot;step3&quot;:&quot;创建纯图像副本。下载前，我们会重新打开副本并检查像素和隐藏数据。&quot;,&quot;mark&quot;:&quot;标记区域&quot;,&quot;review&quot;:&quot;逐页检查&quot;,&quot;check&quot;:&quot;验证副本&quot;,&quot;draw&quot;:&quot;拖动或点按两个对角来添加区域。选择右侧或下方的标记即可修改。&quot;,&quot;second&quot;:&quot;请选择对角。按 Esc 取消。&quot;,&quot;adjust&quot;:&quot;在本页重新框选。按 Esc 取消。&quot;,&quot;mismatch&quot;:&quot;页面布局不同。请重新框选或移除该标记。&quot;,&quot;edge&quot;:&quot;边缘附近有笔迹。请检查是否露出字符。&quot;,&quot;bounds&quot;:&quot;请在页面内完成框选或取消操作。&quot;,&quot;count&quot;:&quot;标记数 · {0}   /   页数 · {1}&quot;,&quot;redraw&quot;:&quot;在本页重画&quot;,&quot;remove&quot;:&quot;从本页移除&quot;,&quot;position&quot;:&quot;位置和大小&quot;,&quot;apply&quot;:&quot;更新本页&quot;,&quot;repeat&quot;:&quot;重复遮盖区域&quot;,&quot;all&quot;:&quot;所有页&quot;,&quot;odd&quot;:&quot;奇数页&quot;,&quot;even&quot;:&quot;偶数页&quot;,&quot;range&quot;:&quot;页码范围&quot;,&quot;except&quot;:&quot;跳过&quot;,&quot;keep&quot;:&quot;只添加缺少的标记。跳过的页面仍保留已有标记。&quot;,&quot;rangeError&quot;:&quot;请检查页码。示例 1-3, 5。&quot;,&quot;noChange&quot;:&quot;未选择新页面。&quot;,&quot;inspect&quot;:&quot;检查所有遮盖框。打开完整页面查看其他出现位置。相同位置的内容可能不同。&quot;,&quot;adjustPage&quot;:&quot;编辑本页&quot;,&quot;unmarked&quot;:&quot;未标记。本页内容将保持可见。&quot;,&quot;after&quot;:&quot;遮盖后&quot;,&quot;approve&quot;:&quot;这些页面已检查&quot;,&quot;loss&quot;:&quot;我同意将所有页面转为纯图像。副本将失去文本搜索、屏幕阅读器文本、链接、批注及附件。文件可能变大。&quot;,&quot;prepare&quot;:&quot;创建并验证副本&quot;,&quot;building&quot;:&quot;正在创建副本&quot;,&quot;passed&quot;:&quot;已重新打开的页数 · {0}。已检查的黑色区域 · {1}。&quot;,&quot;noText&quot;:&quot;未检测到文本层&quot;,&quot;noNotes&quot;:&quot;未检测到批注或附件&quot;,&quot;noMeta&quot;:&quot;未检测到源文件元数据&quot;,&quot;warning&quot;:&quot;请检查可见内容。自动检查可能无法发现所有遗漏。&quot;,&quot;final&quot;:&quot;我已检查副本，准备下载。&quot;,&quot;limits&quot;:&quot;不支持已签名、已加密、带图层或交互表单的 PDF。请保留原件。&quot;,&quot;demoTip&quot;:&quot;将 M1 重复到所有四页。第 3 页的账号向右偏移了。&quot;,&quot;aiNote&quot;:&quot;可选工具会分享页码、标记编号和检查结果。助手可重复已有标记。由您选择遮盖内容、确认页面并下载副本。&quot;,&quot;drop&quot;:&quot;把PDF文件拖到这里&quot;,&quot;open&quot;:&quot;打开PDF&quot;,&quot;undo&quot;:&quot;撤销（Ctrl+Z）&quot;,&quot;area&quot;:&quot;涂黑框&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

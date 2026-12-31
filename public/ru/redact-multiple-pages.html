@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Скрыть данные на нескольких страницах PDF · nocostpdfedit</title>
+<meta name="description" content="Один раз выделите повторяющееся имя, номер или заголовок. Сравните страницы и проверьте копию в браузере.">
+<link rel="canonical" href="https://nocostpdfedit.com/ru/redact-multiple-pages">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-multiple-pages">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-multiple-pages">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-multiple-pages">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-multiple-pages">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-multiple-pages">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-multiple-pages">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-multiple-pages">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-multiple-pages">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-multiple-pages">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-multiple-pages">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=6affa29064fbefc8">
+<link rel="stylesheet" href="/batch/workspace.css?v=6affa29064fbefc8">
+<script type="module" src="/batch/app.js?v=6affa29064fbefc8"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Приватный режим · Файлы остаются в этой вкладке</div>
+<div class="line between"><h1>Скрыть данные на нескольких страницах PDF</h1><button id="clear" hidden>Очистить всё</button></div>
+<p class="lead" id="lead">Один раз выделите повторяющееся имя, номер или заголовок. Сравните страницы и проверьте копию в браузере.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".pdf,application/pdf" hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="29" y="24" width="75" height="94" rx="6" transform="rotate(-17 62 70)"/>
+        <rect x="106" y="24" width="75" height="94" rx="6" transform="rotate(17 148 70)"/>
+        <rect x="64" y="8" width="82" height="105" rx="6" stroke="#837469"/>
+      </g>
+      <path d="M78 26h31M78 41h54M78 53h34M78 77h54M78 89h43" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <rect x="94" y="36" width="42" height="10" rx="2" fill="#171716"/>
+      <rect x="76" y="72" width="43" height="10" rx="2" fill="#171716"/>
+      <circle cx="148" cy="90" r="20" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M139 90l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Перетащите PDF-файл сюда</h2>
+    <div class="line buttons"><button class="primary" id="open" disabled>Открыть PDF</button><button id="demo" disabled>Открыть пример</button></div>
+    <small>Один PDF · До 100 страниц, 64 МиБ на входе и 32 областей. Большие файлы могут превысить объём памяти.</small>
+  </div>
+  <div class="panel intro"><h2>Как это работает</h2><ol><li>Нарисуйте рамку или коснитесь двух углов. Повторите на всех страницах, чётных, нечётных или в заданном диапазоне.</li><li>Сравните каждый фрагмент с оригиналом. Исправьте смещения и проверьте страницы без отметок.</li><li>Создайте копию из изображений. Перед скачиванием мы заново откроем её и проверим пиксели и скрытые данные.</li></ol></div>
+</section>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Только примеры. Без личных документов. Повторите M1 на всех четырёх страницах. На странице 3 номер счёта сдвинут вправо.</p>
+  <ol class="steps"><li id="s1">Выделить</li><li id="s2">Просмотреть</li><li id="s3">Проверить копию</li></ol>
+</div>
+<p id="status" role="status" tabindex="-1">Открытие…</p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Страница −">←</button><select id="page" aria-label="Страница"></select><button id="next" aria-label="Страница +">→</button></div>
+      <label class="line">Масштаб <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Страница"></canvas></div>
+    <p class="hint" id="tip">Проведите по странице или коснитесь двух углов. Выберите отметку справа или снизу для изменения.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2>Выделить</h2><button id="undo" class="link">Отменить (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw">Перерисовать здесь</button><button id="remove">Убрать здесь</button></div>
+    <details id="numbers">
+      <summary>Положение и размер (%)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="x"></label><label>Y<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="h"></label></div>
+      <div class="line"><button id="apply">Обновить здесь</button><button id="create">＋ Закрашенная область</button></div>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>Повторить область</legend>
+      <select id="mode" aria-label="Повторить область"><option value="all">Все страницы</option><option value="odd">Нечётные страницы</option><option value="even">Чётные страницы</option><option value="range">Диапазон страниц</option></select>
+      <input id="range" placeholder="2-5, 8" aria-label="Диапазон страниц" hidden autocomplete="off">
+      <label class="line">Пропустить<input id="except" placeholder="3, 5-7" autocomplete="off"></label>
+      <p class="hint">Добавляются только недостающие отметки. На пропущенных страницах сохраняются прежние отметки.</p>
+      <button id="repeat" class="full">Повторить область</button>
+    </fieldset>
+    <button id="review" class="primary full">Просмотреть →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Проверить копию</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Проверьте видимые данные. Автоматическая проверка может пропустить отдельные вхождения.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">Я проверил копию и хочу её скачать.</label>
+    <a class="button full primary" id="download" download="redacted-copy.pdf" hidden>Скачать PDF</a>
+    <button class="full" id="revise">Выделить</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Просмотреть</h2><button id="back">← Выделить</button></div>
+  <p class="hint">Проверьте рамки. Откройте каждую страницу целиком и поищите другие вхождения. Содержимое может сместиться.</p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier">← Страница</button><b id="progress"></b><button class="primary" id="approve">Эти страницы проверены →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">Я согласен на копию всех страниц в виде изображений. Исчезнут поиск, текст для экранных дикторов, ссылки, заметки и вложения. Размер файла может увеличиться.</label>
+    <button class="primary full" id="prepare" disabled>Создать и проверить копию →</button>
+  </div>
+</section>
+<button id="cancel" hidden>Отменить</button>
+<p class="footnote">PDF с подписями, шифрованием, слоями и интерактивными формами не поддерживаются. Сохраните оригинал.</p>
+<details id="assistant" class="panel">
+  <summary>Работа с ИИ-помощником</summary>
+  <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p class="hint">Дополнительные инструменты передают номера страниц, идентификаторы отметок и результаты проверки. Помощник может повторить отметку. Вы выбираете, что скрыть, подтверждаете страницы и скачиваете копию.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Разрешить инструменты помощника в этой вкладке</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Описание инструментов ↗</a>
+</details>
+<footer class="line between"><a href="/ru/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/privacy" target="_blank" rel="noopener noreferrer">Конфиденциальность ↗</a></footer>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Приватный режим · Файлы остаются в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;download&quot;:&quot;Скачать PDF&quot;,&quot;page&quot;:&quot;Страница&quot;,&quot;zoom&quot;:&quot;Масштаб&quot;,&quot;before&quot;:&quot;Оригинал&quot;,&quot;loading&quot;:&quot;Открытие…&quot;,&quot;checking&quot;:&quot;Проверка PDF&quot;,&quot;cancelled&quot;:&quot;Отменено. Файлы остались на месте.&quot;,&quot;failure&quot;:&quot;Не удалось проверить PDF. Попробуйте файлы поменьше или другой документ.&quot;,&quot;startup&quot;:&quot;Не удалось загрузить инструмент. Обновите страницу.&quot;,&quot;invalid&quot;:&quot;Не удалось открыть файл.&quot;,&quot;encrypted&quot;:&quot;PDF защищён паролем. Выберите разблокированную копию.&quot;,&quot;signed&quot;:&quot;Подписанный PDF. Храните подписанный оригинал отдельно.&quot;,&quot;form&quot;:&quot;Интерактивная форма. Выберите неинтерактивную копию.&quot;,&quot;unsupported&quot;:&quot;Файл или вложенные данные не поддерживаются.&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Только примеры. Без личных документов.&quot;,&quot;overlay&quot;:&quot;Аннотации могут закрывать данные. Используйте копию без наложений, чтобы не раскрыть скрытые сведения.&quot;,&quot;title&quot;:&quot;Скрыть данные на нескольких страницах PDF&quot;,&quot;lead&quot;:&quot;Один раз выделите повторяющееся имя, номер или заголовок. Сравните страницы и проверьте копию в браузере.&quot;,&quot;capacity&quot;:&quot;Один PDF · До 100 страниц, 64 МиБ на входе и 32 областей. Большие файлы могут превысить объём памяти.&quot;,&quot;one&quot;:&quot;Выберите один PDF.&quot;,&quot;how&quot;:&quot;Как это работает&quot;,&quot;step1&quot;:&quot;Нарисуйте рамку или коснитесь двух углов. Повторите на всех страницах, чётных, нечётных или в заданном диапазоне.&quot;,&quot;step2&quot;:&quot;Сравните каждый фрагмент с оригиналом. Исправьте смещения и проверьте страницы без отметок.&quot;,&quot;step3&quot;:&quot;Создайте копию из изображений. Перед скачиванием мы заново откроем её и проверим пиксели и скрытые данные.&quot;,&quot;mark&quot;:&quot;Выделить&quot;,&quot;review&quot;:&quot;Просмотреть&quot;,&quot;check&quot;:&quot;Проверить копию&quot;,&quot;draw&quot;:&quot;Проведите по странице или коснитесь двух углов. Выберите отметку справа или снизу для изменения.&quot;,&quot;second&quot;:&quot;Выберите противоположный угол. Esc для отмены.&quot;,&quot;adjust&quot;:&quot;Заново выделите область на этой странице. Esc для отмены.&quot;,&quot;mismatch&quot;:&quot;Другая разметка. Заново выделите область или удалите отметку.&quot;,&quot;edge&quot;:&quot;Следы у края. Проверьте, остались ли видимые символы.&quot;,&quot;bounds&quot;:&quot;Завершите рамку внутри страницы или отмените действие.&quot;,&quot;count&quot;:&quot;Отметки · {0}   /   Страницы · {1}&quot;,&quot;redraw&quot;:&quot;Перерисовать здесь&quot;,&quot;remove&quot;:&quot;Убрать здесь&quot;,&quot;position&quot;:&quot;Положение и размер&quot;,&quot;apply&quot;:&quot;Обновить здесь&quot;,&quot;repeat&quot;:&quot;Повторить область&quot;,&quot;all&quot;:&quot;Все страницы&quot;,&quot;odd&quot;:&quot;Нечётные страницы&quot;,&quot;even&quot;:&quot;Чётные страницы&quot;,&quot;range&quot;:&quot;Диапазон страниц&quot;,&quot;except&quot;:&quot;Пропустить&quot;,&quot;keep&quot;:&quot;Добавляются только недостающие отметки. На пропущенных страницах сохраняются прежние отметки.&quot;,&quot;rangeError&quot;:&quot;Проверьте номера страниц. Пример 1-3, 5.&quot;,&quot;noChange&quot;:&quot;Новые страницы не выбраны.&quot;,&quot;inspect&quot;:&quot;Проверьте рамки. Откройте каждую страницу целиком и поищите другие вхождения. Содержимое может сместиться.&quot;,&quot;adjustPage&quot;:&quot;Изменить страницу&quot;,&quot;unmarked&quot;:&quot;Нет отметок. Эта страница останется видимой.&quot;,&quot;after&quot;:&quot;С отметками&quot;,&quot;approve&quot;:&quot;Эти страницы проверены&quot;,&quot;loss&quot;:&quot;Я согласен на копию всех страниц в виде изображений. Исчезнут поиск, текст для экранных дикторов, ссылки, заметки и вложения. Размер файла может увеличиться.&quot;,&quot;prepare&quot;:&quot;Создать и проверить копию&quot;,&quot;building&quot;:&quot;Создание копии&quot;,&quot;passed&quot;:&quot;Заново открыто страниц · {0}. Проверено чёрных областей · {1}.&quot;,&quot;noText&quot;:&quot;Текстовый слой не обнаружен&quot;,&quot;noNotes&quot;:&quot;Аннотации и вложения не обнаружены&quot;,&quot;noMeta&quot;:&quot;Исходные метаданные не обнаружены&quot;,&quot;warning&quot;:&quot;Проверьте видимые данные. Автоматическая проверка может пропустить отдельные вхождения.&quot;,&quot;final&quot;:&quot;Я проверил копию и хочу её скачать.&quot;,&quot;limits&quot;:&quot;PDF с подписями, шифрованием, слоями и интерактивными формами не поддерживаются. Сохраните оригинал.&quot;,&quot;demoTip&quot;:&quot;Повторите M1 на всех четырёх страницах. На странице 3 номер счёта сдвинут вправо.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты передают номера страниц, идентификаторы отметок и результаты проверки. Помощник может повторить отметку. Вы выбираете, что скрыть, подтверждаете страницы и скачиваете копию.&quot;,&quot;drop&quot;:&quot;Перетащите PDF-файл сюда&quot;,&quot;open&quot;:&quot;Открыть PDF&quot;,&quot;undo&quot;:&quot;Отменить (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Закрашенная область&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

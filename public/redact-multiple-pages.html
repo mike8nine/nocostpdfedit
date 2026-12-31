@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Redact multiple PDF pages · nocostpdfedit</title>
+<meta name="description" content="Draw once to hide a repeated name, number or header. Compare every page and check the exported copy in your browser.">
+<link rel="canonical" href="https://nocostpdfedit.com/redact-multiple-pages">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-multiple-pages">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-multiple-pages">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-multiple-pages">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-multiple-pages">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-multiple-pages">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-multiple-pages">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-multiple-pages">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-multiple-pages">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-multiple-pages">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-multiple-pages">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=6affa29064fbefc8">
+<link rel="stylesheet" href="/batch/workspace.css?v=6affa29064fbefc8">
+<script type="module" src="/batch/app.js?v=6affa29064fbefc8"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/#tools">All tools</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Private workspace · Files stay in this tab</div>
+<div class="line between"><h1>Redact multiple PDF pages</h1><button id="clear" hidden>Clear all</button></div>
+<p class="lead" id="lead">Draw once to hide a repeated name, number or header. Compare every page and check the exported copy in your browser.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".pdf,application/pdf" hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="29" y="24" width="75" height="94" rx="6" transform="rotate(-17 62 70)"/>
+        <rect x="106" y="24" width="75" height="94" rx="6" transform="rotate(17 148 70)"/>
+        <rect x="64" y="8" width="82" height="105" rx="6" stroke="#837469"/>
+      </g>
+      <path d="M78 26h31M78 41h54M78 53h34M78 77h54M78 89h43" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <rect x="94" y="36" width="42" height="10" rx="2" fill="#171716"/>
+      <rect x="76" y="72" width="43" height="10" rx="2" fill="#171716"/>
+      <circle cx="148" cy="90" r="20" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M139 90l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Drop the PDF file here</h2>
+    <div class="line buttons"><button class="primary" id="open" disabled>Open a PDF</button><button id="demo" disabled>Try an example</button></div>
+    <small>One PDF · Up to 100 pages, 64 MiB input, 32 areas. Large pages or results may exceed memory limits.</small>
+  </div>
+  <div class="panel intro"><h2>How it works</h2><ol><li>Draw a box or tap two corners. Repeat it on all pages, odd or even pages, or a range.</li><li>Compare each crop with the original. Adjust shifted boxes and check pages without marks.</li><li>Create an image-only copy. We reopen it and check the pixels and hidden data before download.</li></ol></div>
+</section>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Example files only. No personal documents. Repeat M1 on all four pages. On page 3 the account number moves to the right.</p>
+  <ol class="steps"><li id="s1">Mark areas</li><li id="s2">Review pages</li><li id="s3">Check copy</li></ol>
+</div>
+<p id="status" role="status" tabindex="-1">Opening…</p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Page −">←</button><select id="page" aria-label="Page"></select><button id="next" aria-label="Page +">→</button></div>
+      <label class="line">Zoom <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Page"></canvas></div>
+    <p class="hint" id="tip">Drag or tap two corners to add an area. Select a mark on the right or below to change it.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2>Mark areas</h2><button id="undo" class="link">Undo (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw">Redraw here</button><button id="remove">Remove here</button></div>
+    <details id="numbers">
+      <summary>Position and size (%)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="x"></label><label>Y<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="h"></label></div>
+      <div class="line"><button id="apply">Update here</button><button id="create">＋ Redaction</button></div>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>Repeat area</legend>
+      <select id="mode" aria-label="Repeat area"><option value="all">All pages</option><option value="odd">Odd pages</option><option value="even">Even pages</option><option value="range">Page range</option></select>
+      <input id="range" placeholder="2-5, 8" aria-label="Page range" hidden autocomplete="off">
+      <label class="line">Skip<input id="except" placeholder="3, 5-7" autocomplete="off"></label>
+      <p class="hint">Only adds missing marks. Skipping a page keeps any marks already there.</p>
+      <button id="repeat" class="full">Repeat area</button>
+    </fieldset>
+    <button id="review" class="primary full">Review pages →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Check copy</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Check the visible details. Automated checks cannot find every missed occurrence.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">I reviewed the copy and want to download it.</label>
+    <a class="button full primary" id="download" download="redacted-copy.pdf" hidden>Download PDF</a>
+    <button class="full" id="revise">Mark areas</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Review pages</h2><button id="back">← Mark areas</button></div>
+  <p class="hint">Check all boxes. Open each full page to look for other occurrences. The same position can hide different content.</p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier">← Page</button><b id="progress"></b><button class="primary" id="approve">I checked these pages →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">I agree to an image-only copy of every page. Text search, screen-reader text, links, notes and attachments will be lost. The file may grow.</label>
+    <button class="primary full" id="prepare" disabled>Create and check copy →</button>
+  </div>
+</section>
+<button id="cancel" hidden>Cancel</button>
+<p class="footnote">Signed, encrypted and layered PDFs and interactive forms are unsupported. Keep the original.</p>
+<details id="assistant" class="panel">
+  <summary>Using an AI assistant</summary>
+  <p>An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.</p><p class="hint">Optional tools share page numbers, mark IDs and check results. An assistant can repeat a mark. You choose what to hide, approve the pages and download.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Enable assistant tools for this tab</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Tool definitions ↗</a>
+</details>
+<footer class="line between"><a href="/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy ↗</a></footer>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Private workspace · Files stay in this tab&quot;,&quot;help&quot;:&quot;Quick guide&quot;,&quot;tools&quot;:&quot;All tools&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;clear&quot;:&quot;Clear all&quot;,&quot;demo&quot;:&quot;Try an example&quot;,&quot;cancel&quot;:&quot;Cancel&quot;,&quot;download&quot;:&quot;Download PDF&quot;,&quot;page&quot;:&quot;Page&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Opening…&quot;,&quot;checking&quot;:&quot;Checking PDF&quot;,&quot;cancelled&quot;:&quot;Cancelled. Your files are still here.&quot;,&quot;failure&quot;:&quot;Could not verify the PDF. Try smaller files or another document.&quot;,&quot;startup&quot;:&quot;Could not load the workspace. Reload the page.&quot;,&quot;invalid&quot;:&quot;This file could not be opened.&quot;,&quot;encrypted&quot;:&quot;Password-protected PDF. Choose an unlocked copy.&quot;,&quot;signed&quot;:&quot;Signed PDF. Keep the signed original separate.&quot;,&quot;form&quot;:&quot;Interactive form. Choose a non-interactive copy.&quot;,&quot;unsupported&quot;:&quot;Unsupported file or embedded content.&quot;,&quot;assistant&quot;:&quot;Using an AI assistant&quot;,&quot;observe&quot;:&quot;An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.&quot;,&quot;enable&quot;:&quot;Enable assistant tools for this tab&quot;,&quot;on&quot;:&quot;Assistant tools enabled. Changes appear here.&quot;,&quot;off&quot;:&quot;Assistant tools are off.&quot;,&quot;fallback&quot;:&quot;This browser does not support direct tools. Use the regular controls.&quot;,&quot;commands&quot;:&quot;Tool definitions&quot;,&quot;exampleNote&quot;:&quot;Example files only. No personal documents.&quot;,&quot;overlay&quot;:&quot;This PDF has drawn annotations that may cover content. Use a copy without overlays to avoid revealing hidden details.&quot;,&quot;title&quot;:&quot;Redact multiple PDF pages&quot;,&quot;lead&quot;:&quot;Draw once to hide a repeated name, number or header. Compare every page and check the exported copy in your browser.&quot;,&quot;capacity&quot;:&quot;One PDF · Up to 100 pages, 64 MiB input, 32 areas. Large pages or results may exceed memory limits.&quot;,&quot;one&quot;:&quot;Choose one PDF at a time.&quot;,&quot;how&quot;:&quot;How it works&quot;,&quot;step1&quot;:&quot;Draw a box or tap two corners. Repeat it on all pages, odd or even pages, or a range.&quot;,&quot;step2&quot;:&quot;Compare each crop with the original. Adjust shifted boxes and check pages without marks.&quot;,&quot;step3&quot;:&quot;Create an image-only copy. We reopen it and check the pixels and hidden data before download.&quot;,&quot;mark&quot;:&quot;Mark areas&quot;,&quot;review&quot;:&quot;Review pages&quot;,&quot;check&quot;:&quot;Check copy&quot;,&quot;draw&quot;:&quot;Drag or tap two corners to add an area. Select a mark on the right or below to change it.&quot;,&quot;second&quot;:&quot;Choose the opposite corner. Esc cancels.&quot;,&quot;adjust&quot;:&quot;Redraw the selected area on this page. Esc cancels.&quot;,&quot;mismatch&quot;:&quot;Different layout. Redraw or remove the affected mark.&quot;,&quot;edge&quot;:&quot;Ink near the edge. Check for exposed characters.&quot;,&quot;bounds&quot;:&quot;Finish the box inside the page or cancel it.&quot;,&quot;count&quot;:&quot;Marks · {0}   /   Pages · {1}&quot;,&quot;redraw&quot;:&quot;Redraw here&quot;,&quot;remove&quot;:&quot;Remove here&quot;,&quot;position&quot;:&quot;Position and size&quot;,&quot;apply&quot;:&quot;Update here&quot;,&quot;repeat&quot;:&quot;Repeat area&quot;,&quot;all&quot;:&quot;All pages&quot;,&quot;odd&quot;:&quot;Odd pages&quot;,&quot;even&quot;:&quot;Even pages&quot;,&quot;range&quot;:&quot;Page range&quot;,&quot;except&quot;:&quot;Skip&quot;,&quot;keep&quot;:&quot;Only adds missing marks. Skipping a page keeps any marks already there.&quot;,&quot;rangeError&quot;:&quot;Check the page numbers. Use a range like 1-3, 5.&quot;,&quot;noChange&quot;:&quot;No new pages selected.&quot;,&quot;inspect&quot;:&quot;Check all boxes. Open each full page to look for other occurrences. The same position can hide different content.&quot;,&quot;adjustPage&quot;:&quot;Edit page&quot;,&quot;unmarked&quot;:&quot;No marks. This page will remain visible.&quot;,&quot;after&quot;:&quot;With marks&quot;,&quot;approve&quot;:&quot;I checked these pages&quot;,&quot;loss&quot;:&quot;I agree to an image-only copy of every page. Text search, screen-reader text, links, notes and attachments will be lost. The file may grow.&quot;,&quot;prepare&quot;:&quot;Create and check copy&quot;,&quot;building&quot;:&quot;Creating copy&quot;,&quot;passed&quot;:&quot;Pages reopened · {0}. Black areas checked · {1}.&quot;,&quot;noText&quot;:&quot;No text layer detected&quot;,&quot;noNotes&quot;:&quot;No annotations or attachments detected&quot;,&quot;noMeta&quot;:&quot;No source metadata detected&quot;,&quot;warning&quot;:&quot;Check the visible details. Automated checks cannot find every missed occurrence.&quot;,&quot;final&quot;:&quot;I reviewed the copy and want to download it.&quot;,&quot;limits&quot;:&quot;Signed, encrypted and layered PDFs and interactive forms are unsupported. Keep the original.&quot;,&quot;demoTip&quot;:&quot;Repeat M1 on all four pages. On page 3 the account number moves to the right.&quot;,&quot;aiNote&quot;:&quot;Optional tools share page numbers, mark IDs and check results. An assistant can repeat a mark. You choose what to hide, approve the pages and download.&quot;,&quot;drop&quot;:&quot;Drop the PDF file here&quot;,&quot;open&quot;:&quot;Open a PDF&quot;,&quot;undo&quot;:&quot;Undo (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Redaction&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>
