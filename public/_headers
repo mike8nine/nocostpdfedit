@@ -19,3 +19,22 @@
   Cache-Control: public, max-age=0, must-revalidate
 /editor/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# No third-party scripts or outbound fetches in the combine workspace.
+/combine-pdf-under-limit
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/combine-pdf-under-limit
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/fit/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'
+/help/*.md
+  Content-Type: text/markdown; charset=utf-8
+/:locale/help/*.md
+  Content-Type: text/markdown; charset=utf-8

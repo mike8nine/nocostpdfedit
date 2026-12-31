@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Crie um PDF abaixo do limite de tamanho • nocostpdfedit</title>
+<meta name="description" content="Combine PDFs e fotos em qualquer ordem. Defina o limite, preserve os detalhes importantes e confira o resultado antes de baixar.">
+<link rel="canonical" href="https://nocostpdfedit.com/pt/combine-pdf-under-limit">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/combine-pdf-under-limit">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/combine-pdf-under-limit">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/combine-pdf-under-limit">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/combine-pdf-under-limit">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/combine-pdf-under-limit">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/combine-pdf-under-limit">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/combine-pdf-under-limit">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/combine-pdf-under-limit">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/combine-pdf-under-limit">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/combine-pdf-under-limit">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=f0c4e8c36836c2db">
+<script type="module" src="/fit/app.js?v=f0c4e8c36836c2db"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/pt/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/pt/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Guia rápido ↗</a><a href="/pt/#tools">Todas as ferramentas</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>Espaço privado · Os arquivos ficam nesta aba</div>
+<h1>Crie um PDF abaixo do limite de tamanho</h1>
+<p class="lead">Combine PDFs e fotos em qualquer ordem. Defina o limite, preserve os detalhes importantes e confira o resultado antes de baixar.</p>
+<div class="layout">
+<section class="panel source" id="drop" aria-labelledby="orderTitle">
+  <div class="line between"><h2 id="orderTitle">Ordem das páginas</h2><button class="link" id="reset" hidden>Limpar tudo</button></div>
+  <input type="file" id="picker" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+  <div id="empty">
+    <svg class="art" viewBox="0 0 156 87" aria-hidden="true">
+     <g transform="rotate(-16 50 58)"><rect x="17" y="13" width="56" height="63" rx="5"/><path d="M26 27h36v33H26z M26 55l13-14 8 8 6-5 9 12"/><circle cx="53" cy="35" r="3"/></g>
+     <g transform="rotate(13 108 56)"><rect x="82" y="13" width="56" height="63" rx="5"/><path d="M93 28h33 M93 36h26 M93 44h33 M93 52h15"/></g>
+     <rect x="50" y="5" width="58" height="76" rx="6"/><path d="M62 19h34 M62 26h20"/><rect class="stamp" x="61" y="37" width="36" height="25" rx="4"/><text x="79" y="54" text-anchor="middle">PDF</text>
+    </svg>
+    <p>Solte PDFs e fotos aqui</p><small>PDF · JPG · PNG · WebP</small>
+  </div>
+  <p id="demoLabel" class="notice" hidden>Apenas exemplos. Nenhum documento pessoal.</p>
+  <ol id="pages"></ol>
+  <div id="issues" role="alert"></div>
+  <div class="line buttons"><button class="primary" id="add" disabled>＋ Adicionar PDFs ou fotos</button><button id="demo" disabled>Testar exemplo</button></div>
+  <p id="info" class="hint" role="status">Abrindo…</p>
+  <label class="check" id="scanLabel" hidden><input type="checkbox" id="scans">Permitir comprimir páginas PDF que só contêm imagens</label>
+</section>
+<aside class="panel side" aria-labelledby="limitTitle">
+  <h2 id="limitTitle">Limite de tamanho</h2>
+  <div class="target"><input id="amount" type="text" inputmode="decimal" value="2" autocomplete="off" aria-labelledby="limitTitle"><select id="unit" aria-label="Unidade"><option>KB</option><option selected>MB</option></select></div>
+  <div id="presets" class="line"><button>500 KB</button><button>1 MB</button><button>2 MB</button><button>5 MB</button></div>
+  <div id="cap" class="hint"></div>
+  <button class="primary full" id="fit" disabled>Ajustar ao limite →</button>
+  <button class="full" id="cancel" hidden>Cancelar</button>
+  <div role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="result" hidden>
+    <div id="size"></div><meter id="meter" min="0" max="1" value="0" aria-label="Limite de tamanho"></meter>
+    <p id="balance"></p><p id="change" class="hint"></p>
+    <button id="review" class="full">Comparar letras pequenas</button>
+    <a class="primary full button" id="download" download="combined.pdf" hidden>Baixar PDF</a>
+  </div>
+  <div class="footnote"><a id="presetLink" target="_blank" rel="noopener noreferrer">Reutilizar limite em outra aba ↗</a></div>
+</aside>
+</div>
+<details id="assistant" class="panel">
+  <summary>Usar um assistente de IA</summary>
+  <p>Um assistente com acesso ao navegador ou à tela pode ver conteúdo privado. Teste o exemplo, encerre o acesso e só depois abra seus arquivos em uma nova aba.</p><p class="hint">As ferramentas opcionais compartilham IDs e tipos de páginas, ajustes e tamanhos com um assistente compatível. Ele pode mudar a ordem e gerar uma prévia. Você escolhe os arquivos e baixa o resultado.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Ativar ferramentas do assistente nesta aba</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definições das ferramentas ↗</a>
+</details>
+<section class="learn">
+  <h2>Como combinar arquivos abaixo do limite</h2>
+  <ol><li>Defina o limite. 2 MB equivalem a 2.000.000 de bytes. O PDF deve ser menor.</li><li>Adicione arquivos, confira as páginas e gire as fotos. Manter nitidez impede a redução de qualidade na página.</li><li>Primeiro testamos a qualidade original e depois reduzimos as fotos permitidas. O texto continua pesquisável. Comprimir digitalizações é opcional.</li><li>Compare, baixe uma cópia e abra novamente antes de compartilhar. O tamanho não garante a aceitação.</li></ol>
+  <p>PDFs assinados, criptografados ou preenchíveis são excluídos. Marcadores e metadados podem mudar. A ferramenta não apaga dados sensíveis.</p>
+  <div class="line"><a href="/pt/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Guia rápido ↗</a><a href="/pt/privacy" target="_blank" rel="noopener noreferrer">Privacidade ↗</a></div>
+</section>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="line between"><h2 id="compareTitle">Comparar letras pequenas</h2><button id="close">Fechar ×</button></div>
+  <div class="line toolbar"><select id="which" aria-label="Página"></select><label class="line">Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div>
+  <div class="line sliders"><label>Horizontal <input id="x" type="range" min="0" max="100" value="50"></label><label>Vertical <input id="y" type="range" min="0" max="100" value="50"></label></div>
+  <div class="pair"><figure><figcaption>Original</figcaption><canvas id="before"></canvas></figure><figure><figcaption>PDF combinado</figcaption><canvas id="after"></canvas></figure></div>
+  <p id="reviewStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;title&quot;:&quot;Crie um PDF abaixo do limite de tamanho&quot;,&quot;lead&quot;:&quot;Combine PDFs e fotos em qualquer ordem. Defina o limite, preserve os detalhes importantes e confira o resultado antes de baixar.&quot;,&quot;private&quot;:&quot;Espaço privado · Os arquivos ficam nesta aba&quot;,&quot;help&quot;:&quot;Guia rápido&quot;,&quot;tools&quot;:&quot;Todas as ferramentas&quot;,&quot;privacy&quot;:&quot;Privacidade&quot;,&quot;order&quot;:&quot;Ordem das páginas&quot;,&quot;clear&quot;:&quot;Limpar tudo&quot;,&quot;drop&quot;:&quot;Solte PDFs e fotos aqui&quot;,&quot;add&quot;:&quot;Adicionar PDFs ou fotos&quot;,&quot;demo&quot;:&quot;Testar exemplo&quot;,&quot;limit&quot;:&quot;Limite de tamanho&quot;,&quot;unit&quot;:&quot;Unidade&quot;,&quot;fit&quot;:&quot;Ajustar ao limite&quot;,&quot;cancel&quot;:&quot;Cancelar&quot;,&quot;download&quot;:&quot;Baixar PDF&quot;,&quot;compare&quot;:&quot;Comparar letras pequenas&quot;,&quot;reuse&quot;:&quot;Reutilizar limite em outra aba&quot;,&quot;close&quot;:&quot;Fechar&quot;,&quot;page&quot;:&quot;Página&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;after&quot;:&quot;PDF combinado&quot;,&quot;horizontal&quot;:&quot;Horizontal&quot;,&quot;vertical&quot;:&quot;Vertical&quot;,&quot;up&quot;:&quot;Subir&quot;,&quot;down&quot;:&quot;Descer&quot;,&quot;rotate&quot;:&quot;Girar&quot;,&quot;remove&quot;:&quot;Remover arquivo&quot;,&quot;lock&quot;:&quot;Manter nitidez&quot;,&quot;photo&quot;:&quot;Foto&quot;,&quot;searchable&quot;:&quot;PDF pesquisável&quot;,&quot;scan&quot;:&quot;Página digitalizada&quot;,&quot;scans&quot;:&quot;Permitir comprimir páginas PDF que só contêm imagens&quot;,&quot;pages&quot;:&quot;{0} páginas · Arraste ou use as setas. × remove o arquivo inteiro.&quot;,&quot;hint&quot;:&quot;Uma página por foto. Sem envios, contas ou anúncios neste espaço.&quot;,&quot;loading&quot;:&quot;Abrindo…&quot;,&quot;building&quot;:&quot;Combinando páginas…&quot;,&quot;shrinking&quot;:&quot;Reduzindo imagens&quot;,&quot;checking&quot;:&quot;Verificando PDF&quot;,&quot;fits&quot;:&quot;Dentro do limite. Confira a ordem e a legibilidade.&quot;,&quot;over&quot;:&quot;Ainda está grande demais. Revise as proteções, permita comprimir digitalizações se possível ou aumente o limite.&quot;,&quot;spare&quot;:&quot;Sobram {0}&quot;,&quot;excess&quot;:&quot;Reduza pelo menos {0}&quot;,&quot;base&quot;:&quot;Qualidade original · {0}.&quot;,&quot;reduced&quot;:&quot;Páginas reduzidas · {0}&quot;,&quot;unchanged&quot;:&quot;Qualidade original preservada.&quot;,&quot;reviewHint&quot;:&quot;Amplie e use os controles para comparar datas, totais e letras pequenas.&quot;,&quot;badLimit&quot;:&quot;Digite um tamanho positivo em bytes inteiros.&quot;,&quot;cancelled&quot;:&quot;Cancelado. Os arquivos continuam aqui.&quot;,&quot;edited&quot;:&quot;Uma edição interrompeu a prévia. Tente novamente.&quot;,&quot;failure&quot;:&quot;Não foi possível verificar o PDF. Tente arquivos menores ou outro documento.&quot;,&quot;startup&quot;:&quot;Erro ao abrir o espaço. Recarregue a página.&quot;,&quot;invalid&quot;:&quot;Não foi possível abrir o arquivo.&quot;,&quot;encrypted&quot;:&quot;PDF protegido. Use uma cópia desbloqueada.&quot;,&quot;signed&quot;:&quot;PDF assinado. Guarde o original assinado separadamente.&quot;,&quot;form&quot;:&quot;Formulário interativo. Escolha uma cópia não interativa.&quot;,&quot;unsupported&quot;:&quot;Arquivo ou conteúdo incorporado incompatível.&quot;,&quot;large&quot;:&quot;Imagem grande demais para o dispositivo.&quot;,&quot;exclude&quot;:&quot;Excluir da seleção&quot;,&quot;whole&quot;:&quot;Remover o PDF inteiro ({0} páginas)?&quot;,&quot;assistant&quot;:&quot;Usar um assistente de IA&quot;,&quot;observe&quot;:&quot;Um assistente com acesso ao navegador ou à tela pode ver conteúdo privado. Teste o exemplo, encerre o acesso e só depois abra seus arquivos em uma nova aba.&quot;,&quot;aiNote&quot;:&quot;As ferramentas opcionais compartilham IDs e tipos de páginas, ajustes e tamanhos com um assistente compatível. Ele pode mudar a ordem e gerar uma prévia. Você escolhe os arquivos e baixa o resultado.&quot;,&quot;enable&quot;:&quot;Ativar ferramentas do assistente nesta aba&quot;,&quot;on&quot;:&quot;Ferramentas ativas. As mudanças aparecem aqui.&quot;,&quot;off&quot;:&quot;Ferramentas do assistente desativadas.&quot;,&quot;fallback&quot;:&quot;Este navegador não aceita ferramentas diretas. Use os controles normais.&quot;,&quot;commands&quot;:&quot;Definições das ferramentas&quot;,&quot;exampleNote&quot;:&quot;Apenas exemplos. Nenhum documento pessoal.&quot;,&quot;demoTip&quot;:&quot;Coloque A primeiro, mantenha B nítida e ajuste para menos de 2 MB. Depois teste 1 MB.&quot;,&quot;how&quot;:&quot;Como combinar arquivos abaixo do limite&quot;,&quot;step1&quot;:&quot;Defina o limite. 2 MB equivalem a 2.000.000 de bytes. O PDF deve ser menor.&quot;,&quot;step2&quot;:&quot;Adicione arquivos, confira as páginas e gire as fotos. Manter nitidez impede a redução de qualidade na página.&quot;,&quot;step3&quot;:&quot;Primeiro testamos a qualidade original e depois reduzimos as fotos permitidas. O texto continua pesquisável. Comprimir digitalizações é opcional.&quot;,&quot;step4&quot;:&quot;Compare, baixe uma cópia e abra novamente antes de compartilhar. O tamanho não garante a aceitação.&quot;,&quot;limits&quot;:&quot;PDFs assinados, criptografados ou preenchíveis são excluídos. Marcadores e metadados podem mudar. A ferramenta não apaga dados sensíveis.&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

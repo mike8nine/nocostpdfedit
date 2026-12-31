@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import cfg from "./site.config.mjs";
 import { TOOLS, GUIDES, LANGS } from "./content.mjs";
 import { SPRITE } from "./sprite.mjs";
+import { buildFit, slug as fitSlug } from "./src/fit/build.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 // A returning browser can cache editor.js for hours after a Pages deployment.
@@ -43,6 +44,7 @@ const TAG = { "Edit and sign": "editor", "Pages": "pages", "Convert and shrink":
 const ad = (name, cls, label, size = "") => `<div class="ad ${cls}" data-ad="${name}"${size ? ` data-ad-size="${size}"` : ""}><span class="ad-label">${esc(label)}</span></div>`;
 const ld = o => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003c")}</script>`;
 const sitemap = [];
+const fitText = buildFit({here,out,esc,baseURL:cfg.url,sitemap,languages:ACTIVE});
 // Google's own snippet, in the <head> of every page. Empty until ads.client is set.
 const adHead = cfg.ads.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${cfg.ads.client}" crossorigin="anonymous"></script>\n` : "";
 
@@ -63,6 +65,7 @@ function buildLanguage({ code, site: S, js, editor, base, dir }) {
   const to = p => `${base}/${p}`;                                                                    // address of a page in this language
   const abs = p => cfg.url ? `${cfg.url}${base}/${p}` : "";
   const T = slug => TT[slug];
+  const fitLink = `<p style="margin-top:20px"><a class="btn" href="${to(fitSlug)}">${esc(fitText[code].title)} →</a></p>`;
 
   for (const t of TOOLS) {
     const x = T(t.slug);
@@ -212,6 +215,7 @@ ${SPRITE}
     <ul class="cards">
       ${MAIN.map(t => `<li><a class="tool" href="${to(t.slug)}"><span class="tool-top"><span class="ic">${icon(t.icon)}</span><span class="kind">${tx(U.tag[TAG[t.group]])}</span></span><span><b>${tx(T(t.slug).name)}</b><span class="txt">${tx(T(t.slug).short)}</span></span></a></li>`).join("")}
     </ul>
+    ${fitLink}
     <h2 class="jobs-h">${tx(U.popularJobs)}</h2>
     ${chips(JOBS)}
     <h2 class="jobs-h">${tx(H.docsH)}</h2>
@@ -284,7 +288,7 @@ ${SPRITE}
   <div class="cols">
     <div>
       <div class="tool-head"><nav class="tag" aria-label="${tx(U.youAreHere)}"><a href="${base}/">${tx(U.home)}</a> / ${t.landing ? `<a href="${to(t.parent)}">${tx(T(t.parent).name)}</a> / ` : ""}${tx(x.name)}</nav><h1>${tx(x.h1)}</h1><p>${tx(x.lead)}</p></div>
-      ${workArea}
+      ${workArea}${["merge-pdf","compress-pdf","jpg-to-pdf"].includes(t.slug) ? fitLink : ""}
       ${ad("inline", "ad-inline", adLabel)}
       <section class="prose">
         <h2>${tx(x.how)}</h2>
@@ -370,6 +374,7 @@ out("robots.txt", `User-agent: *\nAllow: /\n\n# AI assistants and AI search may 
 ${E.home.glance.map(([k, v]) => `- ${f(k)}: ${f(v)}`).join("\n")}
 
 ## Tools (one address for each job)
+- [${fitText.en.title}](${u(fitSlug)}): Combine PDFs and photos under a strict byte limit. Isolated ad-free workspace. [Guide](${u("help/"+fitSlug+".md")}) · [Example](${u(fitSlug+"?demo=1")}) · [Browser actions](${u("tools.json")})
 ${MAIN.map(line).join("\n")}
 
 ## Pages for one specific job
@@ -395,8 +400,10 @@ ${GUIDES.map(g => `- [${f(E.guides[g.slug].h1)}](${u(g.slug)}): ${f(E.guides[g.s
 - It is a website, not an API. The tools need a web browser with JavaScript.
 
 ## For AI agents that act in a browser for a user
+- The combined PDF workspace offers opt-in WebMCP tools get_pdf_job, preview_pdf_fit, cancel_pdf_fit. Start with the guide and use fictional examples for private documents. Stop for human review and download.
 - No login, no CAPTCHA and no sign-up stand between the user and a tool.
-- Each tool page has a normal file input (\`input[type=file]\`). After the tool runs, the result is a download link on the same page.
+- In the combined PDF workspace, use the regular file picker only outside example mode. The verified download link appears only for results strictly below the limit.
+- Most single-purpose tools use a file input and a download link on the same page.
 - The editor opens with a tool already picked: ${cfg.url}/editor/?tool=draw (sign), ?tool=redact, ?tool=text, ?tool=highlight.
 - The user's file stays in the browser. Nothing is sent to ${nm}.
 

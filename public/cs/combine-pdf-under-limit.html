@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Vytvořte jedno PDF pod limitem velikosti • nocostpdfedit</title>
+<meta name="description" content="Spojte PDF a fotky v libovolném pořadí. Nastavte limit, zachovejte ostrost důležitých stránek a před stažením zkontrolujte výsledek.">
+<link rel="canonical" href="https://nocostpdfedit.com/cs/combine-pdf-under-limit">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/combine-pdf-under-limit">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/combine-pdf-under-limit">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/combine-pdf-under-limit">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/combine-pdf-under-limit">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/combine-pdf-under-limit">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/combine-pdf-under-limit">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/combine-pdf-under-limit">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/combine-pdf-under-limit">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/combine-pdf-under-limit">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/combine-pdf-under-limit">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=f0c4e8c36836c2db">
+<script type="module" src="/fit/app.js?v=f0c4e8c36836c2db"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/cs/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/cs/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/#tools">Všechny nástroje</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Soubory zůstávají na této kartě</div>
+<h1>Vytvořte jedno PDF pod limitem velikosti</h1>
+<p class="lead">Spojte PDF a fotky v libovolném pořadí. Nastavte limit, zachovejte ostrost důležitých stránek a před stažením zkontrolujte výsledek.</p>
+<div class="layout">
+<section class="panel source" id="drop" aria-labelledby="orderTitle">
+  <div class="line between"><h2 id="orderTitle">Pořadí stránek</h2><button class="link" id="reset" hidden>Vymazat vše</button></div>
+  <input type="file" id="picker" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+  <div id="empty">
+    <svg class="art" viewBox="0 0 156 87" aria-hidden="true">
+     <g transform="rotate(-16 50 58)"><rect x="17" y="13" width="56" height="63" rx="5"/><path d="M26 27h36v33H26z M26 55l13-14 8 8 6-5 9 12"/><circle cx="53" cy="35" r="3"/></g>
+     <g transform="rotate(13 108 56)"><rect x="82" y="13" width="56" height="63" rx="5"/><path d="M93 28h33 M93 36h26 M93 44h33 M93 52h15"/></g>
+     <rect x="50" y="5" width="58" height="76" rx="6"/><path d="M62 19h34 M62 26h20"/><rect class="stamp" x="61" y="37" width="36" height="25" rx="4"/><text x="79" y="54" text-anchor="middle">PDF</text>
+    </svg>
+    <p>Přetáhněte sem PDF a fotky</p><small>PDF · JPG · PNG · WebP</small>
+  </div>
+  <p id="demoLabel" class="notice" hidden>Pouze ukázkové soubory. Žádné osobní dokumenty.</p>
+  <ol id="pages"></ol>
+  <div id="issues" role="alert"></div>
+  <div class="line buttons"><button class="primary" id="add" disabled>＋ Přidat PDF nebo fotky</button><button id="demo" disabled>Vyzkoušet ukázku</button></div>
+  <p id="info" class="hint" role="status">Otevírání…</p>
+  <label class="check" id="scanLabel" hidden><input type="checkbox" id="scans">Povolit kompresi stránek PDF obsahujících jen obrázky</label>
+</section>
+<aside class="panel side" aria-labelledby="limitTitle">
+  <h2 id="limitTitle">Limit velikosti</h2>
+  <div class="target"><input id="amount" type="text" inputmode="decimal" value="2" autocomplete="off" aria-labelledby="limitTitle"><select id="unit" aria-label="Jednotka"><option>KB</option><option selected>MB</option></select></div>
+  <div id="presets" class="line"><button>500 KB</button><button>1 MB</button><button>2 MB</button><button>5 MB</button></div>
+  <div id="cap" class="hint"></div>
+  <button class="primary full" id="fit" disabled>Přizpůsobit limitu →</button>
+  <button class="full" id="cancel" hidden>Zrušit</button>
+  <div role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="result" hidden>
+    <div id="size"></div><meter id="meter" min="0" max="1" value="0" aria-label="Limit velikosti"></meter>
+    <p id="balance"></p><p id="change" class="hint"></p>
+    <button id="review" class="full">Porovnat drobné písmo</button>
+    <a class="primary full button" id="download" download="combined.pdf" hidden>Stáhnout PDF</a>
+  </div>
+  <div class="footnote"><a id="presetLink" target="_blank" rel="noopener noreferrer">Použít limit na nové kartě ↗</a></div>
+</aside>
+</div>
+<details id="assistant" class="panel">
+  <summary>Použít AI asistenta</summary>
+  <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p class="hint">Volitelné nástroje sdílejí s kompatibilním asistentem ID a typy stránek, nastavení a velikosti. Asistent může měnit pořadí a vytvářet náhledy. Soubory vybíráte a výsledek stahujete vy.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Povolit nástroje asistenta pro tuto kartu</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definice nástrojů ↗</a>
+</details>
+<section class="learn">
+  <h2>Jak spojit soubory pod limitem</h2>
+  <ol><li>Nastavte limit. 2 MB jsou 2 000 000 bajtů. PDF musí být menší.</li><li>Přidejte soubory, zkontrolujte stránky a otočte fotky. Volba Zachovat ostrost zabrání snížení kvality stránky.</li><li>Nejdřív se vyzkouší původní kvalita. Pak se zmenší vhodné fotky. Text zůstane prohledávatelný. Komprese skenů je volitelná.</li><li>Porovnejte výsledek a stáhněte kopii. Před sdílením ji znovu otevřete. Splnění limitu nezaručuje přijetí.</li></ol>
+  <p>Podepsaná, šifrovaná a vyplnitelná PDF nelze použít. Záložky a metadata se mohou změnit. Nástroj neodstraňuje citlivé údaje.</p>
+  <div class="line"><a href="/cs/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/privacy" target="_blank" rel="noopener noreferrer">Soukromí ↗</a></div>
+</section>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="line between"><h2 id="compareTitle">Porovnat drobné písmo</h2><button id="close">Zavřít ×</button></div>
+  <div class="line toolbar"><select id="which" aria-label="Stránka"></select><label class="line">Přiblížení <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div>
+  <div class="line sliders"><label>Vodorovně <input id="x" type="range" min="0" max="100" value="50"></label><label>Svisle <input id="y" type="range" min="0" max="100" value="50"></label></div>
+  <div class="pair"><figure><figcaption>Originál</figcaption><canvas id="before"></canvas></figure><figure><figcaption>Sloučené PDF</figcaption><canvas id="after"></canvas></figure></div>
+  <p id="reviewStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;title&quot;:&quot;Vytvořte jedno PDF pod limitem velikosti&quot;,&quot;lead&quot;:&quot;Spojte PDF a fotky v libovolném pořadí. Nastavte limit, zachovejte ostrost důležitých stránek a před stažením zkontrolujte výsledek.&quot;,&quot;private&quot;:&quot;Soukromý prostor · Soubory zůstávají na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;order&quot;:&quot;Pořadí stránek&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;drop&quot;:&quot;Přetáhněte sem PDF a fotky&quot;,&quot;add&quot;:&quot;Přidat PDF nebo fotky&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;limit&quot;:&quot;Limit velikosti&quot;,&quot;unit&quot;:&quot;Jednotka&quot;,&quot;fit&quot;:&quot;Přizpůsobit limitu&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;download&quot;:&quot;Stáhnout PDF&quot;,&quot;compare&quot;:&quot;Porovnat drobné písmo&quot;,&quot;reuse&quot;:&quot;Použít limit na nové kartě&quot;,&quot;close&quot;:&quot;Zavřít&quot;,&quot;page&quot;:&quot;Stránka&quot;,&quot;zoom&quot;:&quot;Přiblížení&quot;,&quot;before&quot;:&quot;Originál&quot;,&quot;after&quot;:&quot;Sloučené PDF&quot;,&quot;horizontal&quot;:&quot;Vodorovně&quot;,&quot;vertical&quot;:&quot;Svisle&quot;,&quot;up&quot;:&quot;Posunout nahoru&quot;,&quot;down&quot;:&quot;Posunout dolů&quot;,&quot;rotate&quot;:&quot;Otočit&quot;,&quot;remove&quot;:&quot;Odebrat soubor&quot;,&quot;lock&quot;:&quot;Zachovat ostrost&quot;,&quot;photo&quot;:&quot;Fotka&quot;,&quot;searchable&quot;:&quot;PDF s textem&quot;,&quot;scan&quot;:&quot;Sken&quot;,&quot;scans&quot;:&quot;Povolit kompresi stránek PDF obsahujících jen obrázky&quot;,&quot;pages&quot;:&quot;Stránek celkem · {0} · Přetahujte nebo použijte šipky. × odebere celý soubor.&quot;,&quot;hint&quot;:&quot;Jedna stránka na fotku. Bez nahrávání na server, účtu a reklam.&quot;,&quot;loading&quot;:&quot;Otevírání…&quot;,&quot;building&quot;:&quot;Spojování stránek…&quot;,&quot;shrinking&quot;:&quot;Zmenšování obrázků&quot;,&quot;checking&quot;:&quot;Kontrola PDF&quot;,&quot;fits&quot;:&quot;Limit splněn. Zkontrolujte pořadí a čitelnost.&quot;,&quot;over&quot;:&quot;Soubor je stále příliš velký. Zkontrolujte ochranu, povolte kompresi skenů, pokud je k dispozici, nebo zvyšte limit.&quot;,&quot;spare&quot;:&quot;Zbývá {0}&quot;,&quot;excess&quot;:&quot;Zmenšete alespoň o {0}&quot;,&quot;base&quot;:&quot;Původní kvalita · {0}.&quot;,&quot;reduced&quot;:&quot;Zmenšené stránky · {0}&quot;,&quot;unchanged&quot;:&quot;Původní kvalita zachována.&quot;,&quot;reviewHint&quot;:&quot;Přibližte a pomocí posuvníků porovnejte data, částky a malé písmo.&quot;,&quot;badLimit&quot;:&quot;Zadejte kladnou velikost v celých bajtech.&quot;,&quot;cancelled&quot;:&quot;Zrušeno. Soubory zůstávají zde.&quot;,&quot;edited&quot;:&quot;Změna zastavila náhled. Spusťte jej znovu.&quot;,&quot;failure&quot;:&quot;PDF nelze ověřit. Zkuste menší soubory nebo jiný dokument.&quot;,&quot;startup&quot;:&quot;Prostor se nepodařilo načíst. Obnovte stránku.&quot;,&quot;invalid&quot;:&quot;Soubor se nepodařilo otevřít.&quot;,&quot;encrypted&quot;:&quot;PDF chráněné heslem. Vyberte odemčenou kopii.&quot;,&quot;signed&quot;:&quot;Podepsané PDF. Podepsaný originál uchovejte zvlášť.&quot;,&quot;form&quot;:&quot;Interaktivní formulář. Vyberte neinteraktivní kopii.&quot;,&quot;unsupported&quot;:&quot;Nepodporovaný soubor nebo vložený obsah.&quot;,&quot;large&quot;:&quot;Obrázek je pro toto zařízení příliš velký.&quot;,&quot;exclude&quot;:&quot;Vynechat soubor&quot;,&quot;whole&quot;:&quot;Odebrat celé PDF (stránek celkem {0})?&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje sdílejí s kompatibilním asistentem ID a typy stránek, nastavení a velikosti. Asistent může měnit pořadí a vytvářet náhledy. Soubory vybíráte a výsledek stahujete vy.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Pouze ukázkové soubory. Žádné osobní dokumenty.&quot;,&quot;demoTip&quot;:&quot;Přesuňte A na začátek, zachovejte ostrost B a zkuste se vejít do 2 MB. Pak zkuste 1 MB.&quot;,&quot;how&quot;:&quot;Jak spojit soubory pod limitem&quot;,&quot;step1&quot;:&quot;Nastavte limit. 2 MB jsou 2 000 000 bajtů. PDF musí být menší.&quot;,&quot;step2&quot;:&quot;Přidejte soubory, zkontrolujte stránky a otočte fotky. Volba Zachovat ostrost zabrání snížení kvality stránky.&quot;,&quot;step3&quot;:&quot;Nejdřív se vyzkouší původní kvalita. Pak se zmenší vhodné fotky. Text zůstane prohledávatelný. Komprese skenů je volitelná.&quot;,&quot;step4&quot;:&quot;Porovnejte výsledek a stáhněte kopii. Před sdílením ji znovu otevřete. Splnění limitu nezaručuje přijetí.&quot;,&quot;limits&quot;:&quot;Podepsaná, šifrovaná a vyplnitelná PDF nelze použít. Záložky a metadata se mohou změnit. Nástroj neodstraňuje citlivé údaje.&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

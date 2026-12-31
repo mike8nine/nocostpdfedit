@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Соберите один PDF с ограничением размера • nocostpdfedit</title>
+<meta name="description" content="Объедините PDF и фотографии в любом порядке. Задайте лимит, сохраните чёткость важных страниц и проверьте результат перед скачиванием.">
+<link rel="canonical" href="https://nocostpdfedit.com/ru/combine-pdf-under-limit">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/combine-pdf-under-limit">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/combine-pdf-under-limit">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/combine-pdf-under-limit">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/combine-pdf-under-limit">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/combine-pdf-under-limit">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/combine-pdf-under-limit">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/combine-pdf-under-limit">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/combine-pdf-under-limit">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/combine-pdf-under-limit">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/combine-pdf-under-limit">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=f0c4e8c36836c2db">
+<script type="module" src="/fit/app.js?v=f0c4e8c36836c2db"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>Приватный режим · Файлы остаются в этой вкладке</div>
+<h1>Соберите один PDF с ограничением размера</h1>
+<p class="lead">Объедините PDF и фотографии в любом порядке. Задайте лимит, сохраните чёткость важных страниц и проверьте результат перед скачиванием.</p>
+<div class="layout">
+<section class="panel source" id="drop" aria-labelledby="orderTitle">
+  <div class="line between"><h2 id="orderTitle">Порядок страниц</h2><button class="link" id="reset" hidden>Очистить всё</button></div>
+  <input type="file" id="picker" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+  <div id="empty">
+    <svg class="art" viewBox="0 0 156 87" aria-hidden="true">
+     <g transform="rotate(-16 50 58)"><rect x="17" y="13" width="56" height="63" rx="5"/><path d="M26 27h36v33H26z M26 55l13-14 8 8 6-5 9 12"/><circle cx="53" cy="35" r="3"/></g>
+     <g transform="rotate(13 108 56)"><rect x="82" y="13" width="56" height="63" rx="5"/><path d="M93 28h33 M93 36h26 M93 44h33 M93 52h15"/></g>
+     <rect x="50" y="5" width="58" height="76" rx="6"/><path d="M62 19h34 M62 26h20"/><rect class="stamp" x="61" y="37" width="36" height="25" rx="4"/><text x="79" y="54" text-anchor="middle">PDF</text>
+    </svg>
+    <p>Перетащите сюда PDF и фото</p><small>PDF · JPG · PNG · WebP</small>
+  </div>
+  <p id="demoLabel" class="notice" hidden>Только примеры. Без личных документов.</p>
+  <ol id="pages"></ol>
+  <div id="issues" role="alert"></div>
+  <div class="line buttons"><button class="primary" id="add" disabled>＋ Добавить PDF или фото</button><button id="demo" disabled>Открыть пример</button></div>
+  <p id="info" class="hint" role="status">Открытие…</p>
+  <label class="check" id="scanLabel" hidden><input type="checkbox" id="scans">Разрешить сжатие страниц PDF, содержащих только изображения</label>
+</section>
+<aside class="panel side" aria-labelledby="limitTitle">
+  <h2 id="limitTitle">Лимит размера</h2>
+  <div class="target"><input id="amount" type="text" inputmode="decimal" value="2" autocomplete="off" aria-labelledby="limitTitle"><select id="unit" aria-label="Единица"><option>KB</option><option selected>MB</option></select></div>
+  <div id="presets" class="line"><button>500 KB</button><button>1 MB</button><button>2 MB</button><button>5 MB</button></div>
+  <div id="cap" class="hint"></div>
+  <button class="primary full" id="fit" disabled>Подогнать под лимит →</button>
+  <button class="full" id="cancel" hidden>Отменить</button>
+  <div role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="result" hidden>
+    <div id="size"></div><meter id="meter" min="0" max="1" value="0" aria-label="Лимит размера"></meter>
+    <p id="balance"></p><p id="change" class="hint"></p>
+    <button id="review" class="full">Сравнить мелкий текст</button>
+    <a class="primary full button" id="download" download="combined.pdf" hidden>Скачать PDF</a>
+  </div>
+  <div class="footnote"><a id="presetLink" target="_blank" rel="noopener noreferrer">Открыть новую вкладку с этим лимитом ↗</a></div>
+</aside>
+</div>
+<details id="assistant" class="panel">
+  <summary>Работа с ИИ-помощником</summary>
+  <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p class="hint">Дополнительные инструменты передают совместимому помощнику идентификаторы и типы страниц, настройки и размеры. Он может менять порядок и создавать предварительную версию. Файлы выбираете и скачиваете вы.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Разрешить инструменты помощника в этой вкладке</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Описание инструментов ↗</a>
+</details>
+<section class="learn">
+  <h2>Как объединить файлы с учётом лимита</h2>
+  <ol><li>Задайте лимит. 2 МБ — это 2 000 000 байт. PDF должен быть меньше.</li><li>Добавьте файлы, проверьте страницы и поверните фото. Функция «Сохранить чёткость» защищает страницу от потери качества.</li><li>Сначала проверяется исходное качество. Затем сжимаются разрешённые фото. Поиск по тексту сохраняется. Сжатие сканов по желанию.</li><li>Сравните результат и скачайте копию. Снова откройте её перед отправкой. Соблюдение лимита не гарантирует приём файла.</li></ol>
+  <p>Подписанные, зашифрованные PDF и формы для заполнения не поддерживаются. Закладки и метаданные могут измениться. Инструмент не удаляет конфиденциальные данные.</p>
+  <div class="line"><a href="/ru/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/privacy" target="_blank" rel="noopener noreferrer">Конфиденциальность ↗</a></div>
+</section>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="line between"><h2 id="compareTitle">Сравнить мелкий текст</h2><button id="close">Закрыть ×</button></div>
+  <div class="line toolbar"><select id="which" aria-label="Страница"></select><label class="line">Масштаб <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div>
+  <div class="line sliders"><label>По горизонтали <input id="x" type="range" min="0" max="100" value="50"></label><label>По вертикали <input id="y" type="range" min="0" max="100" value="50"></label></div>
+  <div class="pair"><figure><figcaption>Оригинал</figcaption><canvas id="before"></canvas></figure><figure><figcaption>Готовый PDF</figcaption><canvas id="after"></canvas></figure></div>
+  <p id="reviewStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;title&quot;:&quot;Соберите один PDF с ограничением размера&quot;,&quot;lead&quot;:&quot;Объедините PDF и фотографии в любом порядке. Задайте лимит, сохраните чёткость важных страниц и проверьте результат перед скачиванием.&quot;,&quot;private&quot;:&quot;Приватный режим · Файлы остаются в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;order&quot;:&quot;Порядок страниц&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;drop&quot;:&quot;Перетащите сюда PDF и фото&quot;,&quot;add&quot;:&quot;Добавить PDF или фото&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;limit&quot;:&quot;Лимит размера&quot;,&quot;unit&quot;:&quot;Единица&quot;,&quot;fit&quot;:&quot;Подогнать под лимит&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;download&quot;:&quot;Скачать PDF&quot;,&quot;compare&quot;:&quot;Сравнить мелкий текст&quot;,&quot;reuse&quot;:&quot;Открыть новую вкладку с этим лимитом&quot;,&quot;close&quot;:&quot;Закрыть&quot;,&quot;page&quot;:&quot;Страница&quot;,&quot;zoom&quot;:&quot;Масштаб&quot;,&quot;before&quot;:&quot;Оригинал&quot;,&quot;after&quot;:&quot;Готовый PDF&quot;,&quot;horizontal&quot;:&quot;По горизонтали&quot;,&quot;vertical&quot;:&quot;По вертикали&quot;,&quot;up&quot;:&quot;Вверх&quot;,&quot;down&quot;:&quot;Вниз&quot;,&quot;rotate&quot;:&quot;Повернуть&quot;,&quot;remove&quot;:&quot;Убрать файл&quot;,&quot;lock&quot;:&quot;Сохранить чёткость&quot;,&quot;photo&quot;:&quot;Фото&quot;,&quot;searchable&quot;:&quot;PDF с поиском&quot;,&quot;scan&quot;:&quot;Скан&quot;,&quot;scans&quot;:&quot;Разрешить сжатие страниц PDF, содержащих только изображения&quot;,&quot;pages&quot;:&quot;Всего страниц · {0}. Перетаскивайте или используйте стрелки. × убирает весь файл.&quot;,&quot;hint&quot;:&quot;По странице на фото. Без отправки на сервер, регистрации и рекламы.&quot;,&quot;loading&quot;:&quot;Открытие…&quot;,&quot;building&quot;:&quot;Объединение страниц…&quot;,&quot;shrinking&quot;:&quot;Сжатие изображений&quot;,&quot;checking&quot;:&quot;Проверка PDF&quot;,&quot;fits&quot;:&quot;Размер подходит. Проверьте порядок и чёткость.&quot;,&quot;over&quot;:&quot;Размер превышен. Проверьте защиту страниц, разрешите сжатие сканов, если доступно, или увеличьте лимит.&quot;,&quot;spare&quot;:&quot;Запас · {0}&quot;,&quot;excess&quot;:&quot;Уменьшите хотя бы на {0}&quot;,&quot;base&quot;:&quot;Исходное качество · {0}.&quot;,&quot;reduced&quot;:&quot;Сжатые страницы · {0}&quot;,&quot;unchanged&quot;:&quot;Исходное качество сохранено.&quot;,&quot;reviewHint&quot;:&quot;Увеличьте масштаб и перемещайте ползунки, чтобы сравнить даты, суммы и мелкий шрифт.&quot;,&quot;badLimit&quot;:&quot;Укажите положительный размер в целых байтах.&quot;,&quot;cancelled&quot;:&quot;Отменено. Файлы остались на месте.&quot;,&quot;edited&quot;:&quot;Изменение остановило просмотр. Запустите снова.&quot;,&quot;failure&quot;:&quot;Не удалось проверить PDF. Попробуйте файлы поменьше или другой документ.&quot;,&quot;startup&quot;:&quot;Не удалось загрузить инструмент. Обновите страницу.&quot;,&quot;invalid&quot;:&quot;Не удалось открыть файл.&quot;,&quot;encrypted&quot;:&quot;PDF защищён паролем. Выберите разблокированную копию.&quot;,&quot;signed&quot;:&quot;Подписанный PDF. Храните подписанный оригинал отдельно.&quot;,&quot;form&quot;:&quot;Интерактивная форма. Выберите неинтерактивную копию.&quot;,&quot;unsupported&quot;:&quot;Файл или вложенные данные не поддерживаются.&quot;,&quot;large&quot;:&quot;Изображение слишком велико для устройства.&quot;,&quot;exclude&quot;:&quot;Исключить файл&quot;,&quot;whole&quot;:&quot;Убрать весь PDF (страниц · {0})?&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты передают совместимому помощнику идентификаторы и типы страниц, настройки и размеры. Он может менять порядок и создавать предварительную версию. Файлы выбираете и скачиваете вы.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Только примеры. Без личных документов.&quot;,&quot;demoTip&quot;:&quot;Поместите A в начало, сохраните чёткость B и задайте 2 МБ. Затем попробуйте 1 МБ.&quot;,&quot;how&quot;:&quot;Как объединить файлы с учётом лимита&quot;,&quot;step1&quot;:&quot;Задайте лимит. 2 МБ — это 2 000 000 байт. PDF должен быть меньше.&quot;,&quot;step2&quot;:&quot;Добавьте файлы, проверьте страницы и поверните фото. Функция «Сохранить чёткость» защищает страницу от потери качества.&quot;,&quot;step3&quot;:&quot;Сначала проверяется исходное качество. Затем сжимаются разрешённые фото. Поиск по тексту сохраняется. Сжатие сканов по желанию.&quot;,&quot;step4&quot;:&quot;Сравните результат и скачайте копию. Снова откройте её перед отправкой. Соблюдение лимита не гарантирует приём файла.&quot;,&quot;limits&quot;:&quot;Подписанные, зашифрованные PDF и формы для заполнения не поддерживаются. Закладки и метаданные могут измениться. Инструмент не удаляет конфиденциальные данные.&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

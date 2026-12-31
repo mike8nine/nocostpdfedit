@@ -15,6 +15,7 @@
 - Who pays for it: Ads on the pages. The ad code cannot read your files.
 
 ## Tools (one address for each job)
+- [Make one PDF under a size limit](https://nocostpdfedit.com/combine-pdf-under-limit): Combine PDFs and photos under a strict byte limit. Isolated ad-free workspace. [Guide](https://nocostpdfedit.com/help/combine-pdf-under-limit.md) · [Example](https://nocostpdfedit.com/combine-pdf-under-limit?demo=1) · [Browser actions](https://nocostpdfedit.com/tools.json)
 - [Edit PDF](https://nocostpdfedit.com/edit-pdf): Add text, highlights, drawings and pictures to a PDF. Free, no sign-up, no watermark. The file opens in your browser and is never uploaded.
 - [Sign PDF](https://nocostpdfedit.com/sign-pdf): Draw your signature or add a photo of it, then place it on the PDF. Free, no account, no watermark. The file never leaves your device.
 - [Redact PDF](https://nocostpdfedit.com/redact-pdf): Black out names, numbers and other private text in a PDF. The content is removed, not only covered. Free, no sign-up, nothing is uploaded.
@@ -68,8 +69,10 @@
 - It is a website, not an API. The tools need a web browser with JavaScript.
 
 ## For AI agents that act in a browser for a user
+- The combined PDF workspace offers opt-in WebMCP tools get_pdf_job, preview_pdf_fit, cancel_pdf_fit. Start with the guide and use fictional examples for private documents. Stop for human review and download.
 - No login, no CAPTCHA and no sign-up stand between the user and a tool.
-- Each tool page has a normal file input (`input[type=file]`). After the tool runs, the result is a download link on the same page.
+- In the combined PDF workspace, use the regular file picker only outside example mode. The verified download link appears only for results strictly below the limit.
+- Most single-purpose tools use a file input and a download link on the same page.
 - The editor opens with a tool already picked: https://nocostpdfedit.com/editor/?tool=draw (sign), ?tool=redact, ?tool=text, ?tool=highlight.
 - The user's file stays in the browser. Nothing is sent to nocostpdfedit.
 

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{title}} • nocostpdfedit</title>
+<meta name="description" content="{{lead}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v={{version}}">
+<script type="module" src="/fit/app.js?v={{version}}"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="{{base}}/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/#tools">{{tools}}</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>{{private}}</div>
+<h1>{{title}}</h1>
+<p class="lead">{{lead}}</p>
+<div class="layout">
+<section class="panel source" id="drop" aria-labelledby="orderTitle">
+  <div class="line between"><h2 id="orderTitle">{{order}}</h2><button class="link" id="reset" hidden>{{clear}}</button></div>
+  <input type="file" id="picker" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+  <div id="empty">
+    <svg class="art" viewBox="0 0 156 87" aria-hidden="true">
+     <g transform="rotate(-16 50 58)"><rect x="17" y="13" width="56" height="63" rx="5"/><path d="M26 27h36v33H26z M26 55l13-14 8 8 6-5 9 12"/><circle cx="53" cy="35" r="3"/></g>
+     <g transform="rotate(13 108 56)"><rect x="82" y="13" width="56" height="63" rx="5"/><path d="M93 28h33 M93 36h26 M93 44h33 M93 52h15"/></g>
+     <rect x="50" y="5" width="58" height="76" rx="6"/><path d="M62 19h34 M62 26h20"/><rect class="stamp" x="61" y="37" width="36" height="25" rx="4"/><text x="79" y="54" text-anchor="middle">PDF</text>
+    </svg>
+    <p>{{drop}}</p><small>PDF · JPG · PNG · WebP</small>
+  </div>
+  <p id="demoLabel" class="notice" hidden>{{exampleNote}}</p>
+  <ol id="pages"></ol>
+  <div id="issues" role="alert"></div>
+  <div class="line buttons"><button class="primary" id="add" disabled>＋ {{add}}</button><button id="demo" disabled>{{demo}}</button></div>
+  <p id="info" class="hint" role="status">{{loading}}</p>
+  <label class="check" id="scanLabel" hidden><input type="checkbox" id="scans">{{scans}}</label>
+</section>
+<aside class="panel side" aria-labelledby="limitTitle">
+  <h2 id="limitTitle">{{limit}}</h2>
+  <div class="target"><input id="amount" type="text" inputmode="decimal" value="2" autocomplete="off" aria-labelledby="limitTitle"><select id="unit" aria-label="{{unit}}"><option>KB</option><option selected>MB</option></select></div>
+  <div id="presets" class="line"><button>500 KB</button><button>1 MB</button><button>2 MB</button><button>5 MB</button></div>
+  <div id="cap" class="hint"></div>
+  <button class="primary full" id="fit" disabled>{{fit}} →</button>
+  <button class="full" id="cancel" hidden>{{cancel}}</button>
+  <div role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="result" hidden>
+    <div id="size"></div><meter id="meter" min="0" max="1" value="0" aria-label="{{limit}}"></meter>
+    <p id="balance"></p><p id="change" class="hint"></p>
+    <button id="review" class="full">{{compare}}</button>
+    <a class="primary full button" id="download" download="combined.pdf" hidden>{{download}}</a>
+  </div>
+  <div class="footnote"><a id="presetLink" target="_blank" rel="noopener noreferrer">{{reuse}} ↗</a></div>
+</aside>
+</div>
+<details id="assistant" class="panel">
+  <summary>{{assistant}}</summary>
+  <p>{{observe}}</p><p class="hint">{{aiNote}}</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>{{enable}}</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">{{commands}} ↗</a>
+</details>
+<section class="learn">
+  <h2>{{how}}</h2>
+  <ol>{{steps}}</ol>
+  <p>{{limits}}</p>
+  <div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/privacy" target="_blank" rel="noopener noreferrer">{{privacy}} ↗</a></div>
+</section>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="line between"><h2 id="compareTitle">{{compare}}</h2><button id="close">{{close}} ×</button></div>
+  <div class="line toolbar"><select id="which" aria-label="{{page}}"></select><label class="line">{{zoom}} <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div>
+  <div class="line sliders"><label>{{horizontal}} <input id="x" type="range" min="0" max="100" value="50"></label><label>{{vertical}} <input id="y" type="range" min="0" max="100" value="50"></label></div>
+  <div class="pair"><figure><figcaption>{{before}}</figcaption><canvas id="before"></canvas></figure><figure><figcaption>{{after}}</figcaption><canvas id="after"></canvas></figure></div>
+  <p id="reviewStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{{strings}}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

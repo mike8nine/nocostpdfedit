@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>合并为一个低于大小限制的 PDF • nocostpdfedit</title>
+<meta name="description" content="按任意顺序组合 PDF 和照片。设置大小上限，保留重要页面的清晰度，下载前检查结果。">
+<link rel="canonical" href="https://nocostpdfedit.com/zh/combine-pdf-under-limit">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/combine-pdf-under-limit">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/combine-pdf-under-limit">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/combine-pdf-under-limit">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/combine-pdf-under-limit">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/combine-pdf-under-limit">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/combine-pdf-under-limit">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/combine-pdf-under-limit">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/combine-pdf-under-limit">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/combine-pdf-under-limit">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/combine-pdf-under-limit">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=f0c4e8c36836c2db">
+<script type="module" src="/fit/app.js?v=f0c4e8c36836c2db"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<h1>合并为一个低于大小限制的 PDF</h1>
+<p class="lead">按任意顺序组合 PDF 和照片。设置大小上限，保留重要页面的清晰度，下载前检查结果。</p>
+<div class="layout">
+<section class="panel source" id="drop" aria-labelledby="orderTitle">
+  <div class="line between"><h2 id="orderTitle">页面顺序</h2><button class="link" id="reset" hidden>全部清除</button></div>
+  <input type="file" id="picker" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+  <div id="empty">
+    <svg class="art" viewBox="0 0 156 87" aria-hidden="true">
+     <g transform="rotate(-16 50 58)"><rect x="17" y="13" width="56" height="63" rx="5"/><path d="M26 27h36v33H26z M26 55l13-14 8 8 6-5 9 12"/><circle cx="53" cy="35" r="3"/></g>
+     <g transform="rotate(13 108 56)"><rect x="82" y="13" width="56" height="63" rx="5"/><path d="M93 28h33 M93 36h26 M93 44h33 M93 52h15"/></g>
+     <rect x="50" y="5" width="58" height="76" rx="6"/><path d="M62 19h34 M62 26h20"/><rect class="stamp" x="61" y="37" width="36" height="25" rx="4"/><text x="79" y="54" text-anchor="middle">PDF</text>
+    </svg>
+    <p>将 PDF 和照片拖到这里</p><small>PDF · JPG · PNG · WebP</small>
+  </div>
+  <p id="demoLabel" class="notice" hidden>仅含示例文件，没有个人文档。</p>
+  <ol id="pages"></ol>
+  <div id="issues" role="alert"></div>
+  <div class="line buttons"><button class="primary" id="add" disabled>＋ 添加 PDF 或照片</button><button id="demo" disabled>试用示例</button></div>
+  <p id="info" class="hint" role="status">正在打开…</p>
+  <label class="check" id="scanLabel" hidden><input type="checkbox" id="scans">允许压缩仅含图片的 PDF 页面</label>
+</section>
+<aside class="panel side" aria-labelledby="limitTitle">
+  <h2 id="limitTitle">大小上限</h2>
+  <div class="target"><input id="amount" type="text" inputmode="decimal" value="2" autocomplete="off" aria-labelledby="limitTitle"><select id="unit" aria-label="单位"><option>KB</option><option selected>MB</option></select></div>
+  <div id="presets" class="line"><button>500 KB</button><button>1 MB</button><button>2 MB</button><button>5 MB</button></div>
+  <div id="cap" class="hint"></div>
+  <button class="primary full" id="fit" disabled>调整到上限以内 →</button>
+  <button class="full" id="cancel" hidden>取消</button>
+  <div role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="result" hidden>
+    <div id="size"></div><meter id="meter" min="0" max="1" value="0" aria-label="大小上限"></meter>
+    <p id="balance"></p><p id="change" class="hint"></p>
+    <button id="review" class="full">对比小字</button>
+    <a class="primary full button" id="download" download="combined.pdf" hidden>下载 PDF</a>
+  </div>
+  <div class="footnote"><a id="presetLink" target="_blank" rel="noopener noreferrer">在新标签页中使用此上限 ↗</a></div>
+</aside>
+</div>
+<details id="assistant" class="panel">
+  <summary>使用 AI 助手</summary>
+  <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p class="hint">可选工具会向兼容的助手提供页面编号、类型、设置和文件大小。助手可以调整顺序和预览。您负责选择文件和下载结果。</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>在此标签页启用助手工具</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a>
+</details>
+<section class="learn">
+  <h2>如何合并文件并满足大小限制</h2>
+  <ol><li>设置大小上限。2 MB 等于 2,000,000 字节。PDF 必须小于这个数值。</li><li>添加文件，逐页检查并旋转照片。选择“保持清晰”可防止该页质量降低。</li><li>先尝试原始质量，再压缩允许的照片。可搜索的文字仍可搜索。扫描页压缩为可选项。</li><li>对比结果并下载副本。分享前请重新打开检查。符合大小限制不保证能被接收。</li></ol>
+  <p>不支持已签名、已加密或可填写表单的 PDF。书签和元数据可能会改变。本工具不会移除敏感信息。</p>
+  <div class="line"><a href="/zh/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/privacy" target="_blank" rel="noopener noreferrer">隐私 ↗</a></div>
+</section>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="line between"><h2 id="compareTitle">对比小字</h2><button id="close">关闭 ×</button></div>
+  <div class="line toolbar"><select id="which" aria-label="页"></select><label class="line">缩放 <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div>
+  <div class="line sliders"><label>水平 <input id="x" type="range" min="0" max="100" value="50"></label><label>垂直 <input id="y" type="range" min="0" max="100" value="50"></label></div>
+  <div class="pair"><figure><figcaption>原件</figcaption><canvas id="before"></canvas></figure><figure><figcaption>合并后的 PDF</figcaption><canvas id="after"></canvas></figure></div>
+  <p id="reviewStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;title&quot;:&quot;合并为一个低于大小限制的 PDF&quot;,&quot;lead&quot;:&quot;按任意顺序组合 PDF 和照片。设置大小上限，保留重要页面的清晰度，下载前检查结果。&quot;,&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;order&quot;:&quot;页面顺序&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;drop&quot;:&quot;将 PDF 和照片拖到这里&quot;,&quot;add&quot;:&quot;添加 PDF 或照片&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;limit&quot;:&quot;大小上限&quot;,&quot;unit&quot;:&quot;单位&quot;,&quot;fit&quot;:&quot;调整到上限以内&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载 PDF&quot;,&quot;compare&quot;:&quot;对比小字&quot;,&quot;reuse&quot;:&quot;在新标签页中使用此上限&quot;,&quot;close&quot;:&quot;关闭&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;after&quot;:&quot;合并后的 PDF&quot;,&quot;horizontal&quot;:&quot;水平&quot;,&quot;vertical&quot;:&quot;垂直&quot;,&quot;up&quot;:&quot;上移&quot;,&quot;down&quot;:&quot;下移&quot;,&quot;rotate&quot;:&quot;旋转&quot;,&quot;remove&quot;:&quot;移除文件&quot;,&quot;lock&quot;:&quot;保持清晰&quot;,&quot;photo&quot;:&quot;照片&quot;,&quot;searchable&quot;:&quot;可搜索的 PDF&quot;,&quot;scan&quot;:&quot;扫描页&quot;,&quot;scans&quot;:&quot;允许压缩仅含图片的 PDF 页面&quot;,&quot;pages&quot;:&quot;共 {0} 页 · 拖动或使用箭头调整顺序。× 会移除整个文件。&quot;,&quot;hint&quot;:&quot;每张照片一页。工作区无需上传、注册，也没有广告。&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;building&quot;:&quot;正在合并页面…&quot;,&quot;shrinking&quot;:&quot;正在压缩图片&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;fits&quot;:&quot;符合大小限制。请检查顺序和清晰度。&quot;,&quot;over&quot;:&quot;仍然过大。请检查受保护的页面，允许压缩可用的扫描页，或提高上限。&quot;,&quot;spare&quot;:&quot;剩余 {0}&quot;,&quot;excess&quot;:&quot;至少需要再减小 {0}&quot;,&quot;base&quot;:&quot;原始质量 · {0}。&quot;,&quot;reduced&quot;:&quot;已压缩的页面 · {0}&quot;,&quot;unchanged&quot;:&quot;保留了原始质量。&quot;,&quot;reviewHint&quot;:&quot;放大并移动滑块，对比日期、金额和小字。&quot;,&quot;badLimit&quot;:&quot;请输入大于零的整数个字节。&quot;,&quot;cancelled&quot;:&quot;已取消。文件仍在这里。&quot;,&quot;edited&quot;:&quot;操作已更改，预览已停止。请重新运行。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;signed&quot;:&quot;已签名的 PDF。请单独保留签名原件。&quot;,&quot;form&quot;:&quot;交互式表单。请使用非交互式副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;large&quot;:&quot;图片过大，此设备无法处理。&quot;,&quot;exclude&quot;:&quot;排除此文件&quot;,&quot;whole&quot;:&quot;移除整个 PDF（共 {0} 页）？&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;aiNote&quot;:&quot;可选工具会向兼容的助手提供页面编号、类型、设置和文件大小。助手可以调整顺序和预览。您负责选择文件和下载结果。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;demoTip&quot;:&quot;将 A 移到最前，保持 B 清晰，尝试将大小限制在 2 MB 以内。然后试试 1 MB。&quot;,&quot;how&quot;:&quot;如何合并文件并满足大小限制&quot;,&quot;step1&quot;:&quot;设置大小上限。2 MB 等于 2,000,000 字节。PDF 必须小于这个数值。&quot;,&quot;step2&quot;:&quot;添加文件，逐页检查并旋转照片。选择“保持清晰”可防止该页质量降低。&quot;,&quot;step3&quot;:&quot;先尝试原始质量，再压缩允许的照片。可搜索的文字仍可搜索。扫描页压缩为可选项。&quot;,&quot;step4&quot;:&quot;对比结果并下载副本。分享前请重新打开检查。符合大小限制不保证能被接收。&quot;,&quot;limits&quot;:&quot;不支持已签名、已加密或可填写表单的 PDF。书签和元数据可能会改变。本工具不会移除敏感信息。&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>
