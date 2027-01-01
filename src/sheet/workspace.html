@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{title}} · nocostpdfedit</title>
+<meta name="description" content="{{lead}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="help" href="{{guide}}">
+<link rel="alternate" type="text/markdown" href="{{guide}}.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v={{version}}">
+<link rel="stylesheet" href="/sheet/workspace.css?v={{version}}">
+<script type="module" src="/sheet/app.js?v={{version}}"></script>
+</head>
+<body data-kind="{{kind}}">
+<header><nav class="wrap"><a class="brand" href="{{base}}/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/#tools">{{tools}}</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>{{private}}</div>
+<div class="line between"><h1>{{title}}</h1><button id="clear" hidden>{{clear}}</button></div>
+<p class="lead" id="lead">{{lead}}</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div class="line between" id="head"><h2 id="heading">{{drop}}</h2><small id="count"></small></div>
+    <div id="empty">
+      <svg viewBox="0 0 310 168" width="286" aria-hidden="true">
+        <defs>
+          <g id="view"><rect width="68" height="48" rx="3" fill="currentColor"/><circle cx="47" cy="14" r="8" fill="#fff3cd"/><path d="M0 39 21 17 42 39 54 28 68 42V48H0Z" fill="#588d82"/><path d="M0 48 10 39 20 43 33 32 49 48Z" fill="#20495a"/></g>
+        </defs>
+        <ellipse cx="149" cy="151" rx="120" ry="7" fill="#e1dcd5"/>
+        <g transform="translate(22 37) rotate(-12 48 40)">
+          <rect width="88" height="91" fill="white" rx="5" stroke="#bfae9f"/>
+          <use href="#view" x="10" y="12" color="#f0c2ae"/><path d="M16 73h56" stroke="#e1dcd5" stroke-width="4"/>
+        </g>
+        <g transform="translate(223 29) rotate(10 32 54)">
+          <path d="M0 0h62v103l-8-4-7 4-8-4-8 4-8-4-7 4-8-4-8 4Z" fill="#fffdf7" stroke="#bfae9f"/>
+          <path d="M17 15h28M10 28h42M10 37h30M10 46h42M10 55h40M10 64h42M10 82h42" stroke="#b6a99f" stroke-width="3"/>
+        </g>
+        <g transform="translate(93 8)">
+          <rect width="125" height="143" x="3" y="3" rx="7" fill="#ded6ca"/>
+          <rect width="125" height="143" rx="6" fill="white" stroke="#9e948d"/>
+          <use href="#view" transform="translate(10 12) scale(.73 1.15)" color="#ecd1ac"/>
+          <use href="#view" transform="translate(65 12) scale(.73 1.15)" color="#b7e0eb"/>
+          <use href="#view" transform="translate(10 75) scale(.73 1.15)" color="#cbdfcd"/>
+          <use href="#view" transform="translate(65 75) scale(.73 1.15)" color="#efbab3"/>
+          <rect x="85" y="111" width="53" height="26" rx="6" fill="#d53e2b"/><text x="111" y="129" font-size="15" font-weight="700" fill="white" text-anchor="middle">PDF</text>
+        </g>
+      </svg>
+      <p>JPG · PNG · WebP · PDF</p>
+      <small>{{paste}}</small>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between toolbar">
+        <div class="line"><button id="prev" aria-label="{{page}} −">←</button><span id="number"></span><button id="next" aria-label="{{page}} +">→</button></div>
+        <label>{{zoom}} <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      </div>
+      <div id="paper" tabindex="0"></div>
+      <label id="reviewLine" class="check" hidden><input type="checkbox" id="reviewed">{{checked}}</label>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
+      <input id="capture" type="file" accept="image/*" capture="environment" hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ {{add}}</button><button id="camera" disabled>{{camera}}</button><button id="demo" disabled>{{demo}}</button></div>
+      <ol id="pages"></ol>
+      <p class="hint">{{capacity}}</p>
+    </div>
+    <p id="sample" class="notice" hidden>{{exampleNote}}</p>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>{{layout}}</h2>
+      <div class="line" id="presets">{{grids}}</div>
+      <div class="fields">
+        <label>{{rows}}<input type="number" id="rows" min="1" max="6" required></label>
+        <label>{{columns}}<input type="number" id="columns" min="1" max="6" required></label>
+        <label>{{page}}<select id="paperType"><option>A4</option><option>Letter</option></select></label>
+        <label>{{orientation}}<select id="landscape"><option value="0">{{portrait}}</option><option value="1">{{landscape}}</option></select></label>
+        <label>{{margin}} (mm)<input type="number" id="marginMm" min="0" max="50" required></label>
+        <label>{{gap}} (mm)<input type="number" id="gapMm" min="0" max="40" required></label>
+      </div>
+      <details id="more">
+        <summary>{{more}}</summary>
+        <label>{{width}} (mm)<input type="number" id="widthMm" min="5" max="297" step=".01" placeholder="{{auto}}"></label>
+        <label class="check"><input type="checkbox" id="ruler">{{ruler}}</label>
+        <p class="hint">{{print}}</p>
+        <label>{{stamp}}<input id="stamp" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="60" dir="auto"></label>
+        <label class="check"><input id="date" type="checkbox">{{date}}</label>
+        <p class="hint">{{stampHint}}</p>
+        <div class="line target"><label>{{limit}}<input type="number" id="cap" min="0.000001" step="any" placeholder="—"></label>
+          <select id="unit" aria-label="{{unit}}"><option value="1000000">MB</option><option value="1000">KB</option><option value="1">B</option></select>
+        </div>
+        <p class="hint">{{sizeHint}}</p>
+      </details>
+      <div id="consent" hidden>
+        <label class="check"><input type="checkbox" id="agree">{{loss}}</label>
+        <button class="primary full" id="prepare" disabled>{{prepare}} →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>{{cancel}}</button>
+    <section id="result" hidden>
+      <h2>{{review}}</h2>
+      <div id="size"></div>
+      <p id="passed" class="notice"></p>
+      <p class="hint">{{warning}} {{print}}</p>
+      <p class="hint" id="remaining"></p>
+      <a id="download" class="primary full button" download="one-sheet.pdf" hidden>{{download}} ↓</a>
+      <button id="edit" class="full">← {{layout}}</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>{{assistant}}</summary>
+  <p>{{observe}}</p><p>{{aiNote}}</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">{{enable}}</label>
+  <p role="status" id="aiStatus">{{off}}</p>
+  <div class="line"><a href="{{guide}}.md">Markdown</a><a href="/tools.json">{{commands}}</a></div>
+</details>
+<section class="learn">
+  <h2>{{how}}</h2>
+  <ol>{{steps}}</ol>
+  <p>{{limits}}</p>
+  <div class="line">{{related}}<a href="{{base}}/privacy">{{privacy}}</a></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="line between"><h2 id="editorTitle">{{mark}}</h2><button id="done">{{done}}</button></div>
+  <div class="line toolbar"><select id="mode" aria-label="{{mark}}"><option value="mask">{{maskMode}}</option><option value="crop">{{cropMode}}</option></select><button id="undo">{{undo}}</button><button id="resetCrop">{{cropReset}}</button></div>
+  <p id="tip" role="status">{{draw}}</p>
+  <div id="mat"></div>
+  <div class="coords">{{coords}}<button id="apply">{{findAddOne}}</button></div>
+  <p class="hint">{{stampHint}}</p>
+</dialog>
+<template id="strings">{{strings}}</template>
+<noscript>JavaScript</noscript>
+</body></html>

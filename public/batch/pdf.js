@@ -1,9 +1,9 @@
 import * as reader from "/vendor/pdf.min.mjs";
 import { PDFDocument,PDFDict,PDFName,PDFStream,decodePDFRawStream,rgb,StandardFonts } from "/vendor/pdf-lib.esm.min.js";
-import { resources } from "/fit/reader-data.js?v=5ffbd6881b2f1c6a";
-import {onPage,pixels,missing} from "./model.js?v=5ffbd6881b2f1c6a";
+import { resources } from "/fit/reader-data.js?v=746007063aede1f6";
+import {onPage,pixels,missing} from "./model.js?v=746007063aede1f6";
 
-reader.GlobalWorkerOptions.workerSrc="/fit/reader.js?v=5ffbd6881b2f1c6a";
+reader.GlobalWorkerOptions.workerSrc="/fit/reader.js?v=746007063aede1f6";
 const worker=new reader.PDFWorker();
 export const ready=worker.promise;
 const key=PDFName.of;
@@ -139,7 +139,7 @@ function drawCommand(width,height){
 }
 // Fresh object graph. Only dimensions and painted, lossless RGB cross from
 // the source. Never embed a source image, text layer, page or PDF object.
-function append(pdf,size,canvas){
+export function append(pdf,size,canvas){
   const {width,height}=size,context=pdf.context;
   const page=pdf.addPage([width,height]);
   const img=context.flateStream(toRGB(canvas),{Type:"XObject",Subtype:"Image",ColorSpace:"DeviceRGB",
@@ -178,6 +178,12 @@ function verifyImage(page,size,boxes){
   }
 }
 export async function verify(bytes,sizes,areas,signal,progress){
+  const result=await verifySheets(bytes,sizes,areas,signal,progress);
+  if(!result.checked){await result.doc.destroy();throw Error("failure")}
+  return result;
+}
+// A photo sheet can be unmarked. Redaction callers must use verify above.
+export async function verifySheets(bytes,sizes,areas,signal,progress){
   requireCheck(!missing(areas).length);
   const pdf=await PDFDocument.load(bytes,{updateMetadata:false});
   const N=sizes.length;
@@ -207,7 +213,6 @@ export async function verify(bytes,sizes,areas,signal,progress){
       }finally{release(c)}
     }
     signal.throwIfAborted();
-    requireCheck(checked>0);
     return {doc,checked,blob:new Blob([bytes],{type:"application/pdf"})};
   }catch(e){await doc.destroy();throw e}
 }

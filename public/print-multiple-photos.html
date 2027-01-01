@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Print multiple photos on one sheet · nocostpdfedit</title>
+<meta name="description" content="Start with six photos per page. Adjust margins and spacing for cutting, or set a print width for every photo.">
+<link rel="canonical" href="https://nocostpdfedit.com/print-multiple-photos">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/print-multiple-photos">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/print-multiple-photos">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/print-multiple-photos">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/print-multiple-photos">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/print-multiple-photos">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/print-multiple-photos">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/print-multiple-photos">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/print-multiple-photos">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/print-multiple-photos">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/print-multiple-photos">
+<link rel="help" href="/help/multiple-images-one-page-pdf">
+<link rel="alternate" type="text/markdown" href="/help/multiple-images-one-page-pdf.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=16504da180347b02">
+<link rel="stylesheet" href="/sheet/workspace.css?v=16504da180347b02">
+<script type="module" src="/sheet/app.js?v=16504da180347b02"></script>
+</head>
+<body data-kind="photoTitle">
+<header><nav class="wrap"><a class="brand" href="/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/help/multiple-images-one-page-pdf" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/#tools">All tools</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Private workspace · Files stay in this tab</div>
+<div class="line between"><h1>Print multiple photos on one sheet</h1><button id="clear" hidden>Clear all</button></div>
+<p class="lead" id="lead">Start with six photos per page. Adjust margins and spacing for cutting, or set a print width for every photo.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div class="line between" id="head"><h2 id="heading">Drop PDFs and photos here</h2><small id="count"></small></div>
+    <div id="empty">
+      <svg viewBox="0 0 310 168" width="286" aria-hidden="true">
+        <defs>
+          <g id="view"><rect width="68" height="48" rx="3" fill="currentColor"/><circle cx="47" cy="14" r="8" fill="#fff3cd"/><path d="M0 39 21 17 42 39 54 28 68 42V48H0Z" fill="#588d82"/><path d="M0 48 10 39 20 43 33 32 49 48Z" fill="#20495a"/></g>
+        </defs>
+        <ellipse cx="149" cy="151" rx="120" ry="7" fill="#e1dcd5"/>
+        <g transform="translate(22 37) rotate(-12 48 40)">
+          <rect width="88" height="91" fill="white" rx="5" stroke="#bfae9f"/>
+          <use href="#view" x="10" y="12" color="#f0c2ae"/><path d="M16 73h56" stroke="#e1dcd5" stroke-width="4"/>
+        </g>
+        <g transform="translate(223 29) rotate(10 32 54)">
+          <path d="M0 0h62v103l-8-4-7 4-8-4-8 4-8-4-7 4-8-4-8 4Z" fill="#fffdf7" stroke="#bfae9f"/>
+          <path d="M17 15h28M10 28h42M10 37h30M10 46h42M10 55h40M10 64h42M10 82h42" stroke="#b6a99f" stroke-width="3"/>
+        </g>
+        <g transform="translate(93 8)">
+          <rect width="125" height="143" x="3" y="3" rx="7" fill="#ded6ca"/>
+          <rect width="125" height="143" rx="6" fill="white" stroke="#9e948d"/>
+          <use href="#view" transform="translate(10 12) scale(.73 1.15)" color="#ecd1ac"/>
+          <use href="#view" transform="translate(65 12) scale(.73 1.15)" color="#b7e0eb"/>
+          <use href="#view" transform="translate(10 75) scale(.73 1.15)" color="#cbdfcd"/>
+          <use href="#view" transform="translate(65 75) scale(.73 1.15)" color="#efbab3"/>
+          <rect x="85" y="111" width="53" height="26" rx="6" fill="#d53e2b"/><text x="111" y="129" font-size="15" font-weight="700" fill="white" text-anchor="middle">PDF</text>
+        </g>
+      </svg>
+      <p>JPG · PNG · WebP · PDF</p>
+      <small>Or paste an image with Ctrl+V / ⌘V</small>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between toolbar">
+        <div class="line"><button id="prev" aria-label="Page −">←</button><span id="number"></span><button id="next" aria-label="Page +">→</button></div>
+        <label>Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      </div>
+      <div id="paper" tabindex="0"></div>
+      <label id="reviewLine" class="check" hidden><input type="checkbox" id="reviewed">I checked this page for readability and private details.</label>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
+      <input id="capture" type="file" accept="image/*" capture="environment" hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Add PDFs or photos</button><button id="camera" disabled>Take a photo</button><button id="demo" disabled>Try an example</button></div>
+      <ol id="pages"></ol>
+      <p class="hint">40 images or PDF pages · 32 MiB per file · 96 MiB total after PDF import · 32 masks per image. Static images only.</p>
+    </div>
+    <p id="sample" class="notice" hidden>Example files only. No personal documents.</p>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Page layout</h2>
+      <div class="line" id="presets"><button data-grid="2,1" aria-label="Rows 2, Columns 1"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="28" height="15" rx="1"/><rect x="1" y="18" width="28" height="15" rx="1"/></svg>2 × 1</button><button data-grid="1,2" aria-label="Rows 1, Columns 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="32" rx="1"/><rect x="16" y="1" width="13" height="32" rx="1"/></svg>1 × 2</button><button data-grid="2,2" aria-label="Rows 2, Columns 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="15" rx="1"/><rect x="16" y="1" width="13" height="15" rx="1"/><rect x="1" y="18" width="13" height="15" rx="1"/><rect x="16" y="18" width="13" height="15" rx="1"/></svg>2 × 2</button><button data-grid="3,2" aria-label="Rows 3, Columns 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/></svg>3 × 2</button><button data-grid="3,3" aria-label="Rows 3, Columns 3"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/></svg>3 × 3</button></div>
+      <div class="fields">
+        <label>Rows<input type="number" id="rows" min="1" max="6" required></label>
+        <label>Columns<input type="number" id="columns" min="1" max="6" required></label>
+        <label>Page<select id="paperType"><option>A4</option><option>Letter</option></select></label>
+        <label>Orientation<select id="landscape"><option value="0">Portrait</option><option value="1">Landscape</option></select></label>
+        <label>Margin (mm)<input type="number" id="marginMm" min="0" max="50" required></label>
+        <label>Gap (mm)<input type="number" id="gapMm" min="0" max="40" required></label>
+      </div>
+      <details id="more">
+        <summary>Print width, watermark &amp; size limit</summary>
+        <label>Width per image (mm)<input type="number" id="widthMm" min="5" max="297" step=".01" placeholder="Fit to cell"></label>
+        <label class="check"><input type="checkbox" id="ruler">Add a 50 mm scale line</label>
+        <p class="hint">Print at 100% on matching paper. Measure the line before relying on the size.</p>
+        <label>Watermark for all images<input id="stamp" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="60" dir="auto"></label>
+        <label class="check"><input id="date" type="checkbox">Include today’s date</label>
+        <p class="hint">A watermark leaves details visible. Use black masks to permanently hide areas in the PDF.</p>
+        <div class="line target"><label>Upload limit<input type="number" id="cap" min="0.000001" step="any" placeholder="—"></label>
+          <select id="unit" aria-label="Unit"><option value="1000000">MB</option><option value="1000">KB</option><option value="1">B</option></select>
+        </div>
+        <p class="hint">Leave blank for best quality. A 2 MB limit means fewer than 2,000,000 bytes. Smaller files may lose detail.</p>
+      </details>
+      <div id="consent" hidden>
+        <label class="check"><input type="checkbox" id="agree">I agree to an image-only copy of every page. Text search, screen-reader text, links, notes and attachments will be lost. The file may grow.</label>
+        <button class="primary full" id="prepare" disabled>Create and check copy →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Cancel</button>
+    <section id="result" hidden>
+      <h2>Review pages</h2>
+      <div id="size"></div>
+      <p id="passed" class="notice"></p>
+      <p class="hint">Check every visible area in the clean copies. Automated checks cannot find unmasked private details. Print at 100% on matching paper. Measure the line before relying on the size.</p>
+      <p class="hint" id="remaining"></p>
+      <a id="download" class="primary full button" download="one-sheet.pdf" hidden>Download PDF ↓</a>
+      <button id="edit" class="full">← Page layout</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Using an AI assistant</summary>
+  <p>An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.</p><p>Optional tools share item IDs, rotation, layout, limit and results. An assistant can arrange items and start a preview after consent. You control files, private edits, review and download.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Enable assistant tools for this tab</label>
+  <p role="status" id="aiStatus">Assistant tools are off.</p>
+  <div class="line"><a href="/help/multiple-images-one-page-pdf.md">Markdown</a><a href="/tools.json">Tool definitions</a></div>
+</details>
+<section class="learn">
+  <h2>How it works</h2>
+  <ol><li>Choose a grid and add photos or PDF pages. Extra items flow onto new pages.</li><li>Drag or use arrows to reorder. Rotate, crop and mask individual items. Set a width only if you know the desired print size.</li><li>Create the copy, zoom in and confirm each page before downloading.</li></ol>
+  <p>Signed, encrypted and layered PDFs and interactive forms are unsupported. Keep the original.</p>
+  <div class="line"><a href="/multiple-images-one-page-pdf">Multiple images on one PDF page</a><a href="/id-card-front-back-pdf">ID front and back on one page</a><a href="/receipts-to-pdf">Receipts to PDF</a><a href="/two-images-one-page-pdf">Two images on one PDF page</a><a href="/pdf-contact-sheet">PDF contact sheet</a><a href="/privacy">Privacy</a></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="line between"><h2 id="editorTitle">Mark &amp; crop</h2><button id="done">Done</button></div>
+  <div class="line toolbar"><select id="mode" aria-label="Mark &amp; crop"><option value="mask">Draw mask</option><option value="crop">Crop image</option></select><button id="undo">Undo (Ctrl+Z)</button><button id="resetCrop">Reset crop</button></div>
+  <p id="tip" role="status">Drag or tap two corners to add an opaque mask. Switch to Crop image to trim edges.</p>
+  <div id="mat"></div>
+  <div class="coords"><label>X %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="x"></label><label>Y %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="y"></label><label>↔ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="w"></label><label>↕ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="h"></label><button id="apply">Add</button></div>
+  <p class="hint">A watermark leaves details visible. Use black masks to permanently hide areas in the PDF.</p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;Private workspace · Files stay in this tab&quot;,&quot;help&quot;:&quot;Quick guide&quot;,&quot;tools&quot;:&quot;All tools&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;clear&quot;:&quot;Clear all&quot;,&quot;demo&quot;:&quot;Try an example&quot;,&quot;cancel&quot;:&quot;Cancel&quot;,&quot;download&quot;:&quot;Download PDF&quot;,&quot;page&quot;:&quot;Page&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;after&quot;:&quot;Combined PDF&quot;,&quot;loading&quot;:&quot;Opening…&quot;,&quot;checking&quot;:&quot;Checking PDF&quot;,&quot;cancelled&quot;:&quot;Cancelled. Your files are still here.&quot;,&quot;failure&quot;:&quot;Could not verify the PDF. Try smaller files or another document.&quot;,&quot;startup&quot;:&quot;Could not load the workspace. Reload the page.&quot;,&quot;invalid&quot;:&quot;This file could not be opened.&quot;,&quot;encrypted&quot;:&quot;Password-protected PDF. Choose an unlocked copy.&quot;,&quot;signed&quot;:&quot;Signed PDF. Keep the signed original separate.&quot;,&quot;form&quot;:&quot;Interactive form. Choose a non-interactive copy.&quot;,&quot;unsupported&quot;:&quot;Unsupported file or embedded content.&quot;,&quot;assistant&quot;:&quot;Using an AI assistant&quot;,&quot;observe&quot;:&quot;An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.&quot;,&quot;enable&quot;:&quot;Enable assistant tools for this tab&quot;,&quot;on&quot;:&quot;Assistant tools enabled. Changes appear here.&quot;,&quot;off&quot;:&quot;Assistant tools are off.&quot;,&quot;fallback&quot;:&quot;This browser does not support direct tools. Use the regular controls.&quot;,&quot;commands&quot;:&quot;Tool definitions&quot;,&quot;exampleNote&quot;:&quot;Example files only. No personal documents.&quot;,&quot;add&quot;:&quot;Add PDFs or photos&quot;,&quot;drop&quot;:&quot;Drop PDFs and photos here&quot;,&quot;limit&quot;:&quot;Upload limit&quot;,&quot;badLimit&quot;:&quot;Enter a positive size in whole bytes.&quot;,&quot;unit&quot;:&quot;Unit&quot;,&quot;up&quot;:&quot;Move up&quot;,&quot;down&quot;:&quot;Move down&quot;,&quot;rotate&quot;:&quot;Rotate&quot;,&quot;close&quot;:&quot;Close&quot;,&quot;overlay&quot;:&quot;This PDF has drawn annotations that may cover content. Use a copy without overlays to avoid revealing hidden details.&quot;,&quot;limits&quot;:&quot;Signed, encrypted and layered PDFs and interactive forms are unsupported. Keep the original.&quot;,&quot;loss&quot;:&quot;I agree to an image-only copy of every page. Text search, screen-reader text, links, notes and attachments will be lost. The file may grow.&quot;,&quot;prepare&quot;:&quot;Create and check copy&quot;,&quot;passed&quot;:&quot;Pages reopened · {0}. Black areas checked · {1}.&quot;,&quot;noMeta&quot;:&quot;No source metadata detected&quot;,&quot;noText&quot;:&quot;No text layer detected&quot;,&quot;review&quot;:&quot;Review pages&quot;,&quot;findAddOne&quot;:&quot;Add&quot;,&quot;building&quot;:&quot;Creating copy&quot;,&quot;mark&quot;:&quot;Mark &amp; crop&quot;,&quot;image&quot;:&quot;Image&quot;,&quot;removeImage&quot;:&quot;Remove image&quot;,&quot;markedBadge&quot;:&quot;{0} mask(s)&quot;,&quot;maskMode&quot;:&quot;Draw mask&quot;,&quot;cropMode&quot;:&quot;Crop image&quot;,&quot;cropReset&quot;:&quot;Reset crop&quot;,&quot;draw&quot;:&quot;Drag or tap two corners to add an opaque mask. Switch to Crop image to trim edges.&quot;,&quot;cropTip&quot;:&quot;Drag or tap two corners to set a crop frame. Esc cancels.&quot;,&quot;bounds&quot;:&quot;Finish the rectangle inside the image or cancel it.&quot;,&quot;second&quot;:&quot;Choose the opposite corner. Esc cancels.&quot;,&quot;warning&quot;:&quot;Check every visible area in the clean copies. Automated checks cannot find unmasked private details.&quot;,&quot;how&quot;:&quot;How it works&quot;,&quot;title&quot;:&quot;Multiple images on one PDF page&quot;,&quot;lead&quot;:&quot;Arrange photos, IDs, receipts or PDF pages on A4 or Letter. Preview the layout and download a printable PDF without uploading files.&quot;,&quot;idTitle&quot;:&quot;ID front and back on one page&quot;,&quot;idLead&quot;:&quot;Place both sides of a card on one sheet. Crop to the card edges before setting a print width. Check the recipient’s requirements before masking details.&quot;,&quot;receiptTitle&quot;:&quot;Receipts to PDF&quot;,&quot;receiptLead&quot;:&quot;Line up three receipts across each page. Rotate sideways photos and check dates and totals at full size.&quot;,&quot;photoTitle&quot;:&quot;Print multiple photos on one sheet&quot;,&quot;photoLead&quot;:&quot;Start with six photos per page. Adjust margins and spacing for cutting, or set a print width for every photo.&quot;,&quot;pairTitle&quot;:&quot;Two images on one PDF page&quot;,&quot;pairLead&quot;:&quot;Place two pictures side by side or switch to two rows. Drag to swap them or use the arrows.&quot;,&quot;contactTitle&quot;:&quot;PDF contact sheet&quot;,&quot;contactLead&quot;:&quot;Preview nine photos or PDF pages at a time. Drag to reorder and add more sheets automatically.&quot;,&quot;paste&quot;:&quot;Or paste an image with Ctrl+V / ⌘V&quot;,&quot;camera&quot;:&quot;Take a photo&quot;,&quot;capacity&quot;:&quot;40 images or PDF pages · 32 MiB per file · 96 MiB total after PDF import · 32 masks per image. Static images only.&quot;,&quot;layout&quot;:&quot;Page layout&quot;,&quot;rows&quot;:&quot;Rows&quot;,&quot;columns&quot;:&quot;Columns&quot;,&quot;orientation&quot;:&quot;Orientation&quot;,&quot;portrait&quot;:&quot;Portrait&quot;,&quot;landscape&quot;:&quot;Landscape&quot;,&quot;margin&quot;:&quot;Margin&quot;,&quot;gap&quot;:&quot;Gap&quot;,&quot;more&quot;:&quot;Print width, watermark &amp; size limit&quot;,&quot;width&quot;:&quot;Width per image&quot;,&quot;auto&quot;:&quot;Fit to cell&quot;,&quot;ruler&quot;:&quot;Add a 50 mm scale line&quot;,&quot;print&quot;:&quot;Print at 100% on matching paper. Measure the line before relying on the size.&quot;,&quot;stamp&quot;:&quot;Watermark for all images&quot;,&quot;date&quot;:&quot;Include today’s date&quot;,&quot;stampHint&quot;:&quot;A watermark leaves details visible. Use black masks to permanently hide areas in the PDF.&quot;,&quot;sizeHint&quot;:&quot;Leave blank for best quality. A 2 MB limit means fewer than 2,000,000 bytes. Smaller files may lose detail.&quot;,&quot;layoutError&quot;:&quot;Check the grid, crop and dimensions. Each image must fit without stretching.&quot;,&quot;tooLarge&quot;:&quot;No copy fits at 72 DPI or higher. Increase the limit or use fewer images.&quot;,&quot;checked&quot;:&quot;I checked this page for readability and private details.&quot;,&quot;step1&quot;:&quot;Choose a grid and add photos or PDF pages. Extra items flow onto new pages.&quot;,&quot;step2&quot;:&quot;Drag or use arrows to reorder. Rotate, crop and mask individual items. Set a width only if you know the desired print size.&quot;,&quot;step3&quot;:&quot;Create the copy, zoom in and confirm each page before downloading.&quot;,&quot;aiNote&quot;:&quot;Optional tools share item IDs, rotation, layout, limit and results. An assistant can arrange items and start a preview after consent. You control files, private edits, review and download.&quot;,&quot;demoTip&quot;:&quot;Try two rows and one column with the sample. Set a 2 MB limit, approve the conversion and ask for a preview.&quot;,&quot;undo&quot;:&quot;Undo (Ctrl+Z)&quot;,&quot;done&quot;:&quot;Done&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

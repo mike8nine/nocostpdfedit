@@ -1,7 +1,7 @@
-import {ready,openPDF,extractPageText,render,paint,release,exportPDF,example} from "./pdf.js?v=5ffbd6881b2f1c6a";
-import {validRect,onPage,repeat,choices,missing,pixels,unit} from "./model.js?v=5ffbd6881b2f1c6a";
-import {indexPage,findInIndex,normalizeQuery,overlapInfo,planCommit} from "./search.js?v=5ffbd6881b2f1c6a";
-import {hostAPI,enable} from "./assistant.js?v=5ffbd6881b2f1c6a";
+import {ready,openPDF,extractPageText,render,paint,release,exportPDF,example} from "./pdf.js?v=746007063aede1f6";
+import {validRect,onPage,repeat,choices,missing,pixels,unit} from "./model.js?v=746007063aede1f6";
+import {indexPage,findInIndex,normalizeQuery,overlapInfo,planCommit} from "./search.js?v=746007063aede1f6";
+import {hostAPI,enable} from "./assistant.js?v=746007063aede1f6";
 
 const $=id=>document.getElementById(id);
 const words=JSON.parse($("strings").content.textContent);

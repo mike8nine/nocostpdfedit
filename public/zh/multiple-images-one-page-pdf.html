@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>将多张图片排在一页 PDF 上 · nocostpdfedit</title>
+<meta name="description" content="在 A4 或 Letter 纸上排列照片、证件、收据或 PDF 页面。无需上传即可预览并下载可打印的 PDF。">
+<link rel="canonical" href="https://nocostpdfedit.com/zh/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/multiple-images-one-page-pdf">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/multiple-images-one-page-pdf">
+<link rel="help" href="/zh/help/multiple-images-one-page-pdf">
+<link rel="alternate" type="text/markdown" href="/zh/help/multiple-images-one-page-pdf.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=16504da180347b02">
+<link rel="stylesheet" href="/sheet/workspace.css?v=16504da180347b02">
+<script type="module" src="/sheet/app.js?v=16504da180347b02"></script>
+</head>
+<body data-kind="title">
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/multiple-images-one-page-pdf" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<div class="line between"><h1>将多张图片排在一页 PDF 上</h1><button id="clear" hidden>全部清除</button></div>
+<p class="lead" id="lead">在 A4 或 Letter 纸上排列照片、证件、收据或 PDF 页面。无需上传即可预览并下载可打印的 PDF。</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div class="line between" id="head"><h2 id="heading">将 PDF 和照片拖到这里</h2><small id="count"></small></div>
+    <div id="empty">
+      <svg viewBox="0 0 310 168" width="286" aria-hidden="true">
+        <defs>
+          <g id="view"><rect width="68" height="48" rx="3" fill="currentColor"/><circle cx="47" cy="14" r="8" fill="#fff3cd"/><path d="M0 39 21 17 42 39 54 28 68 42V48H0Z" fill="#588d82"/><path d="M0 48 10 39 20 43 33 32 49 48Z" fill="#20495a"/></g>
+        </defs>
+        <ellipse cx="149" cy="151" rx="120" ry="7" fill="#e1dcd5"/>
+        <g transform="translate(22 37) rotate(-12 48 40)">
+          <rect width="88" height="91" fill="white" rx="5" stroke="#bfae9f"/>
+          <use href="#view" x="10" y="12" color="#f0c2ae"/><path d="M16 73h56" stroke="#e1dcd5" stroke-width="4"/>
+        </g>
+        <g transform="translate(223 29) rotate(10 32 54)">
+          <path d="M0 0h62v103l-8-4-7 4-8-4-8 4-8-4-7 4-8-4-8 4Z" fill="#fffdf7" stroke="#bfae9f"/>
+          <path d="M17 15h28M10 28h42M10 37h30M10 46h42M10 55h40M10 64h42M10 82h42" stroke="#b6a99f" stroke-width="3"/>
+        </g>
+        <g transform="translate(93 8)">
+          <rect width="125" height="143" x="3" y="3" rx="7" fill="#ded6ca"/>
+          <rect width="125" height="143" rx="6" fill="white" stroke="#9e948d"/>
+          <use href="#view" transform="translate(10 12) scale(.73 1.15)" color="#ecd1ac"/>
+          <use href="#view" transform="translate(65 12) scale(.73 1.15)" color="#b7e0eb"/>
+          <use href="#view" transform="translate(10 75) scale(.73 1.15)" color="#cbdfcd"/>
+          <use href="#view" transform="translate(65 75) scale(.73 1.15)" color="#efbab3"/>
+          <rect x="85" y="111" width="53" height="26" rx="6" fill="#d53e2b"/><text x="111" y="129" font-size="15" font-weight="700" fill="white" text-anchor="middle">PDF</text>
+        </g>
+      </svg>
+      <p>JPG · PNG · WebP · PDF</p>
+      <small>也可以按 Ctrl+V / ⌘V 粘贴图片</small>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between toolbar">
+        <div class="line"><button id="prev" aria-label="页 −">←</button><span id="number"></span><button id="next" aria-label="页 +">→</button></div>
+        <label>缩放 <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      </div>
+      <div id="paper" tabindex="0"></div>
+      <label id="reviewLine" class="check" hidden><input type="checkbox" id="reviewed">我已检查本页的清晰度和隐私信息。</label>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
+      <input id="capture" type="file" accept="image/*" capture="environment" hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ 添加 PDF 或照片</button><button id="camera" disabled>拍照</button><button id="demo" disabled>试用示例</button></div>
+      <ol id="pages"></ol>
+      <p class="hint">最多 40 张图片或 PDF 页面 · 每个文件 32 MiB · 导入后总计 96 MiB · 每张图最多 32 个遮盖框。仅支持静态图片。</p>
+    </div>
+    <p id="sample" class="notice" hidden>仅含示例文件，没有个人文档。</p>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>页面布局</h2>
+      <div class="line" id="presets"><button data-grid="2,1" aria-label="行数 2, 列数 1"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="28" height="15" rx="1"/><rect x="1" y="18" width="28" height="15" rx="1"/></svg>2 × 1</button><button data-grid="1,2" aria-label="行数 1, 列数 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="32" rx="1"/><rect x="16" y="1" width="13" height="32" rx="1"/></svg>1 × 2</button><button data-grid="2,2" aria-label="行数 2, 列数 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="15" rx="1"/><rect x="16" y="1" width="13" height="15" rx="1"/><rect x="1" y="18" width="13" height="15" rx="1"/><rect x="16" y="18" width="13" height="15" rx="1"/></svg>2 × 2</button><button data-grid="3,2" aria-label="行数 3, 列数 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/></svg>3 × 2</button><button data-grid="3,3" aria-label="行数 3, 列数 3"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/></svg>3 × 3</button></div>
+      <div class="fields">
+        <label>行数<input type="number" id="rows" min="1" max="6" required></label>
+        <label>列数<input type="number" id="columns" min="1" max="6" required></label>
+        <label>页<select id="paperType"><option>A4</option><option>Letter</option></select></label>
+        <label>方向<select id="landscape"><option value="0">纵向</option><option value="1">横向</option></select></label>
+        <label>页边距 (mm)<input type="number" id="marginMm" min="0" max="50" required></label>
+        <label>间距 (mm)<input type="number" id="gapMm" min="0" max="40" required></label>
+      </div>
+      <details id="more">
+        <summary>打印宽度、水印和文件大小限制</summary>
+        <label>每张图宽度 (mm)<input type="number" id="widthMm" min="5" max="297" step=".01" placeholder="适应网格"></label>
+        <label class="check"><input type="checkbox" id="ruler">添加 50 毫米校准线</label>
+        <p class="hint">选择对应纸张，按 100% 比例打印。测量校准线以确认尺寸。</p>
+        <label>为所有图片添加水印<input id="stamp" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="60" dir="auto"></label>
+        <label class="check"><input id="date" type="checkbox">包含今天的日期</label>
+        <p class="hint">水印下的信息仍然可见。使用黑色遮盖框可从 PDF 中永久删除相应内容。</p>
+        <div class="line target"><label>大小上限<input type="number" id="cap" min="0.000001" step="any" placeholder="—"></label>
+          <select id="unit" aria-label="单位"><option value="1000000">MB</option><option value="1000">KB</option><option value="1">B</option></select>
+        </div>
+        <p class="hint">留空可获得最佳质量。2 MB 表示小于 2,000,000 字节。缩小文件可能损失细节。</p>
+      </details>
+      <div id="consent" hidden>
+        <label class="check"><input type="checkbox" id="agree">我同意将所有页面转为纯图像。副本将失去文本搜索、屏幕阅读器文本、链接、批注及附件。文件可能变大。</label>
+        <button class="primary full" id="prepare" disabled>创建并验证副本 →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>取消</button>
+    <section id="result" hidden>
+      <h2>逐页检查</h2>
+      <div id="size"></div>
+      <p id="passed" class="notice"></p>
+      <p class="hint">请检查干净副本中所有可见区域。自动检查无法发现未遮罩的私密信息。 选择对应纸张，按 100% 比例打印。测量校准线以确认尺寸。</p>
+      <p class="hint" id="remaining"></p>
+      <a id="download" class="primary full button" download="one-sheet.pdf" hidden>下载 PDF ↓</a>
+      <button id="edit" class="full">← 页面布局</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>使用 AI 助手</summary>
+  <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p>可选工具会分享项目编号、旋转角度、布局、大小上限和结果。助手可排列项目，经你同意后生成预览。文件选择、隐私编辑、审核和下载由你控制。</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">在此标签页启用助手工具</label>
+  <p role="status" id="aiStatus">助手工具已关闭。</p>
+  <div class="line"><a href="/zh/help/multiple-images-one-page-pdf.md">Markdown</a><a href="/tools.json">工具定义</a></div>
+</details>
+<section class="learn">
+  <h2>使用方法</h2>
+  <ol><li>选择网格并添加照片或 PDF 页面。多余的内容会自动排到新页。</li><li>拖动或用箭头排序。可单独旋转、裁剪和遮盖。仅在知道打印尺寸时指定宽度。</li><li>生成副本，放大并逐页确认后再下载。</li></ol>
+  <p>不支持已签名、已加密、带图层或交互表单的 PDF。请保留原件。</p>
+  <div class="line"><a href="/zh/id-card-front-back-pdf">证件正反面放在同一页</a><a href="/zh/receipts-to-pdf">收据转 PDF</a><a href="/zh/print-multiple-photos">一张纸打印多张照片</a><a href="/zh/two-images-one-page-pdf">两张图片合成一页 PDF</a><a href="/zh/pdf-contact-sheet">PDF 缩略图一览表</a><a href="/zh/privacy">隐私</a></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="line between"><h2 id="editorTitle">遮盖与裁剪</h2><button id="done">完成</button></div>
+  <div class="line toolbar"><select id="mode" aria-label="遮盖与裁剪"><option value="mask">绘制遮罩</option><option value="crop">裁剪图片</option></select><button id="undo">撤销（Ctrl+Z）</button><button id="resetCrop">重置裁剪</button></div>
+  <p id="tip" role="status">拖动或点按两个对角以添加不透明遮罩。切换到裁剪图片可裁去边缘。</p>
+  <div id="mat"></div>
+  <div class="coords"><label>X %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="x"></label><label>Y %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="y"></label><label>↔ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="w"></label><label>↕ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="h"></label><button id="apply">添加</button></div>
+  <p class="hint">水印下的信息仍然可见。使用黑色遮盖框可从 PDF 中永久删除相应内容。</p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载 PDF&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;after&quot;:&quot;合并后的 PDF&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;cancelled&quot;:&quot;已取消。文件仍在这里。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;signed&quot;:&quot;已签名的 PDF。请单独保留签名原件。&quot;,&quot;form&quot;:&quot;交互式表单。请使用非交互式副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;add&quot;:&quot;添加 PDF 或照片&quot;,&quot;drop&quot;:&quot;将 PDF 和照片拖到这里&quot;,&quot;limit&quot;:&quot;大小上限&quot;,&quot;badLimit&quot;:&quot;请输入大于零的整数个字节。&quot;,&quot;unit&quot;:&quot;单位&quot;,&quot;up&quot;:&quot;上移&quot;,&quot;down&quot;:&quot;下移&quot;,&quot;rotate&quot;:&quot;旋转&quot;,&quot;close&quot;:&quot;关闭&quot;,&quot;overlay&quot;:&quot;此 PDF 中的批注可能遮住了内容。请使用不含覆盖层的副本，以免露出隐藏信息。&quot;,&quot;limits&quot;:&quot;不支持已签名、已加密、带图层或交互表单的 PDF。请保留原件。&quot;,&quot;loss&quot;:&quot;我同意将所有页面转为纯图像。副本将失去文本搜索、屏幕阅读器文本、链接、批注及附件。文件可能变大。&quot;,&quot;prepare&quot;:&quot;创建并验证副本&quot;,&quot;passed&quot;:&quot;已重新打开的页数 · {0}。已检查的黑色区域 · {1}。&quot;,&quot;noMeta&quot;:&quot;未检测到源文件元数据&quot;,&quot;noText&quot;:&quot;未检测到文本层&quot;,&quot;review&quot;:&quot;逐页检查&quot;,&quot;findAddOne&quot;:&quot;添加&quot;,&quot;building&quot;:&quot;正在创建副本&quot;,&quot;mark&quot;:&quot;遮盖与裁剪&quot;,&quot;image&quot;:&quot;图片&quot;,&quot;removeImage&quot;:&quot;移除图片&quot;,&quot;markedBadge&quot;:&quot;{0} 个遮罩&quot;,&quot;maskMode&quot;:&quot;绘制遮罩&quot;,&quot;cropMode&quot;:&quot;裁剪图片&quot;,&quot;cropReset&quot;:&quot;重置裁剪&quot;,&quot;draw&quot;:&quot;拖动或点按两个对角以添加不透明遮罩。切换到裁剪图片可裁去边缘。&quot;,&quot;cropTip&quot;:&quot;拖动或点按两个对角以设置裁剪区域。按 Esc 取消。&quot;,&quot;bounds&quot;:&quot;请在图像范围内完成矩形框选或取消。&quot;,&quot;second&quot;:&quot;请选择对角。按 Esc 取消。&quot;,&quot;warning&quot;:&quot;请检查干净副本中所有可见区域。自动检查无法发现未遮罩的私密信息。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;title&quot;:&quot;将多张图片排在一页 PDF 上&quot;,&quot;lead&quot;:&quot;在 A4 或 Letter 纸上排列照片、证件、收据或 PDF 页面。无需上传即可预览并下载可打印的 PDF。&quot;,&quot;idTitle&quot;:&quot;证件正反面放在同一页&quot;,&quot;idLead&quot;:&quot;将证件两面放在一张纸上。先裁到卡片边缘再指定打印宽度。遮盖信息前请确认收件方的要求。&quot;,&quot;receiptTitle&quot;:&quot;收据转 PDF&quot;,&quot;receiptLead&quot;:&quot;每页并排放三张收据。旋转照片，放大检查日期和金额。&quot;,&quot;photoTitle&quot;:&quot;一张纸打印多张照片&quot;,&quot;photoLead&quot;:&quot;默认每页六张。调整页边距和间距以方便裁剪，或指定每张照片的打印宽度。&quot;,&quot;pairTitle&quot;:&quot;两张图片合成一页 PDF&quot;,&quot;pairLead&quot;:&quot;可并排或上下排列。拖动或用箭头交换顺序。&quot;,&quot;contactTitle&quot;:&quot;PDF 缩略图一览表&quot;,&quot;contactLead&quot;:&quot;每页预览九张照片或 PDF 页面。拖动排序，自动增加纸张。&quot;,&quot;paste&quot;:&quot;也可以按 Ctrl+V / ⌘V 粘贴图片&quot;,&quot;camera&quot;:&quot;拍照&quot;,&quot;capacity&quot;:&quot;最多 40 张图片或 PDF 页面 · 每个文件 32 MiB · 导入后总计 96 MiB · 每张图最多 32 个遮盖框。仅支持静态图片。&quot;,&quot;layout&quot;:&quot;页面布局&quot;,&quot;rows&quot;:&quot;行数&quot;,&quot;columns&quot;:&quot;列数&quot;,&quot;orientation&quot;:&quot;方向&quot;,&quot;portrait&quot;:&quot;纵向&quot;,&quot;landscape&quot;:&quot;横向&quot;,&quot;margin&quot;:&quot;页边距&quot;,&quot;gap&quot;:&quot;间距&quot;,&quot;more&quot;:&quot;打印宽度、水印和文件大小限制&quot;,&quot;width&quot;:&quot;每张图宽度&quot;,&quot;auto&quot;:&quot;适应网格&quot;,&quot;ruler&quot;:&quot;添加 50 毫米校准线&quot;,&quot;print&quot;:&quot;选择对应纸张，按 100% 比例打印。测量校准线以确认尺寸。&quot;,&quot;stamp&quot;:&quot;为所有图片添加水印&quot;,&quot;date&quot;:&quot;包含今天的日期&quot;,&quot;stampHint&quot;:&quot;水印下的信息仍然可见。使用黑色遮盖框可从 PDF 中永久删除相应内容。&quot;,&quot;sizeHint&quot;:&quot;留空可获得最佳质量。2 MB 表示小于 2,000,000 字节。缩小文件可能损失细节。&quot;,&quot;layoutError&quot;:&quot;请检查网格、裁剪和尺寸。每张图片都必须能按比例放入格内。&quot;,&quot;tooLarge&quot;:&quot;在 72 DPI 及以上无法达到限制。请提高上限或减少图片。&quot;,&quot;checked&quot;:&quot;我已检查本页的清晰度和隐私信息。&quot;,&quot;step1&quot;:&quot;选择网格并添加照片或 PDF 页面。多余的内容会自动排到新页。&quot;,&quot;step2&quot;:&quot;拖动或用箭头排序。可单独旋转、裁剪和遮盖。仅在知道打印尺寸时指定宽度。&quot;,&quot;step3&quot;:&quot;生成副本，放大并逐页确认后再下载。&quot;,&quot;aiNote&quot;:&quot;可选工具会分享项目编号、旋转角度、布局、大小上限和结果。助手可排列项目，经你同意后生成预览。文件选择、隐私编辑、审核和下载由你控制。&quot;,&quot;demoTip&quot;:&quot;在示例中尝试两行一列。设置 2 MB 上限，同意转换，然后请助手生成预览。&quot;,&quot;undo&quot;:&quot;撤销（Ctrl+Z）&quot;,&quot;done&quot;:&quot;完成&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

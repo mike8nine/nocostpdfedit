@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Účtenky do PDF · nocostpdfedit</title>
+<meta name="description" content="Seřaďte tři účtenky vedle sebe. Otočte fotky a zkontrolujte data a částky.">
+<link rel="canonical" href="https://nocostpdfedit.com/cs/receipts-to-pdf">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/receipts-to-pdf">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/receipts-to-pdf">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/receipts-to-pdf">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/receipts-to-pdf">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/receipts-to-pdf">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/receipts-to-pdf">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/receipts-to-pdf">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/receipts-to-pdf">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/receipts-to-pdf">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/receipts-to-pdf">
+<link rel="help" href="/cs/help/multiple-images-one-page-pdf">
+<link rel="alternate" type="text/markdown" href="/cs/help/multiple-images-one-page-pdf.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=16504da180347b02">
+<link rel="stylesheet" href="/sheet/workspace.css?v=16504da180347b02">
+<script type="module" src="/sheet/app.js?v=16504da180347b02"></script>
+</head>
+<body data-kind="receiptTitle">
+<header><nav class="wrap"><a class="brand" href="/cs/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/cs/help/multiple-images-one-page-pdf" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/#tools">Všechny nástroje</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Soubory zůstávají na této kartě</div>
+<div class="line between"><h1>Účtenky do PDF</h1><button id="clear" hidden>Vymazat vše</button></div>
+<p class="lead" id="lead">Seřaďte tři účtenky vedle sebe. Otočte fotky a zkontrolujte data a částky.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div class="line between" id="head"><h2 id="heading">Přetáhněte sem PDF a fotky</h2><small id="count"></small></div>
+    <div id="empty">
+      <svg viewBox="0 0 310 168" width="286" aria-hidden="true">
+        <defs>
+          <g id="view"><rect width="68" height="48" rx="3" fill="currentColor"/><circle cx="47" cy="14" r="8" fill="#fff3cd"/><path d="M0 39 21 17 42 39 54 28 68 42V48H0Z" fill="#588d82"/><path d="M0 48 10 39 20 43 33 32 49 48Z" fill="#20495a"/></g>
+        </defs>
+        <ellipse cx="149" cy="151" rx="120" ry="7" fill="#e1dcd5"/>
+        <g transform="translate(22 37) rotate(-12 48 40)">
+          <rect width="88" height="91" fill="white" rx="5" stroke="#bfae9f"/>
+          <use href="#view" x="10" y="12" color="#f0c2ae"/><path d="M16 73h56" stroke="#e1dcd5" stroke-width="4"/>
+        </g>
+        <g transform="translate(223 29) rotate(10 32 54)">
+          <path d="M0 0h62v103l-8-4-7 4-8-4-8 4-8-4-7 4-8-4-8 4Z" fill="#fffdf7" stroke="#bfae9f"/>
+          <path d="M17 15h28M10 28h42M10 37h30M10 46h42M10 55h40M10 64h42M10 82h42" stroke="#b6a99f" stroke-width="3"/>
+        </g>
+        <g transform="translate(93 8)">
+          <rect width="125" height="143" x="3" y="3" rx="7" fill="#ded6ca"/>
+          <rect width="125" height="143" rx="6" fill="white" stroke="#9e948d"/>
+          <use href="#view" transform="translate(10 12) scale(.73 1.15)" color="#ecd1ac"/>
+          <use href="#view" transform="translate(65 12) scale(.73 1.15)" color="#b7e0eb"/>
+          <use href="#view" transform="translate(10 75) scale(.73 1.15)" color="#cbdfcd"/>
+          <use href="#view" transform="translate(65 75) scale(.73 1.15)" color="#efbab3"/>
+          <rect x="85" y="111" width="53" height="26" rx="6" fill="#d53e2b"/><text x="111" y="129" font-size="15" font-weight="700" fill="white" text-anchor="middle">PDF</text>
+        </g>
+      </svg>
+      <p>JPG · PNG · WebP · PDF</p>
+      <small>Nebo vložte obrázek pomocí Ctrl+V / ⌘V</small>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between toolbar">
+        <div class="line"><button id="prev" aria-label="Stránka −">←</button><span id="number"></span><button id="next" aria-label="Stránka +">→</button></div>
+        <label>Přiblížení <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      </div>
+      <div id="paper" tabindex="0"></div>
+      <label id="reviewLine" class="check" hidden><input type="checkbox" id="reviewed">Zkontroloval(a) jsem čitelnost a soukromé údaje na této stránce.</label>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
+      <input id="capture" type="file" accept="image/*" capture="environment" hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Přidat PDF nebo fotky</button><button id="camera" disabled>Vyfotit</button><button id="demo" disabled>Vyzkoušet ukázku</button></div>
+      <ol id="pages"></ol>
+      <p class="hint">40 obrázků nebo stránek PDF · 32 MiB na soubor · 96 MiB celkem po importu · 32 masek na obrázek. Pouze statické obrázky.</p>
+    </div>
+    <p id="sample" class="notice" hidden>Pouze ukázkové soubory. Žádné osobní dokumenty.</p>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Rozložení stránky</h2>
+      <div class="line" id="presets"><button data-grid="2,1" aria-label="Řádky 2, Sloupce 1"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="28" height="15" rx="1"/><rect x="1" y="18" width="28" height="15" rx="1"/></svg>2 × 1</button><button data-grid="1,2" aria-label="Řádky 1, Sloupce 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="32" rx="1"/><rect x="16" y="1" width="13" height="32" rx="1"/></svg>1 × 2</button><button data-grid="2,2" aria-label="Řádky 2, Sloupce 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="15" rx="1"/><rect x="16" y="1" width="13" height="15" rx="1"/><rect x="1" y="18" width="13" height="15" rx="1"/><rect x="16" y="18" width="13" height="15" rx="1"/></svg>2 × 2</button><button data-grid="3,2" aria-label="Řádky 3, Sloupce 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/></svg>3 × 2</button><button data-grid="3,3" aria-label="Řádky 3, Sloupce 3"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/></svg>3 × 3</button></div>
+      <div class="fields">
+        <label>Řádky<input type="number" id="rows" min="1" max="6" required></label>
+        <label>Sloupce<input type="number" id="columns" min="1" max="6" required></label>
+        <label>Stránka<select id="paperType"><option>A4</option><option>Letter</option></select></label>
+        <label>Orientace<select id="landscape"><option value="0">Na výšku</option><option value="1">Na šířku</option></select></label>
+        <label>Okraj (mm)<input type="number" id="marginMm" min="0" max="50" required></label>
+        <label>Mezera (mm)<input type="number" id="gapMm" min="0" max="40" required></label>
+      </div>
+      <details id="more">
+        <summary>Šířka, vodoznak a limit velikosti</summary>
+        <label>Šířka obrázku (mm)<input type="number" id="widthMm" min="5" max="297" step=".01" placeholder="Přizpůsobit poli"></label>
+        <label class="check"><input type="checkbox" id="ruler">Přidat kontrolní čáru 50 mm</label>
+        <p class="hint">Tiskněte na zvolený papír v měřítku 100 %. Změřte čáru pro kontrolu velikosti.</p>
+        <label>Vodoznak pro všechny obrázky<input id="stamp" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="60" dir="auto"></label>
+        <label class="check"><input id="date" type="checkbox">Přidat dnešní datum</label>
+        <p class="hint">Vodoznak ponechá údaje viditelné. Černé masky je v PDF trvale skryjí.</p>
+        <div class="line target"><label>Limit velikosti<input type="number" id="cap" min="0.000001" step="any" placeholder="—"></label>
+          <select id="unit" aria-label="Jednotka"><option value="1000000">MB</option><option value="1000">KB</option><option value="1">B</option></select>
+        </div>
+        <p class="hint">Pro nejlepší kvalitu nechte prázdné. 2 MB znamená méně než 2 000 000 bajtů. Zmenšení může snížit čitelnost.</p>
+      </details>
+      <div id="consent" hidden>
+        <label class="check"><input type="checkbox" id="agree">Souhlasím s obrázkovou kopií všech stran. Zmizí vyhledávání, text pro čtečky obrazovky, odkazy, poznámky a přílohy. Soubor může být větší.</label>
+        <button class="primary full" id="prepare" disabled>Vytvořit a ověřit kopii →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Zrušit</button>
+    <section id="result" hidden>
+      <h2>Projít strany</h2>
+      <div id="size"></div>
+      <p id="passed" class="notice"></p>
+      <p class="hint">Zkontrolujte všechny viditelné části v čistých kopiích. Automatická kontrola nepozná neoznačené údaje. Tiskněte na zvolený papír v měřítku 100 %. Změřte čáru pro kontrolu velikosti.</p>
+      <p class="hint" id="remaining"></p>
+      <a id="download" class="primary full button" download="one-sheet.pdf" hidden>Stáhnout PDF ↓</a>
+      <button id="edit" class="full">← Rozložení stránky</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Použít AI asistenta</summary>
+  <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p>Volitelné nástroje sdílejí ID, otočení, rozložení, limit a výsledky. Asistent může řadit položky a se souhlasem spustit náhled. Soubory, soukromé úpravy, kontrolu a stažení ovládáte vy.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Povolit nástroje asistenta pro tuto kartu</label>
+  <p role="status" id="aiStatus">Nástroje asistenta jsou vypnuté.</p>
+  <div class="line"><a href="/cs/help/multiple-images-one-page-pdf.md">Markdown</a><a href="/tools.json">Definice nástrojů</a></div>
+</details>
+<section class="learn">
+  <h2>Jak na to</h2>
+  <ol><li>Zvolte mřížku a přidejte fotky nebo stránky. Další položky přejdou na nové listy.</li><li>Přetahujte nebo použijte šipky. Otáčejte, ořezávejte a zakrývejte údaje. Šířku zadejte jen při známé velikosti tisku.</li><li>Vytvořte kopii, zvětšete ji a před stažením potvrďte každou stránku.</li></ol>
+  <p>Podepsané, šifrované a vrstvené PDF ani interaktivní formuláře nejsou podporovány. Originál si ponechte.</p>
+  <div class="line"><a href="/cs/multiple-images-one-page-pdf">Více obrázků na jedné stránce PDF</a><a href="/cs/id-card-front-back-pdf">Obě strany průkazu na jednom listu</a><a href="/cs/print-multiple-photos">Tisk více fotek na jeden list</a><a href="/cs/two-images-one-page-pdf">Dva obrázky na jedné stránce PDF</a><a href="/cs/pdf-contact-sheet">Kontaktní arch PDF</a><a href="/cs/privacy">Soukromí</a></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="line between"><h2 id="editorTitle">Masky a ořez</h2><button id="done">Hotovo</button></div>
+  <div class="line toolbar"><select id="mode" aria-label="Masky a ořez"><option value="mask">Kreslit masku</option><option value="crop">Oříznout</option></select><button id="undo">Zpět (Ctrl+Z)</button><button id="resetCrop">Zrušit ořez</button></div>
+  <p id="tip" role="status">Táhněte nebo klepněte na dva rohy pro neprůhlednou masku. Přepněte na Oříznout pro úpravu okrajů.</p>
+  <div id="mat"></div>
+  <div class="coords"><label>X %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="x"></label><label>Y %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="y"></label><label>↔ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="w"></label><label>↕ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="h"></label><button id="apply">Přidat</button></div>
+  <p class="hint">Vodoznak ponechá údaje viditelné. Černé masky je v PDF trvale skryjí.</p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;Soukromý prostor · Soubory zůstávají na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;download&quot;:&quot;Stáhnout PDF&quot;,&quot;page&quot;:&quot;Stránka&quot;,&quot;zoom&quot;:&quot;Přiblížení&quot;,&quot;after&quot;:&quot;Sloučené PDF&quot;,&quot;loading&quot;:&quot;Otevírání…&quot;,&quot;checking&quot;:&quot;Kontrola PDF&quot;,&quot;cancelled&quot;:&quot;Zrušeno. Soubory zůstávají zde.&quot;,&quot;failure&quot;:&quot;PDF nelze ověřit. Zkuste menší soubory nebo jiný dokument.&quot;,&quot;startup&quot;:&quot;Prostor se nepodařilo načíst. Obnovte stránku.&quot;,&quot;invalid&quot;:&quot;Soubor se nepodařilo otevřít.&quot;,&quot;encrypted&quot;:&quot;PDF chráněné heslem. Vyberte odemčenou kopii.&quot;,&quot;signed&quot;:&quot;Podepsané PDF. Podepsaný originál uchovejte zvlášť.&quot;,&quot;form&quot;:&quot;Interaktivní formulář. Vyberte neinteraktivní kopii.&quot;,&quot;unsupported&quot;:&quot;Nepodporovaný soubor nebo vložený obsah.&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Pouze ukázkové soubory. Žádné osobní dokumenty.&quot;,&quot;add&quot;:&quot;Přidat PDF nebo fotky&quot;,&quot;drop&quot;:&quot;Přetáhněte sem PDF a fotky&quot;,&quot;limit&quot;:&quot;Limit velikosti&quot;,&quot;badLimit&quot;:&quot;Zadejte kladnou velikost v celých bajtech.&quot;,&quot;unit&quot;:&quot;Jednotka&quot;,&quot;up&quot;:&quot;Posunout nahoru&quot;,&quot;down&quot;:&quot;Posunout dolů&quot;,&quot;rotate&quot;:&quot;Otočit&quot;,&quot;close&quot;:&quot;Zavřít&quot;,&quot;overlay&quot;:&quot;Anotace mohou zakrývat obsah. Použijte kopii bez překryvů, aby se neodhalily skryté údaje.&quot;,&quot;limits&quot;:&quot;Podepsané, šifrované a vrstvené PDF ani interaktivní formuláře nejsou podporovány. Originál si ponechte.&quot;,&quot;loss&quot;:&quot;Souhlasím s obrázkovou kopií všech stran. Zmizí vyhledávání, text pro čtečky obrazovky, odkazy, poznámky a přílohy. Soubor může být větší.&quot;,&quot;prepare&quot;:&quot;Vytvořit a ověřit kopii&quot;,&quot;passed&quot;:&quot;Znovu otevřené strany · {0}. Ověřené černé oblasti · {1}.&quot;,&quot;noMeta&quot;:&quot;Původní metadata nenalezena&quot;,&quot;noText&quot;:&quot;Textová vrstva nenalezena&quot;,&quot;review&quot;:&quot;Projít strany&quot;,&quot;findAddOne&quot;:&quot;Přidat&quot;,&quot;building&quot;:&quot;Vytváření kopie&quot;,&quot;mark&quot;:&quot;Masky a ořez&quot;,&quot;image&quot;:&quot;Obrázek&quot;,&quot;removeImage&quot;:&quot;Odebrat obrázek&quot;,&quot;markedBadge&quot;:&quot;Masky: {0}&quot;,&quot;maskMode&quot;:&quot;Kreslit masku&quot;,&quot;cropMode&quot;:&quot;Oříznout&quot;,&quot;cropReset&quot;:&quot;Zrušit ořez&quot;,&quot;draw&quot;:&quot;Táhněte nebo klepněte na dva rohy pro neprůhlednou masku. Přepněte na Oříznout pro úpravu okrajů.&quot;,&quot;cropTip&quot;:&quot;Táhněte nebo klepněte na dva rohy pro nastavení ořezu. Esc akci zruší.&quot;,&quot;bounds&quot;:&quot;Dokončete obdélník uvnitř obrázku nebo akci zrušte.&quot;,&quot;second&quot;:&quot;Zvolte protější roh. Esc akci zruší.&quot;,&quot;warning&quot;:&quot;Zkontrolujte všechny viditelné části v čistých kopiích. Automatická kontrola nepozná neoznačené údaje.&quot;,&quot;how&quot;:&quot;Jak na to&quot;,&quot;title&quot;:&quot;Více obrázků na jedné stránce PDF&quot;,&quot;lead&quot;:&quot;Rozložte fotky, doklady, účtenky nebo stránky PDF na papír A4 nebo Letter. Zkontrolujte náhled a stáhněte PDF bez nahrávání souborů.&quot;,&quot;idTitle&quot;:&quot;Obě strany průkazu na jednom listu&quot;,&quot;idLead&quot;:&quot;Umístěte obě strany karty na list. Před zadáním šířky ořízněte okraje. Před zakrytím údajů ověřte požadavky příjemce.&quot;,&quot;receiptTitle&quot;:&quot;Účtenky do PDF&quot;,&quot;receiptLead&quot;:&quot;Seřaďte tři účtenky vedle sebe. Otočte fotky a zkontrolujte data a částky.&quot;,&quot;photoTitle&quot;:&quot;Tisk více fotek na jeden list&quot;,&quot;photoLead&quot;:&quot;Začněte se šesti fotkami. Upravte okraje a mezery pro vystřižení nebo zadejte šířku tisku.&quot;,&quot;pairTitle&quot;:&quot;Dva obrázky na jedné stránce PDF&quot;,&quot;pairLead&quot;:&quot;Umístěte je vedle sebe nebo pod sebe. Pořadí změníte přetažením nebo šipkami.&quot;,&quot;contactTitle&quot;:&quot;Kontaktní arch PDF&quot;,&quot;contactLead&quot;:&quot;Prohlédněte si devět fotek nebo stránek na listu. Přetažením změňte pořadí. Další listy se přidají automaticky.&quot;,&quot;paste&quot;:&quot;Nebo vložte obrázek pomocí Ctrl+V / ⌘V&quot;,&quot;camera&quot;:&quot;Vyfotit&quot;,&quot;capacity&quot;:&quot;40 obrázků nebo stránek PDF · 32 MiB na soubor · 96 MiB celkem po importu · 32 masek na obrázek. Pouze statické obrázky.&quot;,&quot;layout&quot;:&quot;Rozložení stránky&quot;,&quot;rows&quot;:&quot;Řádky&quot;,&quot;columns&quot;:&quot;Sloupce&quot;,&quot;orientation&quot;:&quot;Orientace&quot;,&quot;portrait&quot;:&quot;Na výšku&quot;,&quot;landscape&quot;:&quot;Na šířku&quot;,&quot;margin&quot;:&quot;Okraj&quot;,&quot;gap&quot;:&quot;Mezera&quot;,&quot;more&quot;:&quot;Šířka, vodoznak a limit velikosti&quot;,&quot;width&quot;:&quot;Šířka obrázku&quot;,&quot;auto&quot;:&quot;Přizpůsobit poli&quot;,&quot;ruler&quot;:&quot;Přidat kontrolní čáru 50 mm&quot;,&quot;print&quot;:&quot;Tiskněte na zvolený papír v měřítku 100 %. Změřte čáru pro kontrolu velikosti.&quot;,&quot;stamp&quot;:&quot;Vodoznak pro všechny obrázky&quot;,&quot;date&quot;:&quot;Přidat dnešní datum&quot;,&quot;stampHint&quot;:&quot;Vodoznak ponechá údaje viditelné. Černé masky je v PDF trvale skryjí.&quot;,&quot;sizeHint&quot;:&quot;Pro nejlepší kvalitu nechte prázdné. 2 MB znamená méně než 2 000 000 bajtů. Zmenšení může snížit čitelnost.&quot;,&quot;layoutError&quot;:&quot;Zkontrolujte mřížku, ořez a rozměry. Obrázek se musí vejít bez deformace.&quot;,&quot;tooLarge&quot;:&quot;Při 72 DPI a výše se nevejde. Zvyšte limit nebo uberte obrázky.&quot;,&quot;checked&quot;:&quot;Zkontroloval(a) jsem čitelnost a soukromé údaje na této stránce.&quot;,&quot;step1&quot;:&quot;Zvolte mřížku a přidejte fotky nebo stránky. Další položky přejdou na nové listy.&quot;,&quot;step2&quot;:&quot;Přetahujte nebo použijte šipky. Otáčejte, ořezávejte a zakrývejte údaje. Šířku zadejte jen při známé velikosti tisku.&quot;,&quot;step3&quot;:&quot;Vytvořte kopii, zvětšete ji a před stažením potvrďte každou stránku.&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje sdílejí ID, otočení, rozložení, limit a výsledky. Asistent může řadit položky a se souhlasem spustit náhled. Soubory, soukromé úpravy, kontrolu a stažení ovládáte vy.&quot;,&quot;demoTip&quot;:&quot;V příkladu zkuste dva řádky a jeden sloupec. Nastavte 2 MB, potvrďte převod a požádejte o náhled.&quot;,&quot;undo&quot;:&quot;Zpět (Ctrl+Z)&quot;,&quot;done&quot;:&quot;Hotovo&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

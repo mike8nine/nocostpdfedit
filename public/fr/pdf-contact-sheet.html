@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Planche contact PDF · nocostpdfedit</title>
+<meta name="description" content="Affichez neuf photos ou pages par feuille. Faites glisser pour réorganiser. Les feuilles s’ajoutent automatiquement.">
+<link rel="canonical" href="https://nocostpdfedit.com/fr/pdf-contact-sheet">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/pdf-contact-sheet">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/pdf-contact-sheet">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/pdf-contact-sheet">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/pdf-contact-sheet">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/pdf-contact-sheet">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/pdf-contact-sheet">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/pdf-contact-sheet">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/pdf-contact-sheet">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/pdf-contact-sheet">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/pdf-contact-sheet">
+<link rel="help" href="/fr/help/multiple-images-one-page-pdf">
+<link rel="alternate" type="text/markdown" href="/fr/help/multiple-images-one-page-pdf.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=16504da180347b02">
+<link rel="stylesheet" href="/sheet/workspace.css?v=16504da180347b02">
+<script type="module" src="/sheet/app.js?v=16504da180347b02"></script>
+</head>
+<body data-kind="contactTitle">
+<header><nav class="wrap"><a class="brand" href="/fr/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/fr/help/multiple-images-one-page-pdf" target="_blank" rel="noopener noreferrer">Guide rapide ↗</a><a href="/fr/#tools">Tous les outils</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Espace privé · Les fichiers restent dans cet onglet</div>
+<div class="line between"><h1>Planche contact PDF</h1><button id="clear" hidden>Tout effacer</button></div>
+<p class="lead" id="lead">Affichez neuf photos ou pages par feuille. Faites glisser pour réorganiser. Les feuilles s’ajoutent automatiquement.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div class="line between" id="head"><h2 id="heading">Déposez ici vos PDF et photos</h2><small id="count"></small></div>
+    <div id="empty">
+      <svg viewBox="0 0 310 168" width="286" aria-hidden="true">
+        <defs>
+          <g id="view"><rect width="68" height="48" rx="3" fill="currentColor"/><circle cx="47" cy="14" r="8" fill="#fff3cd"/><path d="M0 39 21 17 42 39 54 28 68 42V48H0Z" fill="#588d82"/><path d="M0 48 10 39 20 43 33 32 49 48Z" fill="#20495a"/></g>
+        </defs>
+        <ellipse cx="149" cy="151" rx="120" ry="7" fill="#e1dcd5"/>
+        <g transform="translate(22 37) rotate(-12 48 40)">
+          <rect width="88" height="91" fill="white" rx="5" stroke="#bfae9f"/>
+          <use href="#view" x="10" y="12" color="#f0c2ae"/><path d="M16 73h56" stroke="#e1dcd5" stroke-width="4"/>
+        </g>
+        <g transform="translate(223 29) rotate(10 32 54)">
+          <path d="M0 0h62v103l-8-4-7 4-8-4-8 4-8-4-7 4-8-4-8 4Z" fill="#fffdf7" stroke="#bfae9f"/>
+          <path d="M17 15h28M10 28h42M10 37h30M10 46h42M10 55h40M10 64h42M10 82h42" stroke="#b6a99f" stroke-width="3"/>
+        </g>
+        <g transform="translate(93 8)">
+          <rect width="125" height="143" x="3" y="3" rx="7" fill="#ded6ca"/>
+          <rect width="125" height="143" rx="6" fill="white" stroke="#9e948d"/>
+          <use href="#view" transform="translate(10 12) scale(.73 1.15)" color="#ecd1ac"/>
+          <use href="#view" transform="translate(65 12) scale(.73 1.15)" color="#b7e0eb"/>
+          <use href="#view" transform="translate(10 75) scale(.73 1.15)" color="#cbdfcd"/>
+          <use href="#view" transform="translate(65 75) scale(.73 1.15)" color="#efbab3"/>
+          <rect x="85" y="111" width="53" height="26" rx="6" fill="#d53e2b"/><text x="111" y="129" font-size="15" font-weight="700" fill="white" text-anchor="middle">PDF</text>
+        </g>
+      </svg>
+      <p>JPG · PNG · WebP · PDF</p>
+      <small>Ou collez une image avec Ctrl+V / ⌘V</small>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between toolbar">
+        <div class="line"><button id="prev" aria-label="Page −">←</button><span id="number"></span><button id="next" aria-label="Page +">→</button></div>
+        <label>Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      </div>
+      <div id="paper" tabindex="0"></div>
+      <label id="reviewLine" class="check" hidden><input type="checkbox" id="reviewed">J’ai vérifié la lisibilité et les données privées de cette page.</label>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
+      <input id="capture" type="file" accept="image/*" capture="environment" hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Ajouter des PDF ou photos</button><button id="camera" disabled>Prendre une photo</button><button id="demo" disabled>Essayer un exemple</button></div>
+      <ol id="pages"></ol>
+      <p class="hint">40 images ou pages PDF · 32 Mio par fichier · 96 Mio au total après import · 32 masques par image. Images fixes uniquement.</p>
+    </div>
+    <p id="sample" class="notice" hidden>Exemples uniquement. Aucun document personnel.</p>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Mise en page</h2>
+      <div class="line" id="presets"><button data-grid="2,1" aria-label="Lignes 2, Colonnes 1"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="28" height="15" rx="1"/><rect x="1" y="18" width="28" height="15" rx="1"/></svg>2 × 1</button><button data-grid="1,2" aria-label="Lignes 1, Colonnes 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="32" rx="1"/><rect x="16" y="1" width="13" height="32" rx="1"/></svg>1 × 2</button><button data-grid="2,2" aria-label="Lignes 2, Colonnes 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="15" rx="1"/><rect x="16" y="1" width="13" height="15" rx="1"/><rect x="1" y="18" width="13" height="15" rx="1"/><rect x="16" y="18" width="13" height="15" rx="1"/></svg>2 × 2</button><button data-grid="3,2" aria-label="Lignes 3, Colonnes 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/></svg>3 × 2</button><button data-grid="3,3" aria-label="Lignes 3, Colonnes 3"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/></svg>3 × 3</button></div>
+      <div class="fields">
+        <label>Lignes<input type="number" id="rows" min="1" max="6" required></label>
+        <label>Colonnes<input type="number" id="columns" min="1" max="6" required></label>
+        <label>Page<select id="paperType"><option>A4</option><option>Letter</option></select></label>
+        <label>Orientation<select id="landscape"><option value="0">Portrait</option><option value="1">Paysage</option></select></label>
+        <label>Marge (mm)<input type="number" id="marginMm" min="0" max="50" required></label>
+        <label>Écart (mm)<input type="number" id="gapMm" min="0" max="40" required></label>
+      </div>
+      <details id="more">
+        <summary>Largeur, filigrane et taille limite</summary>
+        <label>Largeur par image (mm)<input type="number" id="widthMm" min="5" max="297" step=".01" placeholder="Adapter à la case"></label>
+        <label class="check"><input type="checkbox" id="ruler">Ajouter un repère de 50 mm</label>
+        <p class="hint">Imprimez à 100 % sur le papier choisi. Mesurez le repère pour vérifier la taille.</p>
+        <label>Filigrane sur toutes les images<input id="stamp" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="60" dir="auto"></label>
+        <label class="check"><input id="date" type="checkbox">Inclure la date du jour</label>
+        <p class="hint">Le filigrane laisse les détails visibles. Utilisez des masques noirs pour les supprimer définitivement du PDF.</p>
+        <div class="line target"><label>Taille limite<input type="number" id="cap" min="0.000001" step="any" placeholder="—"></label>
+          <select id="unit" aria-label="Unité"><option value="1000000">MB</option><option value="1000">KB</option><option value="1">B</option></select>
+        </div>
+        <p class="hint">Laissez vide pour la qualité maximale. 2 Mo impose moins de 2 000 000 octets. Réduire peut effacer des détails.</p>
+      </details>
+      <div id="consent" hidden>
+        <label class="check"><input type="checkbox" id="agree">J’accepte une copie de toutes les pages en images. La recherche, le texte pour lecteurs d’écran, les liens, notes et pièces jointes seront perdus. Le fichier peut grossir.</label>
+        <button class="primary full" id="prepare" disabled>Créer et vérifier la copie →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Annuler</button>
+    <section id="result" hidden>
+      <h2>Revoir les pages</h2>
+      <div id="size"></div>
+      <p id="passed" class="notice"></p>
+      <p class="hint">Vérifiez chaque zone visible des copies propres. Les contrôles automatiques ne repèrent pas les données non masquées. Imprimez à 100 % sur le papier choisi. Mesurez le repère pour vérifier la taille.</p>
+      <p class="hint" id="remaining"></p>
+      <a id="download" class="primary full button" download="one-sheet.pdf" hidden>Télécharger le PDF ↓</a>
+      <button id="edit" class="full">← Mise en page</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Utiliser un assistant IA</summary>
+  <p>Un assistant qui accède au navigateur ou à l’écran peut voir des données privées. Essayez l’exemple, coupez son accès puis ouvrez vos fichiers dans un nouvel onglet.</p><p>Les outils facultatifs partagent identifiants, rotation, disposition, limite et résultats. L’assistant organise et prépare l’aperçu avec votre accord. Vous gardez la main sur les fichiers, retouches, vérifications et téléchargements.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Activer les outils de l’assistant pour cet onglet</label>
+  <p role="status" id="aiStatus">Outils de l’assistant désactivés.</p>
+  <div class="line"><a href="/fr/help/multiple-images-one-page-pdf.md">Markdown</a><a href="/tools.json">Définitions des outils</a></div>
+</details>
+<section class="learn">
+  <h2>Mode d’emploi</h2>
+  <ol><li>Choisissez la grille et ajoutez vos photos ou pages. Les suivantes passent sur de nouvelles feuilles.</li><li>Faites glisser ou utilisez les flèches. Tournez, recadrez et masquez. Fixez la largeur seulement si vous connaissez la taille voulue.</li><li>Créez la copie, zoomez et confirmez chaque page avant le téléchargement.</li></ol>
+  <p>Les PDF signés, chiffrés, avec calques ou formulaires interactifs ne sont pas pris en charge. Gardez l’original.</p>
+  <div class="line"><a href="/fr/multiple-images-one-page-pdf">Plusieurs images sur une page PDF</a><a href="/fr/id-card-front-back-pdf">Carte recto verso sur une page</a><a href="/fr/receipts-to-pdf">Reçus en PDF</a><a href="/fr/print-multiple-photos">Imprimer plusieurs photos par feuille</a><a href="/fr/two-images-one-page-pdf">Deux images sur une page PDF</a><a href="/fr/privacy">Confidentialité</a></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="line between"><h2 id="editorTitle">Masquer et recadrer</h2><button id="done">Terminé</button></div>
+  <div class="line toolbar"><select id="mode" aria-label="Masquer et recadrer"><option value="mask">Tracer un masque</option><option value="crop">Recadrer</option></select><button id="undo">Annuler (Ctrl+Z)</button><button id="resetCrop">Réinitialiser le recadrage</button></div>
+  <p id="tip" role="status">Glissez ou touchez deux coins pour ajouter un masque opaque. Passez en mode Recadrer pour rogner les bords.</p>
+  <div id="mat"></div>
+  <div class="coords"><label>X %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="x"></label><label>Y %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="y"></label><label>↔ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="w"></label><label>↕ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="h"></label><button id="apply">Ajouter</button></div>
+  <p class="hint">Le filigrane laisse les détails visibles. Utilisez des masques noirs pour les supprimer définitivement du PDF.</p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;Espace privé · Les fichiers restent dans cet onglet&quot;,&quot;help&quot;:&quot;Guide rapide&quot;,&quot;tools&quot;:&quot;Tous les outils&quot;,&quot;privacy&quot;:&quot;Confidentialité&quot;,&quot;clear&quot;:&quot;Tout effacer&quot;,&quot;demo&quot;:&quot;Essayer un exemple&quot;,&quot;cancel&quot;:&quot;Annuler&quot;,&quot;download&quot;:&quot;Télécharger le PDF&quot;,&quot;page&quot;:&quot;Page&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;after&quot;:&quot;PDF combiné&quot;,&quot;loading&quot;:&quot;Ouverture…&quot;,&quot;checking&quot;:&quot;Vérification du PDF&quot;,&quot;cancelled&quot;:&quot;Annulé. Vos fichiers restent ici.&quot;,&quot;failure&quot;:&quot;Impossible de vérifier le PDF. Essayez des fichiers plus petits ou un autre document.&quot;,&quot;startup&quot;:&quot;Chargement impossible. Actualisez la page.&quot;,&quot;invalid&quot;:&quot;Impossible d’ouvrir ce fichier.&quot;,&quot;encrypted&quot;:&quot;PDF protégé. Choisissez une copie déverrouillée.&quot;,&quot;signed&quot;:&quot;PDF signé. Gardez l’original signé à part.&quot;,&quot;form&quot;:&quot;Formulaire interactif. Choisissez une copie non interactive.&quot;,&quot;unsupported&quot;:&quot;Fichier ou contenu intégré non pris en charge.&quot;,&quot;assistant&quot;:&quot;Utiliser un assistant IA&quot;,&quot;observe&quot;:&quot;Un assistant qui accède au navigateur ou à l’écran peut voir des données privées. Essayez l’exemple, coupez son accès puis ouvrez vos fichiers dans un nouvel onglet.&quot;,&quot;enable&quot;:&quot;Activer les outils de l’assistant pour cet onglet&quot;,&quot;on&quot;:&quot;Outils activés. Les modifications apparaissent ici.&quot;,&quot;off&quot;:&quot;Outils de l’assistant désactivés.&quot;,&quot;fallback&quot;:&quot;Ce navigateur ne prend pas en charge les outils directs. Utilisez les commandes habituelles.&quot;,&quot;commands&quot;:&quot;Définitions des outils&quot;,&quot;exampleNote&quot;:&quot;Exemples uniquement. Aucun document personnel.&quot;,&quot;add&quot;:&quot;Ajouter des PDF ou photos&quot;,&quot;drop&quot;:&quot;Déposez ici vos PDF et photos&quot;,&quot;limit&quot;:&quot;Taille limite&quot;,&quot;badLimit&quot;:&quot;Saisissez une taille positive en octets entiers.&quot;,&quot;unit&quot;:&quot;Unité&quot;,&quot;up&quot;:&quot;Monter&quot;,&quot;down&quot;:&quot;Descendre&quot;,&quot;rotate&quot;:&quot;Tourner&quot;,&quot;close&quot;:&quot;Fermer&quot;,&quot;overlay&quot;:&quot;Des annotations peuvent masquer du contenu. Utilisez une copie sans superpositions pour éviter de révéler des détails cachés.&quot;,&quot;limits&quot;:&quot;Les PDF signés, chiffrés, avec calques ou formulaires interactifs ne sont pas pris en charge. Gardez l’original.&quot;,&quot;loss&quot;:&quot;J’accepte une copie de toutes les pages en images. La recherche, le texte pour lecteurs d’écran, les liens, notes et pièces jointes seront perdus. Le fichier peut grossir.&quot;,&quot;prepare&quot;:&quot;Créer et vérifier la copie&quot;,&quot;passed&quot;:&quot;Pages rouvertes · {0}. Zones noires vérifiées · {1}.&quot;,&quot;noMeta&quot;:&quot;Aucune métadonnée source détectée&quot;,&quot;noText&quot;:&quot;Aucun calque de texte détecté&quot;,&quot;review&quot;:&quot;Revoir les pages&quot;,&quot;findAddOne&quot;:&quot;Ajouter&quot;,&quot;building&quot;:&quot;Création de la copie&quot;,&quot;mark&quot;:&quot;Masquer et recadrer&quot;,&quot;image&quot;:&quot;Image&quot;,&quot;removeImage&quot;:&quot;Retirer l’image&quot;,&quot;markedBadge&quot;:&quot;{0} masque(s)&quot;,&quot;maskMode&quot;:&quot;Tracer un masque&quot;,&quot;cropMode&quot;:&quot;Recadrer&quot;,&quot;cropReset&quot;:&quot;Réinitialiser le recadrage&quot;,&quot;draw&quot;:&quot;Glissez ou touchez deux coins pour ajouter un masque opaque. Passez en mode Recadrer pour rogner les bords.&quot;,&quot;cropTip&quot;:&quot;Glissez ou touchez deux coins pour définir le recadrage. Échap pour annuler.&quot;,&quot;bounds&quot;:&quot;Terminez le rectangle dans l’image ou annulez.&quot;,&quot;second&quot;:&quot;Choisissez le coin opposé. Échap pour annuler.&quot;,&quot;warning&quot;:&quot;Vérifiez chaque zone visible des copies propres. Les contrôles automatiques ne repèrent pas les données non masquées.&quot;,&quot;how&quot;:&quot;Mode d’emploi&quot;,&quot;title&quot;:&quot;Plusieurs images sur une page PDF&quot;,&quot;lead&quot;:&quot;Disposez photos, cartes, reçus ou pages PDF sur du papier A4 ou Lettre. Vérifiez et téléchargez sans envoyer de fichiers.&quot;,&quot;idTitle&quot;:&quot;Carte recto verso sur une page&quot;,&quot;idLead&quot;:&quot;Réunissez les deux faces. Recadrez les bords avant de fixer la largeur et vérifiez les exigences du destinataire avant de masquer des données.&quot;,&quot;receiptTitle&quot;:&quot;Reçus en PDF&quot;,&quot;receiptLead&quot;:&quot;Alignez trois reçus par feuille. Redressez les photos et vérifiez les dates et les montants.&quot;,&quot;photoTitle&quot;:&quot;Imprimer plusieurs photos par feuille&quot;,&quot;photoLead&quot;:&quot;Placez six photos par page. Ajustez les marges et l’écart pour la découpe ou fixez la largeur.&quot;,&quot;pairTitle&quot;:&quot;Deux images sur une page PDF&quot;,&quot;pairLead&quot;:&quot;Placez les images côte à côte ou sur deux lignes. Faites-les glisser ou utilisez les flèches.&quot;,&quot;contactTitle&quot;:&quot;Planche contact PDF&quot;,&quot;contactLead&quot;:&quot;Affichez neuf photos ou pages par feuille. Faites glisser pour réorganiser. Les feuilles s’ajoutent automatiquement.&quot;,&quot;paste&quot;:&quot;Ou collez une image avec Ctrl+V / ⌘V&quot;,&quot;camera&quot;:&quot;Prendre une photo&quot;,&quot;capacity&quot;:&quot;40 images ou pages PDF · 32 Mio par fichier · 96 Mio au total après import · 32 masques par image. Images fixes uniquement.&quot;,&quot;layout&quot;:&quot;Mise en page&quot;,&quot;rows&quot;:&quot;Lignes&quot;,&quot;columns&quot;:&quot;Colonnes&quot;,&quot;orientation&quot;:&quot;Orientation&quot;,&quot;portrait&quot;:&quot;Portrait&quot;,&quot;landscape&quot;:&quot;Paysage&quot;,&quot;margin&quot;:&quot;Marge&quot;,&quot;gap&quot;:&quot;Écart&quot;,&quot;more&quot;:&quot;Largeur, filigrane et taille limite&quot;,&quot;width&quot;:&quot;Largeur par image&quot;,&quot;auto&quot;:&quot;Adapter à la case&quot;,&quot;ruler&quot;:&quot;Ajouter un repère de 50 mm&quot;,&quot;print&quot;:&quot;Imprimez à 100 % sur le papier choisi. Mesurez le repère pour vérifier la taille.&quot;,&quot;stamp&quot;:&quot;Filigrane sur toutes les images&quot;,&quot;date&quot;:&quot;Inclure la date du jour&quot;,&quot;stampHint&quot;:&quot;Le filigrane laisse les détails visibles. Utilisez des masques noirs pour les supprimer définitivement du PDF.&quot;,&quot;sizeHint&quot;:&quot;Laissez vide pour la qualité maximale. 2 Mo impose moins de 2 000 000 octets. Réduire peut effacer des détails.&quot;,&quot;layoutError&quot;:&quot;Vérifiez grille, recadrage et dimensions. Chaque image doit tenir sans déformation.&quot;,&quot;tooLarge&quot;:&quot;Impossible à 72 DPI ou plus. Augmentez la limite ou utilisez moins d’images.&quot;,&quot;checked&quot;:&quot;J’ai vérifié la lisibilité et les données privées de cette page.&quot;,&quot;step1&quot;:&quot;Choisissez la grille et ajoutez vos photos ou pages. Les suivantes passent sur de nouvelles feuilles.&quot;,&quot;step2&quot;:&quot;Faites glisser ou utilisez les flèches. Tournez, recadrez et masquez. Fixez la largeur seulement si vous connaissez la taille voulue.&quot;,&quot;step3&quot;:&quot;Créez la copie, zoomez et confirmez chaque page avant le téléchargement.&quot;,&quot;aiNote&quot;:&quot;Les outils facultatifs partagent identifiants, rotation, disposition, limite et résultats. L’assistant organise et prépare l’aperçu avec votre accord. Vous gardez la main sur les fichiers, retouches, vérifications et téléchargements.&quot;,&quot;demoTip&quot;:&quot;Essayez deux lignes et une colonne avec l’exemple. Fixez 2 Mo, acceptez la conversion puis demandez un aperçu.&quot;,&quot;undo&quot;:&quot;Annuler (Ctrl+Z)&quot;,&quot;done&quot;:&quot;Terminé&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

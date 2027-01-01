@@ -1,0 +1,38 @@
+h1{font-size:clamp(29px,4.2vw,46px)}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+#empty{padding:27px 8px}
+#empty svg{max-width:90%}
+#empty p{margin:8px 0 2px}
+#demo{color:var(--safe)}
+#presets{margin:18px 0;gap:6px}
+#presets button{display:flex;flex-direction:column;gap:4px;padding:8px 2px;min-width:39px}
+#presets svg{width:26px;height:29px;fill:currentColor}
+#presets [aria-pressed=true]:hover{color:var(--accent)}
+.fields,.coords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields label,.coords label,#more label:not(.check){display:flex;flex-direction:column;gap:4px;justify-content:end;font-size:13px;font-weight:560}
+input:not([type=checkbox]),.fields select{width:100%;font-size:16px;min-height:42px;text-align:left;padding:7px 10px;font-weight:480}
+#more{border-top:1px solid var(--line);margin-top:19px;padding:14px 0 4px}
+#more summary{font-size:14px}
+#more>label{margin-top:12px}
+#more .target{align-items:flex-end}
+#more .target label{flex:1}
+#consent .check{align-items:flex-start;font-size:13px}
+#consent input{margin-top:2px}
+#paper,#mat{background:#e8e4de;border-radius:10px;text-align:center;padding:16px;overflow:auto;max-height:68dvh}
+#paper canvas,#mat canvas{display:block;max-height:61dvh;max-width:100%;margin:auto;box-shadow:0 2px 8px #33231220;width:auto;height:auto}
+#paper[data-zoom="2"] canvas,#paper[data-zoom="4"] canvas{max-height:none;max-width:none;width:200%}
+#paper[data-zoom="4"] canvas{width:400%}
+#mat{margin:12px 0;padding:8px;max-height:none}
+#mat canvas{touch-action:none;cursor:crosshair;max-height:46dvh}
+.coords{grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end}
+#pages .actions button[data-action=edit]{font-size:13px;padding:6px 9px}
+#remaining,#reviewLine{font-weight:640}
+#status:not(:empty)+#cancel+#result{margin-top:14px}
+#reviewLine{color:var(--safe)}
+#tip{font-size:14px}
+#editor{max-width:min(96vw,800px)}
+#inputs .buttons{gap:7px}
+#pages{max-height:360px;overflow:auto}
+@media(min-width:851px){#drop{position:sticky;top:10px}}
+@media(max-width:650px){.coords{grid-template-columns:repeat(4,minmax(0,1fr))}.coords button{grid-column:span 4}#mat canvas{max-height:41dvh}.coords input:not([type=checkbox]){padding-inline:3px}#pages .actions{justify-content:flex-start}#paper{max-height:57dvh}#paper canvas{max-height:52dvh}#empty{padding:14px 5px}#empty svg{width:205px}}
+@media(pointer:fine){#camera{display:none}}

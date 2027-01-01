@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Контактный лист PDF · nocostpdfedit</title>
+<meta name="description" content="Просматривайте по девять фото или страниц на листе. Перетаскивайте для сортировки. Новые листы добавляются автоматически.">
+<link rel="canonical" href="https://nocostpdfedit.com/ru/pdf-contact-sheet">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/pdf-contact-sheet">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/pdf-contact-sheet">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/pdf-contact-sheet">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/pdf-contact-sheet">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/pdf-contact-sheet">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/pdf-contact-sheet">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/pdf-contact-sheet">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/pdf-contact-sheet">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/pdf-contact-sheet">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/pdf-contact-sheet">
+<link rel="help" href="/ru/help/multiple-images-one-page-pdf">
+<link rel="alternate" type="text/markdown" href="/ru/help/multiple-images-one-page-pdf.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=16504da180347b02">
+<link rel="stylesheet" href="/sheet/workspace.css?v=16504da180347b02">
+<script type="module" src="/sheet/app.js?v=16504da180347b02"></script>
+</head>
+<body data-kind="contactTitle">
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/multiple-images-one-page-pdf" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Приватный режим · Файлы остаются в этой вкладке</div>
+<div class="line between"><h1>Контактный лист PDF</h1><button id="clear" hidden>Очистить всё</button></div>
+<p class="lead" id="lead">Просматривайте по девять фото или страниц на листе. Перетаскивайте для сортировки. Новые листы добавляются автоматически.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div class="line between" id="head"><h2 id="heading">Перетащите сюда PDF и фото</h2><small id="count"></small></div>
+    <div id="empty">
+      <svg viewBox="0 0 310 168" width="286" aria-hidden="true">
+        <defs>
+          <g id="view"><rect width="68" height="48" rx="3" fill="currentColor"/><circle cx="47" cy="14" r="8" fill="#fff3cd"/><path d="M0 39 21 17 42 39 54 28 68 42V48H0Z" fill="#588d82"/><path d="M0 48 10 39 20 43 33 32 49 48Z" fill="#20495a"/></g>
+        </defs>
+        <ellipse cx="149" cy="151" rx="120" ry="7" fill="#e1dcd5"/>
+        <g transform="translate(22 37) rotate(-12 48 40)">
+          <rect width="88" height="91" fill="white" rx="5" stroke="#bfae9f"/>
+          <use href="#view" x="10" y="12" color="#f0c2ae"/><path d="M16 73h56" stroke="#e1dcd5" stroke-width="4"/>
+        </g>
+        <g transform="translate(223 29) rotate(10 32 54)">
+          <path d="M0 0h62v103l-8-4-7 4-8-4-8 4-8-4-7 4-8-4-8 4Z" fill="#fffdf7" stroke="#bfae9f"/>
+          <path d="M17 15h28M10 28h42M10 37h30M10 46h42M10 55h40M10 64h42M10 82h42" stroke="#b6a99f" stroke-width="3"/>
+        </g>
+        <g transform="translate(93 8)">
+          <rect width="125" height="143" x="3" y="3" rx="7" fill="#ded6ca"/>
+          <rect width="125" height="143" rx="6" fill="white" stroke="#9e948d"/>
+          <use href="#view" transform="translate(10 12) scale(.73 1.15)" color="#ecd1ac"/>
+          <use href="#view" transform="translate(65 12) scale(.73 1.15)" color="#b7e0eb"/>
+          <use href="#view" transform="translate(10 75) scale(.73 1.15)" color="#cbdfcd"/>
+          <use href="#view" transform="translate(65 75) scale(.73 1.15)" color="#efbab3"/>
+          <rect x="85" y="111" width="53" height="26" rx="6" fill="#d53e2b"/><text x="111" y="129" font-size="15" font-weight="700" fill="white" text-anchor="middle">PDF</text>
+        </g>
+      </svg>
+      <p>JPG · PNG · WebP · PDF</p>
+      <small>Или вставьте изображение через Ctrl+V / ⌘V</small>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between toolbar">
+        <div class="line"><button id="prev" aria-label="Страница −">←</button><span id="number"></span><button id="next" aria-label="Страница +">→</button></div>
+        <label>Масштаб <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      </div>
+      <div id="paper" tabindex="0"></div>
+      <label id="reviewLine" class="check" hidden><input type="checkbox" id="reviewed">Я проверил читаемость и личные данные на этой странице.</label>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
+      <input id="capture" type="file" accept="image/*" capture="environment" hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Добавить PDF или фото</button><button id="camera" disabled>Сделать фото</button><button id="demo" disabled>Открыть пример</button></div>
+      <ol id="pages"></ol>
+      <p class="hint">40 изображений или страниц PDF · 32 МиБ на файл · 96 МиБ всего после импорта · 32 маски на изображение. Только статичные изображения.</p>
+    </div>
+    <p id="sample" class="notice" hidden>Только примеры. Без личных документов.</p>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Макет страницы</h2>
+      <div class="line" id="presets"><button data-grid="2,1" aria-label="Строки 2, Столбцы 1"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="28" height="15" rx="1"/><rect x="1" y="18" width="28" height="15" rx="1"/></svg>2 × 1</button><button data-grid="1,2" aria-label="Строки 1, Столбцы 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="32" rx="1"/><rect x="16" y="1" width="13" height="32" rx="1"/></svg>1 × 2</button><button data-grid="2,2" aria-label="Строки 2, Столбцы 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="15" rx="1"/><rect x="16" y="1" width="13" height="15" rx="1"/><rect x="1" y="18" width="13" height="15" rx="1"/><rect x="16" y="18" width="13" height="15" rx="1"/></svg>2 × 2</button><button data-grid="3,2" aria-label="Строки 3, Столбцы 2"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="1" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="12.333333333333334" width="13" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/><rect x="16" y="23.666666666666668" width="13" height="9.333333333333334" rx="1"/></svg>3 × 2</button><button data-grid="3,3" aria-label="Строки 3, Столбцы 3"><svg viewBox="0 0 30 34" aria-hidden="true"><rect x="1" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="1" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="12.333333333333334" width="8" height="9.333333333333334" rx="1"/><rect x="1" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="11" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/><rect x="21" y="23.666666666666668" width="8" height="9.333333333333334" rx="1"/></svg>3 × 3</button></div>
+      <div class="fields">
+        <label>Строки<input type="number" id="rows" min="1" max="6" required></label>
+        <label>Столбцы<input type="number" id="columns" min="1" max="6" required></label>
+        <label>Страница<select id="paperType"><option>A4</option><option>Letter</option></select></label>
+        <label>Ориентация<select id="landscape"><option value="0">Книжная</option><option value="1">Альбомная</option></select></label>
+        <label>Поля (mm)<input type="number" id="marginMm" min="0" max="50" required></label>
+        <label>Интервал (mm)<input type="number" id="gapMm" min="0" max="40" required></label>
+      </div>
+      <details id="more">
+        <summary>Ширина, водяной знак и размер файла</summary>
+        <label>Ширина изображения (mm)<input type="number" id="widthMm" min="5" max="297" step=".01" placeholder="По размеру ячейки"></label>
+        <label class="check"><input type="checkbox" id="ruler">Добавить линию 50 мм</label>
+        <p class="hint">Печатайте на выбранной бумаге в масштабе 100 %. Измерьте линию для проверки размера.</p>
+        <label>Водяной знак на всех изображениях<input id="stamp" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="60" dir="auto"></label>
+        <label class="check"><input id="date" type="checkbox">Добавить сегодняшнюю дату</label>
+        <p class="hint">Под водяным знаком данные видны. Используйте чёрные маски для безвозвратного удаления данных из PDF.</p>
+        <div class="line target"><label>Лимит размера<input type="number" id="cap" min="0.000001" step="any" placeholder="—"></label>
+          <select id="unit" aria-label="Единица"><option value="1000000">MB</option><option value="1000">KB</option><option value="1">B</option></select>
+        </div>
+        <p class="hint">Оставьте пустым для лучшего качества. 2 МБ означает менее 2 000 000 байт. При уменьшении могут пропасть детали.</p>
+      </details>
+      <div id="consent" hidden>
+        <label class="check"><input type="checkbox" id="agree">Я согласен на копию всех страниц в виде изображений. Исчезнут поиск, текст для экранных дикторов, ссылки, заметки и вложения. Размер файла может увеличиться.</label>
+        <button class="primary full" id="prepare" disabled>Создать и проверить копию →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Отменить</button>
+    <section id="result" hidden>
+      <h2>Просмотреть</h2>
+      <div id="size"></div>
+      <p id="passed" class="notice"></p>
+      <p class="hint">Проверьте видимые области в чистых копиях. Автопроверка не видит неотмеченные личные данные. Печатайте на выбранной бумаге в масштабе 100 %. Измерьте линию для проверки размера.</p>
+      <p class="hint" id="remaining"></p>
+      <a id="download" class="primary full button" download="one-sheet.pdf" hidden>Скачать PDF ↓</a>
+      <button id="edit" class="full">← Макет страницы</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Работа с ИИ-помощником</summary>
+  <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p>Дополнительные инструменты передают идентификаторы, поворот, макет, лимит и результаты. Помощник может упорядочить изображения и с вашего согласия запустить просмотр. Файлы, приватные правки, проверка и скачивание остаются за вами.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Разрешить инструменты помощника в этой вкладке</label>
+  <p role="status" id="aiStatus">Инструменты помощника выключены.</p>
+  <div class="line"><a href="/ru/help/multiple-images-one-page-pdf.md">Markdown</a><a href="/tools.json">Описание инструментов</a></div>
+</details>
+<section class="learn">
+  <h2>Как это работает</h2>
+  <ol><li>Выберите сетку и добавьте фото или страницы. Остальные перейдут на новые листы.</li><li>Перетаскивайте или используйте стрелки. Поворачивайте, обрезайте и скрывайте данные. Задавайте ширину, только если знаете размер печати.</li><li>Создайте копию, увеличьте и подтвердите каждую страницу перед скачиванием.</li></ol>
+  <p>PDF с подписями, шифрованием, слоями и интерактивными формами не поддерживаются. Сохраните оригинал.</p>
+  <div class="line"><a href="/ru/multiple-images-one-page-pdf">Несколько изображений на странице PDF</a><a href="/ru/id-card-front-back-pdf">Обе стороны документа на одном листе</a><a href="/ru/receipts-to-pdf">Чеки в PDF</a><a href="/ru/print-multiple-photos">Печать нескольких фото на листе</a><a href="/ru/two-images-one-page-pdf">Два изображения на странице PDF</a><a href="/ru/privacy">Конфиденциальность</a></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="line between"><h2 id="editorTitle">Маски и обрезка</h2><button id="done">Готово</button></div>
+  <div class="line toolbar"><select id="mode" aria-label="Маски и обрезка"><option value="mask">Рисовать маску</option><option value="crop">Обрезать</option></select><button id="undo">Отменить (Ctrl+Z)</button><button id="resetCrop">Сбросить обрезку</button></div>
+  <p id="tip" role="status">Проведите или коснитесь двух углов для непрозрачной маски. Переключитесь на Обрезать, чтобы убрать края.</p>
+  <div id="mat"></div>
+  <div class="coords"><label>X %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="x"></label><label>Y %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="y"></label><label>↔ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="w"></label><label>↕ %<input autocomplete="off" type="number" step=".01" min="0" max="100" id="h"></label><button id="apply">Добавить</button></div>
+  <p class="hint">Под водяным знаком данные видны. Используйте чёрные маски для безвозвратного удаления данных из PDF.</p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;Приватный режим · Файлы остаются в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;download&quot;:&quot;Скачать PDF&quot;,&quot;page&quot;:&quot;Страница&quot;,&quot;zoom&quot;:&quot;Масштаб&quot;,&quot;after&quot;:&quot;Готовый PDF&quot;,&quot;loading&quot;:&quot;Открытие…&quot;,&quot;checking&quot;:&quot;Проверка PDF&quot;,&quot;cancelled&quot;:&quot;Отменено. Файлы остались на месте.&quot;,&quot;failure&quot;:&quot;Не удалось проверить PDF. Попробуйте файлы поменьше или другой документ.&quot;,&quot;startup&quot;:&quot;Не удалось загрузить инструмент. Обновите страницу.&quot;,&quot;invalid&quot;:&quot;Не удалось открыть файл.&quot;,&quot;encrypted&quot;:&quot;PDF защищён паролем. Выберите разблокированную копию.&quot;,&quot;signed&quot;:&quot;Подписанный PDF. Храните подписанный оригинал отдельно.&quot;,&quot;form&quot;:&quot;Интерактивная форма. Выберите неинтерактивную копию.&quot;,&quot;unsupported&quot;:&quot;Файл или вложенные данные не поддерживаются.&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Только примеры. Без личных документов.&quot;,&quot;add&quot;:&quot;Добавить PDF или фото&quot;,&quot;drop&quot;:&quot;Перетащите сюда PDF и фото&quot;,&quot;limit&quot;:&quot;Лимит размера&quot;,&quot;badLimit&quot;:&quot;Укажите положительный размер в целых байтах.&quot;,&quot;unit&quot;:&quot;Единица&quot;,&quot;up&quot;:&quot;Вверх&quot;,&quot;down&quot;:&quot;Вниз&quot;,&quot;rotate&quot;:&quot;Повернуть&quot;,&quot;close&quot;:&quot;Закрыть&quot;,&quot;overlay&quot;:&quot;Аннотации могут закрывать данные. Используйте копию без наложений, чтобы не раскрыть скрытые сведения.&quot;,&quot;limits&quot;:&quot;PDF с подписями, шифрованием, слоями и интерактивными формами не поддерживаются. Сохраните оригинал.&quot;,&quot;loss&quot;:&quot;Я согласен на копию всех страниц в виде изображений. Исчезнут поиск, текст для экранных дикторов, ссылки, заметки и вложения. Размер файла может увеличиться.&quot;,&quot;prepare&quot;:&quot;Создать и проверить копию&quot;,&quot;passed&quot;:&quot;Заново открыто страниц · {0}. Проверено чёрных областей · {1}.&quot;,&quot;noMeta&quot;:&quot;Исходные метаданные не обнаружены&quot;,&quot;noText&quot;:&quot;Текстовый слой не обнаружен&quot;,&quot;review&quot;:&quot;Просмотреть&quot;,&quot;findAddOne&quot;:&quot;Добавить&quot;,&quot;building&quot;:&quot;Создание копии&quot;,&quot;mark&quot;:&quot;Маски и обрезка&quot;,&quot;image&quot;:&quot;Кадр&quot;,&quot;removeImage&quot;:&quot;Удалить кадр&quot;,&quot;markedBadge&quot;:&quot;Масок: {0}&quot;,&quot;maskMode&quot;:&quot;Рисовать маску&quot;,&quot;cropMode&quot;:&quot;Обрезать&quot;,&quot;cropReset&quot;:&quot;Сбросить обрезку&quot;,&quot;draw&quot;:&quot;Проведите или коснитесь двух углов для непрозрачной маски. Переключитесь на Обрезать, чтобы убрать края.&quot;,&quot;cropTip&quot;:&quot;Проведите или коснитесь двух углов для рамки обрезки. Esc для отмены.&quot;,&quot;bounds&quot;:&quot;Завершите прямоугольник внутри изображения или отмените действие.&quot;,&quot;second&quot;:&quot;Выберите противоположный угол. Esc для отмены.&quot;,&quot;warning&quot;:&quot;Проверьте видимые области в чистых копиях. Автопроверка не видит неотмеченные личные данные.&quot;,&quot;how&quot;:&quot;Как это работает&quot;,&quot;title&quot;:&quot;Несколько изображений на странице PDF&quot;,&quot;lead&quot;:&quot;Разместите фото, документы, чеки или страницы PDF на листе A4 или Letter. Проверьте и скачайте без загрузки на сервер.&quot;,&quot;idTitle&quot;:&quot;Обе стороны документа на одном листе&quot;,&quot;idLead&quot;:&quot;Разместите лицевую и обратную стороны. Обрежьте по краям карты перед выбором ширины. Прежде чем скрывать данные, уточните требования получателя.&quot;,&quot;receiptTitle&quot;:&quot;Чеки в PDF&quot;,&quot;receiptLead&quot;:&quot;Разместите три чека в ряд. Поверните фотографии и проверьте даты и суммы.&quot;,&quot;photoTitle&quot;:&quot;Печать нескольких фото на листе&quot;,&quot;photoLead&quot;:&quot;Начните с шести фото. Настройте поля и интервалы для вырезания или задайте ширину печати.&quot;,&quot;pairTitle&quot;:&quot;Два изображения на странице PDF&quot;,&quot;pairLead&quot;:&quot;Разместите рядом или друг под другом. Меняйте порядок перетаскиванием или стрелками.&quot;,&quot;contactTitle&quot;:&quot;Контактный лист PDF&quot;,&quot;contactLead&quot;:&quot;Просматривайте по девять фото или страниц на листе. Перетаскивайте для сортировки. Новые листы добавляются автоматически.&quot;,&quot;paste&quot;:&quot;Или вставьте изображение через Ctrl+V / ⌘V&quot;,&quot;camera&quot;:&quot;Сделать фото&quot;,&quot;capacity&quot;:&quot;40 изображений или страниц PDF · 32 МиБ на файл · 96 МиБ всего после импорта · 32 маски на изображение. Только статичные изображения.&quot;,&quot;layout&quot;:&quot;Макет страницы&quot;,&quot;rows&quot;:&quot;Строки&quot;,&quot;columns&quot;:&quot;Столбцы&quot;,&quot;orientation&quot;:&quot;Ориентация&quot;,&quot;portrait&quot;:&quot;Книжная&quot;,&quot;landscape&quot;:&quot;Альбомная&quot;,&quot;margin&quot;:&quot;Поля&quot;,&quot;gap&quot;:&quot;Интервал&quot;,&quot;more&quot;:&quot;Ширина, водяной знак и размер файла&quot;,&quot;width&quot;:&quot;Ширина изображения&quot;,&quot;auto&quot;:&quot;По размеру ячейки&quot;,&quot;ruler&quot;:&quot;Добавить линию 50 мм&quot;,&quot;print&quot;:&quot;Печатайте на выбранной бумаге в масштабе 100 %. Измерьте линию для проверки размера.&quot;,&quot;stamp&quot;:&quot;Водяной знак на всех изображениях&quot;,&quot;date&quot;:&quot;Добавить сегодняшнюю дату&quot;,&quot;stampHint&quot;:&quot;Под водяным знаком данные видны. Используйте чёрные маски для безвозвратного удаления данных из PDF.&quot;,&quot;sizeHint&quot;:&quot;Оставьте пустым для лучшего качества. 2 МБ означает менее 2 000 000 байт. При уменьшении могут пропасть детали.&quot;,&quot;layoutError&quot;:&quot;Проверьте сетку, обрезку и размеры. Изображения должны помещаться без искажений.&quot;,&quot;tooLarge&quot;:&quot;Не помещается при 72 DPI или выше. Увеличьте лимит или уберите часть изображений.&quot;,&quot;checked&quot;:&quot;Я проверил читаемость и личные данные на этой странице.&quot;,&quot;step1&quot;:&quot;Выберите сетку и добавьте фото или страницы. Остальные перейдут на новые листы.&quot;,&quot;step2&quot;:&quot;Перетаскивайте или используйте стрелки. Поворачивайте, обрезайте и скрывайте данные. Задавайте ширину, только если знаете размер печати.&quot;,&quot;step3&quot;:&quot;Создайте копию, увеличьте и подтвердите каждую страницу перед скачиванием.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты передают идентификаторы, поворот, макет, лимит и результаты. Помощник может упорядочить изображения и с вашего согласия запустить просмотр. Файлы, приватные правки, проверка и скачивание остаются за вами.&quot;,&quot;demoTip&quot;:&quot;На примере выберите две строки и один столбец. Установите 2 МБ, подтвердите преобразование и запросите просмотр.&quot;,&quot;undo&quot;:&quot;Отменить (Ctrl+Z)&quot;,&quot;done&quot;:&quot;Готово&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>
