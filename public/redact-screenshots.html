@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Redact screenshots in batch · nocostpdfedit</title>
+<meta name="description" content="Hide a private sidebar, name or key across several screenshots at once. Review every crop and download clean PNG copies in your browser.">
+<link rel="canonical" href="https://nocostpdfedit.com/redact-screenshots">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-screenshots">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-screenshots">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-screenshots">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-screenshots">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-screenshots">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-screenshots">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-screenshots">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-screenshots">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-screenshots">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-screenshots">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=ffcba693a2a738c1">
+<link rel="stylesheet" href="/shots/workspace.css?v=ffcba693a2a738c1">
+<script type="module" src="/shots/app.js?v=ffcba693a2a738c1"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/#tools">All tools</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Private workspace · Files stay in this tab</div>
+<div class="line between"><h1>Redact screenshots in batch</h1><button id="clear" hidden>Clear all</button></div>
+<p class="lead" id="lead">Hide a private sidebar, name or key across several screenshots at once. Review every crop and download clean PNG copies in your browser.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="18" y="24" width="112" height="78" rx="7" transform="rotate(-6 74 63)"/>
+        <rect x="64" y="14" width="124" height="86" rx="7" stroke="#837469"/>
+      </g>
+      <rect x="65" y="15" width="122" height="16" rx="5" fill="#24303c"/>
+      <rect x="68" y="34" width="34" height="62" rx="2" fill="#171716"/>
+      <path d="M112 46h62M112 58h48M112 72h54M112 84h36" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="170" cy="92" r="19" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M161 92l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Drop screenshots here or choose files</h2>
+    <p class="hint">Static PNG and JPEG only · Or paste with Ctrl+V / ⌘V (clipboard is never polled).</p>
+    <div class="line buttons"><button class="primary" id="open">Choose screenshots</button><button id="demo">Try an example</button></div>
+    <small>Up to 40 static PNG or JPEG images · 32 MiB per file, 32 masks. Animated images are excluded.</small>
+  </div>
+  <div class="panel intro"><h2>How it works</h2><ol><li>Add or paste screenshots, draw an opaque mask or optional crop, and apply the mask to selected images of the same size.</li><li>Inspect paired crops and full previews. Spot shifted sidebars, adjust individual images or skip items you want to leave out.</li><li>Create fresh PNG copies with metadata stripped and masked RGB and alpha overwritten. Reopen, verify and download individually or as a ZIP.</li></ol></div>
+</section>
+<div id="issues" role="alert"></div>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Example files only. No personal documents. Repeat M1 onto S2, S3 and S4 (same 1280×720 size). In review, notice S3 has a wider sidebar. S5 is 1440×810 and needs its own mask.</p>
+  <ol class="steps"><li id="s1">Mark &amp; crop</li><li id="s2">Review images</li><li id="s3">Check copies</li></ol>
+  <div id="strip" role="list" aria-label="Loaded screenshots"></div>
+</div>
+<p id="status" role="status" tabindex="-1"></p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Image −">←</button><select id="imageSelect" aria-label="Image"></select><button id="next" aria-label="Image +">→</button></div>
+      <div class="line" id="toolMode">
+        <button id="modeMask" type="button" aria-pressed="true">Draw mask</button>
+        <button id="modeCrop" type="button" aria-pressed="false">Crop image</button>
+      </div>
+      <label class="line">Zoom <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Image"></canvas></div>
+    <p class="hint" id="tip">Drag or tap two corners to add an opaque mask. Switch to Crop image to trim edges.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2 id="currentTitle">Mark &amp; crop</h2><button id="undo" class="link">Undo (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <label class="check"><input type="checkbox" id="skipImage" autocomplete="off">Skip this image from export</label>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw" type="button">Redraw here</button><button id="remove" type="button">Remove here</button></div>
+    <details id="numbers">
+      <summary>Mask position &amp; size (px)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="x"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="h"></label></div>
+      <div class="line"><button id="apply" type="button">Update here</button><button id="create" type="button">＋ Redaction</button></div>
+    </details>
+    <details id="cropPanel">
+      <summary>Optional crop (px)</summary>
+      <p id="cropInfo" class="hint"></p>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="cx"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="cy"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="cw"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="ch"></label></div>
+      <div class="line"><button id="cropApply" type="button">Apply crop</button><button id="cropReset" type="button">Reset crop</button></div>
+      <button id="cropRepeat" type="button" class="full">Apply crop to compatible images</button>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>Repeat mask</legend>
+      <p class="hint">Only adds missing marks on selected images. Existing per-image overrides stay intact.</p>
+      <div class="line target-actions">
+        <button id="selectCompat" type="button" class="link">Compatible only</button>
+        <button id="selectNone" type="button" class="link">Clear selection</button>
+      </div>
+      <div id="targets"></div>
+      <button id="repeat" type="button" class="full">Repeat mask</button>
+    </fieldset>
+    <button id="addMore" type="button" class="full">＋ Add more screenshots</button>
+    <button id="review" type="button" class="primary full">Review images →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Check copies</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Check every visible area in the clean copies. Automated checks cannot find unmasked private details.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">I reviewed the clean copies and want to download them.</label>
+    <a class="button full primary" id="downloadZip" download="redacted-screenshots.zip" hidden>Download all as ZIP</a>
+    <ul id="downloads" hidden></ul>
+    <button class="full" id="revise" type="button">Mark &amp; crop</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Review images</h2><button id="back" type="button">← Mark &amp; crop</button></div>
+  <p class="hint">Compare every paired crop and full screenshot. Identical dimensions can still have shifted sidebars or menus.</p>
+  <p id="skippedNote" class="hint" hidden></p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier" type="button">← Image</button><b id="progress"></b><button class="primary" id="approve" type="button">I checked these images →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">I checked the screenshots and agree to create clean PNG copies with metadata stripped and cropped pixels removed.</label>
+    <button class="primary full" id="prepare" type="button" disabled>Create and check copies →</button>
+  </div>
+</section>
+<button id="cancel" type="button" hidden>Cancel</button>
+<p class="footnote">Static PNG and JPEG only. Animated PNGs, GIFs, WebP and corrupt files are excluded. Keep your originals.</p>
+<details id="assistant" class="panel">
+  <summary>Using an AI assistant</summary>
+  <p>An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.</p><p class="hint">Optional tools share opaque image IDs, dimensions, mask IDs and check results. An assistant can propose repeating a mask onto compatible IDs. Images, clipboard data, filenames and downloads stay with you.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Enable assistant tools for this tab</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Tool definitions ↗</a>
+</details>
+<footer class="line between"><a href="/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy ↗</a></footer>
+</main>
+<dialog id="fullModal" aria-labelledby="fullModalTitle">
+  <div class="line between"><h2 id="fullModalTitle">Full view</h2><button id="fullClose" type="button">Close ×</button></div>
+  <div class="line toolbar">
+    <select id="fullWhich" aria-label="Image"></select>
+    <label class="line">Zoom <select id="fullZoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+  </div>
+  <div class="line sliders">
+    <label>Horizontal <input id="fullX" type="range" min="0" max="100" value="50"></label>
+    <label>Vertical <input id="fullY" type="range" min="0" max="100" value="50"></label>
+  </div>
+  <div class="pair" id="fullPair">
+    <figure><figcaption>Original</figcaption><canvas id="fullBefore"></canvas></figure>
+    <figure><figcaption>With masks</figcaption><canvas id="fullAfter"></canvas></figure>
+  </div>
+  <p id="fullStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;Private workspace · Files stay in this tab&quot;,&quot;help&quot;:&quot;Quick guide&quot;,&quot;tools&quot;:&quot;All tools&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;clear&quot;:&quot;Clear all&quot;,&quot;demo&quot;:&quot;Try an example&quot;,&quot;cancel&quot;:&quot;Cancel&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Opening…&quot;,&quot;checking&quot;:&quot;Checking PDF&quot;,&quot;cancelled&quot;:&quot;Cancelled. Your files are still here.&quot;,&quot;failure&quot;:&quot;Could not verify the PDF. Try smaller files or another document.&quot;,&quot;unsupported&quot;:&quot;Unsupported file or embedded content.&quot;,&quot;assistant&quot;:&quot;Using an AI assistant&quot;,&quot;observe&quot;:&quot;An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.&quot;,&quot;enable&quot;:&quot;Enable assistant tools for this tab&quot;,&quot;on&quot;:&quot;Assistant tools enabled. Changes appear here.&quot;,&quot;off&quot;:&quot;Assistant tools are off.&quot;,&quot;fallback&quot;:&quot;This browser does not support direct tools. Use the regular controls.&quot;,&quot;commands&quot;:&quot;Tool definitions&quot;,&quot;exampleNote&quot;:&quot;Example files only. No personal documents.&quot;,&quot;invalid&quot;:&quot;This file could not be opened.&quot;,&quot;close&quot;:&quot;Close&quot;,&quot;horizontal&quot;:&quot;Horizontal&quot;,&quot;vertical&quot;:&quot;Vertical&quot;,&quot;title&quot;:&quot;Redact screenshots in batch&quot;,&quot;lead&quot;:&quot;Hide a private sidebar, name or key across several screenshots at once. Review every crop and download clean PNG copies in your browser.&quot;,&quot;drop&quot;:&quot;Drop screenshots here or choose files&quot;,&quot;pasteHint&quot;:&quot;Static PNG and JPEG only · Or paste with Ctrl+V / ⌘V (clipboard is never polled).&quot;,&quot;open&quot;:&quot;Choose screenshots&quot;,&quot;capacity&quot;:&quot;Up to 40 static PNG or JPEG images · 32 MiB per file, 32 masks. Animated images are excluded.&quot;,&quot;how&quot;:&quot;How it works&quot;,&quot;step1&quot;:&quot;Add or paste screenshots, draw an opaque mask or optional crop, and apply the mask to selected images of the same size.&quot;,&quot;step2&quot;:&quot;Inspect paired crops and full previews. Spot shifted sidebars, adjust individual images or skip items you want to leave out.&quot;,&quot;step3&quot;:&quot;Create fresh PNG copies with metadata stripped and masked RGB and alpha overwritten. Reopen, verify and download individually or as a ZIP.&quot;,&quot;mark&quot;:&quot;Mark &amp; crop&quot;,&quot;review&quot;:&quot;Review images&quot;,&quot;check&quot;:&quot;Check copies&quot;,&quot;imagesLabel&quot;:&quot;Loaded screenshots&quot;,&quot;image&quot;:&quot;Image&quot;,&quot;maskMode&quot;:&quot;Draw mask&quot;,&quot;cropMode&quot;:&quot;Crop image&quot;,&quot;draw&quot;:&quot;Drag or tap two corners to add an opaque mask. Switch to Crop image to trim edges.&quot;,&quot;second&quot;:&quot;Choose the opposite corner. Esc cancels.&quot;,&quot;adjust&quot;:&quot;Redraw the selected mask on this image. Esc cancels.&quot;,&quot;cropTip&quot;:&quot;Drag or tap two corners to set a crop frame. Esc cancels.&quot;,&quot;mismatch&quot;:&quot;Different image dimensions. Redraw or remove the affected mask.&quot;,&quot;mismatchShort&quot;:&quot;Size mismatch&quot;,&quot;edge&quot;:&quot;Content near mask edge. Check for a shifted sidebar or exposed text.&quot;,&quot;bounds&quot;:&quot;Finish the rectangle inside the image or cancel it.&quot;,&quot;cropBounds&quot;:&quot;Crop must be at least 8×8 px inside the image.&quot;,&quot;count&quot;:&quot;Active masks · {0}   /   Included · {1} of {2}&quot;,&quot;skipImage&quot;:&quot;Skip this image from export&quot;,&quot;skippedBadge&quot;:&quot;Skipped&quot;,&quot;markedBadge&quot;:&quot;{0} mask(s)&quot;,&quot;unmarkedShort&quot;:&quot;No marks&quot;,&quot;moveEarlier&quot;:&quot;Move earlier&quot;,&quot;moveLater&quot;:&quot;Move later&quot;,&quot;removeImage&quot;:&quot;Remove image&quot;,&quot;redraw&quot;:&quot;Redraw here&quot;,&quot;remove&quot;:&quot;Remove here&quot;,&quot;position&quot;:&quot;Mask position &amp; size&quot;,&quot;apply&quot;:&quot;Update here&quot;,&quot;cropTitle&quot;:&quot;Optional crop&quot;,&quot;cropFull&quot;:&quot;Full image · {0}×{1} px&quot;,&quot;cropActive&quot;:&quot;Cropped · {0}×{1} → {2}×{3} px&quot;,&quot;cropApply&quot;:&quot;Apply crop&quot;,&quot;cropReset&quot;:&quot;Reset crop&quot;,&quot;cropRepeat&quot;:&quot;Apply crop to compatible images&quot;,&quot;cropRepeated&quot;:&quot;Crop applied to {0} compatible image(s).&quot;,&quot;cropRepeatedMixed&quot;:&quot;Crop applied to {0} image(s). Skipped different dimensions: {1}.&quot;,&quot;noCompat&quot;:&quot;No other images share these exact pixel dimensions.&quot;,&quot;repeat&quot;:&quot;Repeat mask&quot;,&quot;keep&quot;:&quot;Only adds missing marks on selected images. Existing per-image overrides stay intact.&quot;,&quot;selectCompat&quot;:&quot;Compatible only&quot;,&quot;selectNone&quot;:&quot;Clear selection&quot;,&quot;compat&quot;:&quot;Same size&quot;,&quot;incompat&quot;:&quot;Different size&quot;,&quot;noChange&quot;:&quot;No new images selected.&quot;,&quot;incompatible_dimensions&quot;:&quot;Selected image has different pixel dimensions.&quot;,&quot;invalid_plan&quot;:&quot;Check the selected mask and target images.&quot;,&quot;addMore&quot;:&quot;Add more screenshots&quot;,&quot;inspect&quot;:&quot;Compare every paired crop and full screenshot. Identical dimensions can still have shifted sidebars or menus.&quot;,&quot;skippedNote&quot;:&quot;Excluded from export (skipped): {0}.&quot;,&quot;fullView&quot;:&quot;Full view&quot;,&quot;adjustImage&quot;:&quot;Edit image&quot;,&quot;unmarked&quot;:&quot;No masks. This screenshot will remain visible in export.&quot;,&quot;clippedOutside&quot;:&quot;Removed by crop: {0}.&quot;,&quot;after&quot;:&quot;With masks&quot;,&quot;approve&quot;:&quot;I checked these images&quot;,&quot;loss&quot;:&quot;I checked the screenshots and agree to create clean PNG copies with metadata stripped and cropped pixels removed.&quot;,&quot;prepare&quot;:&quot;Create and check copies&quot;,&quot;building&quot;:&quot;Encoding clean PNG&quot;,&quot;passed&quot;:&quot;Images reopened · {0}. Masks verified · {1}.&quot;,&quot;dimsChecked&quot;:&quot;Output dimensions verified (cropped pixels removed)&quot;,&quot;noMeta&quot;:&quot;PNG metadata chunks stripped (EXIF, text, timestamps)&quot;,&quot;pixelsChecked&quot;:&quot;Masked RGB and alpha verified solid black&quot;,&quot;warning&quot;:&quot;Check every visible area in the clean copies. Automated checks cannot find unmasked private details.&quot;,&quot;final&quot;:&quot;I reviewed the clean copies and want to download them.&quot;,&quot;downloadZip&quot;:&quot;Download all as ZIP&quot;,&quot;limits&quot;:&quot;Static PNG and JPEG only. Animated PNGs, GIFs, WebP and corrupt files are excluded. Keep your originals.&quot;,&quot;demoTip&quot;:&quot;Repeat M1 onto S2, S3 and S4 (same 1280×720 size). In review, notice S3 has a wider sidebar. S5 is 1440×810 and needs its own mask.&quot;,&quot;aiNote&quot;:&quot;Optional tools share opaque image IDs, dimensions, mask IDs and check results. An assistant can propose repeating a mask onto compatible IDs. Images, clipboard data, filenames and downloads stay with you.&quot;,&quot;inputItem&quot;:&quot;Input #{0}&quot;,&quot;animated&quot;:&quot;Animated PNG is unsupported. Choose a static PNG or JPEG.&quot;,&quot;tooMany&quot;:&quot;Maximum 40 images per batch exceeded. Extra file not added.&quot;,&quot;dismiss&quot;:&quot;Dismiss&quot;,&quot;resolveIssues&quot;:&quot;Dismiss input warnings above before reviewing.&quot;,&quot;undo&quot;:&quot;Undo (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Redaction&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

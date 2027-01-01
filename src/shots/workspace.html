@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{title}} · nocostpdfedit</title>
+<meta name="description" content="{{lead}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v={{version}}">
+<link rel="stylesheet" href="/shots/workspace.css?v={{version}}">
+<script type="module" src="/shots/app.js?v={{version}}"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="{{base}}/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/#tools">{{tools}}</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>{{private}}</div>
+<div class="line between"><h1>{{title}}</h1><button id="clear" hidden>{{clear}}</button></div>
+<p class="lead" id="lead">{{lead}}</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="18" y="24" width="112" height="78" rx="7" transform="rotate(-6 74 63)"/>
+        <rect x="64" y="14" width="124" height="86" rx="7" stroke="#837469"/>
+      </g>
+      <rect x="65" y="15" width="122" height="16" rx="5" fill="#24303c"/>
+      <rect x="68" y="34" width="34" height="62" rx="2" fill="#171716"/>
+      <path d="M112 46h62M112 58h48M112 72h54M112 84h36" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="170" cy="92" r="19" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M161 92l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>{{drop}}</h2>
+    <p class="hint">{{pasteHint}}</p>
+    <div class="line buttons"><button class="primary" id="open">{{open}}</button><button id="demo">{{demo}}</button></div>
+    <small>{{capacity}}</small>
+  </div>
+  <div class="panel intro"><h2>{{how}}</h2><ol>{{steps}}</ol></div>
+</section>
+<div id="issues" role="alert"></div>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>{{exampleNote}} {{demoTip}}</p>
+  <ol class="steps"><li id="s1">{{mark}}</li><li id="s2">{{review}}</li><li id="s3">{{check}}</li></ol>
+  <div id="strip" role="list" aria-label="{{imagesLabel}}"></div>
+</div>
+<p id="status" role="status" tabindex="-1"></p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="{{image}} −">←</button><select id="imageSelect" aria-label="{{image}}"></select><button id="next" aria-label="{{image}} +">→</button></div>
+      <div class="line" id="toolMode">
+        <button id="modeMask" type="button" aria-pressed="true">{{maskMode}}</button>
+        <button id="modeCrop" type="button" aria-pressed="false">{{cropMode}}</button>
+      </div>
+      <label class="line">{{zoom}} <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="{{image}}"></canvas></div>
+    <p class="hint" id="tip">{{draw}}</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2 id="currentTitle">{{mark}}</h2><button id="undo" class="link">{{undo}}</button></div>
+    <p id="count" class="hint"></p>
+    <label class="check"><input type="checkbox" id="skipImage" autocomplete="off">{{skipImage}}</label>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw" type="button">{{redraw}}</button><button id="remove" type="button">{{remove}}</button></div>
+    <details id="numbers">
+      <summary>{{position}} (px)</summary>
+      <div class="coords">{{maskCoords}}</div>
+      <div class="line"><button id="apply" type="button">{{apply}}</button><button id="create" type="button">＋ {{area}}</button></div>
+    </details>
+    <details id="cropPanel">
+      <summary>{{cropTitle}} (px)</summary>
+      <p id="cropInfo" class="hint"></p>
+      <div class="coords">{{cropCoords}}</div>
+      <div class="line"><button id="cropApply" type="button">{{cropApply}}</button><button id="cropReset" type="button">{{cropReset}}</button></div>
+      <button id="cropRepeat" type="button" class="full">{{cropRepeat}}</button>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>{{repeat}}</legend>
+      <p class="hint">{{keep}}</p>
+      <div class="line target-actions">
+        <button id="selectCompat" type="button" class="link">{{selectCompat}}</button>
+        <button id="selectNone" type="button" class="link">{{selectNone}}</button>
+      </div>
+      <div id="targets"></div>
+      <button id="repeat" type="button" class="full">{{repeat}}</button>
+    </fieldset>
+    <button id="addMore" type="button" class="full">＋ {{addMore}}</button>
+    <button id="review" type="button" class="primary full">{{review}} →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>{{check}}</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">{{warning}}</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">{{final}}</label>
+    <a class="button full primary" id="downloadZip" download="redacted-screenshots.zip" hidden>{{downloadZip}}</a>
+    <ul id="downloads" hidden></ul>
+    <button class="full" id="revise" type="button">{{mark}}</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>{{review}}</h2><button id="back" type="button">← {{mark}}</button></div>
+  <p class="hint">{{inspect}}</p>
+  <p id="skippedNote" class="hint" hidden></p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier" type="button">← {{image}}</button><b id="progress"></b><button class="primary" id="approve" type="button">{{approve}} →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">{{loss}}</label>
+    <button class="primary full" id="prepare" type="button" disabled>{{prepare}} →</button>
+  </div>
+</section>
+<button id="cancel" type="button" hidden>{{cancel}}</button>
+<p class="footnote">{{limits}}</p>
+<details id="assistant" class="panel">
+  <summary>{{assistant}}</summary>
+  <p>{{observe}}</p><p class="hint">{{aiNote}}</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>{{enable}}</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">{{commands}} ↗</a>
+</details>
+<footer class="line between"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/privacy" target="_blank" rel="noopener noreferrer">{{privacy}} ↗</a></footer>
+</main>
+<dialog id="fullModal" aria-labelledby="fullModalTitle">
+  <div class="line between"><h2 id="fullModalTitle">{{fullView}}</h2><button id="fullClose" type="button">{{close}} ×</button></div>
+  <div class="line toolbar">
+    <select id="fullWhich" aria-label="{{image}}"></select>
+    <label class="line">{{zoom}} <select id="fullZoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+  </div>
+  <div class="line sliders">
+    <label>{{horizontal}} <input id="fullX" type="range" min="0" max="100" value="50"></label>
+    <label>{{vertical}} <input id="fullY" type="range" min="0" max="100" value="50"></label>
+  </div>
+  <div class="pair" id="fullPair">
+    <figure><figcaption>{{before}}</figcaption><canvas id="fullBefore"></canvas></figure>
+    <figure><figcaption>{{after}}</figcaption><canvas id="fullAfter"></canvas></figure>
+  </div>
+  <p id="fullStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{{strings}}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

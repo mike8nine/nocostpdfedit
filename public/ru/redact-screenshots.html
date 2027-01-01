@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Пакетное скрытие данных на скриншотах · nocostpdfedit</title>
+<meta name="description" content="Скройте личную боковую панель, имя или ключ сразу на нескольких скриншотах. Проверьте фрагменты и скачайте чистые PNG в браузере.">
+<link rel="canonical" href="https://nocostpdfedit.com/ru/redact-screenshots">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-screenshots">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-screenshots">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-screenshots">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-screenshots">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-screenshots">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-screenshots">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-screenshots">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-screenshots">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-screenshots">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-screenshots">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=ffcba693a2a738c1">
+<link rel="stylesheet" href="/shots/workspace.css?v=ffcba693a2a738c1">
+<script type="module" src="/shots/app.js?v=ffcba693a2a738c1"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Приватный режим · Файлы остаются в этой вкладке</div>
+<div class="line between"><h1>Пакетное скрытие данных на скриншотах</h1><button id="clear" hidden>Очистить всё</button></div>
+<p class="lead" id="lead">Скройте личную боковую панель, имя или ключ сразу на нескольких скриншотах. Проверьте фрагменты и скачайте чистые PNG в браузере.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="18" y="24" width="112" height="78" rx="7" transform="rotate(-6 74 63)"/>
+        <rect x="64" y="14" width="124" height="86" rx="7" stroke="#837469"/>
+      </g>
+      <rect x="65" y="15" width="122" height="16" rx="5" fill="#24303c"/>
+      <rect x="68" y="34" width="34" height="62" rx="2" fill="#171716"/>
+      <path d="M112 46h62M112 58h48M112 72h54M112 84h36" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="170" cy="92" r="19" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M161 92l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Перетащите скриншоты сюда или выберите файлы</h2>
+    <p class="hint">Только статичные PNG и JPEG · Или вставьте через Ctrl+V / ⌘V (буфер обмена никогда не опрашивается).</p>
+    <div class="line buttons"><button class="primary" id="open">Выбрать скриншоты</button><button id="demo">Открыть пример</button></div>
+    <small>До 40 статичных PNG или JPEG · 32 МиБ на файл, 32 маски. Анимированные изображения не принимаются.</small>
+  </div>
+  <div class="panel intro"><h2>Как это работает</h2><ol><li>Добавьте или вставьте скриншоты, нарисуйте непрозрачную маску или обрезку и примените маску к выбранным кадрам того же размера.</li><li>Сравните парные фрагменты и полные изображения. Найдите смещённые панели, поправьте кадры или пропустите лишние.</li><li>Создайте новые PNG-копии без метаданных с перезаписью RGB и альфа-канала. Мы проверим их и дадим скачать по одному или в ZIP.</li></ol></div>
+</section>
+<div id="issues" role="alert"></div>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Только примеры. Без личных документов. Повторите M1 на S2, S3 и S4 (1280×720). На проверке видно, что у S3 панель шире. S5 имеет размер 1440×810 и требует отдельной маски.</p>
+  <ol class="steps"><li id="s1">Маски и обрезка</li><li id="s2">Проверить кадры</li><li id="s3">Проверить копии</li></ol>
+  <div id="strip" role="list" aria-label="Загруженные скриншоты"></div>
+</div>
+<p id="status" role="status" tabindex="-1"></p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Кадр −">←</button><select id="imageSelect" aria-label="Кадр"></select><button id="next" aria-label="Кадр +">→</button></div>
+      <div class="line" id="toolMode">
+        <button id="modeMask" type="button" aria-pressed="true">Рисовать маску</button>
+        <button id="modeCrop" type="button" aria-pressed="false">Обрезать</button>
+      </div>
+      <label class="line">Масштаб <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Кадр"></canvas></div>
+    <p class="hint" id="tip">Проведите или коснитесь двух углов для непрозрачной маски. Переключитесь на Обрезать, чтобы убрать края.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2 id="currentTitle">Маски и обрезка</h2><button id="undo" class="link">Отменить (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <label class="check"><input type="checkbox" id="skipImage" autocomplete="off">Пропустить это изображение при экспорте</label>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw" type="button">Перерисовать здесь</button><button id="remove" type="button">Убрать здесь</button></div>
+    <details id="numbers">
+      <summary>Положение и размер (px)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="x"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="h"></label></div>
+      <div class="line"><button id="apply" type="button">Обновить здесь</button><button id="create" type="button">＋ Закрашенная область</button></div>
+    </details>
+    <details id="cropPanel">
+      <summary>Обрезка (необязательно) (px)</summary>
+      <p id="cropInfo" class="hint"></p>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="cx"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="cy"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="cw"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="ch"></label></div>
+      <div class="line"><button id="cropApply" type="button">Применить обрезку</button><button id="cropReset" type="button">Сбросить обрезку</button></div>
+      <button id="cropRepeat" type="button" class="full">Применить обрезку к кадрам того же размера</button>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>Повторить маску</legend>
+      <p class="hint">Добавляет только недостающие маски на выбранные кадры. Индивидуальные правки сохраняются.</p>
+      <div class="line target-actions">
+        <button id="selectCompat" type="button" class="link">Только совместимые</button>
+        <button id="selectNone" type="button" class="link">Снять выбор</button>
+      </div>
+      <div id="targets"></div>
+      <button id="repeat" type="button" class="full">Повторить маску</button>
+    </fieldset>
+    <button id="addMore" type="button" class="full">＋ Добавить ещё скриншоты</button>
+    <button id="review" type="button" class="primary full">Проверить кадры →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Проверить копии</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Проверьте видимые области в чистых копиях. Автопроверка не видит неотмеченные личные данные.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">Я проверил чистые копии и хочу их скачать.</label>
+    <a class="button full primary" id="downloadZip" download="redacted-screenshots.zip" hidden>Скачать всё в ZIP</a>
+    <ul id="downloads" hidden></ul>
+    <button class="full" id="revise" type="button">Маски и обрезка</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Проверить кадры</h2><button id="back" type="button">← Маски и обрезка</button></div>
+  <p class="hint">Сравните парные фрагменты и полные кадры. Даже при одинаковом размере боковая панель может сдвинуться.</p>
+  <p id="skippedNote" class="hint" hidden></p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier" type="button">← Кадр</button><b id="progress"></b><button class="primary" id="approve" type="button">Эти кадры проверены →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">Я проверил скриншоты и согласен создать чистые PNG-копии без метаданных и с удалением обрезанных пикселей.</label>
+    <button class="primary full" id="prepare" type="button" disabled>Создать и проверить копии →</button>
+  </div>
+</section>
+<button id="cancel" type="button" hidden>Отменить</button>
+<p class="footnote">Только статичные PNG и JPEG. Анимированные PNG, GIF, WebP и повреждённые файлы не принимаются. Сохраните оригиналы.</p>
+<details id="assistant" class="panel">
+  <summary>Работа с ИИ-помощником</summary>
+  <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p class="hint">Дополнительные инструменты передают непрозрачные ID кадров, размеры, ID масок и итоги проверки. Помощник может предложить повторить маску на совместимых ID. Изображения, буфер, имена файлов и скачивание остаются у вас.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Разрешить инструменты помощника в этой вкладке</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Описание инструментов ↗</a>
+</details>
+<footer class="line between"><a href="/ru/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/privacy" target="_blank" rel="noopener noreferrer">Конфиденциальность ↗</a></footer>
+</main>
+<dialog id="fullModal" aria-labelledby="fullModalTitle">
+  <div class="line between"><h2 id="fullModalTitle">Весь кадр</h2><button id="fullClose" type="button">Закрыть ×</button></div>
+  <div class="line toolbar">
+    <select id="fullWhich" aria-label="Кадр"></select>
+    <label class="line">Масштаб <select id="fullZoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+  </div>
+  <div class="line sliders">
+    <label>По горизонтали <input id="fullX" type="range" min="0" max="100" value="50"></label>
+    <label>По вертикали <input id="fullY" type="range" min="0" max="100" value="50"></label>
+  </div>
+  <div class="pair" id="fullPair">
+    <figure><figcaption>Оригинал</figcaption><canvas id="fullBefore"></canvas></figure>
+    <figure><figcaption>С масками</figcaption><canvas id="fullAfter"></canvas></figure>
+  </div>
+  <p id="fullStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;Приватный режим · Файлы остаются в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;zoom&quot;:&quot;Масштаб&quot;,&quot;before&quot;:&quot;Оригинал&quot;,&quot;loading&quot;:&quot;Открытие…&quot;,&quot;checking&quot;:&quot;Проверка PDF&quot;,&quot;cancelled&quot;:&quot;Отменено. Файлы остались на месте.&quot;,&quot;failure&quot;:&quot;Не удалось проверить PDF. Попробуйте файлы поменьше или другой документ.&quot;,&quot;unsupported&quot;:&quot;Файл или вложенные данные не поддерживаются.&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Только примеры. Без личных документов.&quot;,&quot;invalid&quot;:&quot;Не удалось открыть файл.&quot;,&quot;close&quot;:&quot;Закрыть&quot;,&quot;horizontal&quot;:&quot;По горизонтали&quot;,&quot;vertical&quot;:&quot;По вертикали&quot;,&quot;title&quot;:&quot;Пакетное скрытие данных на скриншотах&quot;,&quot;lead&quot;:&quot;Скройте личную боковую панель, имя или ключ сразу на нескольких скриншотах. Проверьте фрагменты и скачайте чистые PNG в браузере.&quot;,&quot;drop&quot;:&quot;Перетащите скриншоты сюда или выберите файлы&quot;,&quot;pasteHint&quot;:&quot;Только статичные PNG и JPEG · Или вставьте через Ctrl+V / ⌘V (буфер обмена никогда не опрашивается).&quot;,&quot;open&quot;:&quot;Выбрать скриншоты&quot;,&quot;capacity&quot;:&quot;До 40 статичных PNG или JPEG · 32 МиБ на файл, 32 маски. Анимированные изображения не принимаются.&quot;,&quot;how&quot;:&quot;Как это работает&quot;,&quot;step1&quot;:&quot;Добавьте или вставьте скриншоты, нарисуйте непрозрачную маску или обрезку и примените маску к выбранным кадрам того же размера.&quot;,&quot;step2&quot;:&quot;Сравните парные фрагменты и полные изображения. Найдите смещённые панели, поправьте кадры или пропустите лишние.&quot;,&quot;step3&quot;:&quot;Создайте новые PNG-копии без метаданных с перезаписью RGB и альфа-канала. Мы проверим их и дадим скачать по одному или в ZIP.&quot;,&quot;mark&quot;:&quot;Маски и обрезка&quot;,&quot;review&quot;:&quot;Проверить кадры&quot;,&quot;check&quot;:&quot;Проверить копии&quot;,&quot;imagesLabel&quot;:&quot;Загруженные скриншоты&quot;,&quot;image&quot;:&quot;Кадр&quot;,&quot;maskMode&quot;:&quot;Рисовать маску&quot;,&quot;cropMode&quot;:&quot;Обрезать&quot;,&quot;draw&quot;:&quot;Проведите или коснитесь двух углов для непрозрачной маски. Переключитесь на Обрезать, чтобы убрать края.&quot;,&quot;second&quot;:&quot;Выберите противоположный угол. Esc для отмены.&quot;,&quot;adjust&quot;:&quot;Заново выделите выбранную маску на этом кадре. Esc для отмены.&quot;,&quot;cropTip&quot;:&quot;Проведите или коснитесь двух углов для рамки обрезки. Esc для отмены.&quot;,&quot;mismatch&quot;:&quot;Другой размер изображения. Перерисуйте или удалите эту маску.&quot;,&quot;mismatchShort&quot;:&quot;Другой размер&quot;,&quot;edge&quot;:&quot;Содержимое рядом с краем маски. Проверьте, не сместилась ли панель и не виден ли текст.&quot;,&quot;bounds&quot;:&quot;Завершите прямоугольник внутри изображения или отмените действие.&quot;,&quot;cropBounds&quot;:&quot;Обрезка должна быть не меньше 8×8 px внутри изображения.&quot;,&quot;count&quot;:&quot;Активных масок · {0}   /   Включено · {1} из {2}&quot;,&quot;skipImage&quot;:&quot;Пропустить это изображение при экспорте&quot;,&quot;skippedBadge&quot;:&quot;Пропущено&quot;,&quot;markedBadge&quot;:&quot;Масок: {0}&quot;,&quot;unmarkedShort&quot;:&quot;Без масок&quot;,&quot;moveEarlier&quot;:&quot;Переместить раньше&quot;,&quot;moveLater&quot;:&quot;Переместить позже&quot;,&quot;removeImage&quot;:&quot;Удалить кадр&quot;,&quot;redraw&quot;:&quot;Перерисовать здесь&quot;,&quot;remove&quot;:&quot;Убрать здесь&quot;,&quot;position&quot;:&quot;Положение и размер&quot;,&quot;apply&quot;:&quot;Обновить здесь&quot;,&quot;cropTitle&quot;:&quot;Обрезка (необязательно)&quot;,&quot;cropFull&quot;:&quot;Весь кадр · {0}×{1} px&quot;,&quot;cropActive&quot;:&quot;Обрезано · {0}×{1} → {2}×{3} px&quot;,&quot;cropApply&quot;:&quot;Применить обрезку&quot;,&quot;cropReset&quot;:&quot;Сбросить обрезку&quot;,&quot;cropRepeat&quot;:&quot;Применить обрезку к кадрам того же размера&quot;,&quot;cropRepeated&quot;:&quot;Обрезка применена к совместимым кадрам: {0}.&quot;,&quot;cropRepeatedMixed&quot;:&quot;Обрезка применена к кадрам: {0}. Пропущены с другим размером: {1}.&quot;,&quot;noCompat&quot;:&quot;Нет других изображений с такими же точными размерами.&quot;,&quot;repeat&quot;:&quot;Повторить маску&quot;,&quot;keep&quot;:&quot;Добавляет только недостающие маски на выбранные кадры. Индивидуальные правки сохраняются.&quot;,&quot;selectCompat&quot;:&quot;Только совместимые&quot;,&quot;selectNone&quot;:&quot;Снять выбор&quot;,&quot;compat&quot;:&quot;Тот же размер&quot;,&quot;incompat&quot;:&quot;Другой размер&quot;,&quot;noChange&quot;:&quot;Новые изображения не выбраны.&quot;,&quot;incompatible_dimensions&quot;:&quot;Выбранное изображение имеет другие размеры в пикселях.&quot;,&quot;invalid_plan&quot;:&quot;Проверьте выбранную маску и целевые кадры.&quot;,&quot;addMore&quot;:&quot;Добавить ещё скриншоты&quot;,&quot;inspect&quot;:&quot;Сравните парные фрагменты и полные кадры. Даже при одинаковом размере боковая панель может сдвинуться.&quot;,&quot;skippedNote&quot;:&quot;Исключено из экспорта (пропущено): {0}.&quot;,&quot;fullView&quot;:&quot;Весь кадр&quot;,&quot;adjustImage&quot;:&quot;Изменить кадр&quot;,&quot;unmarked&quot;:&quot;Нет масок. Этот скриншот останется полностью видимым.&quot;,&quot;clippedOutside&quot;:&quot;Удалено обрезкой: {0}.&quot;,&quot;after&quot;:&quot;С масками&quot;,&quot;approve&quot;:&quot;Эти кадры проверены&quot;,&quot;loss&quot;:&quot;Я проверил скриншоты и согласен создать чистые PNG-копии без метаданных и с удалением обрезанных пикселей.&quot;,&quot;prepare&quot;:&quot;Создать и проверить копии&quot;,&quot;building&quot;:&quot;Кодирование чистого PNG&quot;,&quot;passed&quot;:&quot;Заново открыто кадров · {0}. Проверено масок · {1}.&quot;,&quot;dimsChecked&quot;:&quot;Итоговые размеры проверены (обрезанные пиксели удалены)&quot;,&quot;noMeta&quot;:&quot;Метаданные PNG удалены (EXIF, текст, метки времени)&quot;,&quot;pixelsChecked&quot;:&quot;RGB и альфа под масками проверены как сплошной чёрный&quot;,&quot;warning&quot;:&quot;Проверьте видимые области в чистых копиях. Автопроверка не видит неотмеченные личные данные.&quot;,&quot;final&quot;:&quot;Я проверил чистые копии и хочу их скачать.&quot;,&quot;downloadZip&quot;:&quot;Скачать всё в ZIP&quot;,&quot;limits&quot;:&quot;Только статичные PNG и JPEG. Анимированные PNG, GIF, WebP и повреждённые файлы не принимаются. Сохраните оригиналы.&quot;,&quot;demoTip&quot;:&quot;Повторите M1 на S2, S3 и S4 (1280×720). На проверке видно, что у S3 панель шире. S5 имеет размер 1440×810 и требует отдельной маски.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты передают непрозрачные ID кадров, размеры, ID масок и итоги проверки. Помощник может предложить повторить маску на совместимых ID. Изображения, буфер, имена файлов и скачивание остаются у вас.&quot;,&quot;inputItem&quot;:&quot;Файл #{0}&quot;,&quot;animated&quot;:&quot;Анимированный PNG не поддерживается. Выберите статичный PNG или JPEG.&quot;,&quot;tooMany&quot;:&quot;Превышен лимит 40 изображений в пакете. Лишний файл не добавлен.&quot;,&quot;dismiss&quot;:&quot;Скрыть&quot;,&quot;resolveIssues&quot;:&quot;Закройте предупреждения о файлах выше перед проверкой.&quot;,&quot;undo&quot;:&quot;Отменить (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Закрашенная область&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Zaczernianie wielu zrzutów ekranu · nocostpdfedit</title>
+<meta name="description" content="Ukryj prywatny pasek boczny, imię lub klucz na kilku zrzutach jednocześnie. Sprawdź wycinki i pobierz czyste pliki PNG w przeglądarce.">
+<link rel="canonical" href="https://nocostpdfedit.com/pl/redact-screenshots">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-screenshots">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-screenshots">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-screenshots">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-screenshots">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-screenshots">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-screenshots">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-screenshots">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-screenshots">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-screenshots">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-screenshots">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=ffcba693a2a738c1">
+<link rel="stylesheet" href="/shots/workspace.css?v=ffcba693a2a738c1">
+<script type="module" src="/shots/app.js?v=ffcba693a2a738c1"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/pl/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/pl/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Krótka instrukcja ↗</a><a href="/pl/#tools">Narzędzia</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Prywatny obszar · Pliki zostają na tej karcie</div>
+<div class="line between"><h1>Zaczernianie wielu zrzutów ekranu</h1><button id="clear" hidden>Wyczyść wszystko</button></div>
+<p class="lead" id="lead">Ukryj prywatny pasek boczny, imię lub klucz na kilku zrzutach jednocześnie. Sprawdź wycinki i pobierz czyste pliki PNG w przeglądarce.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="18" y="24" width="112" height="78" rx="7" transform="rotate(-6 74 63)"/>
+        <rect x="64" y="14" width="124" height="86" rx="7" stroke="#837469"/>
+      </g>
+      <rect x="65" y="15" width="122" height="16" rx="5" fill="#24303c"/>
+      <rect x="68" y="34" width="34" height="62" rx="2" fill="#171716"/>
+      <path d="M112 46h62M112 58h48M112 72h54M112 84h36" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="170" cy="92" r="19" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M161 92l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Upuść zrzuty tutaj lub wybierz pliki</h2>
+    <p class="hint">Tylko statyczne PNG i JPEG · Albo wklej przez Ctrl+V / ⌘V (schowek nigdy nie jest odpytywany w tle).</p>
+    <div class="line buttons"><button class="primary" id="open">Wybierz zrzuty</button><button id="demo">Wypróbuj przykład</button></div>
+    <small>Do 40 statycznych obrazów PNG lub JPEG · 32 MiB na plik, 32 maski. Animowane obrazy są wykluczone.</small>
+  </div>
+  <div class="panel intro"><h2>Jak to działa</h2><ol><li>Dodaj lub wklej zrzuty, narysuj nieprzezroczystą maskę lub opcjonalne przycięcie i zastosuj maskę do wybranych obrazów o tym samym rozmiarze.</li><li>Porównaj wycinki i pełne podglądy. Wypatrz przesunięte paski boczne, popraw pojedyncze obrazy lub pomiń wybrane.</li><li>Utwórz nowe kopie PNG bez metadanych, z nadpisanymi wartościami RGB i alfa. Otwieramy je ponownie, sprawdzamy i pobierasz pojedynczo lub jako ZIP.</li></ol></div>
+</section>
+<div id="issues" role="alert"></div>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Tylko przykłady. Bez dokumentów osobistych. Powtórz M1 na S2, S3 i S4 (1280×720). W przeglądzie zauważysz szerszy pasek w S3. S5 ma 1440×810 i wymaga własnej maski.</p>
+  <ol class="steps"><li id="s1">Maski i przycięcie</li><li id="s2">Przejrzyj obrazy</li><li id="s3">Sprawdź kopie</li></ol>
+  <div id="strip" role="list" aria-label="Wczytane zrzuty ekranu"></div>
+</div>
+<p id="status" role="status" tabindex="-1"></p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Obraz −">←</button><select id="imageSelect" aria-label="Obraz"></select><button id="next" aria-label="Obraz +">→</button></div>
+      <div class="line" id="toolMode">
+        <button id="modeMask" type="button" aria-pressed="true">Rysuj maskę</button>
+        <button id="modeCrop" type="button" aria-pressed="false">Przytnij obraz</button>
+      </div>
+      <label class="line">Powiększenie <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Obraz"></canvas></div>
+    <p class="hint" id="tip">Przeciągnij lub dotknij dwóch rogów, aby dodać pełną maskę. Przełącz na Przytnij obraz, by obciąć krawędzie.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2 id="currentTitle">Maski i przycięcie</h2><button id="undo" class="link">Cofnij (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <label class="check"><input type="checkbox" id="skipImage" autocomplete="off">Pomiń ten obraz przy eksporcie</label>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw" type="button">Narysuj ponownie</button><button id="remove" type="button">Usuń tutaj</button></div>
+    <details id="numbers">
+      <summary>Położenie i rozmiar (px)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="x"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="h"></label></div>
+      <div class="line"><button id="apply" type="button">Zmień tutaj</button><button id="create" type="button">＋ Zaczernienie</button></div>
+    </details>
+    <details id="cropPanel">
+      <summary>Opcjonalne przycięcie (px)</summary>
+      <p id="cropInfo" class="hint"></p>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="cx"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="cy"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="cw"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="ch"></label></div>
+      <div class="line"><button id="cropApply" type="button">Zastosuj przycięcie</button><button id="cropReset" type="button">Resetuj przycięcie</button></div>
+      <button id="cropRepeat" type="button" class="full">Zastosuj przycięcie do zgodnych obrazów</button>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>Powtórz maskę</legend>
+      <p class="hint">Dodaje tylko brakujące maski na wybranych obrazach. Indywidualne poprawki zostają zachowane.</p>
+      <div class="line target-actions">
+        <button id="selectCompat" type="button" class="link">Tylko zgodne</button>
+        <button id="selectNone" type="button" class="link">Wyczyść wybór</button>
+      </div>
+      <div id="targets"></div>
+      <button id="repeat" type="button" class="full">Powtórz maskę</button>
+    </fieldset>
+    <button id="addMore" type="button" class="full">＋ Dodaj więcej zrzutów</button>
+    <button id="review" type="button" class="primary full">Przejrzyj obrazy →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Sprawdź kopie</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Sprawdź widoczne fragmenty w czystych kopiach. Automatyczne kontrole nie wykryją nieoznaczonych danych.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">Po sprawdzeniu czystych kopii chcę je pobrać.</label>
+    <a class="button full primary" id="downloadZip" download="redacted-screenshots.zip" hidden>Pobierz wszystko jako ZIP</a>
+    <ul id="downloads" hidden></ul>
+    <button class="full" id="revise" type="button">Maski i przycięcie</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Przejrzyj obrazy</h2><button id="back" type="button">← Maski i przycięcie</button></div>
+  <p class="hint">Porównaj każdy wycinek i pełny zrzut. Nawet identyczne wymiary mogą mieć przesunięty pasek boczny.</p>
+  <p id="skippedNote" class="hint" hidden></p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier" type="button">← Obraz</button><b id="progress"></b><button class="primary" id="approve" type="button">Potwierdzam sprawdzenie tych obrazów →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">Sprawdziłem zrzuty i zgadzam się na utworzenie czystych kopii PNG bez metadanych i obciętych pikseli.</label>
+    <button class="primary full" id="prepare" type="button" disabled>Utwórz i sprawdź kopie →</button>
+  </div>
+</section>
+<button id="cancel" type="button" hidden>Anuluj</button>
+<p class="footnote">Tylko statyczne PNG i JPEG. Animowane PNG, GIF, WebP i uszkodzone pliki są wykluczone. Zachowaj oryginały.</p>
+<details id="assistant" class="panel">
+  <summary>Korzystanie z asystenta AI</summary>
+  <p>Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.</p><p class="hint">Opcjonalne narzędzia udostępniają niejawne ID obrazów, wymiary, ID masek i wyniki kontroli. Asystent może zaproponować powtórzenie maski dla zgodnych ID. Obrazy, schowek, nazwy i pobieranie należą do Ciebie.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Włącz narzędzia asystenta na tej karcie</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definicje narzędzi ↗</a>
+</details>
+<footer class="line between"><a href="/pl/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Krótka instrukcja ↗</a><a href="/pl/privacy" target="_blank" rel="noopener noreferrer">Prywatność ↗</a></footer>
+</main>
+<dialog id="fullModal" aria-labelledby="fullModalTitle">
+  <div class="line between"><h2 id="fullModalTitle">Pełny widok</h2><button id="fullClose" type="button">Zamknij ×</button></div>
+  <div class="line toolbar">
+    <select id="fullWhich" aria-label="Obraz"></select>
+    <label class="line">Powiększenie <select id="fullZoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+  </div>
+  <div class="line sliders">
+    <label>Poziomo <input id="fullX" type="range" min="0" max="100" value="50"></label>
+    <label>Pionowo <input id="fullY" type="range" min="0" max="100" value="50"></label>
+  </div>
+  <div class="pair" id="fullPair">
+    <figure><figcaption>Oryginał</figcaption><canvas id="fullBefore"></canvas></figure>
+    <figure><figcaption>Z maskami</figcaption><canvas id="fullAfter"></canvas></figure>
+  </div>
+  <p id="fullStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;Prywatny obszar · Pliki zostają na tej karcie&quot;,&quot;help&quot;:&quot;Krótka instrukcja&quot;,&quot;tools&quot;:&quot;Narzędzia&quot;,&quot;privacy&quot;:&quot;Prywatność&quot;,&quot;clear&quot;:&quot;Wyczyść wszystko&quot;,&quot;demo&quot;:&quot;Wypróbuj przykład&quot;,&quot;cancel&quot;:&quot;Anuluj&quot;,&quot;zoom&quot;:&quot;Powiększenie&quot;,&quot;before&quot;:&quot;Oryginał&quot;,&quot;loading&quot;:&quot;Otwieranie…&quot;,&quot;checking&quot;:&quot;Sprawdzanie PDF&quot;,&quot;cancelled&quot;:&quot;Anulowano. Pliki są nadal tutaj.&quot;,&quot;failure&quot;:&quot;Nie można zweryfikować PDF. Spróbuj mniejszych plików lub innego dokumentu.&quot;,&quot;unsupported&quot;:&quot;Nieobsługiwany plik lub osadzona zawartość.&quot;,&quot;assistant&quot;:&quot;Korzystanie z asystenta AI&quot;,&quot;observe&quot;:&quot;Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.&quot;,&quot;enable&quot;:&quot;Włącz narzędzia asystenta na tej karcie&quot;,&quot;on&quot;:&quot;Narzędzia włączone. Zmiany zobaczysz tutaj.&quot;,&quot;off&quot;:&quot;Narzędzia asystenta wyłączone.&quot;,&quot;fallback&quot;:&quot;Ta przeglądarka nie obsługuje narzędzi bezpośrednich. Użyj zwykłych przycisków.&quot;,&quot;commands&quot;:&quot;Definicje narzędzi&quot;,&quot;exampleNote&quot;:&quot;Tylko przykłady. Bez dokumentów osobistych.&quot;,&quot;invalid&quot;:&quot;Nie można otworzyć pliku.&quot;,&quot;close&quot;:&quot;Zamknij&quot;,&quot;horizontal&quot;:&quot;Poziomo&quot;,&quot;vertical&quot;:&quot;Pionowo&quot;,&quot;title&quot;:&quot;Zaczernianie wielu zrzutów ekranu&quot;,&quot;lead&quot;:&quot;Ukryj prywatny pasek boczny, imię lub klucz na kilku zrzutach jednocześnie. Sprawdź wycinki i pobierz czyste pliki PNG w przeglądarce.&quot;,&quot;drop&quot;:&quot;Upuść zrzuty tutaj lub wybierz pliki&quot;,&quot;pasteHint&quot;:&quot;Tylko statyczne PNG i JPEG · Albo wklej przez Ctrl+V / ⌘V (schowek nigdy nie jest odpytywany w tle).&quot;,&quot;open&quot;:&quot;Wybierz zrzuty&quot;,&quot;capacity&quot;:&quot;Do 40 statycznych obrazów PNG lub JPEG · 32 MiB na plik, 32 maski. Animowane obrazy są wykluczone.&quot;,&quot;how&quot;:&quot;Jak to działa&quot;,&quot;step1&quot;:&quot;Dodaj lub wklej zrzuty, narysuj nieprzezroczystą maskę lub opcjonalne przycięcie i zastosuj maskę do wybranych obrazów o tym samym rozmiarze.&quot;,&quot;step2&quot;:&quot;Porównaj wycinki i pełne podglądy. Wypatrz przesunięte paski boczne, popraw pojedyncze obrazy lub pomiń wybrane.&quot;,&quot;step3&quot;:&quot;Utwórz nowe kopie PNG bez metadanych, z nadpisanymi wartościami RGB i alfa. Otwieramy je ponownie, sprawdzamy i pobierasz pojedynczo lub jako ZIP.&quot;,&quot;mark&quot;:&quot;Maski i przycięcie&quot;,&quot;review&quot;:&quot;Przejrzyj obrazy&quot;,&quot;check&quot;:&quot;Sprawdź kopie&quot;,&quot;imagesLabel&quot;:&quot;Wczytane zrzuty ekranu&quot;,&quot;image&quot;:&quot;Obraz&quot;,&quot;maskMode&quot;:&quot;Rysuj maskę&quot;,&quot;cropMode&quot;:&quot;Przytnij obraz&quot;,&quot;draw&quot;:&quot;Przeciągnij lub dotknij dwóch rogów, aby dodać pełną maskę. Przełącz na Przytnij obraz, by obciąć krawędzie.&quot;,&quot;second&quot;:&quot;Wybierz przeciwległy róg. Esc anuluje.&quot;,&quot;adjust&quot;:&quot;Narysuj ponownie wybraną maskę na tym obrazie. Esc anuluje.&quot;,&quot;cropTip&quot;:&quot;Przeciągnij lub dotknij dwóch rogów, aby ustawić przycięcie. Esc anuluje.&quot;,&quot;mismatch&quot;:&quot;Inne wymiary obrazu. Narysuj ponownie lub usuń tę maskę.&quot;,&quot;mismatchShort&quot;:&quot;Inny rozmiar&quot;,&quot;edge&quot;:&quot;Treść przy krawędzi maski. Sprawdź, czy pasek nie jest przesunięty lub czy nie widać tekstu.&quot;,&quot;bounds&quot;:&quot;Dokończ prostokąt wewnątrz obrazu lub anuluj.&quot;,&quot;cropBounds&quot;:&quot;Przycięcie musi mieć co najmniej 8×8 px wewnątrz obrazu.&quot;,&quot;count&quot;:&quot;Aktywne maski · {0}   /   Uwzględnione · {1} z {2}&quot;,&quot;skipImage&quot;:&quot;Pomiń ten obraz przy eksporcie&quot;,&quot;skippedBadge&quot;:&quot;Pominięty&quot;,&quot;markedBadge&quot;:&quot;Maski: {0}&quot;,&quot;unmarkedShort&quot;:&quot;Bez masek&quot;,&quot;moveEarlier&quot;:&quot;Przesuń wcześniej&quot;,&quot;moveLater&quot;:&quot;Przesuń później&quot;,&quot;removeImage&quot;:&quot;Usuń obraz&quot;,&quot;redraw&quot;:&quot;Narysuj ponownie&quot;,&quot;remove&quot;:&quot;Usuń tutaj&quot;,&quot;position&quot;:&quot;Położenie i rozmiar&quot;,&quot;apply&quot;:&quot;Zmień tutaj&quot;,&quot;cropTitle&quot;:&quot;Opcjonalne przycięcie&quot;,&quot;cropFull&quot;:&quot;Pełny obraz · {0}×{1} px&quot;,&quot;cropActive&quot;:&quot;Przycięty · {0}×{1} → {2}×{3} px&quot;,&quot;cropApply&quot;:&quot;Zastosuj przycięcie&quot;,&quot;cropReset&quot;:&quot;Resetuj przycięcie&quot;,&quot;cropRepeat&quot;:&quot;Zastosuj przycięcie do zgodnych obrazów&quot;,&quot;cropRepeated&quot;:&quot;Zastosowano przycięcie do zgodnych obrazów: {0}.&quot;,&quot;cropRepeatedMixed&quot;:&quot;Zastosowano przycięcie do obrazów: {0}. Pominięto inne wymiary: {1}.&quot;,&quot;noCompat&quot;:&quot;Żadne inne obrazy nie mają dokładnie takich wymiarów.&quot;,&quot;repeat&quot;:&quot;Powtórz maskę&quot;,&quot;keep&quot;:&quot;Dodaje tylko brakujące maski na wybranych obrazach. Indywidualne poprawki zostają zachowane.&quot;,&quot;selectCompat&quot;:&quot;Tylko zgodne&quot;,&quot;selectNone&quot;:&quot;Wyczyść wybór&quot;,&quot;compat&quot;:&quot;Ten sam rozmiar&quot;,&quot;incompat&quot;:&quot;Inny rozmiar&quot;,&quot;noChange&quot;:&quot;Nie wybrano nowych obrazów.&quot;,&quot;incompatible_dimensions&quot;:&quot;Wybrany obraz ma inne wymiary w pikselach.&quot;,&quot;invalid_plan&quot;:&quot;Sprawdź wybraną maskę i obrazy docelowe.&quot;,&quot;addMore&quot;:&quot;Dodaj więcej zrzutów&quot;,&quot;inspect&quot;:&quot;Porównaj każdy wycinek i pełny zrzut. Nawet identyczne wymiary mogą mieć przesunięty pasek boczny.&quot;,&quot;skippedNote&quot;:&quot;Wykluczone z eksportu (pominięte): {0}.&quot;,&quot;fullView&quot;:&quot;Pełny widok&quot;,&quot;adjustImage&quot;:&quot;Edytuj obraz&quot;,&quot;unmarked&quot;:&quot;Brak masek. Ten zrzut pozostanie widoczny w eksporcie.&quot;,&quot;clippedOutside&quot;:&quot;Usunięte przez przycięcie: {0}.&quot;,&quot;after&quot;:&quot;Z maskami&quot;,&quot;approve&quot;:&quot;Potwierdzam sprawdzenie tych obrazów&quot;,&quot;loss&quot;:&quot;Sprawdziłem zrzuty i zgadzam się na utworzenie czystych kopii PNG bez metadanych i obciętych pikseli.&quot;,&quot;prepare&quot;:&quot;Utwórz i sprawdź kopie&quot;,&quot;building&quot;:&quot;Kodowanie czystego PNG&quot;,&quot;passed&quot;:&quot;Ponownie otwarte obrazy · {0}. Zweryfikowane maski · {1}.&quot;,&quot;dimsChecked&quot;:&quot;Wymiary wyjściowe zweryfikowane (obcięte piksele usunięte)&quot;,&quot;noMeta&quot;:&quot;Metadane PNG usunięte (EXIF, tekst, znaczniki czasu)&quot;,&quot;pixelsChecked&quot;:&quot;Zamaskowane RGB i alfa potwierdzone jako pełna czerń&quot;,&quot;warning&quot;:&quot;Sprawdź widoczne fragmenty w czystych kopiach. Automatyczne kontrole nie wykryją nieoznaczonych danych.&quot;,&quot;final&quot;:&quot;Po sprawdzeniu czystych kopii chcę je pobrać.&quot;,&quot;downloadZip&quot;:&quot;Pobierz wszystko jako ZIP&quot;,&quot;limits&quot;:&quot;Tylko statyczne PNG i JPEG. Animowane PNG, GIF, WebP i uszkodzone pliki są wykluczone. Zachowaj oryginały.&quot;,&quot;demoTip&quot;:&quot;Powtórz M1 na S2, S3 i S4 (1280×720). W przeglądzie zauważysz szerszy pasek w S3. S5 ma 1440×810 i wymaga własnej maski.&quot;,&quot;aiNote&quot;:&quot;Opcjonalne narzędzia udostępniają niejawne ID obrazów, wymiary, ID masek i wyniki kontroli. Asystent może zaproponować powtórzenie maski dla zgodnych ID. Obrazy, schowek, nazwy i pobieranie należą do Ciebie.&quot;,&quot;inputItem&quot;:&quot;Plik #{0}&quot;,&quot;animated&quot;:&quot;Animowany PNG nie jest obsługiwany. Wybierz statyczny PNG lub JPEG.&quot;,&quot;tooMany&quot;:&quot;Przekroczono limit 40 obrazów w partii. Dodatkowy plik nie został dodany.&quot;,&quot;dismiss&quot;:&quot;Zamknij&quot;,&quot;resolveIssues&quot;:&quot;Zamknij powyższe ostrzeżenia wejściowe przed przejściem do przeglądu.&quot;,&quot;undo&quot;:&quot;Cofnij (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Zaczernienie&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

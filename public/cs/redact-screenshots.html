@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hromadné začernění snímků obrazovky · nocostpdfedit</title>
+<meta name="description" content="Skryjte soukromý postranní panel, jméno nebo klíč na více snímcích najednou. Zkontrolujte výřezy a stáhněte čisté PNG kopie v prohlížeči.">
+<link rel="canonical" href="https://nocostpdfedit.com/cs/redact-screenshots">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-screenshots">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-screenshots">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-screenshots">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-screenshots">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-screenshots">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-screenshots">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-screenshots">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-screenshots">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-screenshots">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-screenshots">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=ffcba693a2a738c1">
+<link rel="stylesheet" href="/shots/workspace.css?v=ffcba693a2a738c1">
+<script type="module" src="/shots/app.js?v=ffcba693a2a738c1"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/cs/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/cs/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/#tools">Všechny nástroje</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Soubory zůstávají na této kartě</div>
+<div class="line between"><h1>Hromadné začernění snímků obrazovky</h1><button id="clear" hidden>Vymazat vše</button></div>
+<p class="lead" id="lead">Skryjte soukromý postranní panel, jméno nebo klíč na více snímcích najednou. Zkontrolujte výřezy a stáhněte čisté PNG kopie v prohlížeči.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="18" y="24" width="112" height="78" rx="7" transform="rotate(-6 74 63)"/>
+        <rect x="64" y="14" width="124" height="86" rx="7" stroke="#837469"/>
+      </g>
+      <rect x="65" y="15" width="122" height="16" rx="5" fill="#24303c"/>
+      <rect x="68" y="34" width="34" height="62" rx="2" fill="#171716"/>
+      <path d="M112 46h62M112 58h48M112 72h54M112 84h36" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="170" cy="92" r="19" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M161 92l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Přetáhněte snímky sem nebo vyberte soubory</h2>
+    <p class="hint">Pouze statické PNG a JPEG · Nebo vložte přes Ctrl+V / ⌘V (schránka se nikdy nedotazuje na pozadí).</p>
+    <div class="line buttons"><button class="primary" id="open">Vybrat snímky</button><button id="demo">Vyzkoušet ukázku</button></div>
+    <small>Až 40 statických obrázků PNG nebo JPEG · 32 MiB na soubor, 32 masek. Animované obrázky jsou vyloučeny.</small>
+  </div>
+  <div class="panel intro"><h2>Jak na to</h2><ol><li>Přidejte nebo vložte snímky, nakreslete neprůhlednou masku či volitelný ořez a použijte masku na vybrané snímky stejného rozměru.</li><li>Porovnejte výřezy i celé náhledy. Odhalte posunuté panely, upravte jednotlivé snímky nebo vynechte nepotřebné.</li><li>Vytvořte nové PNG kopie bez metadat s přepsanými hodnotami RGB i alfa. Znovu je otevřeme, ověříme a stáhnete je zvlášť nebo v ZIPu.</li></ol></div>
+</section>
+<div id="issues" role="alert"></div>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Pouze ukázkové soubory. Žádné osobní dokumenty. Opakujte M1 na S2, S3 a S4 (1280×720). Při kontrole uvidíte širší panel u S3. S5 má 1440×810 a potřebuje vlastní masku.</p>
+  <ol class="steps"><li id="s1">Masky a ořez</li><li id="s2">Projít obrázky</li><li id="s3">Ověřit kopie</li></ol>
+  <div id="strip" role="list" aria-label="Načtené snímky"></div>
+</div>
+<p id="status" role="status" tabindex="-1"></p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Obrázek −">←</button><select id="imageSelect" aria-label="Obrázek"></select><button id="next" aria-label="Obrázek +">→</button></div>
+      <div class="line" id="toolMode">
+        <button id="modeMask" type="button" aria-pressed="true">Kreslit masku</button>
+        <button id="modeCrop" type="button" aria-pressed="false">Oříznout</button>
+      </div>
+      <label class="line">Přiblížení <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Obrázek"></canvas></div>
+    <p class="hint" id="tip">Táhněte nebo klepněte na dva rohy pro neprůhlednou masku. Přepněte na Oříznout pro úpravu okrajů.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2 id="currentTitle">Masky a ořez</h2><button id="undo" class="link">Zpět (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <label class="check"><input type="checkbox" id="skipImage" autocomplete="off">Vynechat tento obrázek z exportu</label>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw" type="button">Zde překreslit</button><button id="remove" type="button">Zde odebrat</button></div>
+    <details id="numbers">
+      <summary>Poloha a velikost (px)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="x"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="h"></label></div>
+      <div class="line"><button id="apply" type="button">Zde upravit</button><button id="create" type="button">＋ Začernění</button></div>
+    </details>
+    <details id="cropPanel">
+      <summary>Volitelný ořez (px)</summary>
+      <p id="cropInfo" class="hint"></p>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="cx"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="cy"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="cw"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="ch"></label></div>
+      <div class="line"><button id="cropApply" type="button">Použít ořez</button><button id="cropReset" type="button">Zrušit ořez</button></div>
+      <button id="cropRepeat" type="button" class="full">Použít ořez na shodné obrázky</button>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>Opakovat masku</legend>
+      <p class="hint">Přidá jen chybějící masky na vybrané obrázky. Individuální úpravy zůstávají zachovány.</p>
+      <div class="line target-actions">
+        <button id="selectCompat" type="button" class="link">Jen shodné</button>
+        <button id="selectNone" type="button" class="link">Zrušit výběr</button>
+      </div>
+      <div id="targets"></div>
+      <button id="repeat" type="button" class="full">Opakovat masku</button>
+    </fieldset>
+    <button id="addMore" type="button" class="full">＋ Přidat další snímky</button>
+    <button id="review" type="button" class="primary full">Projít obrázky →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Ověřit kopie</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Zkontrolujte všechny viditelné části v čistých kopiích. Automatická kontrola nepozná neoznačené údaje.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">Po kontrole čistých kopií je chci stáhnout.</label>
+    <a class="button full primary" id="downloadZip" download="redacted-screenshots.zip" hidden>Stáhnout vše jako ZIP</a>
+    <ul id="downloads" hidden></ul>
+    <button class="full" id="revise" type="button">Masky a ořez</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Projít obrázky</h2><button id="back" type="button">← Masky a ořez</button></div>
+  <p class="hint">Porovnejte všechny výřezy i celé snímky. Stejné rozměry mohou stále obsahovat posunutý panel.</p>
+  <p id="skippedNote" class="hint" hidden></p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier" type="button">← Obrázek</button><b id="progress"></b><button class="primary" id="approve" type="button">Potvrzuji kontrolu těchto obrázků →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">Zkontroloval jsem snímky a souhlasím s vytvořením čistých PNG kopií bez metadat a oříznutých pixelů.</label>
+    <button class="primary full" id="prepare" type="button" disabled>Vytvořit a ověřit kopie →</button>
+  </div>
+</section>
+<button id="cancel" type="button" hidden>Zrušit</button>
+<p class="footnote">Pouze statické PNG a JPEG. Animované PNG, GIF, WebP a poškozené soubory jsou vyloučeny. Originály si ponechte.</p>
+<details id="assistant" class="panel">
+  <summary>Použít AI asistenta</summary>
+  <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p class="hint">Volitelné nástroje sdílejí neprůhledná ID obrázků, rozměry, ID masek a výsledky kontrol. Asistent může navrhnout opakování masky na shodná ID. Obrázky, schránka, názvy a stahování zůstávají u vás.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Povolit nástroje asistenta pro tuto kartu</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definice nástrojů ↗</a>
+</details>
+<footer class="line between"><a href="/cs/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/privacy" target="_blank" rel="noopener noreferrer">Soukromí ↗</a></footer>
+</main>
+<dialog id="fullModal" aria-labelledby="fullModalTitle">
+  <div class="line between"><h2 id="fullModalTitle">Celý náhled</h2><button id="fullClose" type="button">Zavřít ×</button></div>
+  <div class="line toolbar">
+    <select id="fullWhich" aria-label="Obrázek"></select>
+    <label class="line">Přiblížení <select id="fullZoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+  </div>
+  <div class="line sliders">
+    <label>Vodorovně <input id="fullX" type="range" min="0" max="100" value="50"></label>
+    <label>Svisle <input id="fullY" type="range" min="0" max="100" value="50"></label>
+  </div>
+  <div class="pair" id="fullPair">
+    <figure><figcaption>Originál</figcaption><canvas id="fullBefore"></canvas></figure>
+    <figure><figcaption>S maskami</figcaption><canvas id="fullAfter"></canvas></figure>
+  </div>
+  <p id="fullStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;Soukromý prostor · Soubory zůstávají na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;zoom&quot;:&quot;Přiblížení&quot;,&quot;before&quot;:&quot;Originál&quot;,&quot;loading&quot;:&quot;Otevírání…&quot;,&quot;checking&quot;:&quot;Kontrola PDF&quot;,&quot;cancelled&quot;:&quot;Zrušeno. Soubory zůstávají zde.&quot;,&quot;failure&quot;:&quot;PDF nelze ověřit. Zkuste menší soubory nebo jiný dokument.&quot;,&quot;unsupported&quot;:&quot;Nepodporovaný soubor nebo vložený obsah.&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Pouze ukázkové soubory. Žádné osobní dokumenty.&quot;,&quot;invalid&quot;:&quot;Soubor se nepodařilo otevřít.&quot;,&quot;close&quot;:&quot;Zavřít&quot;,&quot;horizontal&quot;:&quot;Vodorovně&quot;,&quot;vertical&quot;:&quot;Svisle&quot;,&quot;title&quot;:&quot;Hromadné začernění snímků obrazovky&quot;,&quot;lead&quot;:&quot;Skryjte soukromý postranní panel, jméno nebo klíč na více snímcích najednou. Zkontrolujte výřezy a stáhněte čisté PNG kopie v prohlížeči.&quot;,&quot;drop&quot;:&quot;Přetáhněte snímky sem nebo vyberte soubory&quot;,&quot;pasteHint&quot;:&quot;Pouze statické PNG a JPEG · Nebo vložte přes Ctrl+V / ⌘V (schránka se nikdy nedotazuje na pozadí).&quot;,&quot;open&quot;:&quot;Vybrat snímky&quot;,&quot;capacity&quot;:&quot;Až 40 statických obrázků PNG nebo JPEG · 32 MiB na soubor, 32 masek. Animované obrázky jsou vyloučeny.&quot;,&quot;how&quot;:&quot;Jak na to&quot;,&quot;step1&quot;:&quot;Přidejte nebo vložte snímky, nakreslete neprůhlednou masku či volitelný ořez a použijte masku na vybrané snímky stejného rozměru.&quot;,&quot;step2&quot;:&quot;Porovnejte výřezy i celé náhledy. Odhalte posunuté panely, upravte jednotlivé snímky nebo vynechte nepotřebné.&quot;,&quot;step3&quot;:&quot;Vytvořte nové PNG kopie bez metadat s přepsanými hodnotami RGB i alfa. Znovu je otevřeme, ověříme a stáhnete je zvlášť nebo v ZIPu.&quot;,&quot;mark&quot;:&quot;Masky a ořez&quot;,&quot;review&quot;:&quot;Projít obrázky&quot;,&quot;check&quot;:&quot;Ověřit kopie&quot;,&quot;imagesLabel&quot;:&quot;Načtené snímky&quot;,&quot;image&quot;:&quot;Obrázek&quot;,&quot;maskMode&quot;:&quot;Kreslit masku&quot;,&quot;cropMode&quot;:&quot;Oříznout&quot;,&quot;draw&quot;:&quot;Táhněte nebo klepněte na dva rohy pro neprůhlednou masku. Přepněte na Oříznout pro úpravu okrajů.&quot;,&quot;second&quot;:&quot;Zvolte protější roh. Esc akci zruší.&quot;,&quot;adjust&quot;:&quot;Překreslete vybranou masku na tomto snímku. Esc akci zruší.&quot;,&quot;cropTip&quot;:&quot;Táhněte nebo klepněte na dva rohy pro nastavení ořezu. Esc akci zruší.&quot;,&quot;mismatch&quot;:&quot;Jiné rozměry obrázku. Překreslete nebo odeberte dotčenou masku.&quot;,&quot;mismatchShort&quot;:&quot;Jiný rozměr&quot;,&quot;edge&quot;:&quot;Obsah u okraje masky. Zkontrolujte posunutý panel nebo viditelný text.&quot;,&quot;bounds&quot;:&quot;Dokončete obdélník uvnitř obrázku nebo akci zrušte.&quot;,&quot;cropBounds&quot;:&quot;Ořez musí mít alespoň 8×8 px uvnitř obrázku.&quot;,&quot;count&quot;:&quot;Aktivní masky · {0}   /   Zahrnuto · {1} z {2}&quot;,&quot;skipImage&quot;:&quot;Vynechat tento obrázek z exportu&quot;,&quot;skippedBadge&quot;:&quot;Vynecháno&quot;,&quot;markedBadge&quot;:&quot;Masky: {0}&quot;,&quot;unmarkedShort&quot;:&quot;Bez masek&quot;,&quot;moveEarlier&quot;:&quot;Posunout dříve&quot;,&quot;moveLater&quot;:&quot;Posunout později&quot;,&quot;removeImage&quot;:&quot;Odebrat obrázek&quot;,&quot;redraw&quot;:&quot;Zde překreslit&quot;,&quot;remove&quot;:&quot;Zde odebrat&quot;,&quot;position&quot;:&quot;Poloha a velikost&quot;,&quot;apply&quot;:&quot;Zde upravit&quot;,&quot;cropTitle&quot;:&quot;Volitelný ořez&quot;,&quot;cropFull&quot;:&quot;Celý obrázek · {0}×{1} px&quot;,&quot;cropActive&quot;:&quot;Oříznuto · {0}×{1} → {2}×{3} px&quot;,&quot;cropApply&quot;:&quot;Použít ořez&quot;,&quot;cropReset&quot;:&quot;Zrušit ořez&quot;,&quot;cropRepeat&quot;:&quot;Použít ořez na shodné obrázky&quot;,&quot;cropRepeated&quot;:&quot;Ořez použit na {0} kompatibilních obrázků.&quot;,&quot;cropRepeatedMixed&quot;:&quot;Ořez použit na {0} obrázků. Přeskočeny jiné rozměry: {1}.&quot;,&quot;noCompat&quot;:&quot;Žádné další obrázky nemají přesně stejné rozměry.&quot;,&quot;repeat&quot;:&quot;Opakovat masku&quot;,&quot;keep&quot;:&quot;Přidá jen chybějící masky na vybrané obrázky. Individuální úpravy zůstávají zachovány.&quot;,&quot;selectCompat&quot;:&quot;Jen shodné&quot;,&quot;selectNone&quot;:&quot;Zrušit výběr&quot;,&quot;compat&quot;:&quot;Stejná velikost&quot;,&quot;incompat&quot;:&quot;Jiná velikost&quot;,&quot;noChange&quot;:&quot;Nejsou vybrány žádné nové obrázky.&quot;,&quot;incompatible_dimensions&quot;:&quot;Vybraný obrázek má jiné rozměry v pixelech.&quot;,&quot;invalid_plan&quot;:&quot;Zkontrolujte vybranou masku a cílové obrázky.&quot;,&quot;addMore&quot;:&quot;Přidat další snímky&quot;,&quot;inspect&quot;:&quot;Porovnejte všechny výřezy i celé snímky. Stejné rozměry mohou stále obsahovat posunutý panel.&quot;,&quot;skippedNote&quot;:&quot;Vyřazeno z exportu (vynecháno): {0}.&quot;,&quot;fullView&quot;:&quot;Celý náhled&quot;,&quot;adjustImage&quot;:&quot;Upravit obrázek&quot;,&quot;unmarked&quot;:&quot;Bez masek. Tento snímek zůstane v exportu viditelný.&quot;,&quot;clippedOutside&quot;:&quot;Odstraněno ořezem: {0}.&quot;,&quot;after&quot;:&quot;S maskami&quot;,&quot;approve&quot;:&quot;Potvrzuji kontrolu těchto obrázků&quot;,&quot;loss&quot;:&quot;Zkontroloval jsem snímky a souhlasím s vytvořením čistých PNG kopií bez metadat a oříznutých pixelů.&quot;,&quot;prepare&quot;:&quot;Vytvořit a ověřit kopie&quot;,&quot;building&quot;:&quot;Ukládání čistého PNG&quot;,&quot;passed&quot;:&quot;Znovu otevřené obrázky · {0}. Ověřené masky · {1}.&quot;,&quot;dimsChecked&quot;:&quot;Výstupní rozměry ověřeny (oříznuté pixely odstraněny)&quot;,&quot;noMeta&quot;:&quot;Metadata PNG odstraněna (EXIF, text, časová razítka)&quot;,&quot;pixelsChecked&quot;:&quot;Zamaskované RGB i alfa ověřeny jako plná černá&quot;,&quot;warning&quot;:&quot;Zkontrolujte všechny viditelné části v čistých kopiích. Automatická kontrola nepozná neoznačené údaje.&quot;,&quot;final&quot;:&quot;Po kontrole čistých kopií je chci stáhnout.&quot;,&quot;downloadZip&quot;:&quot;Stáhnout vše jako ZIP&quot;,&quot;limits&quot;:&quot;Pouze statické PNG a JPEG. Animované PNG, GIF, WebP a poškozené soubory jsou vyloučeny. Originály si ponechte.&quot;,&quot;demoTip&quot;:&quot;Opakujte M1 na S2, S3 a S4 (1280×720). Při kontrole uvidíte širší panel u S3. S5 má 1440×810 a potřebuje vlastní masku.&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje sdílejí neprůhledná ID obrázků, rozměry, ID masek a výsledky kontrol. Asistent může navrhnout opakování masky na shodná ID. Obrázky, schránka, názvy a stahování zůstávají u vás.&quot;,&quot;inputItem&quot;:&quot;Vstup č. {0}&quot;,&quot;animated&quot;:&quot;Animované PNG není podporováno. Zvolte statické PNG nebo JPEG.&quot;,&quot;tooMany&quot;:&quot;Překročen limit 40 obrázků v dávce. Další soubor nebyl přidán.&quot;,&quot;dismiss&quot;:&quot;Zavřít&quot;,&quot;resolveIssues&quot;:&quot;Před kontrolou nejprve zavřete upozornění k souborům výše.&quot;,&quot;undo&quot;:&quot;Zpět (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Začernění&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

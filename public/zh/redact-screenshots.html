@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>批量遮盖截图敏感内容 · nocostpdfedit</title>
+<meta name="description" content="一次在多张截图中遮盖侧边栏、姓名或密钥。逐张核对局部预览，并在浏览器中下载干净的 PNG 副本。">
+<link rel="canonical" href="https://nocostpdfedit.com/zh/redact-screenshots">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-screenshots">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-screenshots">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-screenshots">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-screenshots">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-screenshots">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-screenshots">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-screenshots">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-screenshots">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-screenshots">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-screenshots">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=ffcba693a2a738c1">
+<link rel="stylesheet" href="/shots/workspace.css?v=ffcba693a2a738c1">
+<script type="module" src="/shots/app.js?v=ffcba693a2a738c1"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/redact-screenshots" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<div class="line between"><h1>批量遮盖截图敏感内容</h1><button id="clear" hidden>全部清除</button></div>
+<p class="lead" id="lead">一次在多张截图中遮盖侧边栏、姓名或密钥。逐张核对局部预览，并在浏览器中下载干净的 PNG 副本。</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="18" y="24" width="112" height="78" rx="7" transform="rotate(-6 74 63)"/>
+        <rect x="64" y="14" width="124" height="86" rx="7" stroke="#837469"/>
+      </g>
+      <rect x="65" y="15" width="122" height="16" rx="5" fill="#24303c"/>
+      <rect x="68" y="34" width="34" height="62" rx="2" fill="#171716"/>
+      <path d="M112 46h62M112 58h48M112 72h54M112 84h36" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="170" cy="92" r="19" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M161 92l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>将截图拖到此处或选择文件</h2>
+    <p class="hint">仅支持静态 PNG 和 JPEG · 也可按 Ctrl+V / ⌘V 粘贴（绝不主动读取剪贴板）。</p>
+    <div class="line buttons"><button class="primary" id="open">选择截图</button><button id="demo">试用示例</button></div>
+    <small>最多 40 张静态 PNG 或 JPEG 图像 · 单文件 32 MiB，最多 32 个遮罩。不支持动图。</small>
+  </div>
+  <div class="panel intro"><h2>使用方法</h2><ol><li>添加或粘贴截图，绘制不透明遮罩或可选裁剪，并将遮罩应用到所选的同尺寸图像。</li><li>对照检查局部放大图和全图。发现错位的侧边栏，逐张微调或跳过无需导出的截图。</li><li>生成去除元数据并覆写遮罩区 RGB 与透明通道的新 PNG 副本。重新验证后可单张或打包 ZIP 下载。</li></ol></div>
+</section>
+<div id="issues" role="alert"></div>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>仅含示例文件，没有个人文档。 将 M1 重复到 S2、S3、S4（均为 1280×720）。检查时注意 S3 的侧边栏更宽；S5 为 1440×810，需单独遮罩。</p>
+  <ol class="steps"><li id="s1">遮盖与裁剪</li><li id="s2">逐张检查</li><li id="s3">验证副本</li></ol>
+  <div id="strip" role="list" aria-label="已加载的截图"></div>
+</div>
+<p id="status" role="status" tabindex="-1"></p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="图片 −">←</button><select id="imageSelect" aria-label="图片"></select><button id="next" aria-label="图片 +">→</button></div>
+      <div class="line" id="toolMode">
+        <button id="modeMask" type="button" aria-pressed="true">绘制遮罩</button>
+        <button id="modeCrop" type="button" aria-pressed="false">裁剪图片</button>
+      </div>
+      <label class="line">缩放 <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="图片"></canvas></div>
+    <p class="hint" id="tip">拖动或点按两个对角以添加不透明遮罩。切换到裁剪图片可裁去边缘。</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2 id="currentTitle">遮盖与裁剪</h2><button id="undo" class="link">撤销（Ctrl+Z）</button></div>
+    <p id="count" class="hint"></p>
+    <label class="check"><input type="checkbox" id="skipImage" autocomplete="off">导出时跳过此图</label>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw" type="button">在此重绘</button><button id="remove" type="button">在此移除</button></div>
+    <details id="numbers">
+      <summary>遮罩位置与大小 (px)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="x"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="h"></label></div>
+      <div class="line"><button id="apply" type="button">更新此图</button><button id="create" type="button">＋ 涂黑框</button></div>
+    </details>
+    <details id="cropPanel">
+      <summary>可选裁剪 (px)</summary>
+      <p id="cropInfo" class="hint"></p>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="cx"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="cy"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="cw"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="ch"></label></div>
+      <div class="line"><button id="cropApply" type="button">应用裁剪</button><button id="cropReset" type="button">重置裁剪</button></div>
+      <button id="cropRepeat" type="button" class="full">将裁剪应用到同尺寸图像</button>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>重复遮罩</legend>
+      <p class="hint">仅为所选图像补全缺少的遮罩。单图已有微调会保留。</p>
+      <div class="line target-actions">
+        <button id="selectCompat" type="button" class="link">仅选同尺寸</button>
+        <button id="selectNone" type="button" class="link">清除选择</button>
+      </div>
+      <div id="targets"></div>
+      <button id="repeat" type="button" class="full">重复遮罩</button>
+    </fieldset>
+    <button id="addMore" type="button" class="full">＋ 添加更多截图</button>
+    <button id="review" type="button" class="primary full">逐张检查 →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>验证副本</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">请检查干净副本中所有可见区域。自动检查无法发现未遮罩的私密信息。</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">我已检查干净副本，准备下载。</label>
+    <a class="button full primary" id="downloadZip" download="redacted-screenshots.zip" hidden>打包下载全部 (ZIP)</a>
+    <ul id="downloads" hidden></ul>
+    <button class="full" id="revise" type="button">遮盖与裁剪</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>逐张检查</h2><button id="back" type="button">← 遮盖与裁剪</button></div>
+  <p class="hint">逐一对比局部图和全图。即使尺寸完全相同，侧边栏或菜单位置也可能不同。</p>
+  <p id="skippedNote" class="hint" hidden></p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier" type="button">← 图片</button><b id="progress"></b><button class="primary" id="approve" type="button">这些图像已检查 →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">我已检查截图，同意生成去除元数据且物理移除裁切像素的干净 PNG 副本。</label>
+    <button class="primary full" id="prepare" type="button" disabled>创建并验证副本 →</button>
+  </div>
+</section>
+<button id="cancel" type="button" hidden>取消</button>
+<p class="footnote">仅支持静态 PNG 和 JPEG。动态 PNG、GIF、WebP 和损坏文件会被排除。请保留原图。</p>
+<details id="assistant" class="panel">
+  <summary>使用 AI 助手</summary>
+  <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p class="hint">可选工具仅共享不透明图像 ID、尺寸、遮罩 ID 和验证结果。助手可建议将遮罩重复到同尺寸 ID。图像像素、剪贴板、文件名和下载均由您掌控。</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>在此标签页启用助手工具</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a>
+</details>
+<footer class="line between"><a href="/zh/help/redact-screenshots" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/privacy" target="_blank" rel="noopener noreferrer">隐私 ↗</a></footer>
+</main>
+<dialog id="fullModal" aria-labelledby="fullModalTitle">
+  <div class="line between"><h2 id="fullModalTitle">全图预览</h2><button id="fullClose" type="button">关闭 ×</button></div>
+  <div class="line toolbar">
+    <select id="fullWhich" aria-label="图片"></select>
+    <label class="line">缩放 <select id="fullZoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+  </div>
+  <div class="line sliders">
+    <label>水平 <input id="fullX" type="range" min="0" max="100" value="50"></label>
+    <label>垂直 <input id="fullY" type="range" min="0" max="100" value="50"></label>
+  </div>
+  <div class="pair" id="fullPair">
+    <figure><figcaption>原件</figcaption><canvas id="fullBefore"></canvas></figure>
+    <figure><figcaption>遮盖后</figcaption><canvas id="fullAfter"></canvas></figure>
+  </div>
+  <p id="fullStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;cancelled&quot;:&quot;已取消。文件仍在这里。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;close&quot;:&quot;关闭&quot;,&quot;horizontal&quot;:&quot;水平&quot;,&quot;vertical&quot;:&quot;垂直&quot;,&quot;title&quot;:&quot;批量遮盖截图敏感内容&quot;,&quot;lead&quot;:&quot;一次在多张截图中遮盖侧边栏、姓名或密钥。逐张核对局部预览，并在浏览器中下载干净的 PNG 副本。&quot;,&quot;drop&quot;:&quot;将截图拖到此处或选择文件&quot;,&quot;pasteHint&quot;:&quot;仅支持静态 PNG 和 JPEG · 也可按 Ctrl+V / ⌘V 粘贴（绝不主动读取剪贴板）。&quot;,&quot;open&quot;:&quot;选择截图&quot;,&quot;capacity&quot;:&quot;最多 40 张静态 PNG 或 JPEG 图像 · 单文件 32 MiB，最多 32 个遮罩。不支持动图。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;step1&quot;:&quot;添加或粘贴截图，绘制不透明遮罩或可选裁剪，并将遮罩应用到所选的同尺寸图像。&quot;,&quot;step2&quot;:&quot;对照检查局部放大图和全图。发现错位的侧边栏，逐张微调或跳过无需导出的截图。&quot;,&quot;step3&quot;:&quot;生成去除元数据并覆写遮罩区 RGB 与透明通道的新 PNG 副本。重新验证后可单张或打包 ZIP 下载。&quot;,&quot;mark&quot;:&quot;遮盖与裁剪&quot;,&quot;review&quot;:&quot;逐张检查&quot;,&quot;check&quot;:&quot;验证副本&quot;,&quot;imagesLabel&quot;:&quot;已加载的截图&quot;,&quot;image&quot;:&quot;图片&quot;,&quot;maskMode&quot;:&quot;绘制遮罩&quot;,&quot;cropMode&quot;:&quot;裁剪图片&quot;,&quot;draw&quot;:&quot;拖动或点按两个对角以添加不透明遮罩。切换到裁剪图片可裁去边缘。&quot;,&quot;second&quot;:&quot;请选择对角。按 Esc 取消。&quot;,&quot;adjust&quot;:&quot;在此图上重绘所选遮罩。按 Esc 取消。&quot;,&quot;cropTip&quot;:&quot;拖动或点按两个对角以设置裁剪区域。按 Esc 取消。&quot;,&quot;mismatch&quot;:&quot;图像尺寸不同。请重绘或移除受影响的遮罩。&quot;,&quot;mismatchShort&quot;:&quot;尺寸不同&quot;,&quot;edge&quot;:&quot;遮罩边缘附近有内容。请检查侧边栏是否错位或文字是否外露。&quot;,&quot;bounds&quot;:&quot;请在图像范围内完成矩形框选或取消。&quot;,&quot;cropBounds&quot;:&quot;裁剪区域在图像内至少需 8×8 像素。&quot;,&quot;count&quot;:&quot;有效遮罩 · {0}   /   包含图像 · {1} / {2}&quot;,&quot;skipImage&quot;:&quot;导出时跳过此图&quot;,&quot;skippedBadge&quot;:&quot;已跳过&quot;,&quot;markedBadge&quot;:&quot;{0} 个遮罩&quot;,&quot;unmarkedShort&quot;:&quot;无遮罩&quot;,&quot;moveEarlier&quot;:&quot;前移&quot;,&quot;moveLater&quot;:&quot;后移&quot;,&quot;removeImage&quot;:&quot;移除图片&quot;,&quot;redraw&quot;:&quot;在此重绘&quot;,&quot;remove&quot;:&quot;在此移除&quot;,&quot;position&quot;:&quot;遮罩位置与大小&quot;,&quot;apply&quot;:&quot;更新此图&quot;,&quot;cropTitle&quot;:&quot;可选裁剪&quot;,&quot;cropFull&quot;:&quot;完整图像 · {0}×{1} px&quot;,&quot;cropActive&quot;:&quot;已裁剪 · {0}×{1} → {2}×{3} px&quot;,&quot;cropApply&quot;:&quot;应用裁剪&quot;,&quot;cropReset&quot;:&quot;重置裁剪&quot;,&quot;cropRepeat&quot;:&quot;将裁剪应用到同尺寸图像&quot;,&quot;cropRepeated&quot;:&quot;已将裁剪应用到 {0} 张同尺寸图像。&quot;,&quot;cropRepeatedMixed&quot;:&quot;已将裁剪应用到 {0} 张图像。已跳过不同尺寸：{1}。&quot;,&quot;noCompat&quot;:&quot;没有其他图像具有完全相同的像素尺寸。&quot;,&quot;repeat&quot;:&quot;重复遮罩&quot;,&quot;keep&quot;:&quot;仅为所选图像补全缺少的遮罩。单图已有微调会保留。&quot;,&quot;selectCompat&quot;:&quot;仅选同尺寸&quot;,&quot;selectNone&quot;:&quot;清除选择&quot;,&quot;compat&quot;:&quot;尺寸相同&quot;,&quot;incompat&quot;:&quot;尺寸不同&quot;,&quot;noChange&quot;:&quot;未选择新的图像。&quot;,&quot;incompatible_dimensions&quot;:&quot;所选图像的像素尺寸不同。&quot;,&quot;invalid_plan&quot;:&quot;请检查所选遮罩和目标图像。&quot;,&quot;addMore&quot;:&quot;添加更多截图&quot;,&quot;inspect&quot;:&quot;逐一对比局部图和全图。即使尺寸完全相同，侧边栏或菜单位置也可能不同。&quot;,&quot;skippedNote&quot;:&quot;已从导出中排除（跳过）：{0}。&quot;,&quot;fullView&quot;:&quot;全图预览&quot;,&quot;adjustImage&quot;:&quot;编辑此图&quot;,&quot;unmarked&quot;:&quot;无遮罩。此截图在导出中将保持可见。&quot;,&quot;clippedOutside&quot;:&quot;已被裁剪移除：{0}。&quot;,&quot;after&quot;:&quot;遮盖后&quot;,&quot;approve&quot;:&quot;这些图像已检查&quot;,&quot;loss&quot;:&quot;我已检查截图，同意生成去除元数据且物理移除裁切像素的干净 PNG 副本。&quot;,&quot;prepare&quot;:&quot;创建并验证副本&quot;,&quot;building&quot;:&quot;正在编码干净 PNG&quot;,&quot;passed&quot;:&quot;已重新验证图像 · {0}。已验证遮罩 · {1}。&quot;,&quot;dimsChecked&quot;:&quot;已核验输出尺寸（裁切区域已物理移除）&quot;,&quot;noMeta&quot;:&quot;已清除 PNG 元数据块（EXIF、文本、时间戳）&quot;,&quot;pixelsChecked&quot;:&quot;已核验遮罩区 RGB 与 Alpha 均为纯黑不透明&quot;,&quot;warning&quot;:&quot;请检查干净副本中所有可见区域。自动检查无法发现未遮罩的私密信息。&quot;,&quot;final&quot;:&quot;我已检查干净副本，准备下载。&quot;,&quot;downloadZip&quot;:&quot;打包下载全部 (ZIP)&quot;,&quot;limits&quot;:&quot;仅支持静态 PNG 和 JPEG。动态 PNG、GIF、WebP 和损坏文件会被排除。请保留原图。&quot;,&quot;demoTip&quot;:&quot;将 M1 重复到 S2、S3、S4（均为 1280×720）。检查时注意 S3 的侧边栏更宽；S5 为 1440×810，需单独遮罩。&quot;,&quot;aiNote&quot;:&quot;可选工具仅共享不透明图像 ID、尺寸、遮罩 ID 和验证结果。助手可建议将遮罩重复到同尺寸 ID。图像像素、剪贴板、文件名和下载均由您掌控。&quot;,&quot;inputItem&quot;:&quot;输入项 #{0}&quot;,&quot;animated&quot;:&quot;不支持动态 PNG。请选择静态 PNG 或 JPEG。&quot;,&quot;tooMany&quot;:&quot;已超过每批 40 张图像的上限，多余文件未添加。&quot;,&quot;dismiss&quot;:&quot;关闭&quot;,&quot;resolveIssues&quot;:&quot;请先关闭上方的输入警告，再进入检查。&quot;,&quot;undo&quot;:&quot;撤销（Ctrl+Z）&quot;,&quot;area&quot;:&quot;涂黑框&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>

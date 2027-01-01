@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Censurar capturas de pantalla en lote · nocostpdfedit</title>
+<meta name="description" content="Oculta una barra lateral, nombre o clave privada en varias capturas a la vez. Revisa cada recorte y descarga copias PNG limpias en tu navegador.">
+<link rel="canonical" href="https://nocostpdfedit.com/es/redact-screenshots">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/redact-screenshots">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/redact-screenshots">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/redact-screenshots">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/redact-screenshots">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/redact-screenshots">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/redact-screenshots">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/redact-screenshots">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/redact-screenshots">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/redact-screenshots">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/redact-screenshots">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=ffcba693a2a738c1">
+<link rel="stylesheet" href="/shots/workspace.css?v=ffcba693a2a738c1">
+<script type="module" src="/shots/app.js?v=ffcba693a2a738c1"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/es/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/es/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/#tools">Herramientas</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Espacio privado · Los archivos se quedan en esta pestaña</div>
+<div class="line between"><h1>Censurar capturas de pantalla en lote</h1><button id="clear" hidden>Borrar todo</button></div>
+<p class="lead" id="lead">Oculta una barra lateral, nombre o clave privada en varias capturas a la vez. Revisa cada recorte y descarga copias PNG limpias en tu navegador.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" multiple hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="18" y="24" width="112" height="78" rx="7" transform="rotate(-6 74 63)"/>
+        <rect x="64" y="14" width="124" height="86" rx="7" stroke="#837469"/>
+      </g>
+      <rect x="65" y="15" width="122" height="16" rx="5" fill="#24303c"/>
+      <rect x="68" y="34" width="34" height="62" rx="2" fill="#171716"/>
+      <path d="M112 46h62M112 58h48M112 72h54M112 84h36" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="170" cy="92" r="19" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M161 92l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Arrastra capturas aquí o elige archivos</h2>
+    <p class="hint">Solo PNG y JPEG estáticos · O pega con Ctrl+V / ⌘V (nunca se lee el portapapeles sin tu acción).</p>
+    <div class="line buttons"><button class="primary" id="open">Elegir capturas</button><button id="demo">Probar un ejemplo</button></div>
+    <small>Hasta 40 imágenes PNG o JPEG estáticas · 32 MiB por archivo, 32 máscaras. Se excluyen imágenes animadas.</small>
+  </div>
+  <div class="panel intro"><h2>Cómo funciona</h2><ol><li>Añade o pega capturas, dibuja una máscara opaca o un recorte opcional y aplica la máscara a las imágenes seleccionadas del mismo tamaño.</li><li>Compara cada recorte emparejado y la vista completa. Detecta barras desplazadas, ajusta cada imagen u omite las que no quieras exportar.</li><li>Crea copias PNG nuevas sin metadatos y con RGB y alfa sobrescritos. Reabrimos, verificamos y descargas una a una o en ZIP.</li></ol></div>
+</section>
+<div id="issues" role="alert"></div>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Solo archivos de ejemplo. Sin documentos personales. Repite M1 en S2, S3 y S4 (1280×720). Al revisar verás que S3 tiene una barra más ancha. S5 es 1440×810 y requiere su propia máscara.</p>
+  <ol class="steps"><li id="s1">Marcar y recortar</li><li id="s2">Revisar imágenes</li><li id="s3">Comprobar copias</li></ol>
+  <div id="strip" role="list" aria-label="Capturas cargadas"></div>
+</div>
+<p id="status" role="status" tabindex="-1"></p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Imagen −">←</button><select id="imageSelect" aria-label="Imagen"></select><button id="next" aria-label="Imagen +">→</button></div>
+      <div class="line" id="toolMode">
+        <button id="modeMask" type="button" aria-pressed="true">Dibujar máscara</button>
+        <button id="modeCrop" type="button" aria-pressed="false">Recortar imagen</button>
+      </div>
+      <label class="line">Zoom <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Imagen"></canvas></div>
+    <p class="hint" id="tip">Arrastra o toca dos esquinas para añadir una máscara opaca. Cambia a Recortar imagen para ajustar los bordes.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2 id="currentTitle">Marcar y recortar</h2><button id="undo" class="link">Deshacer (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <label class="check"><input type="checkbox" id="skipImage" autocomplete="off">Omitir esta imagen al exportar</label>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw" type="button">Redibujar aquí</button><button id="remove" type="button">Quitar aquí</button></div>
+    <details id="numbers">
+      <summary>Posición y tamaño (px)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="x"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="h"></label></div>
+      <div class="line"><button id="apply" type="button">Actualizar aquí</button><button id="create" type="button">＋ Censura</button></div>
+    </details>
+    <details id="cropPanel">
+      <summary>Recorte opcional (px)</summary>
+      <p id="cropInfo" class="hint"></p>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="1" min="0" id="cx"></label><label>Y<input autocomplete="off" type="number" step="1" min="0" id="cy"></label><label>W ↔<input autocomplete="off" type="number" step="1" min="0" id="cw"></label><label>H ↕<input autocomplete="off" type="number" step="1" min="0" id="ch"></label></div>
+      <div class="line"><button id="cropApply" type="button">Aplicar recorte</button><button id="cropReset" type="button">Quitar recorte</button></div>
+      <button id="cropRepeat" type="button" class="full">Aplicar recorte a imágenes compatibles</button>
+    </details>
+    <fieldset id="repeatTools">
+      <legend>Repetir máscara</legend>
+      <p class="hint">Solo añade marcas faltantes en las imágenes seleccionadas. Los ajustes por imagen se conservan.</p>
+      <div class="line target-actions">
+        <button id="selectCompat" type="button" class="link">Solo compatibles</button>
+        <button id="selectNone" type="button" class="link">Limpiar selección</button>
+      </div>
+      <div id="targets"></div>
+      <button id="repeat" type="button" class="full">Repetir máscara</button>
+    </fieldset>
+    <button id="addMore" type="button" class="full">＋ Añadir más capturas</button>
+    <button id="review" type="button" class="primary full">Revisar imágenes →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Comprobar copias</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Revisa todas las zonas visibles en las copias limpias. Los controles automáticos no detectan datos sin marcar.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">He revisado las copias limpias y quiero descargarlas.</label>
+    <a class="button full primary" id="downloadZip" download="redacted-screenshots.zip" hidden>Descargar todo en ZIP</a>
+    <ul id="downloads" hidden></ul>
+    <button class="full" id="revise" type="button">Marcar y recortar</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Revisar imágenes</h2><button id="back" type="button">← Marcar y recortar</button></div>
+  <p class="hint">Compara cada recorte y la captura completa. Mismas dimensiones pueden tener barras o menús desplazados.</p>
+  <p id="skippedNote" class="hint" hidden></p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier" type="button">← Imagen</button><b id="progress"></b><button class="primary" id="approve" type="button">He revisado estas imágenes →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">He revisado las capturas y acepto crear copias PNG limpias sin metadatos y sin píxeles recortados.</label>
+    <button class="primary full" id="prepare" type="button" disabled>Crear y comprobar copias →</button>
+  </div>
+</section>
+<button id="cancel" type="button" hidden>Cancelar</button>
+<p class="footnote">Solo PNG y JPEG estáticos. Se excluyen PNG animados, GIF, WebP y archivos dañados. Conserva los originales.</p>
+<details id="assistant" class="panel">
+  <summary>Usar un asistente de IA</summary>
+  <p>Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.</p><p class="hint">Las herramientas opcionales comparten IDs opacos, dimensiones, IDs de máscaras y resultados. El asistente puede proponer repetir una máscara en IDs compatibles. Las imágenes, el portapapeles, los nombres y las descargas quedan contigo.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Activar el asistente en esta pestaña</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definiciones de herramientas ↗</a>
+</details>
+<footer class="line between"><a href="/es/help/redact-screenshots" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/privacy" target="_blank" rel="noopener noreferrer">Privacidad ↗</a></footer>
+</main>
+<dialog id="fullModal" aria-labelledby="fullModalTitle">
+  <div class="line between"><h2 id="fullModalTitle">Vista completa</h2><button id="fullClose" type="button">Cerrar ×</button></div>
+  <div class="line toolbar">
+    <select id="fullWhich" aria-label="Imagen"></select>
+    <label class="line">Zoom <select id="fullZoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+  </div>
+  <div class="line sliders">
+    <label>Horizontal <input id="fullX" type="range" min="0" max="100" value="50"></label>
+    <label>Vertical <input id="fullY" type="range" min="0" max="100" value="50"></label>
+  </div>
+  <div class="pair" id="fullPair">
+    <figure><figcaption>Original</figcaption><canvas id="fullBefore"></canvas></figure>
+    <figure><figcaption>Con máscaras</figcaption><canvas id="fullAfter"></canvas></figure>
+  </div>
+  <p id="fullStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;private&quot;:&quot;Espacio privado · Los archivos se quedan en esta pestaña&quot;,&quot;help&quot;:&quot;Guía rápida&quot;,&quot;tools&quot;:&quot;Herramientas&quot;,&quot;privacy&quot;:&quot;Privacidad&quot;,&quot;clear&quot;:&quot;Borrar todo&quot;,&quot;demo&quot;:&quot;Probar un ejemplo&quot;,&quot;cancel&quot;:&quot;Cancelar&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Abriendo…&quot;,&quot;checking&quot;:&quot;Comprobando PDF&quot;,&quot;cancelled&quot;:&quot;Cancelado. Tus archivos siguen aquí.&quot;,&quot;failure&quot;:&quot;No se pudo verificar el PDF. Prueba con archivos más pequeños u otro documento.&quot;,&quot;unsupported&quot;:&quot;Archivo o contenido incrustado incompatible.&quot;,&quot;assistant&quot;:&quot;Usar un asistente de IA&quot;,&quot;observe&quot;:&quot;Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.&quot;,&quot;enable&quot;:&quot;Activar el asistente en esta pestaña&quot;,&quot;on&quot;:&quot;Herramientas activas. Verás los cambios aquí.&quot;,&quot;off&quot;:&quot;Herramientas del asistente desactivadas.&quot;,&quot;fallback&quot;:&quot;Este navegador no admite herramientas directas. Usa los controles normales.&quot;,&quot;commands&quot;:&quot;Definiciones de herramientas&quot;,&quot;exampleNote&quot;:&quot;Solo archivos de ejemplo. Sin documentos personales.&quot;,&quot;invalid&quot;:&quot;No se pudo abrir el archivo.&quot;,&quot;close&quot;:&quot;Cerrar&quot;,&quot;horizontal&quot;:&quot;Horizontal&quot;,&quot;vertical&quot;:&quot;Vertical&quot;,&quot;title&quot;:&quot;Censurar capturas de pantalla en lote&quot;,&quot;lead&quot;:&quot;Oculta una barra lateral, nombre o clave privada en varias capturas a la vez. Revisa cada recorte y descarga copias PNG limpias en tu navegador.&quot;,&quot;drop&quot;:&quot;Arrastra capturas aquí o elige archivos&quot;,&quot;pasteHint&quot;:&quot;Solo PNG y JPEG estáticos · O pega con Ctrl+V / ⌘V (nunca se lee el portapapeles sin tu acción).&quot;,&quot;open&quot;:&quot;Elegir capturas&quot;,&quot;capacity&quot;:&quot;Hasta 40 imágenes PNG o JPEG estáticas · 32 MiB por archivo, 32 máscaras. Se excluyen imágenes animadas.&quot;,&quot;how&quot;:&quot;Cómo funciona&quot;,&quot;step1&quot;:&quot;Añade o pega capturas, dibuja una máscara opaca o un recorte opcional y aplica la máscara a las imágenes seleccionadas del mismo tamaño.&quot;,&quot;step2&quot;:&quot;Compara cada recorte emparejado y la vista completa. Detecta barras desplazadas, ajusta cada imagen u omite las que no quieras exportar.&quot;,&quot;step3&quot;:&quot;Crea copias PNG nuevas sin metadatos y con RGB y alfa sobrescritos. Reabrimos, verificamos y descargas una a una o en ZIP.&quot;,&quot;mark&quot;:&quot;Marcar y recortar&quot;,&quot;review&quot;:&quot;Revisar imágenes&quot;,&quot;check&quot;:&quot;Comprobar copias&quot;,&quot;imagesLabel&quot;:&quot;Capturas cargadas&quot;,&quot;image&quot;:&quot;Imagen&quot;,&quot;maskMode&quot;:&quot;Dibujar máscara&quot;,&quot;cropMode&quot;:&quot;Recortar imagen&quot;,&quot;draw&quot;:&quot;Arrastra o toca dos esquinas para añadir una máscara opaca. Cambia a Recortar imagen para ajustar los bordes.&quot;,&quot;second&quot;:&quot;Elige la esquina opuesta. Esc para cancelar.&quot;,&quot;adjust&quot;:&quot;Redibuja la máscara seleccionada en esta imagen. Esc para cancelar.&quot;,&quot;cropTip&quot;:&quot;Arrastra o toca dos esquinas para fijar el recorte. Esc para cancelar.&quot;,&quot;mismatch&quot;:&quot;Dimensiones distintas. Redibuja o quita la máscara afectada.&quot;,&quot;mismatchShort&quot;:&quot;Otro tamaño&quot;,&quot;edge&quot;:&quot;Contenido junto al borde de la máscara. Revisa si hay una barra desplazada o texto visible.&quot;,&quot;bounds&quot;:&quot;Termina el rectángulo dentro de la imagen o cancélalo.&quot;,&quot;cropBounds&quot;:&quot;El recorte debe medir al menos 8×8 px dentro de la imagen.&quot;,&quot;count&quot;:&quot;Máscaras activas · {0}   /   Incluidas · {1} de {2}&quot;,&quot;skipImage&quot;:&quot;Omitir esta imagen al exportar&quot;,&quot;skippedBadge&quot;:&quot;Omitida&quot;,&quot;markedBadge&quot;:&quot;{0} máscara(s)&quot;,&quot;unmarkedShort&quot;:&quot;Sin marcas&quot;,&quot;moveEarlier&quot;:&quot;Mover antes&quot;,&quot;moveLater&quot;:&quot;Mover después&quot;,&quot;removeImage&quot;:&quot;Quitar imagen&quot;,&quot;redraw&quot;:&quot;Redibujar aquí&quot;,&quot;remove&quot;:&quot;Quitar aquí&quot;,&quot;position&quot;:&quot;Posición y tamaño&quot;,&quot;apply&quot;:&quot;Actualizar aquí&quot;,&quot;cropTitle&quot;:&quot;Recorte opcional&quot;,&quot;cropFull&quot;:&quot;Imagen completa · {0}×{1} px&quot;,&quot;cropActive&quot;:&quot;Recortada · {0}×{1} → {2}×{3} px&quot;,&quot;cropApply&quot;:&quot;Aplicar recorte&quot;,&quot;cropReset&quot;:&quot;Quitar recorte&quot;,&quot;cropRepeat&quot;:&quot;Aplicar recorte a imágenes compatibles&quot;,&quot;cropRepeated&quot;:&quot;Recorte aplicado a {0} imagen(es) compatible(s).&quot;,&quot;cropRepeatedMixed&quot;:&quot;Recorte aplicado a {0} imagen(es). Omitidas por otro tamaño: {1}.&quot;,&quot;noCompat&quot;:&quot;Ninguna otra imagen tiene exactamente las mismas dimensiones.&quot;,&quot;repeat&quot;:&quot;Repetir máscara&quot;,&quot;keep&quot;:&quot;Solo añade marcas faltantes en las imágenes seleccionadas. Los ajustes por imagen se conservan.&quot;,&quot;selectCompat&quot;:&quot;Solo compatibles&quot;,&quot;selectNone&quot;:&quot;Limpiar selección&quot;,&quot;compat&quot;:&quot;Mismo tamaño&quot;,&quot;incompat&quot;:&quot;Otro tamaño&quot;,&quot;noChange&quot;:&quot;No hay imágenes nuevas seleccionadas.&quot;,&quot;incompatible_dimensions&quot;:&quot;La imagen seleccionada tiene otras dimensiones en píxeles.&quot;,&quot;invalid_plan&quot;:&quot;Revisa la máscara y las imágenes seleccionadas.&quot;,&quot;addMore&quot;:&quot;Añadir más capturas&quot;,&quot;inspect&quot;:&quot;Compara cada recorte y la captura completa. Mismas dimensiones pueden tener barras o menús desplazados.&quot;,&quot;skippedNote&quot;:&quot;Excluidas de la exportación (omitidas): {0}.&quot;,&quot;fullView&quot;:&quot;Vista completa&quot;,&quot;adjustImage&quot;:&quot;Editar imagen&quot;,&quot;unmarked&quot;:&quot;Sin máscaras. Esta captura quedará visible al exportar.&quot;,&quot;clippedOutside&quot;:&quot;Eliminada por el recorte: {0}.&quot;,&quot;after&quot;:&quot;Con máscaras&quot;,&quot;approve&quot;:&quot;He revisado estas imágenes&quot;,&quot;loss&quot;:&quot;He revisado las capturas y acepto crear copias PNG limpias sin metadatos y sin píxeles recortados.&quot;,&quot;prepare&quot;:&quot;Crear y comprobar copias&quot;,&quot;building&quot;:&quot;Generando PNG limpio&quot;,&quot;passed&quot;:&quot;Imágenes reabiertas · {0}. Máscaras verificadas · {1}.&quot;,&quot;dimsChecked&quot;:&quot;Dimensiones verificadas (píxeles recortados eliminados)&quot;,&quot;noMeta&quot;:&quot;Metadatos PNG eliminados (EXIF, texto, fechas)&quot;,&quot;pixelsChecked&quot;:&quot;RGB y alfa enmascarados verificados en negro sólido&quot;,&quot;warning&quot;:&quot;Revisa todas las zonas visibles en las copias limpias. Los controles automáticos no detectan datos sin marcar.&quot;,&quot;final&quot;:&quot;He revisado las copias limpias y quiero descargarlas.&quot;,&quot;downloadZip&quot;:&quot;Descargar todo en ZIP&quot;,&quot;limits&quot;:&quot;Solo PNG y JPEG estáticos. Se excluyen PNG animados, GIF, WebP y archivos dañados. Conserva los originales.&quot;,&quot;demoTip&quot;:&quot;Repite M1 en S2, S3 y S4 (1280×720). Al revisar verás que S3 tiene una barra más ancha. S5 es 1440×810 y requiere su propia máscara.&quot;,&quot;aiNote&quot;:&quot;Las herramientas opcionales comparten IDs opacos, dimensiones, IDs de máscaras y resultados. El asistente puede proponer repetir una máscara en IDs compatibles. Las imágenes, el portapapeles, los nombres y las descargas quedan contigo.&quot;,&quot;inputItem&quot;:&quot;Entrada n.º {0}&quot;,&quot;animated&quot;:&quot;No se admiten PNG animados. Elige un PNG o JPEG estático.&quot;,&quot;tooMany&quot;:&quot;Se superó el máximo de 40 imágenes por lote. Archivo adicional no añadido.&quot;,&quot;dismiss&quot;:&quot;Descartar&quot;,&quot;resolveIssues&quot;:&quot;Descarta los avisos de entrada de arriba antes de revisar.&quot;,&quot;undo&quot;:&quot;Deshacer (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Censura&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</body></html>
