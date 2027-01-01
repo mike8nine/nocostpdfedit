@@ -1,9 +1,9 @@
 import * as reader from "/vendor/pdf.min.mjs";
 import { PDFDocument,PDFDict,PDFName,PDFStream,decodePDFRawStream,rgb,StandardFonts } from "/vendor/pdf-lib.esm.min.js";
-import { resources } from "/fit/reader-data.js?v=6affa29064fbefc8";
-import {onPage,pixels,missing} from "./model.js?v=6affa29064fbefc8";
+import { resources } from "/fit/reader-data.js?v=9ca4d0db4071d4b4";
+import {onPage,pixels,missing} from "./model.js?v=9ca4d0db4071d4b4";
 
-reader.GlobalWorkerOptions.workerSrc="/fit/reader.js?v=6affa29064fbefc8";
+reader.GlobalWorkerOptions.workerSrc="/fit/reader.js?v=9ca4d0db4071d4b4";
 const worker=new reader.PDFWorker();
 export const ready=worker.promise;
 const key=PDFName.of;
@@ -59,6 +59,24 @@ export async function openPDF(file){
     }
     return {doc,sizes};
   }catch(e){await doc.destroy();throw e}
+}
+
+const imageOps=new Set(["paintImageXObject","paintInlineImageXObject","paintJpegXObject"].map(k=>reader.OPS[k]).filter(Number.isInteger));
+export async function extractPageText(doc,n){
+  const pg=await doc.getPage(n);
+  try{
+    const vp=pg.getViewport({scale:1});
+    const content=await pg.getTextContent({disableNormalization:false});
+    const ops=await pg.getOperatorList();
+    const hasImages=ops.fnArray.some(op=>imageOps.has(op));
+    return {
+      page:n,
+      viewport:{width:vp.width,height:vp.height,transform:vp.transform.slice()},
+      items:content.items,
+      styles:content.styles||{},
+      hasImages
+    };
+  }finally{pg.cleanup()}
 }
 
 export function release(c){c.width=c.height=0}
@@ -208,7 +226,7 @@ export async function example(){
     text("Monthly activity",36,119,28,ink,true);
     text("Account",36,166);
     text("TEST  9876  5432  1000",n===3?210:128,166,16,ink,true);
-    text("Alex Example",36,197);
+    text("Alex Example",n===3?210:36,197);
     pg.drawRectangle({x:36,y:488,width:528,height:40,color:rgb(.9,.95,.94)});
     text("DAY",48,257,11,teal,true);text("DESCRIPTION",124,257,11,teal,true);text("AMOUNT",465,257,11,teal,true);
     const items=["Bookshop","North Pier Cafe","Rail pass","Studio deposit","Community market","Cycling club","Town library","Stationery","Coffee cart"];
@@ -219,6 +237,7 @@ export async function example(){
       pg.drawLine({start:{x:36,y:743-y},end:{x:564,y:743-y},thickness:.6,color:rgb(.86,.88,.89)});
     });
     text("Fictional data for practice only",36,713,12,teal);
+    if(n===2)text("Alex Example",455,713,12,ink);
   }
   return new Blob([await pdf.save()],{type:"application/pdf"});
 }

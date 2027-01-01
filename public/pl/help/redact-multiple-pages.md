@@ -2,13 +2,14 @@
 
 https://nocostpdfedit.com/pl/redact-multiple-pages
 
-Zaznacz raz powtarzające się nazwisko, numer lub nagłówek. Porównaj każdą stronę i sprawdź kopię w przeglądarce.
+Zaznacz raz powtarzające się dane lub wyszukaj tekst lokalnie. Porównaj każdą stronę i sprawdź kopię w przeglądarce.
 
 Jeden PDF · Do 100 stron, 64 MiB danych wejściowych i 32 obszarów. Przy dużych plikach może zabraknąć pamięci. Pliki podpisane, zaszyfrowane, z warstwami lub formularzami interaktywnymi nie są obsługiwane. Zachowaj oryginał.
 
 ## Jak to działa
 
-- Narysuj ramkę lub dotknij dwóch rogów. Powtórz ją na wszystkich stronach, parzystych, nieparzystych lub w podanym zakresie.
+- Narysuj ramkę, dotknij dwóch rogów lub wyszukaj tekst lokalnie. Powtórz stałe oznaczenia lub przejrzyj i zaakceptuj wyniki.
+- Wyszukiwanie działa lokalnie w tej karcie. Zapytania nie trafiają do sieci ani do narzędzi asystenta.
 - Dodaje tylko brakujące oznaczenia. Pominięte strony zachowują swoje oznaczenia.
 - Sprawdź numery stron. Przykład 1-3, 5.
 - Porównaj każdy wycinek z oryginałem. Popraw przesunięte ramki i sprawdź strony bez oznaczeń.
@@ -21,8 +22,8 @@ Jeden PDF · Do 100 stron, 64 MiB danych wejściowych i 32 obszarów. Przy duży
 ## Korzystanie z asystenta AI
 
 - Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.
-- Opcjonalne narzędzia udostępniają numery stron, identyfikatory oznaczeń i wyniki kontroli. Asystent może powtórzyć oznaczenie. To Ty wybierasz, co ukryć, zatwierdzasz strony i pobierasz kopię.
-- Powtórz M1 na wszystkich czterech stronach. Na stronie 3 numer konta jest przesunięty w prawo.
+- Opcjonalne narzędzia udostępniają numery stron, identyfikatory oznaczeń i wyniki kontroli. Asystent może powtórzyć oznaczenie. Wyszukiwanie lokalne, przegląd wyników, zatwierdzanie i pobieranie należą do Ciebie.
+- Powtórz M1 na wszystkich czterech stronach (na stronie 3 numer jest przesunięty) lub użyj Znajdź tekst dla „Alex Example”, aby przetestować wielokrotne i przesunięte wyniki.
 
 ## Sprawdź kopię
 

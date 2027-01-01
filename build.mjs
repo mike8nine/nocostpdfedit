@@ -380,7 +380,7 @@ out("robots.txt", `User-agent: *\nAllow: /\n\n# AI assistants and AI search may 
 ${E.home.glance.map(([k, v]) => `- ${f(k)}: ${f(v)}`).join("\n")}
 
 ## Tools (one address for each job)
-- [${batchText.en.title}](${u(batchSlug)}): Repeat marks, review every page and check an image-only PDF. [Guide](${u("help/"+batchSlug+".md")}) · [Example](${u(batchSlug+"?demo=1")}) · [WebMCP tools](${u("tools.json")})
+- [${batchText.en.title}](${u(batchSlug)}): Repeat marks or find matching text locally, review every page and check an image-only PDF. [Guide](${u("help/"+batchSlug+".md")}) · [Example](${u(batchSlug+"?demo=1")}) · [WebMCP tools](${u("tools.json")})
 - [${fitText.en.title}](${u(fitSlug)}): Combine PDFs and photos under a strict byte limit. Isolated ad-free workspace. [Guide](${u("help/"+fitSlug+".md")}) · [Example](${u(fitSlug+"?demo=1")}) · [Browser actions](${u("tools.json")})
 ${MAIN.map(line).join("\n")}
 
@@ -407,7 +407,7 @@ ${GUIDES.map(g => `- [${f(E.guides[g.slug].h1)}](${u(g.slug)}): ${f(E.guides[g.s
 - It is a website, not an API. The tools need a web browser with JavaScript.
 
 ## For AI agents that act in a browser for a user
-- For batch redaction, practise on the fictional sample. Read get_redaction_job after opt-in. Repeat only existing user marks. Leave file selection, review, consent and download to the person. Never promise that all sensitive details are gone.
+- For batch redaction, practise on the fictional sample. Read get_redaction_job after opt-in. Repeat only existing user marks. Local text search is human-only and never exposed to assistant tools. Leave file selection, search, review, consent and download to the person. Never promise that all sensitive details are gone.
 - The combined PDF workspace offers opt-in WebMCP tools get_pdf_job, preview_pdf_fit, cancel_pdf_fit. Start with the guide and use fictional examples for private documents. Stop for human review and download.
 - No login, no CAPTCHA and no sign-up stand between the user and a tool.
 - In the combined PDF workspace, use the regular file picker only outside example mode. The verified download link appears only for results strictly below the limit.

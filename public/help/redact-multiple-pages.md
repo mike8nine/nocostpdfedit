@@ -2,13 +2,14 @@
 
 https://nocostpdfedit.com/redact-multiple-pages
 
-Draw once to hide a repeated name, number or header. Compare every page and check the exported copy in your browser.
+Draw once to hide a repeated name, number or header, or find matching text locally. Compare every page and check the exported copy in your browser.
 
 One PDF · Up to 100 pages, 64 MiB input, 32 areas. Large pages or results may exceed memory limits. Signed, encrypted and layered PDFs and interactive forms are unsupported. Keep the original.
 
 ## How it works
 
-- Draw a box or tap two corners. Repeat it on all pages, odd or even pages, or a range.
+- Draw a box, tap two corners, or search text locally. Repeat fixed marks or review and accept search matches.
+- Search runs locally in this tab. Queries stay off the network and out of assistant tools.
 - Only adds missing marks. Skipping a page keeps any marks already there.
 - Check the page numbers. Use a range like 1-3, 5.
 - Compare each crop with the original. Adjust shifted boxes and check pages without marks.
@@ -21,8 +22,8 @@ One PDF · Up to 100 pages, 64 MiB input, 32 areas. Large pages or results may e
 ## Using an AI assistant
 
 - An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.
-- Optional tools share page numbers, mark IDs and check results. An assistant can repeat a mark. You choose what to hide, approve the pages and download.
-- Repeat M1 on all four pages. On page 3 the account number moves to the right.
+- Optional tools share page numbers, mark IDs and check results. An assistant can repeat a mark. Local text search, match review, approval and download stay with you.
+- Repeat M1 on all four pages (account moves right on page 3), or use Find text for "Alex Example" to review repeated and shifted matches.
 
 ## Check copy
 

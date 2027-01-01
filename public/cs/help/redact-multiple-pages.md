@@ -2,13 +2,14 @@
 
 https://nocostpdfedit.com/cs/redact-multiple-pages
 
-Jedním rámečkem skryjte opakované jméno, číslo nebo záhlaví. Porovnejte každou stránku a zkontrolujte kopii v prohlížeči.
+Skryjte opakované údaje jedním rámečkem nebo vyhledejte text lokálně. Porovnejte každou stránku a zkontrolujte kopii v prohlížeči.
 
 Jeden PDF soubor · Nejvýše 100 stran, 64 MiB na vstupu a 32 oblastí. Velké soubory mohou vyčerpat paměť. Podepsané, šifrované a vrstvené PDF ani interaktivní formuláře nejsou podporovány. Originál si ponechte.
 
 ## Jak na to
 
-- Nakreslete rámeček nebo klepněte na dva rohy. Opakujte na všech stranách, lichých, sudých nebo ve zvoleném rozsahu.
+- Nakreslete rámeček, klepněte na dva rohy nebo lokálně vyhledejte text. Opakujte pevné značky nebo potvrďte nalezené shody.
+- Hledání probíhá lokálně v této kartě. Dotazy neodcházejí na síť ani do nástrojů asistenta.
 - Přidají se jen chybějící značky. Na vynechaných stranách zůstanou původní značky.
 - Zkontrolujte čísla stran. Příklad 1-3, 5.
 - Porovnejte výřezy s originálem. Opravte posunuté rámečky a zkontrolujte strany bez značek.
@@ -21,8 +22,8 @@ Jeden PDF soubor · Nejvýše 100 stran, 64 MiB na vstupu a 32 oblastí. Velké 
 ## Použít AI asistenta
 
 - Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.
-- Volitelné nástroje sdílejí čísla stran, ID značek a výsledky. Asistent může značku zopakovat. Vy vybíráte, co skrýt, schvalujete strany a stahujete kopii.
-- Opakujte M1 na všech čtyřech stranách. Na straně 3 je číslo účtu posunuté doprava.
+- Volitelné nástroje sdílejí čísla stran, ID značek a výsledky. Asistent může značku zopakovat. Lokální hledání, kontrola shod, schválení a stažení zůstávají na vás.
+- Opakujte M1 na všech čtyřech stranách (na straně 3 je účet posunutý) nebo zkuste Najít text pro „Alex Example“ pro vícenásobné a posunuté shody.
 
 ## Ověřit kopii
 

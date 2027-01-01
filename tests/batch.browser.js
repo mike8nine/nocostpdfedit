@@ -1,5 +1,5 @@
 // Localhost test code only. Synthetic inputs, no document data in production APIs.
-import {PDFDocument,PDFName,degrees,rgb} from "/vendor/pdf-lib.esm.min.js";
+import {PDFDocument,PDFName,StandardFonts,degrees,rgb} from "/vendor/pdf-lib.esm.min.js";
 import {command,definitions} from "./assistant.js?v=BUILD_ID";
 import {verify} from "./pdf.js?v=BUILD_ID";
 const reportNode=document.createElement("pre");
@@ -82,6 +82,64 @@ async function fixture(kind,count){
   if(kind==="private")await d.attach(new TextEncoder().encode("SECRET ATTACHMENT"),"SECRET.txt");
   return new File([await d.save()],"SECRET.pdf",{type:"application/pdf"});
 }
+async function searchFixture(kind){
+  const d=await PDFDocument.create();
+  const font=await d.embedFont(StandardFonts.Helvetica);
+  d.setAuthor("SECRET AUTHOR");
+  if(kind==="find_multi"){
+    const p1=d.addPage([500,700]);
+    p1.drawText("SECRET-REF",{x:40,y:620,size:15,font});
+    p1.drawText("PUBLIC-KEEP",{x:40,y:500,size:15,font});
+    p1.drawText("SECRET-REF",{x:40,y:420,size:15,font});
+    p1.drawText("SECRET-REF",{x:40,y:180,size:15,font});
+    const p2=d.addPage([500,700]);
+    p2.drawText("KEEP-NEARBY",{x:40,y:360,size:15,font});
+    p2.drawText("SECRET-REF",{x:260,y:360,size:15,font});
+    const p3=d.addPage([500,700]);
+    const wSec=font.widthOfTextAtSize("SEC",15);
+    p3.drawText("SEC",{x:40,y:520,size:15,font});
+    p3.drawText("RET-REF",{x:40+wSec,y:520,size:15,font});
+    p3.drawText("COLUMN-B",{x:300,y:520,size:15,font});
+    p3.drawText("Prefix SECRET-REF Suffix",{x:40,y:340,size:15,font});
+    p3.drawText("SECRET-DIAG",{x:180,y:140,size:15,font,rotate:degrees(45)});
+  }else if(kind==="find_rotated"){
+    for(let i=0;i<4;i++){
+      const p=d.addPage([300,400]);
+      p.setCropBox(15,20,260,350);
+      p.setRotation(degrees(i*90));
+      if(i===2)p.node.set(PDFName.of("UserUnit"),d.context.obj(1.5));
+      p.drawText("SECRET-FIND",{x:55,y:240,size:15,font});
+      p.drawText("PUBLIC-STAY",{x:55,y:100,size:15,font});
+    }
+  }else if(kind==="find_mixed"){
+    const p1=d.addPage([400,500]);
+    const c1=node("canvas");c1.width=400;c1.height=500;
+    const x1=c1.getContext("2d");x1.fillStyle="#fff";x1.fillRect(0,0,400,500);
+    x1.fillStyle="#000";x1.font="bold 22px sans-serif";
+    x1.fillText("SECRET-SCAN",40,90);x1.fillText("VISIBLE-SCAN",40,400);
+    p1.drawImage(await d.embedPng(c1.toDataURL()),{x:0,y:0,width:400,height:500});
+    release(c1);
+    const p2=d.addPage([400,500]);
+    const c2=node("canvas");c2.width=160;c2.height=60;
+    const x2=c2.getContext("2d");x2.fillStyle="#eee";x2.fillRect(0,0,160,60);
+    x2.fillStyle="#000";x2.font="bold 16px sans-serif";x2.fillText("IMG-BADGE",10,36);
+    p2.drawImage(await d.embedPng(c2.toDataURL()),{x:210,y:400,width:160,height:60});
+    release(c2);
+    p2.drawText("SECRET-REAL",{x:40,y:340,size:16,font});
+    p2.drawText("INACCURATE-OCR",{x:40,y:320,size:8,font,opacity:0});
+    p2.drawText("PUBLIC-TEXT",{x:40,y:120,size:16,font});
+  }else if(kind==="find_cap"){
+    const p=d.addPage([500,800]);
+    for(let i=0;i<34;i++)p.drawText("CAP",{x:30+(i%3)*150,y:760-Math.floor(i/3)*60,size:12,font});
+  }
+  return new File([await d.save()],"SECRET-"+kind+".pdf",{type:"application/pdf"});
+}
+async function runFind(q,opts={}){
+  $("query").value=q;
+  $("matchCase").checked=Boolean(opts.matchCase);
+  $("wholeWord").checked=Boolean(opts.wholeWord);
+  await runSearch();
+}
 async function tests(){
   await ready;await waitFor(()=>stage==="empty");await sendResult("offline");
   assert(!tools&&definitions.length===6,"opt in");
@@ -159,6 +217,105 @@ async function tests(){
     await approve();await collect(kind);reset();
     assert(!source&&!areas.length&&!result&&!tools&&!original,"reset");
   }
+  // Milestone 1: local Find & Redact end-to-end fixtures
+  await load(await searchFixture("find_multi"));await waitFor(()=>original);
+  // 1. Case sensitivity & whole-word options
+  await runFind("secret-ref",{matchCase:true});
+  assert(searchState&&searchState.candidates.length===0,"case-sensitive mismatch");
+  await runFind("RE",{wholeWord:true});
+  assert(searchState&&searchState.candidates.length===0,"whole-word mismatch");
+  // 2. Cross-column must NOT silently join, and must warn unresolved
+  await runFind("SECRET-REF COLUMN-B");
+  assert(searchState.candidates.length===0&&searchState.unresolvedPages.some(u=>u.page===3),"cross-column warning");
+  // 3. Diagonal 45 deg text must NOT misplace, and must warn unresolved
+  await runFind("SECRET-DIAG");
+  assert(searchState.candidates.length===0&&searchState.unresolvedPages.some(u=>u.page===3),"diagonal warning");
+  // 4. Manual overlap preservation + duplicate explanation + Undo + exclude + independent adjust
+  put([600,850,2300,450],null); // manual M1 covering page 1 top SECRET-REF
+  const manualId=selected;
+  await runFind("secret-ref",{matchCase:false});
+  assert(searchState.candidates.length===6,"expected 6 candidates, got "+searchState.candidates.length);
+  const p1Cands=searchState.candidates.filter(c=>c.page===1);
+  assert(p1Cands.length===3,"three occurrences on page 1");
+  const coveredCand=p1Cands.find(c=>c.overlap.coveredBy===manualId);
+  assert(coveredCand&&!coveredCand.selected,"covered candidate must default unchecked");
+  const broadCand=searchState.candidates.find(c=>c.page===3&&c.broad);
+  assert(broadCand,"broad partial-run candidate must be flagged");
+  // Verify zero private query/match leak into WebMCP snapshot
+  const searchSnap=JSON.stringify(call("get_redaction_job"))+JSON.stringify(call("get_review_status"));
+  assert(!/SECRET|REF|COLUMN|Prefix|DIAG|query|candidates/i.test(searchSnap),"search leaked into assistant state");
+  // Exclude bottom occurrence on page 1 (largest y) without changing others
+  const bottomP1=p1Cands.reduce((a,b)=>a.rect[1]>b.rect[1]?a:b);
+  bottomP1.selected=false;
+  renderSearch();
+  const revBeforeQueryEdit=revision;
+  // Query edit clears stale search and bumps revision so stale AI calls fail
+  $("query").value="stale-edit";$("query").oninput();
+  assert(!searchState&&call("preview_repeat_redaction",{revision:revBeforeQueryEdit,areaId:manualId,fromPage:1,pages:[2]}).error==="stale_revision","stale edit/revision");
+  // Re-run search via real Find button click, test Show button jumps to page 2, exclude bottom on page 1, accept
+  $("query").value="SECRET-REF";$("matchCase").checked=false;$("wholeWord").checked=false;
+  $("findBtn").click();
+  await waitFor(()=>!searchRun&&searchState&&searchState.candidates.length===6);
+  const p2MatchCard=[...$("matches").children].find(el=>el.textContent.includes(t("page")+" 2"));
+  assert(p2MatchCard,"page 2 match card");
+  p2MatchCard.querySelector(".match-acts button").click();
+  await waitFor(()=>current===2&&original);
+  assert(Number($("page").value)===2,"Show button switched to page 2");
+  await show(1);
+  const p1Again=searchState.candidates.filter(c=>c.page===1);
+  const bottomAgain=p1Again.reduce((a,b)=>a.rect[1]>b.rect[1]?a:b);
+  bottomAgain.selected=false;
+  renderSearch();
+  const countBeforeAccept=areas.length;
+  $("addMatches").click();
+  assert(areas.length>countBeforeAccept&&areas.some(a=>a.id===manualId),"accepted batch + manual kept");
+  // Undo must remove entire accepted batch cleanly while keeping manual M1
+  $("undo").click();await waitFor(()=>original);
+  assert(areas.length===countBeforeAccept&&areas[0].id===manualId,"undo restored exact pre-accept state");
+  // Re-run search, exclude bottom on page 1 again, accept, then adjust page 2 independently
+  await runFind("SECRET-REF");
+  const p1Third=searchState.candidates.filter(c=>c.page===1);
+  p1Third.reduce((a,b)=>a.rect[1]>b.rect[1]?a:b).selected=false;
+  renderSearch();
+  $("addMatches").click();
+  const p2Area=onPage(areas,2)[0];
+  assert(p2Area,"page 2 match committed");
+  const p1SnapBefore=JSON.stringify(onPage(areas,1));
+  await show(2,p2Area.id);
+  const origP2Rect=onPage(areas,2)[0].rect.slice();
+  put([Math.max(0,origP2Rect[0]-80),origP2Rect[1],Math.min(unit-Math.max(0,origP2Rect[0]-80),origP2Rect[2]+160),origP2Rect[3]],p2Area.id);
+  assert(JSON.stringify(onPage(areas,1))===p1SnapBefore,"page 2 adjust left page 1 intact");
+  await approve();await collect("find_multi");reset();
+  assert(!$("query").value&&!textCache.size&&!searchState,"search reset hygiene");
+
+  // 5. Rotated 0/90/180/270 + nonzero crop + UserUnit 1.5 Find & Redact
+  await load(await searchFixture("find_rotated"));await waitFor(()=>original);
+  await runFind("SECRET-FIND");
+  assert(searchState.candidates.length===4,"rotated 4 matches: "+searchState.candidates.length);
+  $("addMatches").click();
+  assert(placements()===4,"rotated placements");
+  await approve();await collect("find_rotated");reset();
+
+  // 6. Scanned page + mixed scan/OCR/text page coverage warnings + manual fallback
+  await load(await searchFixture("find_mixed"));await waitFor(()=>original);
+  await runFind("SECRET-SCAN");
+  assert(searchState.candidates.length===0&&searchState.unsearchablePages.includes(1)&&searchState.imagePages.includes(2),"scan coverage");
+  assert($("findSummary").textContent.includes(t("findNone",1,2)),"zero-match honesty");
+  await runFind("SECRET-REAL");
+  assert(searchState.candidates.length===1&&searchState.candidates[0].page===2,"found real text on mixed page");
+  $("addMatches").click();
+  await show(1);
+  put([600,1100,4800,1200],null); // manual mark on scanned page 1
+  await approve();await collect("find_mixed");reset();
+
+  // 7. Over-capacity atomic refusal (34 matches on 1 page > 32 cap)
+  await load(await searchFixture("find_cap"));await waitFor(()=>original);
+  await runFind("CAP");
+  assert(searchState.candidates.length===34&&$("addMatches").disabled,"over-capacity disabled");
+  assert(!acceptCandidates(searchState.candidates)&&areas.length===0,"atomic capacity refusal");
+  reset();
+  log("PASS Milestone 1 find_multi, find_rotated, find_mixed, capacity and privacy boundaries");
+
   await sendResult("done");log("PASS all batch checks");
 }
 tests().catch(async e=>{log("FAIL "+e.stack);await sendResult("error",e.stack)});

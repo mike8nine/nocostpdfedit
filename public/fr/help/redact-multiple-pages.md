@@ -2,13 +2,14 @@
 
 https://nocostpdfedit.com/fr/redact-multiple-pages
 
-Masquez un nom, un numéro ou un en-tête récurrent en un seul tracé. Comparez chaque page et vérifiez la copie dans le navigateur.
+Masquez un élément récurrent en un tracé ou recherchez du texte localement. Comparez chaque page et vérifiez la copie dans le navigateur.
 
 Un PDF · 100 pages, 64 Mio en entrée et 32 zones maximum. Les gros fichiers peuvent épuiser la mémoire. Les PDF signés, chiffrés, avec calques ou formulaires interactifs ne sont pas pris en charge. Gardez l’original.
 
 ## Mode d’emploi
 
-- Tracez un cadre ou touchez deux coins. Répétez-le sur toutes les pages, les pages paires, impaires ou une plage.
+- Tracez un cadre, touchez deux coins ou recherchez du texte localement. Répétez une marque fixe ou validez les correspondances trouvées.
+- La recherche s’exécute localement dans cet onglet. Les requêtes restent hors réseau et hors outils d’assistant.
 - Seules les marques absentes sont ajoutées. Les pages ignorées gardent leurs marques.
 - Vérifiez les numéros de page. Exemple 1-3, 5.
 - Comparez chaque détail à l’original. Ajustez les cadres décalés et vérifiez les pages sans marque.
@@ -21,8 +22,8 @@ Un PDF · 100 pages, 64 Mio en entrée et 32 zones maximum. Les gros fichiers pe
 ## Utiliser un assistant IA
 
 - Un assistant qui accède au navigateur ou à l’écran peut voir des données privées. Essayez l’exemple, coupez son accès puis ouvrez vos fichiers dans un nouvel onglet.
-- Les outils facultatifs partagent les numéros de page, les identifiants des marques et les résultats des contrôles. L’assistant peut répéter une marque. Vous choisissez quoi cacher, validez les pages et téléchargez la copie.
-- Répétez M1 sur les quatre pages. Le numéro de compte est décalé à droite en page 3.
+- Les outils facultatifs partagent les numéros de page, les identifiants des marques et les résultats des contrôles. L’assistant peut répéter une marque. La recherche locale, la revue, la validation et le téléchargement restent sous votre contrôle.
+- Répétez M1 sur les quatre pages (le compte est décalé en page 3) ou recherchez « Alex Example » pour tester les occurrences multiples et décalées.
 
 ## Vérifier la copie
 

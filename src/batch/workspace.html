@@ -68,6 +68,28 @@
       <div class="coords">{{coordinates}}</div>
       <div class="line"><button id="apply">{{apply}}</button><button id="create">＋ {{area}}</button></div>
     </details>
+    <fieldset id="findTools">
+      <legend>{{find}}</legend>
+      <div class="line find-row">
+        <input id="query" type="text" placeholder="{{findPlaceholder}}" aria-label="{{find}}" autocomplete="off" spellcheck="false" autocapitalize="off">
+        <button id="findBtn" type="button">{{findAction}}</button>
+        <button id="findCancel" type="button" hidden>{{cancel}}</button>
+      </div>
+      <div class="line find-opts">
+        <label class="check"><input type="checkbox" id="matchCase" autocomplete="off">{{matchCase}}</label>
+        <label class="check"><input type="checkbox" id="wholeWord" autocomplete="off">{{wholeWord}}</label>
+      </div>
+      <p class="hint">{{findPrivacy}}</p>
+      <p id="findSummary" class="hint" role="status"></p>
+      <div id="findAlerts"></div>
+      <div id="findActions" class="line find-actions" hidden>
+        <button id="findAll" type="button" class="link">{{findSelectAll}}</button>
+        <button id="findNoneBtn" type="button" class="link">{{findSelectNone}}</button>
+        <button id="findClear" type="button" class="link">{{findClear}}</button>
+      </div>
+      <div id="matches"></div>
+      <button id="addMatches" type="button" class="full" hidden></button>
+    </fieldset>
     <fieldset id="repeatTools">
       <legend>{{repeat}}</legend>
       <select id="mode" aria-label="{{repeat}}"><option value="all">{{all}}</option><option value="odd">{{odd}}</option><option value="even">{{even}}</option><option value="range">{{range}}</option></select>

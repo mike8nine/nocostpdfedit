@@ -2,13 +2,14 @@
 
 https://nocostpdfedit.com/es/redact-multiple-pages
 
-Marca una vez el nombre, número o encabezado que se repite. Compara cada página y comprueba la copia en tu navegador.
+Marca una vez un dato repetido o busca texto localmente. Compara cada página y comprueba la copia en tu navegador.
 
 Un PDF · Hasta 100 páginas, 64 MiB de entrada y 32 zonas. Los documentos grandes pueden agotar la memoria. No se admiten PDF firmados, cifrados, con capas ni formularios interactivos. Conserva el original.
 
 ## Cómo funciona
 
-- Dibuja un recuadro o toca dos esquinas. Repítelo en todas las páginas, las pares, las impares o un intervalo.
+- Dibuja un recuadro, toca dos esquinas o busca texto localmente. Repite marcas fijas o revisa y acepta coincidencias.
+- La búsqueda se ejecuta localmente en esta pestaña. Las consultas no salen a la red ni a las herramientas de asistente.
 - Solo se añaden marcas nuevas. Se conservan las que ya hay en las páginas omitidas.
 - Revisa los números de página. Usa un intervalo como 1-3, 5.
 - Compara cada recorte con el original. Ajusta los recuadros desplazados y revisa las páginas sin marcas.
@@ -21,8 +22,8 @@ Un PDF · Hasta 100 páginas, 64 MiB de entrada y 32 zonas. Los documentos grand
 ## Usar un asistente de IA
 
 - Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.
-- Las herramientas opcionales comparten números de página, identificadores de marcas y resultados. El asistente puede repetir una marca. Tú eliges qué ocultar, apruebas las páginas y descargas la copia.
-- Repite M1 en las cuatro páginas. En la página 3 el número de cuenta se desplaza a la derecha.
+- Las herramientas opcionales comparten números de página, identificadores de marcas y resultados. El asistente puede repetir una marca. La búsqueda local, la revisión, la aprobación y la descarga quedan en tus manos.
+- Repite M1 en las cuatro páginas (la cuenta se desplaza en la página 3) o usa Buscar texto con «Alex Example» para probar coincidencias repetidas y desplazadas.
 
 ## Comprobar copia
 

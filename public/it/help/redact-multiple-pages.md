@@ -2,13 +2,14 @@
 
 https://nocostpdfedit.com/it/redact-multiple-pages
 
-Copri nomi, numeri o intestazioni ricorrenti con un solo riquadro. Confronta ogni pagina e verifica la copia nel browser.
+Copri elementi ricorrenti con un riquadro o cerca testo in locale. Confronta ogni pagina e verifica la copia nel browser.
 
 Un PDF · Fino a 100 pagine, 64 MiB in ingresso e 32 aree. I file grandi possono esaurire la memoria. PDF firmati, cifrati, con livelli o moduli interattivi non supportati. Conserva l’originale.
 
 ## Come funziona
 
-- Traccia un riquadro o tocca due angoli. Ripetilo su tutte le pagine, quelle pari, dispari o un intervallo.
+- Traccia un riquadro, tocca due angoli o cerca testo in locale. Ripeti i segni fissi oppure rivedi e accetta le corrispondenze.
+- La ricerca avviene in locale in questa scheda. I termini non vanno in rete né negli strumenti dell’assistente.
 - Aggiunge solo i segni mancanti. Le pagine saltate conservano i segni esistenti.
 - Verifica i numeri di pagina. Esempio 1-3, 5.
 - Confronta ogni dettaglio con l’originale. Correggi i riquadri spostati e verifica le pagine senza segni.
@@ -21,8 +22,8 @@ Un PDF · Fino a 100 pagine, 64 MiB in ingresso e 32 aree. I file grandi possono
 ## Usare un assistente IA
 
 - Un assistente con accesso allo schermo o al browser può vedere dati privati. Prova l’esempio, interrompi l’accesso e apri i tuoi file in una nuova scheda.
-- Gli strumenti facoltativi condividono numeri di pagina, ID dei segni e risultati. L’assistente può ripetere un segno. Tu scegli cosa coprire, approvi le pagine e scarichi la copia.
-- Ripeti M1 sulle quattro pagine. A pagina 3 il numero di conto si sposta a destra.
+- Gli strumenti facoltativi condividono numeri di pagina, ID dei segni e risultati. L’assistente può ripetere un segno. La ricerca locale, la revisione, l’approvazione e il download restano tuoi.
+- Ripeti M1 sulle quattro pagine (a pagina 3 il conto si sposta) oppure usa Trova testo con «Alex Example» per provare corrispondenze multiple e spostate.
 
 ## Verifica copia
 

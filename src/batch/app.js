@@ -1,5 +1,6 @@
-import {ready,openPDF,render,paint,release,exportPDF,example} from "./pdf.js?v=BUILD_ID";
+import {ready,openPDF,extractPageText,render,paint,release,exportPDF,example} from "./pdf.js?v=BUILD_ID";
 import {validRect,onPage,repeat,choices,missing,pixels,unit} from "./model.js?v=BUILD_ID";
+import {indexPage,findInIndex,normalizeQuery,overlapInfo,planCommit} from "./search.js?v=BUILD_ID";
 import {hostAPI,enable} from "./assistant.js?v=BUILD_ID";
 
 const $=id=>document.getElementById(id);
@@ -16,8 +17,8 @@ const fields=["x","y","w","h"].map($),paper=$("paper"),groupSize=4;
 let source=null,areas=[],undo=[],current=1,selected=null,serial=0,revision=1;
 let stage="loading",sample=false,result=null,progress=null,running=null,tools=null;
 let original=null,anchor=null,drag=null,replaceId=null,view=0,offset=0,gridReady=false;
-const reviewed=new Set(),edgeWarnings=new Set();
-let pendingCoordinates=false;
+const reviewed=new Set(),edgeWarnings=new Set(),textCache=new Map();
+let pendingCoordinates=false,searchRun=null,searchState=null,candSerial=0;
 const total=()=>source?.sizes.length||0;
 const pages=()=>Array.from({length:total()},(_,i)=>i+1);
 const placements=()=>areas.reduce((sum,a)=>sum+Object.keys(a.boxes).length,0);
@@ -52,11 +53,36 @@ function clearCanvas(){
   if(original)release(original);
   original=null;paper.width=paper.height=0;
 }
+function clearSearch(clearInput=false){
+  searchRun?.abort();searchRun=null;
+  if(searchState){
+    for(const c of searchState.candidates)if(c.crop)release(c.crop);
+    searchState=null;
+  }
+  $("matches").replaceChildren();
+  $("findAlerts").replaceChildren();
+  $("findSummary").textContent="";
+  $("findActions").hidden=true;
+  $("addMatches").hidden=true;
+  $("findCancel").hidden=true;
+  $("findBtn").disabled=!original||stage!=="editing";
+  if(clearInput){
+    $("query").value="";
+    $("matchCase").checked=false;
+    $("wholeWord").checked=false;
+  }
+}
+function invalidateSearch(){
+  if(!searchRun&&!searchState&&!$("findSummary").textContent)return;
+  clearSearch(false);revision++;reviewed.clear();$("consent").checked=false;
+  if(stage==="editing"){editControls();draw()}
+}
 function reset(){
   running?.abort();running=null;progress=null;
+  clearSearch(true);textCache.clear();
   clearCanvas();disposeResult();stopTools();
   source?.doc.destroy().catch(()=>{});source=null;
-  areas=[];undo=[];selected=null;current=1;sample=false;serial=0;edgeWarnings.clear();pendingCoordinates=false;
+  areas=[];undo=[];selected=null;current=1;sample=false;serial=0;candSerial=0;edgeWarnings.clear();pendingCoordinates=false;
   reviewed.clear();$("consent").checked=false;$("grid").replaceChildren();
   $("marks").replaceChildren();$("page").replaceChildren();
   $("mode").value="all";$("range").hidden=true;$("range").value=$("except").value="";
@@ -138,8 +164,12 @@ function editControls(){
   $("editTools").hidden=!active();
   $("apply").disabled=!active()||!original;
   $("repeatTools").disabled=!active()?.rect||total()<2||!original;
-  $("review").disabled=!areas.length||!original;
+  $("review").disabled=!areas.length||!original||!!searchRun;
   $("create").disabled=!original;
+  $("findBtn").disabled=!original||!!searchRun;
+  $("query").disabled=!original;
+  $("matchCase").disabled=!original;
+  $("wholeWord").disabled=!original;
   syncFields(active()?.rect);
   updateTip();
 }
@@ -180,6 +210,19 @@ function draw(ghost){
   paint(paper,boxes);
   ctx.strokeStyle="#f04b19";ctx.lineWidth=Math.max(2,w/340);
   for(const a of boxes)if(a.id===selected)ctx.strokeRect(...pixels(a.rect,w,h));
+  if(searchState?.candidates.length){
+    ctx.save();
+    for(const c of searchState.candidates){
+      if(c.page!==current)continue;
+      const pos=pixels(c.rect,w,h);
+      ctx.fillStyle=c.selected?"rgba(15,118,110,0.2)":"rgba(115,115,115,0.1)";
+      ctx.strokeStyle=c.selected?"#0f766e":"#737373";
+      ctx.lineWidth=Math.max(2,w/360);
+      ctx.setLineDash([Math.max(4,w/140),Math.max(3,w/200)]);
+      ctx.fillRect(...pos);ctx.strokeRect(...pos);
+    }
+    ctx.restore();
+  }
   if(ghost){
     const pos=pixels(ghost,w,h);
     ctx.fillStyle="#17171695";ctx.fillRect(...pos);ctx.strokeRect(...pos);
@@ -192,7 +235,7 @@ function commit(next,id){
   undo.push({areas,selected,current});if(undo.length>60)undo.shift();
   areas=next;selected=id;revision++;reviewed.clear();
   $("consent").checked=false;anchor=drag=replaceId=null;
-  tell();editControls();draw();
+  tell();if(searchState){refreshOverlaps();renderSearch()}editControls();draw();
 }
 function put(rect,id){
   if(!validRect(rect)){tell(t("bounds"),"error");return}
@@ -237,6 +280,7 @@ document.addEventListener("keydown",e=>{
 });
 $("undo").onclick=()=>{
   const prev=undo.pop();areas=prev.areas;revision++;reviewed.clear();
+  if(searchState){refreshOverlaps();renderSearch()}
   tell();show(prev.current,prev.selected);
 };
 $("redraw").onclick=()=>{anchor=null;replaceId=replaceId?null:selected;draw();updateTip();jump("work")};
@@ -252,7 +296,7 @@ $("apply").onclick=()=>put(values(),selected);
 $("create").onclick=()=>put(values(),null);
 $("mode").onchange=()=>$("range").hidden=$("mode").value!=="range";
 function propose(id,from,targets){
-  if(stage!=="editing"||!original||drag||anchor||replaceId||pendingCoordinates)throw Error("bounds");
+  if(stage!=="editing"||!original||drag||anchor||replaceId||pendingCoordinates||searchRun)throw Error("bounds");
   const next=repeat(areas,source.sizes,id,from,targets);
   commit(next,id);
   const mismatch=missing(areas);
@@ -262,6 +306,192 @@ function propose(id,from,targets){
 $("repeat").onclick=()=>{
   try{propose(selected,current,choices($("mode").value,$("range").value,$("except").value,total()))}
   catch(e){tell(t(["noChange","bounds"].includes(e.message)?e.message:"rangeError"),"error");focus("status")}
+};
+
+function candidateCrop(c,rect){
+  const out=node("canvas"),w=c.width,h=c.height;
+  const [x,y,a,b]=pixels(rect,w,h);
+  const cw=Math.min(w,Math.max(a*2.1,w*.4)),ch=Math.min(h,Math.max(b*3.2,cw*.24));
+  const l=Math.max(0,Math.min(w-cw,x+(a-cw)/2)),top=Math.max(0,Math.min(h-ch,y+(b-ch)/2));
+  const ratio=Math.min(1,720/cw,220/ch,Math.sqrt(90000/(cw*ch)));
+  out.width=Math.max(1,Math.round(cw*ratio));out.height=Math.max(1,Math.round(ch*ratio));
+  const ctx=out.getContext("2d");
+  ctx.drawImage(c,l,top,cw,ch,0,0,out.width,out.height);
+  const bx=(x-l)*ratio,by=(y-top)*ratio,bw=a*ratio,bh=b*ratio;
+  ctx.fillStyle="rgba(15,118,110,0.18)";ctx.fillRect(bx,by,bw,bh);
+  ctx.strokeStyle="#0f766e";ctx.lineWidth=2;ctx.setLineDash([5,3]);ctx.strokeRect(bx,by,bw,bh);
+  ctx.setLineDash([]);
+  return out;
+}
+function refreshOverlaps(){
+  if(!searchState)return;
+  for(const c of searchState.candidates)c.overlap=overlapInfo(c.rect,onPage(areas,c.page));
+}
+function capacityNeeded(list){
+  const counts=new Map();
+  let max=0;
+  for(const c of list){const k=(counts.get(c.page)||0)+1;counts.set(c.page,k);if(k>max)max=k}
+  return max;
+}
+function renderSearch(){
+  $("findAlerts").replaceChildren();$("matches").replaceChildren();
+  if(!searchState){$("findActions").hidden=true;$("addMatches").hidden=true;return}
+  const {searchablePages,unsearchablePages,imagePages,unresolvedPages,candidates}=searchState;
+  $("findSummary").textContent=candidates.length
+    ?t("findSummary",searchablePages.length,total(),candidates.length)
+    :t("findNone",searchablePages.length,total());
+  if(unsearchablePages.length){
+    const box=node("div",t("findUnsearchable",unsearchablePages.join(", ")),"find-note warn");
+    const row=node("div",undefined,"line");
+    for(const p of unsearchablePages.slice(0,6)){
+      const btn=node("button",t("page")+" "+p);btn.type="button";
+      btn.onclick=()=>{show(p);jump("work")};
+      row.append(btn);
+    }
+    box.append(row);$("findAlerts").append(box);
+  }
+  if(imagePages.length)$("findAlerts").append(node("div",t("findImageNote"),"find-note"));
+  for(const u of unresolvedPages){
+    const box=node("div",t("findUnresolved",u.page),"find-note warn");
+    const btn=node("button",t("findShow")+" · "+u.page);btn.type="button";
+    btn.onclick=()=>{show(u.page);jump("work")};
+    const row=node("div",undefined,"line");row.append(btn);box.append(row);
+    $("findAlerts").append(box);
+  }
+  const chosen=candidates.filter(c=>c.selected);
+  const needed=capacityNeeded(chosen),available=Math.max(0,32-areas.length);
+  const overCap=needed>available;
+  if(overCap)$("findAlerts").append(node("div",t("findCapacity",needed,available),"find-note warn"));
+  $("findActions").hidden=!candidates.length;
+  $("addMatches").hidden=!candidates.length;
+  $("addMatches").textContent=t("findAddSelected",chosen.length);
+  $("addMatches").disabled=!chosen.length||overCap||!!searchRun;
+  for(const c of candidates){
+    const cardEl=node("div",undefined,"match"+(c.selected?" selected":""));
+    const head=node("div",undefined,"match-head");
+    const label=node("label",undefined,"check");
+    const cb=node("input");cb.type="checkbox";cb.checked=c.selected;
+    cb.onchange=()=>{
+      c.selected=cb.checked;revision++;reviewed.clear();$("consent").checked=false;
+      renderSearch();draw();
+    };
+    label.append(cb,t("page")+" "+c.page);
+    const acts=node("div",undefined,"match-acts");
+    const showBtn=node("button",t("findShow"));showBtn.type="button";
+    showBtn.onclick=()=>{show(c.page);jump("work")};
+    const addBtn=node("button",t("findAddOne"));addBtn.type="button";
+    addBtn.disabled=areas.length>=32||!!searchRun;
+    addBtn.onclick=()=>acceptCandidates([c],true);
+    acts.append(showBtn,addBtn);
+    head.append(label,acts);cardEl.append(head);
+    if(c.crop){
+      const frame=node("div",undefined,"match-crop");
+      frame.append(c.crop);cardEl.append(frame);
+    }
+    if(c.broad)cardEl.append(node("p",t("findBroad"),"match-tag warn"));
+    if(c.overlap?.coveredBy)cardEl.append(node("p",t("findCovered",c.overlap.coveredBy),"match-tag"));
+    else if(c.overlap?.overlaps?.length)cardEl.append(node("p",t("findOverlap",c.overlap.overlaps.join(", ")),"match-tag warn"));
+    $("matches").append(cardEl);
+  }
+}
+function acceptCandidates(list,focusFirst=false){
+  if(stage!=="editing"||!source||running||searchRun||!list.length)return false;
+  let planned;
+  try{planned=planCommit(areas,list,32,serial)}
+  catch(e){
+    if(e.message==="capacity")tell(t("findCapacity",e.needed,e.available),"error");
+    else tell(t(["noChange","bounds"].includes(e.message)?e.message:"failure"),"error");
+    focus("status");return false;
+  }
+  serial=planned.serial;
+  const accepted=new Set(list.map(c=>c.id));
+  if(searchState){
+    for(const c of searchState.candidates)if(accepted.has(c.id)&&c.crop)release(c.crop);
+    searchState.candidates=searchState.candidates.filter(c=>!accepted.has(c.id));
+  }
+  commit(planned.areas,planned.addedIds[0]);
+  tell(t("findAdded",planned.count),"ok");
+  if(focusFirst&&list.length===1){show(list[0].page,planned.addedIds[0]);jump("work")}
+  return true;
+}
+async function runSearch(){
+  if(stage!=="editing"||!source||running)return;
+  const raw=$("query").value,matchCase=$("matchCase").checked,wholeWord=$("wholeWord").checked;
+  if(!normalizeQuery(raw,matchCase)){
+    clearSearch(false);$("findSummary").textContent=t("findEmpty");focus("query");return;
+  }
+  clearSearch(false);revision++;reviewed.clear();$("consent").checked=false;
+  const token=searchRun=new AbortController();
+  $("findBtn").disabled=true;$("findCancel").hidden=false;
+  editControls();
+  const searchablePages=[],unsearchablePages=[],imagePages=[],unresolvedPages=[],candidates=[];
+  try{
+    for(let n=1;n<=total();n++){
+      if(token.signal.aborted||searchRun!==token)return;
+      $("findSummary").textContent=t("searching")+" · "+n+" / "+total();
+      let cached=textCache.get(n);
+      if(!cached){
+        const rawPage=await extractPageText(source.doc,n);
+        if(token.signal.aborted||searchRun!==token)return;
+        cached={indexed:indexPage(rawPage),hasImages:rawPage.hasImages};
+        textCache.set(n,cached);
+      }
+      const res=findInIndex(cached.indexed,{query:raw,matchCase,wholeWord});
+      if(res.searchable)searchablePages.push(n);else unsearchablePages.push(n);
+      if(cached.hasImages)imagePages.push(n);
+      if(res.unresolved>0)unresolvedPages.push({page:n,count:res.unresolved,reasons:res.reasons});
+      if(res.candidates.length){
+        const pageCanvas=await render(source.doc,n,1400);
+        try{
+          if(token.signal.aborted||searchRun!==token)return;
+          const existing=onPage(areas,n);
+          for(const cand of res.candidates){
+            const overlap=overlapInfo(cand.rect,existing);
+            candidates.push({
+              id:"C"+(++candSerial),page:n,rect:cand.rect,broad:cand.broad,reasons:cand.reasons,
+              overlap,selected:!overlap.coveredBy,crop:candidateCrop(pageCanvas,cand.rect)
+            });
+          }
+        }finally{release(pageCanvas)}
+      }
+      await new Promise(resolve=>setTimeout(resolve,0));
+    }
+    if(token.signal.aborted||searchRun!==token)return;
+    searchRun=null;
+    searchState={searchablePages,unsearchablePages,imagePages,unresolvedPages,candidates};
+    revision++;
+    $("findCancel").hidden=true;
+    renderSearch();editControls();draw();
+  }catch{
+    for(const c of candidates)if(c.crop)release(c.crop);
+    if(searchRun===token){
+      searchRun=null;$("findCancel").hidden=true;$("findSummary").textContent="";
+      tell(t("failure"),"error");editControls();
+    }
+  }finally{
+    if(token.signal.aborted)for(const c of candidates)if(c.crop)release(c.crop);
+  }
+}
+$("findBtn").onclick=()=>runSearch();
+$("findCancel").onclick=()=>{invalidateSearch();focus("query")};
+$("findClear").onclick=()=>{invalidateSearch();$("query").value="";focus("query")};
+$("query").oninput=invalidateSearch;
+$("query").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();runSearch()}};
+$("matchCase").onchange=invalidateSearch;
+$("wholeWord").onchange=invalidateSearch;
+$("findAll").onclick=()=>{
+  if(!searchState)return;
+  for(const c of searchState.candidates)c.selected=true;
+  revision++;reviewed.clear();$("consent").checked=false;renderSearch();draw();
+};
+$("findNoneBtn").onclick=()=>{
+  if(!searchState)return;
+  for(const c of searchState.candidates)c.selected=false;
+  revision++;reviewed.clear();$("consent").checked=false;renderSearch();draw();
+};
+$("addMatches").onclick=()=>{
+  if(!searchState)return;
+  acceptCandidates(searchState.candidates.filter(c=>c.selected));
 };
 
 // Compare the same crop before and after each mask. Include surrounding
@@ -305,7 +535,7 @@ function card(n){
   el.append(header);return el;
 }
 async function inspect(start){
-  clearCanvas();const token=view;
+  clearSearch(false);clearCanvas();const token=view;
   offset=start;stage="review";revision++;gridReady=false;layout();
   $("approve").disabled=true;$("confirm").hidden=true;$("consent").checked=false;$("prepare").disabled=true;
   $("earlier").disabled=start===0;
@@ -343,7 +573,7 @@ async function inspect(start){
   }catch{if(token===view)tell(t("failure"),"error")}
 }
 $("review").onclick=()=>{
-  if(anchor||replaceId||drag||pendingCoordinates){tell(t("bounds"),"error");focus("status");return}
+  if(anchor||replaceId||drag||pendingCoordinates||searchRun){tell(t("bounds"),"error");focus("status");return}
   reviewed.clear();inspect(0);
 };
 $("earlier").onclick=()=>inspect(Math.max(0,offset-groupSize));

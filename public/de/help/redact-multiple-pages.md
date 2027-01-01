@@ -2,13 +2,14 @@
 
 https://nocostpdfedit.com/de/redact-multiple-pages
 
-Namen, Nummern oder Kopfzeilen einmal markieren und die Markierung wiederholen. Jede Seite vergleichen und die Kopie im Browser prüfen.
+Wiederholte Angaben einmal markieren oder Text lokal suchen. Jede Seite vergleichen und die Kopie im Browser prüfen.
 
 Eine PDF · Bis zu 100 Seiten, 64 MiB Eingabe und 32 Bereiche. Große Dateien können den Speicher überlasten. Signierte, verschlüsselte PDFs, Ebenen und interaktive Formulare werden nicht unterstützt. Behalte das Original.
 
 ## So geht’s
 
-- Ziehe einen Rahmen oder tippe zwei Ecken an. Wiederhole ihn auf allen, geraden, ungeraden oder ausgewählten Seiten.
+- Ziehe einen Rahmen, tippe zwei Ecken an oder suche Text lokal. Wiederhole feste Markierungen oder übernimm geprüfte Treffer.
+- Die Suche läuft lokal in diesem Tab. Suchbegriffe verlassen den Tab nicht und gehen nicht an Assistenten.
 - Nur fehlende Markierungen werden ergänzt. Vorhandene bleiben auch auf ausgelassenen Seiten erhalten.
 - Prüfe die Seitenzahlen. Beispiel 1-3, 5.
 - Vergleiche jeden Ausschnitt mit dem Original. Korrigiere verschobene Rahmen und prüfe Seiten ohne Markierungen.
@@ -21,8 +22,8 @@ Eine PDF · Bis zu 100 Seiten, 64 MiB Eingabe und 32 Bereiche. Große Dateien k�
 ## KI-Assistent verwenden
 
 - Ein Assistent mit Browser- oder Bildschirmzugriff kann private Inhalte sehen. Übe mit dem Beispiel, beende den Zugriff und öffne eigene Dateien in einem neuen Tab.
-- Die optionalen Werkzeuge teilen Seitenzahlen, Markierungs-IDs und Prüfergebnisse. Ein Assistent kann Markierungen wiederholen. Du bestimmst, was verborgen wird, bestätigst die Seiten und lädst die Kopie herunter.
-- Wiederhole M1 auf allen vier Seiten. Auf Seite 3 ist die Kontonummer nach rechts versetzt.
+- Die optionalen Werkzeuge teilen Seitenzahlen, Markierungs-IDs und Prüfergebnisse. Ein Assistent kann Markierungen wiederholen. Lokale Textsuche, Prüfung, Freigabe und Download bleiben bei dir.
+- Wiederhole M1 auf allen vier Seiten (Seite 3 ist versetzt) oder suche mit Text suchen nach „Alex Example“, um mehrere und verschobene Treffer zu testen.
 
 ## Kopie prüfen
 

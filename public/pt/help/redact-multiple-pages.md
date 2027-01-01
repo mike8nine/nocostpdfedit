@@ -2,13 +2,14 @@
 
 https://nocostpdfedit.com/pt/redact-multiple-pages
 
-Marque uma vez para ocultar um nome, número ou cabeçalho repetido. Compare cada página e verifique a cópia no navegador.
+Marque uma vez um dado repetido ou busque texto localmente. Compare cada página e verifique a cópia no navegador.
 
 Um PDF · Até 100 páginas, 64 MiB de entrada e 32 áreas. Arquivos grandes podem esgotar a memória. PDFs assinados, criptografados, com camadas ou formulários interativos não são aceitos. Guarde o original.
 
 ## Como funciona
 
-- Desenhe uma caixa ou toque em dois cantos. Repita em todas as páginas, pares, ímpares ou em um intervalo.
+- Desenhe uma caixa, toque em dois cantos ou busque texto localmente. Repita marcas fixas ou revise e aceite correspondências.
+- A busca roda localmente nesta aba. Os termos não vão para a rede nem para ferramentas de assistente.
 - Adiciona apenas as marcas ausentes. As páginas puladas mantêm suas marcas.
 - Confira os números de página. Exemplo 1-3, 5.
 - Compare cada recorte com o original. Ajuste caixas deslocadas e confira as páginas sem marcas.
@@ -21,8 +22,8 @@ Um PDF · Até 100 páginas, 64 MiB de entrada e 32 áreas. Arquivos grandes pod
 ## Usar um assistente de IA
 
 - Um assistente com acesso ao navegador ou à tela pode ver conteúdo privado. Teste o exemplo, encerre o acesso e só depois abra seus arquivos em uma nova aba.
-- As ferramentas opcionais compartilham números de página, IDs das marcas e resultados. O assistente pode repetir uma marca. Você escolhe o que ocultar, aprova as páginas e baixa a cópia.
-- Repita M1 nas quatro páginas. Na página 3 o número da conta se desloca para a direita.
+- As ferramentas opcionais compartilham números de página, IDs das marcas e resultados. O assistente pode repetir uma marca. A busca local, a revisão, a aprovação e o download ficam com você.
+- Repita M1 nas quatro páginas (a conta desloca na página 3) ou use Buscar texto com "Alex Example" para testar ocorrências repetidas e deslocadas.
 
 ## Verificar cópia
 
