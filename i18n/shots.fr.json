@@ -1,4 +1,7 @@
 {
+  "checking": "Vérification du PNG",
+  "failure": "Impossible d’ouvrir ou de vérifier l’image. Essayez des images plus petites ou un navigateur à jour.",
+  "cropRule": "Seules les images sélectionnées de même taille et sans recadrage seront modifiées. Les images ignorées restent intactes.",
   "title": "Caviarder des captures d’écran par lot",
   "lead": "Masquez une barre latérale, un nom ou une clé privée sur plusieurs captures à la fois. Vérifiez chaque aperçu et téléchargez des PNG propres dans le navigateur.",
   "drop": "Déposez des captures ici ou choisissez des fichiers",
@@ -42,7 +45,7 @@
   "cropActive": "Recadrée · {0}×{1} → {2}×{3} px",
   "cropApply": "Appliquer le recadrage",
   "cropReset": "Réinitialiser le recadrage",
-  "cropRepeat": "Appliquer aux images compatibles",
+  "cropRepeat": "Recadrer la sélection",
   "cropRepeated": "Recadrage appliqué à {0} image(s) compatible(s).",
   "cropRepeatedMixed": "Recadrage appliqué à {0} image(s). Tailles différentes ignorées : {1}.",
   "noCompat": "Aucune autre image n’a exactement ces dimensions en pixels.",

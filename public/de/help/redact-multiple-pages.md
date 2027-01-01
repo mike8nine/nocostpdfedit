@@ -10,6 +10,9 @@ Eine PDF · Bis zu 100 Seiten, 64 MiB Eingabe und 32 Bereiche. Große Dateien k�
 
 - Ziehe einen Rahmen, tippe zwei Ecken an oder suche Text lokal. Wiederhole feste Markierungen oder übernimm geprüfte Treffer.
 - Die Suche läuft lokal in diesem Tab. Suchbegriffe verlassen den Tab nicht und gehen nicht an Assistenten.
+- Vor der Prüfung die ausgewählten Treffer hinzufügen oder die Auswahl aufheben. Nur hinzugefügte Markierungen werden exportiert.
+- Deckt den ganzen Textabschnitt ab — Breite prüfen und bei Bedarf anpassen.
+- Seiten mit Bildern oder OCR-Ebene können Text enthalten, den die Suche nicht findet.
 - Nur fehlende Markierungen werden ergänzt. Vorhandene bleiben auch auf ausgelassenen Seiten erhalten.
 - Prüfe die Seitenzahlen. Beispiel 1-3, 5.
 - Vergleiche jeden Ausschnitt mit dem Original. Korrigiere verschobene Rahmen und prüfe Seiten ohne Markierungen.

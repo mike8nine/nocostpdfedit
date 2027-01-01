@@ -10,6 +10,7 @@ Fino a 40 immagini PNG o JPEG statiche · 32 MiB per file, 32 maschere. Le immag
 
 - Aggiungi o incolla screenshot, traccia una maschera opaca o un ritaglio opzionale e applica la maschera alle immagini scelte con le stesse dimensioni.
 - Aggiunge solo le maschere mancanti alle immagini scelte. Le modifiche locali restano intatte.
+- Cambieranno solo le immagini selezionate delle stesse dimensioni senza ritaglio. Le immagini saltate resteranno invariate.
 - Confronta i ritagli affiancati e la vista intera. Individua barre spostate, correggi singole immagini o salta quelle da escludere.
 - Confronta ogni ritaglio affiancato e lo screenshot intero. Stesse dimensioni possono comunque avere barre laterali spostate.
 - Dimensioni diverse. Ridisegna o rimuovi la maschera interessata.

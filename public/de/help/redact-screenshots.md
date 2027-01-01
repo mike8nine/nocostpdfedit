@@ -10,6 +10,7 @@ Bis zu 40 statische PNG- oder JPEG-Bilder · 32 MiB pro Datei, 32 Masken. Animie
 
 - Füge Screenshots hinzu oder ein, zeichne eine deckende Maske oder einen optionalen Zuschnitt und übertrage die Maske auf gleich große Bilder.
 - Ergänzt nur fehlende Masken auf ausgewählten Bildern. Einzelne Anpassungen bleiben erhalten.
+- Nur ausgewählte, gleich große Bilder ohne Zuschnitt werden geändert. Übersprungene Bilder bleiben unverändert.
 - Prüfe Ausschnittpaare und Vollansichten. Erkenne verschobene Seitenleisten, korrigiere Einzelbilder oder überspringe Bilder.
 - Vergleiche jedes Ausschnittpaar und das ganze Bild. Auch bei gleicher Größe können Leisten verschoben sein.
 - Andere Bildgröße. Zeichne die betroffene Maske neu oder entferne sie.

@@ -10,6 +10,9 @@ Jeden PDF soubor · Nejvýše 100 stran, 64 MiB na vstupu a 32 oblastí. Velké 
 
 - Nakreslete rámeček, klepněte na dva rohy nebo lokálně vyhledejte text. Opakujte pevné značky nebo potvrďte nalezené shody.
 - Hledání probíhá lokálně v této kartě. Dotazy neodcházejí na síť ani do nástrojů asistenta.
+- Před kontrolou přidejte vybrané shody nebo zrušte výběr. Exportují se jen přidané značky.
+- Zakrývá celý textový úsek — zkontrolujte šířku a případně ji upravte.
+- Strany s obrázky nebo vrstvou OCR mohou obsahovat text, který vyhledávání nenajde.
 - Přidají se jen chybějící značky. Na vynechaných stranách zůstanou původní značky.
 - Zkontrolujte čísla stran. Příklad 1-3, 5.
 - Porovnejte výřezy s originálem. Opravte posunuté rámečky a zkontrolujte strany bez značek.

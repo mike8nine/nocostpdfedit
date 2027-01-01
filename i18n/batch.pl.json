@@ -1,4 +1,7 @@
 {
+  "findPending": "Dodaj wybrane wyniki lub usuń zaznaczenie przed sprawdzeniem. Eksport obejmie tylko dodane oznaczenia.",
+  "findGrouped": "Ten prostokąt obejmuje kilka wyników ({0}). Aby ukryć je osobno, odznacz go i narysuj oddzielne prostokąty.",
+  "findLimit": "Znaleziono ponad {0} obszarów. Nic nie dodano. Wyszukaj dłuższą frazę lub zaznacz ręcznie.",
   "overlay": "Adnotacje mogą zasłaniać treść. Użyj kopii bez nakładek, aby nie ujawnić ukrytych danych.",
   "title": "Zaczernianie wielu stron PDF",
   "lead": "Zaznacz raz powtarzające się dane lub wyszukaj tekst lokalnie. Porównaj każdą stronę i sprawdź kopię w przeglądarce.",

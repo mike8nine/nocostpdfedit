@@ -1,4 +1,7 @@
 {
+  "checking": "Verifica PNG",
+  "failure": "Impossibile aprire o verificare l’immagine. Prova immagini più piccole o un browser aggiornato.",
+  "cropRule": "Cambieranno solo le immagini selezionate delle stesse dimensioni senza ritaglio. Le immagini saltate resteranno invariate.",
   "title": "Oscura più screenshot in blocco",
   "lead": "Nascondi una barra laterale, un nome o una chiave privata su più screenshot insieme. Rivedi ogni ritaglio e scarica copie PNG pulite nel browser.",
   "drop": "Trascina qui gli screenshot o scegli i file",
@@ -42,7 +45,7 @@
   "cropActive": "Ritagliata · {0}×{1} → {2}×{3} px",
   "cropApply": "Applica ritaglio",
   "cropReset": "Ripristina ritaglio",
-  "cropRepeat": "Applica ritaglio alle immagini compatibili",
+  "cropRepeat": "Applica ritaglio alla selezione",
   "cropRepeated": "Ritaglio applicato a {0} immagine/i compatibile/i.",
   "cropRepeatedMixed": "Ritaglio applicato a {0} immagine/i. Dimensioni diverse saltate: {1}.",
   "noCompat": "Nessun’altra immagine ha esattamente queste dimensioni in pixel.",

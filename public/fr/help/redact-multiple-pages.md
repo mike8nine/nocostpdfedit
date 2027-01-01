@@ -10,6 +10,9 @@ Un PDF · 100 pages, 64 Mio en entrée et 32 zones maximum. Les gros fichiers pe
 
 - Tracez un cadre, touchez deux coins ou recherchez du texte localement. Répétez une marque fixe ou validez les correspondances trouvées.
 - La recherche s’exécute localement dans cet onglet. Les requêtes restent hors réseau et hors outils d’assistant.
+- Ajoutez les résultats sélectionnés ou désélectionnez-les avant de vérifier. Seules les marques ajoutées seront exportées.
+- Couvre toute la séquence de texte — vérifiez la largeur et ajustez si nécessaire.
+- Les pages contenant des images ou un calque OCR peuvent comporter du texte introuvable par la recherche.
 - Seules les marques absentes sont ajoutées. Les pages ignorées gardent leurs marques.
 - Vérifiez les numéros de page. Exemple 1-3, 5.
 - Comparez chaque détail à l’original. Ajustez les cadres décalés et vérifiez les pages sans marque.

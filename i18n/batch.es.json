@@ -1,4 +1,7 @@
 {
+  "findPending": "Añade las coincidencias seleccionadas o borra la selección antes de revisar. Solo se exportarán las marcas añadidas.",
+  "findGrouped": "Este cuadro abarca {0} coincidencias. Para ocultarlas por separado, desmárcalo y dibuja cuadros individuales.",
+  "findLimit": "Más de {0} zonas encontradas. No se añadió ninguna. Busca una frase más larga o marca a mano.",
   "overlay": "Este PDF tiene anotaciones que pueden cubrir datos. Usa una copia sin superposiciones para evitar revelar detalles ocultos.",
   "title": "Censurar varias páginas de un PDF",
   "lead": "Marca una vez un dato repetido o busca texto localmente. Compara cada página y comprueba la copia en tu navegador.",

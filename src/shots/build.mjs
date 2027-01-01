@@ -16,7 +16,7 @@ export function buildShots({here,out,esc,baseURL,languages,sitemap,catalog,json,
 
   const links=languages.map(({site,base})=>'<link rel="alternate" hreflang="'+site.meta.htmlLang+'" href="'+baseURL+base+'/'+slug+'">').join("\n");
   const texts={},en=json("shots","en");
-  const common="private help tools privacy clear demo cancel zoom before loading checking cancelled failure unsupported assistant observe enable on off fallback commands exampleNote invalid close horizontal vertical".split(" ");
+  const common="private help tools privacy clear demo cancel zoom before loading cancelled unsupported assistant observe enable on off fallback commands exampleNote invalid close horizontal vertical".split(" ");
 
   for(const {code,editor,site,base,dir} of languages){
     const tr=json("shots",code);
@@ -38,7 +38,7 @@ export function buildShots({here,out,esc,baseURL,languages,sitemap,catalog,json,
     }));
 
     const sections=[
-      [s.how,[s.step1,s.keep,s.step2,s.inspect,s.mismatch,s.step3,s.loss,s.warning]],
+      [s.how,[s.step1,s.keep,s.cropRule,s.step2,s.inspect,s.mismatch,s.step3,s.loss,s.warning]],
       [s.assistant,[s.observe,s.aiNote,s.demoTip]],
       [s.check,[s.passed.replace("{0}","5").replace("{1}","5")+" ("+s.demo+")",s.dimsChecked,s.noMeta,s.pixelsChecked,s.warning]]
     ];

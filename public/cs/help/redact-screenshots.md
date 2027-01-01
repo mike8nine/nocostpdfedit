@@ -10,6 +10,7 @@ Až 40 statických obrázků PNG nebo JPEG · 32 MiB na soubor, 32 masek. Animov
 
 - Přidejte nebo vložte snímky, nakreslete neprůhlednou masku či volitelný ořez a použijte masku na vybrané snímky stejného rozměru.
 - Přidá jen chybějící masky na vybrané obrázky. Individuální úpravy zůstávají zachovány.
+- Změní se pouze vybrané neoříznuté obrázky stejné velikosti. Přeskočené obrázky zůstanou beze změny.
 - Porovnejte výřezy i celé náhledy. Odhalte posunuté panely, upravte jednotlivé snímky nebo vynechte nepotřebné.
 - Porovnejte všechny výřezy i celé snímky. Stejné rozměry mohou stále obsahovat posunutý panel.
 - Jiné rozměry obrázku. Překreslete nebo odeberte dotčenou masku.

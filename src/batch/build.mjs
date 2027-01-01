@@ -33,7 +33,7 @@ export function buildBatch({here,out,esc,baseURL,languages,sitemap,catalog,json,
       if(!fields[k]&&fields[k]!=="")throw Error("Missing "+code+"."+k);
       return esc(fields[k]);
     }));
-    const sections=[[s.how,[s.step1,s.findPrivacy,s.keep,s.rangeError,s.step2,s.inspect,s.mismatch,s.step3,s.loss,s.warning]],
+    const sections=[[s.how,[s.step1,s.findPrivacy,s.findPending,s.findBroad,s.findImageNote,s.keep,s.rangeError,s.step2,s.inspect,s.mismatch,s.step3,s.loss,s.warning]],
       [s.assistant,[s.observe,s.aiNote,s.demoTip]],[s.check,[s.passed.replace("{0}","4").replace("{1}","4")+" ("+s.demo+")",s.noText,s.noNotes,s.noMeta,s.warning]]];
     const names=definitions.map(d=>d.name).join(" · ");
     out(dir+"help/"+slug+".md","# "+s.title+"\n\n"+canonical+"\n\n"+s.lead+"\n\n"+s.capacity+" "+s.limits+"\n\n"+

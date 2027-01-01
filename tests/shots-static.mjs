@@ -24,6 +24,8 @@ assert.ok(headers.includes("/shots/*\n  Cache-Control: public, max-age=0, must-r
 for(const code of tool.languages){
   const prefix=code==="en"?"":code+"/";
   const page=read(prefix+slug+".html"),guide=read(prefix+"help/"+slug+".html"),md=read(prefix+"help/"+slug+".md");
+  const tr=JSON.parse(readFileSync(new URL("../i18n/shots."+code+".json",import.meta.url),"utf8"));
+  for(const k of ["checking","failure","cropRule"])assert.ok(tr[k]&&!/\bPDF\b/i.test(tr[k])&&page.includes(tr[k]),code+" shots."+k);
   const version=page.match(/\/shots\/app\.js\?v=([a-f0-9]{16})"/)[1];
   for(const name of ["app.js","model.js","image.js","zip.js","assistant.js","example.js","workspace.css"]){
     const src=readFileSync(new URL("../src/shots/"+name,import.meta.url),"utf8");
@@ -76,6 +78,10 @@ const cropRes=repeatCrop(imgs,"S1",["S2","S3"]);
 assert.deepEqual(cropRes.applied,["S2"]);
 assert.deepEqual(cropRes.skippedIncompatible,["S3"]);
 assert.deepEqual(cropRes.images[1].crop,[100,50,1000,600]);
+const protectedImages=[...imgs,{...imgs[1],id:"S4",skipped:true},{...imgs[1],id:"S5",crop:[40,50,60,80]}];
+assert.deepEqual(repeatCrop(protectedImages,"S1",["S4","S5"]).images,protectedImages);
+assert.throws(()=>repeatCrop(imgs,"S2",["S1"]),/invalid_plan/);
+assert.throws(()=>repeatMask(areas,protectedImages,"M1","S1",["S2","S4"]),/invalid_plan/);
 assert.equal(neutralFilename(0,5),"redacted-01.png");
 assert.equal(neutralFilename(9,10),"redacted-10.png");
 

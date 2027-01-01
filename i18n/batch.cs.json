@@ -1,4 +1,7 @@
 {
+  "findPending": "Před kontrolou přidejte vybrané shody nebo zrušte výběr. Exportují se jen přidané značky.",
+  "findGrouped": "Tento rámeček pokrývá více shod ({0}). Chcete-li je skrýt zvlášť, zrušte jeho výběr a nakreslete samostatné rámečky.",
+  "findLimit": "Nalezeno více než {0} oblastí. Nic se nepřidalo. Hledejte delší frázi nebo označte oblasti ručně.",
   "overlay": "Anotace mohou zakrývat obsah. Použijte kopii bez překryvů, aby se neodhalily skryté údaje.",
   "title": "Začernit více stránek PDF",
   "lead": "Skryjte opakované údaje jedním rámečkem nebo vyhledejte text lokálně. Porovnejte každou stránku a zkontrolujte kopii v prohlížeči.",

@@ -1,4 +1,7 @@
 {
+  "findPending": "Adicione as ocorrências selecionadas ou limpe a seleção antes de revisar. Só as marcas adicionadas serão exportadas.",
+  "findGrouped": "Este retângulo cobre {0} ocorrências. Para ocultá-las separadamente, desmarque-o e desenhe retângulos individuais.",
+  "findLimit": "Mais de {0} áreas encontradas. Nada foi adicionado. Pesquise uma frase mais longa ou marque manualmente.",
   "overlay": "As anotações podem encobrir informações. Use uma cópia sem sobreposições para evitar revelar dados ocultos.",
   "title": "Ocultar dados em várias páginas PDF",
   "lead": "Marque uma vez um dado repetido ou busque texto localmente. Compare cada página e verifique a cópia no navegador.",

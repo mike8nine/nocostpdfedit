@@ -71,7 +71,7 @@
     <fieldset id="findTools">
       <legend>{{find}}</legend>
       <div class="line find-row">
-        <input id="query" type="text" placeholder="{{findPlaceholder}}" aria-label="{{find}}" autocomplete="off" spellcheck="false" autocapitalize="off">
+        <input id="query" type="text" placeholder="{{findPlaceholder}}" aria-label="{{find}}" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
         <button id="findBtn" type="button">{{findAction}}</button>
         <button id="findCancel" type="button" hidden>{{cancel}}</button>
       </div>
@@ -88,6 +88,7 @@
         <button id="findClear" type="button" class="link">{{findClear}}</button>
       </div>
       <div id="matches"></div>
+      <p id="findPending" class="find-note" tabindex="-1" hidden>{{findPending}}</p>
       <button id="addMatches" type="button" class="full" hidden></button>
     </fieldset>
     <fieldset id="repeatTools">

@@ -1,4 +1,7 @@
 {
+  "checking": "Verificando PNG",
+  "failure": "Não foi possível abrir ou verificar a imagem. Tente imagens menores ou um navegador atualizado.",
+  "cropRule": "Só serão alteradas as imagens selecionadas do mesmo tamanho e sem recorte. As ignoradas ficarão intactas.",
   "title": "Ocultar dados em várias capturas de tela",
   "lead": "Esconda uma barra lateral, nome ou chave privada em várias capturas de uma só vez. Revise cada recorte e baixe cópias PNG limpas no navegador.",
   "drop": "Solte capturas aqui ou escolha arquivos",
@@ -42,7 +45,7 @@
   "cropActive": "Recortada · {0}×{1} → {2}×{3} px",
   "cropApply": "Aplicar recorte",
   "cropReset": "Redefinir recorte",
-  "cropRepeat": "Aplicar recorte às imagens compatíveis",
+  "cropRepeat": "Aplicar recorte à seleção",
   "cropRepeated": "Recorte aplicado a {0} imagem(ns) compatível(is).",
   "cropRepeatedMixed": "Recorte aplicado a {0} imagem(ns). Dimensões diferentes puladas: {1}.",
   "noCompat": "Nenhuma outra imagem tem exatamente essas dimensões em pixels.",

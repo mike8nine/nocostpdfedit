@@ -10,6 +10,9 @@ Jeden PDF · Do 100 stron, 64 MiB danych wejściowych i 32 obszarów. Przy duży
 
 - Narysuj ramkę, dotknij dwóch rogów lub wyszukaj tekst lokalnie. Powtórz stałe oznaczenia lub przejrzyj i zaakceptuj wyniki.
 - Wyszukiwanie działa lokalnie w tej karcie. Zapytania nie trafiają do sieci ani do narzędzi asystenta.
+- Dodaj wybrane wyniki lub usuń zaznaczenie przed sprawdzeniem. Eksport obejmie tylko dodane oznaczenia.
+- Obejmuje cały fragment tekstu — sprawdź szerokość i popraw w razie potrzeby.
+- Strony z obrazami lub warstwą OCR mogą zawierać tekst, którego wyszukiwanie nie wykryje.
 - Dodaje tylko brakujące oznaczenia. Pominięte strony zachowują swoje oznaczenia.
 - Sprawdź numery stron. Przykład 1-3, 5.
 - Porównaj każdy wycinek z oryginałem. Popraw przesunięte ramki i sprawdź strony bez oznaczeń.

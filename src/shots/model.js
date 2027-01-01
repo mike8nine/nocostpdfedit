@@ -72,9 +72,9 @@ export function repeatMask(areas,images,areaId,fromImageId,targetIds,{allowMisma
   const srcImg=byId.get(fromImageId);
   const area=areas.find(a=>a.id===areaId);
   const rect=area?.boxes[fromImageId];
-  if(!srcImg||!area||!validPixelRect(rect,srcImg.width,srcImg.height)||
+  if(!srcImg||srcImg.skipped||!area||!validPixelRect(rect,srcImg.width,srcImg.height)||
     !Array.isArray(targetIds)||!targetIds.length||new Set(targetIds).size!==targetIds.length||
-    !targetIds.every(id=>byId.has(id)))throw Error("invalid_plan");
+    !targetIds.every(id=>byId.has(id)&&!byId.get(id).skipped))throw Error("invalid_plan");
 
   const incompatible=targetIds.filter(id=>!Object.hasOwn(area.boxes,id)&&!compatibleDimensions(srcImg,byId.get(id)));
   if(!allowMismatch&&incompatible.length){
@@ -97,14 +97,15 @@ export function repeatMask(areas,images,areaId,fromImageId,targetIds,{allowMisma
 export function repeatCrop(images,fromImageId,targetIds){
   const byId=new Map(images.map(img=>[img.id,img]));
   const srcImg=byId.get(fromImageId);
-  if(!srcImg||!Array.isArray(targetIds)||!targetIds.length||
+  if(!srcImg||srcImg.skipped||!srcImg.crop||!validCrop(srcImg.crop,srcImg.width,srcImg.height)||
+    !Array.isArray(targetIds)||!targetIds.length||
     !targetIds.every(id=>byId.has(id)))throw Error("invalid_plan");
   const targetSet=new Set(targetIds),applied=[],skippedIncompatible=[];
   const next=images.map(img=>{
-    if(!targetSet.has(img.id)||img.id===fromImageId)return img;
+    if(!targetSet.has(img.id)||img.id===fromImageId||img.skipped||img.crop)return img;
     if(!compatibleDimensions(srcImg,img)){skippedIncompatible.push(img.id);return img}
     applied.push(img.id);
-    return {...img,crop:srcImg.crop?srcImg.crop.slice():null};
+    return {...img,crop:srcImg.crop.slice()};
   });
   return {images:next,applied,skippedIncompatible};
 }

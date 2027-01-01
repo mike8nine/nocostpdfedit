@@ -57,6 +57,27 @@ def make_transparent_fixture():
     return raw[:iend] + extra + raw[iend:]
 
 
+def filtered_png():
+    """Five filter types, split IDAT, and a black opaque center column."""
+    data = bytearray()
+    prev = bytes(12)
+    for mode in range(5):
+        row = bytes([20 + mode, 11, 92, 255, 0, 0, 0, 255, 0, 0, 0, 0])
+        data.append(mode)
+        for i, val in enumerate(row):
+            left = row[i-4] if i >= 4 else 0
+            up = prev[i]
+            corner = prev[i-4] if i >= 4 else 0
+            paeth = min((left, up, corner), key=lambda n: abs(left + up - corner - n))
+            prediction = [0, left, up, (left + up)//2, paeth][mode]
+            data.append((val - prediction) % 256)
+        prev = row
+    header = struct.pack(">IIBBBBB", 3, 5, 8, 6, 0, 0, 0)
+    compressed = zlib.compress(data)
+    return (b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", header) + png_chunk(b"IDAT", compressed[:7])
+            + png_chunk(b"IDAT", compressed[7:]) + png_chunk(b"IEND", b""))
+
+
 def make_exif_jpeg_fixture():
     """400x240 raw JPEG with EXIF Orientation=6 (90 deg CW -> upright 240x400)
     and EXIF text strings. Top-left after 90CW is raw bottom-left."""
@@ -96,11 +117,15 @@ def inspect_png_chunks(raw, label):
     while off + 12 <= len(raw):
         length = struct.unpack(">I", raw[off:off+4])[0]
         ctype = raw[off+4:off+8]
+        end = off + 12 + length
+        check(end <= len(raw) and zlib.crc32(raw[off+4:end-4]) == int.from_bytes(raw[end-4:end], "big"),
+              f"{label}: broken chunk or checksum")
         chunks.append(ctype)
         off += 12 + length
         if ctype == b"IEND":
             break
-    check(chunks and chunks[0] == b"IHDR" and chunks[-1] == b"IEND", f"{label}: malformed PNG chunks {chunks}")
+    check(off == len(raw) and chunks and chunks[0] == b"IHDR" and chunks[-1] == b"IEND" and
+          len(chunks) >= 3 and set(chunks[1:-1]) == {b"IDAT"}, f"{label}: malformed PNG or extra data")
     bad = [c for c in chunks if c not in ALLOWED_CHUNKS]
     check(not bad, f"{label}: ancillary metadata chunks retained: {bad}")
     check(b"SECRET" not in raw, f"{label}: SECRET string retained in raw PNG bytes")
@@ -125,7 +150,7 @@ def verify(name, raw):
         r, g, b, a = im.getpixel((60, 125))
         check(a == 255 and g > 150 and r < 40, f"visible green lost: {(r, g, b, a)}")
         # Verify EVERY transparent pixel (a == 0) has zeroed RGB (no hidden RGB!)
-        for r, g, b, a in im.getdata():
+        for r, g, b, a in im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata():
             if a == 0:
                 check(r == 0 and g == 0 and b == 0, f"hidden RGB survived under alpha=0: {(r, g, b, a)}")
         return
@@ -233,6 +258,7 @@ class Handler(BaseHTTPRequestHandler):
                      .replace("BUILD_ID", marker)
                      .replace("TOKEN_HERE", self.server.token)
                      .replace("TRANSPARENT_PNG_HERE", base64.b64encode(make_transparent_fixture()).decode())
+                     .replace("FILTER_PNG_HERE", base64.b64encode(filtered_png()).decode())
                      .replace("EXIF_JPEG_HERE", base64.b64encode(make_exif_jpeg_fixture()).decode())
                      .replace("APNG_HERE", base64.b64encode(make_apng_fixture()).decode()))
             data += b"\n" + suite.encode()
@@ -258,6 +284,9 @@ class Handler(BaseHTTPRequestHandler):
                 print(raw[:1600].decode(errors="replace"), flush=True)
             else:
                 verify(name, raw)
+                if self.server.output:
+                    suffix = ".zip" if name.endswith("_zip") else ".png"
+                    (self.server.output / (name + suffix)).write_bytes(raw)
                 self.server.results.add(name)
                 print("Verified", name, len(raw), flush=True)
             self.serve(b"OK")
@@ -270,11 +299,15 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--preview", action="store_true")
+    p.add_argument("--output", type=Path, help="Save verified synthetic exports for visual inspection")
     args = p.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         server.timeout = 0.5
         server.token = secrets.token_hex(16)
         server.preview = args.preview
+        server.output = args.output
+        if args.output:
+            args.output.mkdir(parents=True, exist_ok=True)
         server.offline = server.done = server.failed = False
         server.results, server.unexpected = set(), set()
         print(f"Open http://127.0.0.1:{server.server_port}{SLUG}", flush=True)

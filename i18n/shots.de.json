@@ -1,4 +1,7 @@
 {
+  "checking": "PNG wird geprüft",
+  "failure": "Das Bild konnte nicht geöffnet oder geprüft werden. Versuche es mit kleineren Bildern oder einem aktuellen Browser.",
+  "cropRule": "Nur ausgewählte, gleich große Bilder ohne Zuschnitt werden geändert. Übersprungene Bilder bleiben unverändert.",
   "title": "Mehrere Screenshots schwärzen",
   "lead": "Verdecke Seitenleisten, Namen oder Schlüssel in mehreren Screenshots zugleich. Prüfe jeden Ausschnitt und lade saubere PNG-Kopien im Browser herunter.",
   "drop": "Screenshots hier ablegen oder Dateien wählen",
@@ -42,7 +45,7 @@
   "cropActive": "Zugeschnitten · {0}×{1} → {2}×{3} px",
   "cropApply": "Zuschnitt anwenden",
   "cropReset": "Zuschnitt zurücksetzen",
-  "cropRepeat": "Zuschnitt auf kompatible Bilder anwenden",
+  "cropRepeat": "Zuschnitt auf Auswahl anwenden",
   "cropRepeated": "Zuschnitt auf {0} kompatible(s) Bild(er) angewendet.",
   "cropRepeatedMixed": "Zuschnitt auf {0} Bild(er) angewendet. Andere Größe übersprungen: {1}.",
   "noCompat": "Keine weiteren Bilder haben exakt dieselbe Pixelgröße.",

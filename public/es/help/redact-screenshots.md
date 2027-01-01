@@ -10,6 +10,7 @@ Hasta 40 imágenes PNG o JPEG estáticas · 32 MiB por archivo, 32 máscaras. Se
 
 - Añade o pega capturas, dibuja una máscara opaca o un recorte opcional y aplica la máscara a las imágenes seleccionadas del mismo tamaño.
 - Solo añade marcas faltantes en las imágenes seleccionadas. Los ajustes por imagen se conservan.
+- Solo se cambiarán las imágenes seleccionadas del mismo tamaño sin recorte. Se respetarán las imágenes omitidas.
 - Compara cada recorte emparejado y la vista completa. Detecta barras desplazadas, ajusta cada imagen u omite las que no quieras exportar.
 - Compara cada recorte y la captura completa. Mismas dimensiones pueden tener barras o menús desplazados.
 - Dimensiones distintas. Redibuja o quita la máscara afectada.

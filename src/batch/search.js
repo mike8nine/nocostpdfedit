@@ -2,7 +2,7 @@ import {unit,validRect} from "./model.js?v=BUILD_ID";
 
 const RTL=/[\u0590-\u08FF\u200F\u202B\u202E\u2067\uFB1D-\uFEFC]/;
 const LIGATURE=/[\uFB00-\uFB06]/;
-const WORD_CHAR=/[\p{L}\p{N}_]/u;
+const WORD_CHAR=/[\p{L}\p{N}\p{M}_]/u;
 
 export function applyTransform(p,m){
   return [p[0]*m[0]+p[1]*m[2]+m[4],p[0]*m[1]+p[1]*m[3]+m[5]];
@@ -48,8 +48,9 @@ export function normalizeQuery(raw,matchCase=false){
 }
 
 function isBoundary(text,start,end){
-  const before=start>0?text[start-1]:"";
-  const after=end<text.length?text[end]:"";
+  const prev=start-(/[\uDC00-\uDFFF]/.test(text[start-1])?2:1);
+  const before=prev>=0?String.fromCodePoint(text.codePointAt(prev)):"";
+  const after=end<text.length?String.fromCodePoint(text.codePointAt(end)):"";
   return (!before||!WORD_CHAR.test(before))&&(!after||!WORD_CHAR.test(after));
 }
 
@@ -69,6 +70,7 @@ function countOccurrences(text,query,wholeWord){
 }
 
 function toRect(box,vpW,vpH){
+  if(box[2]<=0||box[3]<=0||box[0]>=vpW||box[1]>=vpH)return null;
   let x1=Math.max(0,Math.floor((box[0]/vpW)*unit));
   let y1=Math.max(0,Math.floor((box[1]/vpH)*unit));
   let x2=Math.min(unit,Math.ceil((box[2]/vpW)*unit));
@@ -214,10 +216,10 @@ export function indexPage({page,viewport,items,styles={}}){
   return {page,viewport:{width:viewport.width,height:viewport.height},searchable,segments,skipped,rawText};
 }
 
-export function findInIndex(indexed,{query,matchCase=false,wholeWord=false}){
+export function findInIndex(indexed,{query,matchCase=false,wholeWord=false,maxRegions=Infinity}){
   const normQuery=normalizeQuery(query,matchCase);
   if(!normQuery)return {page:indexed.page,searchable:indexed.searchable,candidates:[],unresolved:0,reasons:[]};
-  const candidates=[],seen=new Set();
+  const candidates=[],seen=new Map();
   let matchedCount=0;
   const vpW=indexed.viewport.width,vpH=indexed.viewport.height;
 
@@ -287,9 +289,17 @@ export function findInIndex(indexed,{query,matchCase=false,wholeWord=false}){
         if(rect){
           matchedCount++;
           const key=rect.join(",");
-          if(!seen.has(key)){
-            seen.add(key);
-            candidates.push({page:indexed.page,rect,broad,reasons});
+          // A single proportional text run can contain several hits. Report
+          // them together so accepting one cannot silently cover the others.
+          const previous=seen.get(key);
+          if(previous){
+            previous.occurrences++;
+            previous.broad=true;
+          }else{
+            if(candidates.length>=maxRegions)throw Error("findLimit");
+            const candidate={page:indexed.page,rect,broad,reasons,occurrences:1};
+            seen.set(key,candidate);
+            candidates.push(candidate);
           }
         }
       }
@@ -330,7 +340,7 @@ export function overlapInfo(rect,existingBoxes){
     if(ix2>ix&&iy2>iy){
       const inter=(ix2-ix)*(iy2-iy);
       overlaps.push(box.id);
-      if(!coveredBy&&inter/area>=0.95)coveredBy=box.id;
+      if(!coveredBy&&inter===area)coveredBy=box.id;
     }
   }
   return {coveredBy,overlaps};
@@ -344,7 +354,7 @@ export function planCommit(areas,selectedCandidates,maxAreas=32,nextSerial=0){
   for(const cand of selectedCandidates||[]){
     if(!validRect(cand.rect))throw Error("bounds");
     if(!byPage.has(cand.page))byPage.set(cand.page,[]);
-    byPage.get(cand.page).push(cand.rect);
+    byPage.get(cand.page).push(cand);
   }
   let needed=0;
   for(const list of byPage.values())needed=Math.max(needed,list.length);
@@ -358,11 +368,16 @@ export function planCommit(areas,selectedCandidates,maxAreas=32,nextSerial=0){
   }
   let serial=nextSerial;
   const created=Array.from({length:needed},()=>({id:"M"+(++serial),boxes:{}}));
-  for(const [page,rects] of byPage){
-    for(let i=0;i<rects.length;i++)created[i].boxes[page]=rects[i];
+  const assignments=new Map();
+  for(const [page,matches] of byPage){
+    for(const [i,c] of matches.entries()){
+      created[i].boxes[page]=c.rect;
+      assignments.set(c,created[i].id);
+    }
   }
   return {
     areas:[...areas,...created],
+    assignments,
     serial,
     addedIds:created.map(a=>a.id),
     count:selectedCandidates.length

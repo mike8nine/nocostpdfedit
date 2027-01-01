@@ -10,6 +10,7 @@ Jusqu’à 40 images PNG ou JPEG statiques · 32 Mio par fichier, 32 masques. Le
 
 - Ajoutez ou collez des captures, tracez un masque opaque ou un recadrage facultatif, puis appliquez le masque aux images choisies de même taille.
 - Ajoute seulement les masques absents sur les images choisies. Les réglages individuels sont conservés.
+- Seules les images sélectionnées de même taille et sans recadrage seront modifiées. Les images ignorées restent intactes.
 - Inspectez les extraits côte à côte et la vue complète. Repérez les barres décalées, ajustez ou ignorez des images.
 - Comparez chaque extrait et l’image entière. Des dimensions identiques peuvent cacher une barre latérale décalée.
 - Dimensions différentes. Retracez ou retirez le masque concerné.

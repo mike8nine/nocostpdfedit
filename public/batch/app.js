@@ -1,7 +1,7 @@
-import {ready,openPDF,extractPageText,render,paint,release,exportPDF,example} from "./pdf.js?v=9ca4d0db4071d4b4";
-import {validRect,onPage,repeat,choices,missing,pixels,unit} from "./model.js?v=9ca4d0db4071d4b4";
-import {indexPage,findInIndex,normalizeQuery,overlapInfo,planCommit} from "./search.js?v=9ca4d0db4071d4b4";
-import {hostAPI,enable} from "./assistant.js?v=9ca4d0db4071d4b4";
+import {ready,openPDF,extractPageText,render,paint,release,exportPDF,example} from "./pdf.js?v=5ffbd6881b2f1c6a";
+import {validRect,onPage,repeat,choices,missing,pixels,unit} from "./model.js?v=5ffbd6881b2f1c6a";
+import {indexPage,findInIndex,normalizeQuery,overlapInfo,planCommit} from "./search.js?v=5ffbd6881b2f1c6a";
+import {hostAPI,enable} from "./assistant.js?v=5ffbd6881b2f1c6a";
 
 const $=id=>document.getElementById(id);
 const words=JSON.parse($("strings").content.textContent);
@@ -18,7 +18,10 @@ let source=null,areas=[],undo=[],current=1,selected=null,serial=0,revision=1;
 let stage="loading",sample=false,result=null,progress=null,running=null,tools=null;
 let original=null,anchor=null,drag=null,replaceId=null,view=0,offset=0,gridReady=false;
 const reviewed=new Set(),edgeWarnings=new Set(),textCache=new Map();
-let pendingCoordinates=false,searchRun=null,searchState=null,candSerial=0;
+let pendingCoordinates=false,searchRun=null,searchState=null;
+// Each visual preview can retain up to 90,000 pixels. Refuse the whole
+// search with an explicit warning before an overly broad query exhausts RAM.
+const maxSearchRegions=200;
 const total=()=>source?.sizes.length||0;
 const pages=()=>Array.from({length:total()},(_,i)=>i+1);
 const placements=()=>areas.reduce((sum,a)=>sum+Object.keys(a.boxes).length,0);
@@ -56,12 +59,14 @@ function clearCanvas(){
 function clearSearch(clearInput=false){
   searchRun?.abort();searchRun=null;
   if(searchState){
-    for(const c of searchState.candidates)if(c.crop)release(c.crop);
+    for(const c of searchState.all)if(c.crop)release(c.crop);
     searchState=null;
   }
   $("matches").replaceChildren();
   $("findAlerts").replaceChildren();
   $("findSummary").textContent="";
+  $("findPending").hidden=true;
+  if($("status").textContent===t("findPending"))tell();
   $("findActions").hidden=true;
   $("addMatches").hidden=true;
   $("findCancel").hidden=true;
@@ -75,14 +80,14 @@ function clearSearch(clearInput=false){
 function invalidateSearch(){
   if(!searchRun&&!searchState&&!$("findSummary").textContent)return;
   clearSearch(false);revision++;reviewed.clear();$("consent").checked=false;
-  if(stage==="editing"){editControls();draw()}
+  if(stage==="editing"){syncSearchControls();draw()}
 }
 function reset(){
   running?.abort();running=null;progress=null;
   clearSearch(true);textCache.clear();
   clearCanvas();disposeResult();stopTools();
   source?.doc.destroy().catch(()=>{});source=null;
-  areas=[];undo=[];selected=null;current=1;sample=false;serial=0;candSerial=0;edgeWarnings.clear();pendingCoordinates=false;
+  areas=[];undo=[];selected=null;current=1;sample=false;serial=0;edgeWarnings.clear();pendingCoordinates=false;
   reviewed.clear();$("consent").checked=false;$("grid").replaceChildren();
   $("marks").replaceChildren();$("page").replaceChildren();
   $("mode").value="all";$("range").hidden=true;$("range").value=$("except").value="";
@@ -164,14 +169,17 @@ function editControls(){
   $("editTools").hidden=!active();
   $("apply").disabled=!active()||!original;
   $("repeatTools").disabled=!active()?.rect||total()<2||!original;
-  $("review").disabled=!areas.length||!original||!!searchRun;
   $("create").disabled=!original;
+  syncSearchControls();
+  syncFields(active()?.rect);
+  updateTip();
+}
+function syncSearchControls(){
+  $("review").disabled=!areas.length||!original||!!searchRun;
   $("findBtn").disabled=!original||!!searchRun;
   $("query").disabled=!original;
   $("matchCase").disabled=!original;
   $("wholeWord").disabled=!original;
-  syncFields(active()?.rect);
-  updateTip();
 }
 function updateTip(){
   const key=anchor?"second":replaceId?"adjust":here().some(a=>!a.rect)?"mismatch":"draw";
@@ -325,7 +333,16 @@ function candidateCrop(c,rect){
 }
 function refreshOverlaps(){
   if(!searchState)return;
-  for(const c of searchState.candidates)c.overlap=overlapInfo(c.rect,onPage(areas,c.page));
+  // Keep the link only inside this search. Undo or removal restores the
+  // proposal, but a later query cannot revive an earlier private preview.
+  searchState.candidates=searchState.all.filter(c=>{
+    const here=onPage(areas,c.page);
+    if(c.addedId&&here.some(a=>a.id===c.addedId))return false;
+    const next=overlapInfo(c.rect,here);
+    if(!c.manualSelection)c.selected=!next.coveredBy;
+    c.overlap=next;
+    return true;
+  });
 }
 function capacityNeeded(list){
   const counts=new Map();
@@ -337,8 +354,8 @@ function renderSearch(){
   $("findAlerts").replaceChildren();$("matches").replaceChildren();
   if(!searchState){$("findActions").hidden=true;$("addMatches").hidden=true;return}
   const {searchablePages,unsearchablePages,imagePages,unresolvedPages,candidates}=searchState;
-  $("findSummary").textContent=candidates.length
-    ?t("findSummary",searchablePages.length,total(),candidates.length)
+  $("findSummary").textContent=searchState.hits
+    ?t("findSummary",searchablePages.length,total(),searchState.hits)
     :t("findNone",searchablePages.length,total());
   if(unsearchablePages.length){
     const box=node("div",t("findUnsearchable",unsearchablePages.join(", ")),"find-note warn");
@@ -350,7 +367,7 @@ function renderSearch(){
     }
     box.append(row);$("findAlerts").append(box);
   }
-  if(imagePages.length)$("findAlerts").append(node("div",t("findImageNote"),"find-note"));
+  if(imagePages.length)$("findAlerts").append(node("div",t("findImageNote")+" "+t("page")+" · "+imagePages.join(", "),"find-note"));
   for(const u of unresolvedPages){
     const box=node("div",t("findUnresolved",u.page),"find-note warn");
     const btn=node("button",t("findShow")+" · "+u.page);btn.type="button";
@@ -359,23 +376,26 @@ function renderSearch(){
     $("findAlerts").append(box);
   }
   const chosen=candidates.filter(c=>c.selected);
+  $("findPending").hidden=!chosen.length;
+  if(!chosen.length&&$("status").textContent===t("findPending"))tell();
   const needed=capacityNeeded(chosen),available=Math.max(0,32-areas.length);
   const overCap=needed>available;
   if(overCap)$("findAlerts").append(node("div",t("findCapacity",needed,available),"find-note warn"));
-  $("findActions").hidden=!candidates.length;
+  $("findActions").hidden=false;
+  $("findAll").hidden=$("findNoneBtn").hidden=!candidates.length;
   $("addMatches").hidden=!candidates.length;
   $("addMatches").textContent=t("findAddSelected",chosen.length);
   $("addMatches").disabled=!chosen.length||overCap||!!searchRun;
-  for(const c of candidates){
+  for(const [idx,c] of candidates.entries()){
     const cardEl=node("div",undefined,"match"+(c.selected?" selected":""));
     const head=node("div",undefined,"match-head");
     const label=node("label",undefined,"check");
     const cb=node("input");cb.type="checkbox";cb.checked=c.selected;
     cb.onchange=()=>{
-      c.selected=cb.checked;revision++;reviewed.clear();$("consent").checked=false;
-      renderSearch();draw();
+      c.selected=cb.checked;c.manualSelection=true;revision++;reviewed.clear();$("consent").checked=false;
+      renderSearch();draw();$("matches").children[idx].querySelector("input").focus({preventScroll:true});
     };
-    label.append(cb,t("page")+" "+c.page);
+    label.append(cb,t("page")+" "+c.page+" · #"+c.number);
     const acts=node("div",undefined,"match-acts");
     const showBtn=node("button",t("findShow"));showBtn.type="button";
     showBtn.onclick=()=>{show(c.page);jump("work")};
@@ -388,7 +408,8 @@ function renderSearch(){
       const frame=node("div",undefined,"match-crop");
       frame.append(c.crop);cardEl.append(frame);
     }
-    if(c.broad)cardEl.append(node("p",t("findBroad"),"match-tag warn"));
+    if(c.occurrences>1)cardEl.append(node("p",t("findGrouped",c.occurrences),"match-tag warn"));
+    else if(c.broad)cardEl.append(node("p",t("findBroad"),"match-tag warn"));
     if(c.overlap?.coveredBy)cardEl.append(node("p",t("findCovered",c.overlap.coveredBy),"match-tag"));
     else if(c.overlap?.overlaps?.length)cardEl.append(node("p",t("findOverlap",c.overlap.overlaps.join(", ")),"match-tag warn"));
     $("matches").append(cardEl);
@@ -396,6 +417,7 @@ function renderSearch(){
 }
 function acceptCandidates(list,focusFirst=false){
   if(stage!=="editing"||!source||running||searchRun||!list.length)return false;
+  if(drag||anchor||replaceId||pendingCoordinates){tell(t("bounds"),"error");focus("status");return false}
   let planned;
   try{planned=planCommit(areas,list,32,serial)}
   catch(e){
@@ -404,11 +426,7 @@ function acceptCandidates(list,focusFirst=false){
     focus("status");return false;
   }
   serial=planned.serial;
-  const accepted=new Set(list.map(c=>c.id));
-  if(searchState){
-    for(const c of searchState.candidates)if(accepted.has(c.id)&&c.crop)release(c.crop);
-    searchState.candidates=searchState.candidates.filter(c=>!accepted.has(c.id));
-  }
+  for(const c of list)c.addedId=planned.assignments.get(c);
   commit(planned.areas,planned.addedIds[0]);
   tell(t("findAdded",planned.count),"ok");
   if(focusFirst&&list.length===1){show(list[0].page,planned.addedIds[0]);jump("work")}
@@ -423,7 +441,7 @@ async function runSearch(){
   clearSearch(false);revision++;reviewed.clear();$("consent").checked=false;
   const token=searchRun=new AbortController();
   $("findBtn").disabled=true;$("findCancel").hidden=false;
-  editControls();
+  syncSearchControls();draw();tell();
   const searchablePages=[],unsearchablePages=[],imagePages=[],unresolvedPages=[],candidates=[];
   try{
     for(let n=1;n<=total();n++){
@@ -431,24 +449,24 @@ async function runSearch(){
       $("findSummary").textContent=t("searching")+" · "+n+" / "+total();
       let cached=textCache.get(n);
       if(!cached){
-        const rawPage=await extractPageText(source.doc,n);
+        const rawPage=await extractPageText(source.doc,n,token.signal);
         if(token.signal.aborted||searchRun!==token)return;
         cached={indexed:indexPage(rawPage),hasImages:rawPage.hasImages};
         textCache.set(n,cached);
       }
-      const res=findInIndex(cached.indexed,{query:raw,matchCase,wholeWord});
+      const res=findInIndex(cached.indexed,{query:raw,matchCase,wholeWord,maxRegions:maxSearchRegions-candidates.length});
       if(res.searchable)searchablePages.push(n);else unsearchablePages.push(n);
       if(cached.hasImages)imagePages.push(n);
       if(res.unresolved>0)unresolvedPages.push({page:n,count:res.unresolved,reasons:res.reasons});
       if(res.candidates.length){
-        const pageCanvas=await render(source.doc,n,1400);
+        const pageCanvas=await render(source.doc,n,1400,token.signal);
         try{
           if(token.signal.aborted||searchRun!==token)return;
           const existing=onPage(areas,n);
           for(const cand of res.candidates){
             const overlap=overlapInfo(cand.rect,existing);
             candidates.push({
-              id:"C"+(++candSerial),page:n,rect:cand.rect,broad:cand.broad,reasons:cand.reasons,
+              ...cand,number:candidates.length+1,
               overlap,selected:!overlap.coveredBy,crop:candidateCrop(pageCanvas,cand.rect)
             });
           }
@@ -458,15 +476,18 @@ async function runSearch(){
     }
     if(token.signal.aborted||searchRun!==token)return;
     searchRun=null;
-    searchState={searchablePages,unsearchablePages,imagePages,unresolvedPages,candidates};
+    const hits=candidates.reduce((n,c)=>n+c.occurrences,0);
+    searchState={searchablePages,unsearchablePages,imagePages,unresolvedPages,all:candidates,hits};
+    refreshOverlaps();
     revision++;
     $("findCancel").hidden=true;
-    renderSearch();editControls();draw();
-  }catch{
+    renderSearch();syncSearchControls();draw();
+  }catch(e){
     for(const c of candidates)if(c.crop)release(c.crop);
     if(searchRun===token){
-      searchRun=null;$("findCancel").hidden=true;$("findSummary").textContent="";
-      tell(t("failure"),"error");editControls();
+      searchRun=null;$("findCancel").hidden=true;
+      $("findSummary").textContent=e.message==="findLimit"?t("findLimit",maxSearchRegions):t("failure");
+      syncSearchControls();draw();
     }
   }finally{
     if(token.signal.aborted)for(const c of candidates)if(c.crop)release(c.crop);
@@ -476,17 +497,17 @@ $("findBtn").onclick=()=>runSearch();
 $("findCancel").onclick=()=>{invalidateSearch();focus("query")};
 $("findClear").onclick=()=>{invalidateSearch();$("query").value="";focus("query")};
 $("query").oninput=invalidateSearch;
-$("query").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();runSearch()}};
+$("query").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();runSearch()}};
 $("matchCase").onchange=invalidateSearch;
 $("wholeWord").onchange=invalidateSearch;
 $("findAll").onclick=()=>{
   if(!searchState)return;
-  for(const c of searchState.candidates)c.selected=true;
+  for(const c of searchState.candidates){c.selected=true;c.manualSelection=true}
   revision++;reviewed.clear();$("consent").checked=false;renderSearch();draw();
 };
 $("findNoneBtn").onclick=()=>{
   if(!searchState)return;
-  for(const c of searchState.candidates)c.selected=false;
+  for(const c of searchState.candidates){c.selected=false;c.manualSelection=true}
   revision++;reviewed.clear();$("consent").checked=false;renderSearch();draw();
 };
 $("addMatches").onclick=()=>{
@@ -574,6 +595,10 @@ async function inspect(start){
 }
 $("review").onclick=()=>{
   if(anchor||replaceId||drag||pendingCoordinates||searchRun){tell(t("bounds"),"error");focus("status");return}
+  if(searchState?.candidates.some(c=>c.selected)){
+    tell(t("findPending"),"error");
+    focus("findPending");return;
+  }
   reviewed.clear();inspect(0);
 };
 $("earlier").onclick=()=>inspect(Math.max(0,offset-groupSize));

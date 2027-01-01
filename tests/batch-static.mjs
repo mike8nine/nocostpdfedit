@@ -68,6 +68,16 @@ const broadRes=findInPage({page:1,viewport:vp,items:[run("Holder: Alex Example",
 assert.equal(broadRes.candidates.length,1);
 assert.equal(broadRes.candidates[0].broad,true);
 assert.ok(broadRes.candidates[0].reasons.includes("partial_run"));
+const twice=findInPage({page:1,viewport:vp,items:[run("Alex Alex",50,700,70)],query:"Alex"});
+assert.equal(twice.candidates.length,1);
+assert.equal(twice.candidates[0].occurrences,2);
+assert.equal(twice.candidates[0].broad,true);
+for(const str of ["𐐀Alex","Alex𐐀","Alex\u0301"]){
+  assert.equal(findInPage({page:1,viewport:vp,items:[run(str,50,700,70)],query:"Alex",wholeWord:true}).candidates.length,0);
+}
+const outside=findInPage({page:1,viewport:vp,items:[run("Alex",700,700,30)],query:"Alex"});
+assert.equal(outside.candidates.length,0);
+assert.ok(outside.unresolved);
 const rtlRes=findInPage({page:1,viewport:vp,items:[{...run("SECRET",50,700,50),dir:"rtl"}],query:"SECRET"});
 assert.equal(rtlRes.candidates.length,0);
 assert.ok(rtlRes.unresolved>=1&&rtlRes.reasons.includes("rtl"));
@@ -88,6 +98,9 @@ assert.equal(ov.coveredBy,"M1");
 const part=overlapInfo([1000,1000,1000,500],[{id:"M1",rect:[1500,1000,1000,500]}]);
 assert.equal(part.coveredBy,null);
 assert.deepEqual(part.overlaps,["M1"]);
+for(const w of [950,999]){
+  assert.deepEqual(overlapInfo([0,0,1000,100],[{id:"M1",rect:[0,0,w,100]}]),{coveredBy:null,overlaps:["M1"]});
+}
 const baseAreas=[{id:"M1",boxes:{1:[100,100,500,500]}}];
 const plan=planCommit(baseAreas,[
   {page:1,rect:[2000,1000,1000,300]},

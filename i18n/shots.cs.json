@@ -1,4 +1,7 @@
 {
+  "checking": "Kontrola PNG",
+  "failure": "Obrázek nelze otevřít nebo ověřit. Zkuste menší obrázky nebo aktuální prohlížeč.",
+  "cropRule": "Změní se pouze vybrané neoříznuté obrázky stejné velikosti. Přeskočené obrázky zůstanou beze změny.",
   "title": "Hromadné začernění snímků obrazovky",
   "lead": "Skryjte soukromý postranní panel, jméno nebo klíč na více snímcích najednou. Zkontrolujte výřezy a stáhněte čisté PNG kopie v prohlížeči.",
   "drop": "Přetáhněte snímky sem nebo vyberte soubory",
@@ -42,7 +45,7 @@
   "cropActive": "Oříznuto · {0}×{1} → {2}×{3} px",
   "cropApply": "Použít ořez",
   "cropReset": "Zrušit ořez",
-  "cropRepeat": "Použít ořez na shodné obrázky",
+  "cropRepeat": "Použít ořez na výběr",
   "cropRepeated": "Ořez použit na {0} kompatibilních obrázků.",
   "cropRepeatedMixed": "Ořez použit na {0} obrázků. Přeskočeny jiné rozměry: {1}.",
   "noCompat": "Žádné další obrázky nemají přesně stejné rozměry.",

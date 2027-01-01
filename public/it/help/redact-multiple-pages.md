@@ -10,6 +10,9 @@ Un PDF · Fino a 100 pagine, 64 MiB in ingresso e 32 aree. I file grandi possono
 
 - Traccia un riquadro, tocca due angoli o cerca testo in locale. Ripeti i segni fissi oppure rivedi e accetta le corrispondenze.
 - La ricerca avviene in locale in questa scheda. I termini non vanno in rete né negli strumenti dell’assistente.
+- Aggiungi i risultati selezionati o deselezionali prima della verifica. Solo i segni aggiunti verranno esportati.
+- Copre l’intero segmento di testo — verifica la larghezza e regola se necessario.
+- Le pagine con immagini o livello OCR possono contenere testo che la ricerca non trova.
 - Aggiunge solo i segni mancanti. Le pagine saltate conservano i segni esistenti.
 - Verifica i numeri di pagina. Esempio 1-3, 5.
 - Confronta ogni dettaglio con l’originale. Correggi i riquadri spostati e verifica le pagine senza segni.

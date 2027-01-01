@@ -1,4 +1,7 @@
 {
+  "findPending": "Vor der Prüfung die ausgewählten Treffer hinzufügen oder die Auswahl aufheben. Nur hinzugefügte Markierungen werden exportiert.",
+  "findGrouped": "Dieses Feld umfasst {0} Treffer. Für einzelne Markierungen die Auswahl aufheben und separate Felder zeichnen.",
+  "findLimit": "Mehr als {0} Bereiche gefunden. Nichts hinzugefügt. Längeren Text suchen oder manuell markieren.",
   "overlay": "Anmerkungen in dieser PDF können Inhalte verdecken. Verwende eine Kopie ohne Überlagerungen, damit keine verborgenen Angaben sichtbar werden.",
   "title": "Mehrere PDF-Seiten schwärzen",
   "lead": "Wiederholte Angaben einmal markieren oder Text lokal suchen. Jede Seite vergleichen und die Kopie im Browser prüfen.",

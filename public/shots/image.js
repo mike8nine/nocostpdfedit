@@ -1,5 +1,5 @@
-import {MAX_FILE_BYTES,MAX_SIDE,MAX_PIXELS,resolveImageGeometry,neutralFilename} from "./model.js?v=ffcba693a2a738c1";
-import {buildZip} from "./zip.js?v=ffcba693a2a738c1";
+import {MAX_FILE_BYTES,MAX_SIDE,MAX_PIXELS,resolveImageGeometry,neutralFilename} from "./model.js?v=cb737dc470867f38";
+import {buildZip,crc32} from "./zip.js?v=cb737dc470867f38";
 
 const PNG_SIG=[0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A];
 const ALLOWED_OUT_CHUNKS=new Set(["IHDR","PLTE","tRNS","IDAT","IEND"]);
@@ -18,12 +18,14 @@ export function parsePngChunks(bytes){
     const len=u32be(bytes,off);
     const type=chunkType(bytes,off+4);
     const end=off+12+len;
-    if(end>bytes.length||len>0x7fffffff)throw Error("invalid");
+    if(end>bytes.length||len>0x7fffffff||chunks.length>=65536||
+      crc32(bytes.subarray(off+4,end-4))!==u32be(bytes,end-4))throw Error("invalid");
     chunks.push({type,off,len,end});
     off=end;
     if(type==="IEND"){sawIEND=true;break}
   }
-  if(!sawIEND||!chunks.length||chunks[0].type!=="IHDR"||chunks[0].len!==13)throw Error("invalid");
+  if(!sawIEND||off!==bytes.length||chunks.at(-1).len||chunks[0].type!=="IHDR"||chunks[0].len!==13||
+    chunks.slice(1).some(c=>c.type==="IHDR")||!chunks.some(c=>c.type==="IDAT"))throw Error("invalid");
   const ihdrOff=chunks[0].off+8;
   const width=u32be(bytes,ihdrOff),height=u32be(bytes,ihdrOff+4);
   if(!width||!height)throw Error("invalid");
@@ -46,6 +48,29 @@ export function stripPngMetadata(bytes){
   return out;
 }
 
+// Bound JPEG allocation before decoding, including progressive frames. EXIF
+// rotation swaps the sides but leaves the side and area limits unchanged.
+function checkJpegFrame(bytes){
+  let pos=2;
+  while(pos+4<=bytes.length){
+    if(bytes[pos]!==255)break;
+    while(bytes[pos]===255)pos++;
+    const marker=bytes[pos++];
+    if(marker===0xda||marker===0xd9)break;
+    const length=bytes[pos]*256+bytes[pos+1];
+    if(length<2||pos+length>bytes.length)break;
+    if(marker>=0xc0&&marker<=0xcf&&![0xc4,0xc8,0xcc].includes(marker)){
+      if(length<8)break;
+      const h=bytes[pos+3]*256+bytes[pos+4],w=bytes[pos+5]*256+bytes[pos+6];
+      if(!w||!h)break;
+      if(Math.max(w,h)>MAX_SIDE||w*h>MAX_PIXELS)throw Error("capacity");
+      return;
+    }
+    pos+=length;
+  }
+  throw Error("invalid");
+}
+
 export function inspectImageBytes(bytes){
   if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>MAX_FILE_BYTES)throw Error("capacity");
   if(bytes.length>=8&&PNG_SIG.every((v,i)=>bytes[i]===v)){
@@ -55,6 +80,7 @@ export function inspectImageBytes(bytes){
     return {kind:"png",mime:"image/png"};
   }
   if(bytes.length>=4&&bytes[0]===0xFF&&bytes[1]===0xD8&&bytes[2]===0xFF){
+    checkJpegFrame(bytes);
     return {kind:"jpeg",mime:"image/jpeg"};
   }
   throw Error("unsupported");
@@ -177,42 +203,67 @@ function toPngBlob(canvas){
 
 function requireCheck(ok){if(!ok)throw Error("failure")}
 
+function paeth(a,b,c){
+  const p=a+b-c,da=Math.abs(p-a),db=Math.abs(p-b),dc=Math.abs(p-c);
+  return da<=db&&da<=dc?a:db<=dc?b:c;
+}
+
+// Canvas discards RGB at zero alpha when it premultiplies pixels. Verify
+// the encoded scanlines instead. Only accept the narrow format we export
+// (non-interlaced, 8-bit RGB or RGBA) and keep just two rows in memory.
+async function checkScanlines(bytes,chunks,width,height,masks,signal){
+  const channels=bytes[25]===6?4:3;
+  requireCheck(bytes[24]===8&&[2,6].includes(bytes[25])&&bytes[26]===0&&bytes[27]===0&&bytes[28]===0);
+  const idats=chunks.slice(1,-1);
+  requireCheck(idats.every(c=>c.type==="IDAT"));
+  const compressed=new Blob(idats.map(c=>bytes.subarray(c.off+8,c.end-4)));
+  const reader=compressed.stream().pipeThrough(new DecompressionStream("deflate"),{signal}).getReader();
+  const stride=1+width*channels;
+  let row=new Uint8Array(stride),prev=new Uint8Array(stride),used=0,y=0;
+  try{
+    while(true){
+      signal.throwIfAborted();
+      const {value,done}=await reader.read();
+      if(done)break;
+      for(let offset=0;offset<value.length;){
+        requireCheck(y<height);
+        const n=Math.min(stride-used,value.length-offset);
+        row.set(value.subarray(offset,offset+n),used);
+        offset+=n;used+=n;
+        if(used<stride)continue;
+        const filter=row[0];
+        requireCheck(filter<=4);
+        if(filter)for(let i=1;i<stride;i++){
+          const a=i>channels?row[i-channels]:0,b=prev[i],c=i>channels?prev[i-channels]:0;
+          row[i]+=filter===1?a:filter===2?b:filter===3?(a+b)>>>1:paeth(a,b,c);
+        }
+        if(channels===4)for(let i=1;i<stride;i+=4){
+          if(row[i+3]===0)requireCheck((row[i]|row[i+1]|row[i+2])===0);
+        }
+        for(const {rect:[x,top,w,h]} of masks){
+          if(y<top||y>=top+h)continue;
+          for(let i=1+x*channels,end=i+w*channels;i<end;i+=channels)
+            requireCheck((row[i]|row[i+1]|row[i+2])===0&&(channels===3||row[i+3]===255));
+        }
+        const swap=prev;prev=row;row=swap;
+        used=0;y++;
+      }
+    }
+    requireCheck(y===height&&!used);
+  }finally{await reader.cancel().catch(()=>{})}
+}
+
 export async function verifyPng(cleanBytes,resolved,signal){
   signal.throwIfAborted();
   const {chunks,width,height}=parsePngChunks(cleanBytes);
   requireCheck(width===resolved.outWidth&&height===resolved.outHeight);
-  requireCheck(chunks.every(c=>ALLOWED_OUT_CHUNKS.has(c.type)));
+  requireCheck(width*height<=MAX_PIXELS&&Math.max(width,height)<=MAX_SIDE);
+  await checkScanlines(cleanBytes,chunks,width,height,resolved.activeMasks,signal);
+  signal.throwIfAborted();
   const blob=new Blob([cleanBytes],{type:"image/png"});
-  const bmp=await decodeOriented(blob);
-  const c=document.createElement("canvas");
-  try{
-    const bw=bmp.naturalWidth||bmp.width,bh=bmp.naturalHeight||bmp.height;
-    requireCheck(bw===resolved.outWidth&&bh===resolved.outHeight);
-    c.width=bw;c.height=bh;
-    const ctx=c.getContext("2d",{willReadFrequently:true});
-    requireCheck(Boolean(ctx));
-    ctx.drawImage(bmp,0,0);
-    requireCheck(!ctx.isContextLost?.());
-    for(const {rect:[mx,my,mw,mh]} of resolved.activeMasks){
-      signal.throwIfAborted();
-      const d=ctx.getImageData(mx,my,mw,mh).data;
-      for(let i=0;i<d.length;i+=4)
-        requireCheck(d[i]===0&&d[i+1]===0&&d[i+2]===0&&d[i+3]===255);
-    }
-    // Verify zero hidden RGB behind fully transparent pixels across the image
-    for(let y=0;y<bh;y+=256){
-      signal.throwIfAborted();
-      const rows=Math.min(256,bh-y);
-      const d=ctx.getImageData(0,y,bw,rows).data;
-      for(let i=0;i<d.length;i+=4){
-        if(d[i+3]===0)requireCheck(d[i]===0&&d[i+1]===0&&d[i+2]===0);
-      }
-    }
-    return {blob,bytes:cleanBytes,width:bw,height:bh,masksChecked:resolved.activeMasks.length};
-  }finally{
-    bmp.close?.();
-    release(c);
-  }
+  const decoded=await renderToCanvas(blob,160);
+  requireCheck(decoded.width===width&&decoded.height===height);
+  return {blob,bytes:cleanBytes,width,height,thumb:decoded.canvas,masksChecked:resolved.activeMasks.length};
 }
 
 export async function exportScreenshots(images,areas,signal,progress){
@@ -243,19 +294,15 @@ export async function exportScreenshots(images,areas,signal,progress){
       requireCheck(!ctx.isContextLost?.());
       // Directly overwrite pixels: scrub hidden RGB on alpha===0 and force
       // masked pixels to opaque solid black (0, 0, 0, 255).
-      const frame=ctx.getImageData(0,0,cw,ch);
-      const data=frame.data;
-      for(let p=0;p<data.length;p+=4){
-        if(data[p+3]===0){data[p]=0;data[p+1]=0;data[p+2]=0}
-      }
-      for(const {rect:[mx,my,mw,mh]} of resolved.activeMasks){
-        for(let row=my;row<my+mh;row++){
-          let p=(row*cw+mx)*4;
-          const end=p+mw*4;
-          while(p<end){data[p++]=0;data[p++]=0;data[p++]=0;data[p++]=255}
+      for(let y=0;y<ch;y+=256){
+        const frame=ctx.getImageData(0,y,cw,Math.min(256,ch-y));
+        const data=frame.data;
+        for(let p=0;p<data.length;p+=4){
+          if(data[p+3]===0){data[p]=0;data[p+1]=0;data[p+2]=0}
         }
+        ctx.putImageData(frame,0,y);
       }
-      ctx.putImageData(frame,0,0);
+      paintMasks(c,resolved.activeMasks.map(m=>m.rect));
       signal.throwIfAborted();
       const pngBlob=await toPngBlob(c);
       rawBytes=new Uint8Array(await pngBlob.arrayBuffer());
@@ -274,6 +321,7 @@ export async function exportScreenshots(images,areas,signal,progress){
       imageId:img.id,
       filename:neutralFilename(i,included.length),
       blob:verified.blob,
+      thumb:verified.thumb,
       bytes:verified.bytes,
       width:verified.width,
       height:verified.height,

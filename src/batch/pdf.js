@@ -61,13 +61,26 @@ export async function openPDF(file){
   }catch(e){await doc.destroy();throw e}
 }
 
-const imageOps=new Set(["paintImageXObject","paintInlineImageXObject","paintJpegXObject"].map(k=>reader.OPS[k]).filter(Number.isInteger));
-export async function extractPageText(doc,n){
-  const pg=await doc.getPage(n);
+const imageOps=new Set(Object.entries(reader.OPS).filter(([name])=>/^paint(?:Inline|Jpeg)?Image/.test(name)).map(([,id])=>id));
+// Destroying a PDF.js worker can leave outstanding page requests pending.
+// Let Clear and Cancel release the search immediately in that case.
+function untilCancelled(promise,signal){
+  if(!signal)return promise;
+  return new Promise((resolve,reject)=>{
+    const abort=()=>reject(signal.reason);
+    if(signal.aborted)abort();
+    else signal.addEventListener("abort",abort,{once:true});
+    promise.then(resolve,reject).finally(()=>signal.removeEventListener("abort",abort));
+  });
+}
+export async function extractPageText(doc,n,signal){
+  const pg=await untilCancelled(doc.getPage(n),signal);
   try{
+    signal?.throwIfAborted();
     const vp=pg.getViewport({scale:1});
-    const content=await pg.getTextContent({disableNormalization:false});
-    const ops=await pg.getOperatorList();
+    const content=await untilCancelled(pg.getTextContent({disableNormalization:false}),signal);
+    signal?.throwIfAborted();
+    const ops=await untilCancelled(pg.getOperatorList(),signal);
     const hasImages=ops.fnArray.some(op=>imageOps.has(op));
     return {
       page:n,
@@ -80,8 +93,10 @@ export async function extractPageText(doc,n){
 }
 
 export function release(c){c.width=c.height=0}
-export async function render(doc,n,edge=2000){
-  const pg=await doc.getPage(n),v=pg.getViewport({scale:1});
+export async function render(doc,n,edge=2000,signal){
+  const pg=await untilCancelled(doc.getPage(n),signal);
+  signal?.throwIfAborted();
+  const v=pg.getViewport({scale:1});
   const scale=Math.min(4,edge/Math.max(v.width,v.height));
   const vp=pg.getViewport({scale});
   const c=document.createElement("canvas");
@@ -91,8 +106,12 @@ export async function render(doc,n,edge=2000){
   try{
     // Round up the canvas dimensions and match them exactly. Annotations,
     // popups, links and form appearances never enter the new image.
-    await pg.render({canvasContext:ctx,viewport:vp,background:"white",annotationMode:reader.AnnotationMode.DISABLE,
-      transform:[c.width/vp.width,0,0,c.height/vp.height,0,0]}).promise;
+    const task=pg.render({canvasContext:ctx,viewport:vp,background:"white",annotationMode:reader.AnnotationMode.DISABLE,
+      transform:[c.width/vp.width,0,0,c.height/vp.height,0,0]});
+    const cancel=()=>task.cancel();
+    signal?.addEventListener("abort",cancel,{once:true});
+    try{await untilCancelled(task.promise,signal)}
+    finally{signal?.removeEventListener("abort",cancel)}
     if(ctx.isContextLost?.())throw Error("capacity");
     return c;
   }catch(e){release(c);throw e}

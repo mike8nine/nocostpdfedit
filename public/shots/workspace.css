@@ -44,6 +44,7 @@ footer{padding:24px 2px;font-size:13px}
 .viewer{padding:14px}
 .viewer .line{gap:6px}
 .viewer select,.viewer button{padding:7px 10px}
+#imageSelect{max-width:min(100%,21em)}
 .viewer #prev,.viewer #next{width:40px}
 .viewer label{font-size:14px}
 #toolMode button{min-height:36px;padding:6px 10px;font-size:13px}
@@ -105,6 +106,7 @@ legend{font-weight:650;font-size:16px;padding:0 10px 0 0}
   .viewer{padding:10px}
   .viewer label{font-size:0}
   .viewer select{font-size:14px;padding:6px}
+  .shot-acts button{min-width:36px;min-height:36px}
   .desk{padding:5px}
   .card{padding:10px}
   #edit input[type=number]{padding:7px 4px}

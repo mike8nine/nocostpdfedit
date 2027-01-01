@@ -10,6 +10,7 @@ Up to 40 static PNG or JPEG images · 32 MiB per file, 32 masks. Animated images
 
 - Add or paste screenshots, draw an opaque mask or optional crop, and apply the mask to selected images of the same size.
 - Only adds missing marks on selected images. Existing per-image overrides stay intact.
+- Only selected images of the same size without a crop will change. Skipped images keep their settings.
 - Inspect paired crops and full previews. Spot shifted sidebars, adjust individual images or skip items you want to leave out.
 - Compare every paired crop and full screenshot. Identical dimensions can still have shifted sidebars or menus.
 - Different image dimensions. Redraw or remove the affected mask.

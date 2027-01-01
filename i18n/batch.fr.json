@@ -1,4 +1,7 @@
 {
+  "findPending": "Ajoutez les résultats sélectionnés ou désélectionnez-les avant de vérifier. Seules les marques ajoutées seront exportées.",
+  "findGrouped": "Ce cadre couvre {0} résultats. Pour les masquer séparément, décochez-le et tracez des cadres individuels.",
+  "findLimit": "Plus de {0} zones trouvées. Aucun ajout. Cherchez une expression plus longue ou marquez les zones à la main.",
   "overlay": "Des annotations peuvent masquer du contenu. Utilisez une copie sans superpositions pour éviter de révéler des détails cachés.",
   "title": "Caviarder plusieurs pages PDF",
   "lead": "Masquez un élément récurrent en un tracé ou recherchez du texte localement. Comparez chaque page et vérifiez la copie dans le navigateur.",

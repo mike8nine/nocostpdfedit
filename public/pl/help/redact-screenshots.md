@@ -10,6 +10,7 @@ Do 40 statycznych obrazów PNG lub JPEG · 32 MiB na plik, 32 maski. Animowane o
 
 - Dodaj lub wklej zrzuty, narysuj nieprzezroczystą maskę lub opcjonalne przycięcie i zastosuj maskę do wybranych obrazów o tym samym rozmiarze.
 - Dodaje tylko brakujące maski na wybranych obrazach. Indywidualne poprawki zostają zachowane.
+- Zmiany dotyczą tylko wybranych, nieprzyciętych obrazów o tych samych wymiarach. Pominięte obrazy pozostaną bez zmian.
 - Porównaj wycinki i pełne podglądy. Wypatrz przesunięte paski boczne, popraw pojedyncze obrazy lub pomiń wybrane.
 - Porównaj każdy wycinek i pełny zrzut. Nawet identyczne wymiary mogą mieć przesunięty pasek boczny.
 - Inne wymiary obrazu. Narysuj ponownie lub usuń tę maskę.

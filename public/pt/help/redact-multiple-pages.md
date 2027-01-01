@@ -10,6 +10,9 @@ Um PDF · Até 100 páginas, 64 MiB de entrada e 32 áreas. Arquivos grandes pod
 
 - Desenhe uma caixa, toque em dois cantos ou busque texto localmente. Repita marcas fixas ou revise e aceite correspondências.
 - A busca roda localmente nesta aba. Os termos não vão para a rede nem para ferramentas de assistente.
+- Adicione as ocorrências selecionadas ou limpe a seleção antes de revisar. Só as marcas adicionadas serão exportadas.
+- Cobre todo o trecho de texto — verifique a largura e ajuste se necessário.
+- Páginas com imagens ou OCR ainda podem conter texto que a busca não encontra.
 - Adiciona apenas as marcas ausentes. As páginas puladas mantêm suas marcas.
 - Confira os números de página. Exemplo 1-3, 5.
 - Compare cada recorte com o original. Ajuste caixas deslocadas e confira as páginas sem marcas.

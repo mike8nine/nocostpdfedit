@@ -10,6 +10,9 @@ Un PDF · Hasta 100 páginas, 64 MiB de entrada y 32 zonas. Los documentos grand
 
 - Dibuja un recuadro, toca dos esquinas o busca texto localmente. Repite marcas fijas o revisa y acepta coincidencias.
 - La búsqueda se ejecuta localmente en esta pestaña. Las consultas no salen a la red ni a las herramientas de asistente.
+- Añade las coincidencias seleccionadas o borra la selección antes de revisar. Solo se exportarán las marcas añadidas.
+- Cubre todo el bloque de texto: revisa el ancho y ajústalo si hace falta.
+- Las páginas con imágenes o OCR pueden tener texto que la búsqueda no detecta.
 - Solo se añaden marcas nuevas. Se conservan las que ya hay en las páginas omitidas.
 - Revisa los números de página. Usa un intervalo como 1-3, 5.
 - Compara cada recorte con el original. Ajusta los recuadros desplazados y revisa las páginas sin marcas.

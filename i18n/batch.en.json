@@ -1,4 +1,7 @@
 {
+  "findPending": "Add the selected matches or clear the selection before review. Only added marks will be exported.",
+  "findGrouped": "This box covers {0} matches together. To hide them separately, deselect it and draw individual boxes.",
+  "findLimit": "More than {0} regions found. No results were added. Try a longer phrase or mark manually.",
   "overlay": "This PDF has drawn annotations that may cover content. Use a copy without overlays to avoid revealing hidden details.",
   "title": "Redact multiple PDF pages",
   "lead": "Draw once to hide a repeated name, number or header, or find matching text locally. Compare every page and check the exported copy in your browser.",

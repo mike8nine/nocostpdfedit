@@ -131,6 +131,10 @@ async function searchFixture(kind){
   }else if(kind==="find_cap"){
     const p=d.addPage([500,800]);
     for(let i=0;i<34;i++)p.drawText("CAP",{x:30+(i%3)*150,y:760-Math.floor(i/3)*60,size:12,font});
+  }else if(kind==="find_many"){
+    const p=d.addPage([500,800]);
+    for(let i=0;i<=maxSearchRegions;i++)p.drawText("CAP",{x:30+(i%5)*90,y:760-Math.floor(i/5)*17,size:10,font});
+    p.drawText("Alex Alex",{x:30,y:30,size:12,font});
   }
   return new File([await d.save()],"SECRET-"+kind+".pdf",{type:"application/pdf"});
 }
@@ -139,6 +143,13 @@ async function runFind(q,opts={}){
   $("matchCase").checked=Boolean(opts.matchCase);
   $("wholeWord").checked=Boolean(opts.wholeWord);
   await runSearch();
+}
+function excludeMatch(candidate){
+  const i=searchState.candidates.indexOf(candidate);
+  const box=$("matches").children[i].querySelector("input");
+  assert(box.checked,"expected a selected match");
+  box.click();
+  assert(!candidate.selected&&candidate.manualSelection&&document.activeElement===$("matches").children[i].querySelector("input"),"match exclusion or focus lost");
 }
 async function tests(){
   await ready;await waitFor(()=>stage==="empty");await sendResult("offline");
@@ -219,6 +230,12 @@ async function tests(){
   }
   // Milestone 1: local Find & Redact end-to-end fixtures
   await load(await searchFixture("find_multi"));await waitFor(()=>original);
+  const interrupted=runFind("SECRET-REF");
+  $("findCancel").click();await interrupted;
+  assert(!searchRun&&!searchState&&!$("matches").children.length,"cancel left stale matches");
+  const changed=runFind("SECRET-REF");
+  $("query").value="another";$("query").oninput();await changed;
+  assert(!searchState&&!searchRun&&!$("matches").children.length,"edited query left stale matches");
   // 1. Case sensitivity & whole-word options
   await runFind("secret-ref",{matchCase:true});
   assert(searchState&&searchState.candidates.length===0,"case-sensitive mismatch");
@@ -239,6 +256,16 @@ async function tests(){
   assert(p1Cands.length===3,"three occurrences on page 1");
   const coveredCand=p1Cands.find(c=>c.overlap.coveredBy===manualId);
   assert(coveredCand&&!coveredCand.selected,"covered candidate must default unchecked");
+  $("review").click();
+  assert(stage==="editing"&&searchState&&$("status").textContent===t("findPending"),"review silently dropped selected matches");
+  $("remove").click();
+  assert(!coveredCand.overlap.coveredBy&&coveredCand.selected,"removed mark left match suppressed");
+  $("undo").click();await waitFor(()=>original);
+  assert(!coveredCand.selected&&coveredCand.overlap.coveredBy===manualId,"undo did not restore coverage");
+  $("x").oninput();
+  $("addMatches").click();
+  assert(pendingCoordinates&&areas.length===1,"search overwrote pending coordinates");
+  syncFields(active().rect);
   const broadCand=searchState.candidates.find(c=>c.page===3&&c.broad);
   assert(broadCand,"broad partial-run candidate must be flagged");
   // Verify zero private query/match leak into WebMCP snapshot
@@ -246,8 +273,7 @@ async function tests(){
   assert(!/SECRET|REF|COLUMN|Prefix|DIAG|query|candidates/i.test(searchSnap),"search leaked into assistant state");
   // Exclude bottom occurrence on page 1 (largest y) without changing others
   const bottomP1=p1Cands.reduce((a,b)=>a.rect[1]>b.rect[1]?a:b);
-  bottomP1.selected=false;
-  renderSearch();
+  excludeMatch(bottomP1);
   const revBeforeQueryEdit=revision;
   // Query edit clears stale search and bumps revision so stale AI calls fail
   $("query").value="stale-edit";$("query").oninput();
@@ -264,19 +290,19 @@ async function tests(){
   await show(1);
   const p1Again=searchState.candidates.filter(c=>c.page===1);
   const bottomAgain=p1Again.reduce((a,b)=>a.rect[1]>b.rect[1]?a:b);
-  bottomAgain.selected=false;
-  renderSearch();
+  excludeMatch(bottomAgain);
   const countBeforeAccept=areas.length;
   $("addMatches").click();
   assert(areas.length>countBeforeAccept&&areas.some(a=>a.id===manualId),"accepted batch + manual kept");
   // Undo must remove entire accepted batch cleanly while keeping manual M1
   $("undo").click();await waitFor(()=>original);
   assert(areas.length===countBeforeAccept&&areas[0].id===manualId,"undo restored exact pre-accept state");
+  assert(searchState.candidates.length===6&&searchState.candidates.filter(c=>c.selected).length===4&&
+    !$("findPending").hidden,"undo left missing or unselected proposals");
   // Re-run search, exclude bottom on page 1 again, accept, then adjust page 2 independently
   await runFind("SECRET-REF");
   const p1Third=searchState.candidates.filter(c=>c.page===1);
-  p1Third.reduce((a,b)=>a.rect[1]>b.rect[1]?a:b).selected=false;
-  renderSearch();
+  excludeMatch(p1Third.reduce((a,b)=>a.rect[1]>b.rect[1]?a:b));
   $("addMatches").click();
   const p2Area=onPage(areas,2)[0];
   assert(p2Area,"page 2 match committed");
@@ -313,6 +339,21 @@ async function tests(){
   await runFind("CAP");
   assert(searchState.candidates.length===34&&$("addMatches").disabled,"over-capacity disabled");
   assert(!acceptCandidates(searchState.candidates)&&areas.length===0,"atomic capacity refusal");
+  reset();
+  await load(await searchFixture("find_many"));await waitFor(()=>original);
+  await runFind("CAP");
+  assert(!searchState&&!areas.length&&$("findSummary").textContent===t("findLimit",maxSearchRegions),"preview budget omitted matches silently");
+  await runFind("Alex");
+  assert(searchState.hits===2&&searchState.candidates.length===1&&$("matches").textContent.includes(t("findGrouped",2)),"silent grouped matches");
+  $("matches").querySelector("input").click();
+  assert(!searchState.candidates[0].selected&&$("findPending").hidden,"clear checkbox");
+  let cleared=false;
+  const clearing=runFind("Alex").finally(()=>{cleared=true});
+  reset();await waitFor(()=>cleared);await clearing;
+  assert(stage==="empty"&&!source&&!textCache.size&&!searchState&&!$("query").value,"reset race");
+  await load(await searchFixture("find_rotated"));await waitFor(()=>original);
+  await runFind("Alex");
+  assert(searchState.hits===0&&textCache.size===4,"stale matches in next document");
   reset();
   log("PASS Milestone 1 find_multi, find_rotated, find_mixed, capacity and privacy boundaries");
 

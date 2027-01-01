@@ -1,5 +1,5 @@
 """Run node build.mjs, then python tests/batch.py and open the printed URL.
-Requires pypdf and Pillow. Use --preview for manual testing with the real
+Requires pypdf, pypdfium2 and Pillow. Use --preview for manual testing with the real
 policy. The automated route is loopback-only. Use synthetic PDF files only.
 """
 import argparse
@@ -109,8 +109,10 @@ def verify(name, body):
             def no_exposed_halo(rect):
                 x, y, a, b = rect
                 crop = image.crop((round(w*x), round(h*y), round(w*(x+a)), round(h*(y+b)))).convert("L")
-                vals = crop.getdata()
-                check(all(v == 0 or v > 250 for v in vals), f"find_rotated page {n} exposed glyph ink in halo {rect}")
+                # All ink, including pure-black glyph edges, must form one solid rectangle.
+                ink = crop.point(lambda v: 255 if v < 251 else 0)
+                bounds = ink.getbbox()
+                check(bounds and crop.crop(bounds).getextrema() == (0, 0), f"find_rotated page {n} exposed glyph ink in halo {rect}")
             if n == 1:
                 solid((.16, .342, .35, .026), True, rendered)
                 no_exposed_halo((.12, .30, .44, .11))
@@ -207,6 +209,8 @@ class Handler(BaseHTTPRequestHandler):
                 print(raw[:1200].decode(errors="replace"), flush=True)
             else:
                 verify(name, raw)
+                if self.server.output:
+                    (self.server.output / (name + ".pdf")).write_bytes(raw)
                 self.server.results.add(name)
                 print("Verified", name, len(raw), flush=True)
             self.serve(b"OK")
@@ -219,11 +223,15 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--preview", action="store_true")
+    p.add_argument("--output", type=Path, help="Save verified synthetic PDFs for visual inspection")
     args = p.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         server.timeout = 0.5
         server.token = secrets.token_hex(16)
         server.preview = args.preview
+        server.output = args.output
+        if args.output:
+            args.output.mkdir(parents=True, exist_ok=True)
         server.offline = server.done = server.failed = False
         server.results, server.unexpected = set(), set()
         print(f"Open http://127.0.0.1:{server.server_port}{SLUG}", flush=True)

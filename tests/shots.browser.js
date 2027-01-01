@@ -1,6 +1,6 @@
 // Localhost test code only. Synthetic images, zero document data in production APIs.
 import {command,definitions} from "./assistant.js?v=BUILD_ID";
-import {verifyPng} from "./image.js?v=BUILD_ID";
+import {verifyPng,stripPngMetadata,inspectImageBytes} from "./image.js?v=BUILD_ID";
 
 const reportNode=document.createElement("pre");
 document.body.prepend(reportNode);
@@ -40,10 +40,22 @@ async function runExport(){
   assert(call("preview_redacted_screenshots",{revision}).state==="running","start refused");
   await waitFor(()=>stage!=="running");
   assert(result&&stage==="needs_review","export failed: "+$("status").textContent);
+  await waitFor(()=>original&&!$("final").disabled);
+  const thumbs=[...$("strip").querySelectorAll("canvas")];
+  assert(thumbs.length===result.outputs.length&&thumbs.every((t,i)=>t===result.outputs[i].thumb&&!allThumbs.has(t)),"unredacted final thumbnails");
   assert($("downloads").hidden&&$("downloadZip").hidden,"download before final check");
-  for(const a of $("downloads").querySelectorAll("a"))assert(!a.hasAttribute("href"),"href before final check");
+  assert(!result.zipUrl&&!result.outputs.some(i=>i.url)&&!$("downloads").innerHTML.includes("blob:"),"URL before final check");
   $("final").click();
   assert(!$("downloads").hidden,"downloads did not appear");
+  $("final").click();
+  assert(!result.zipUrl&&!result.outputs.some(i=>i.url)&&!$("downloads").querySelector("[href]")&&!$("downloadZip").hasAttribute("href"),"stale URL after withdrawing consent");
+  $("final").click();
+}
+
+async function rejectsPng(bytes,geometry,label){
+  try{await verifyPng(bytes,geometry,new AbortController().signal)}
+  catch{return}
+  throw Error("verifier accepted "+label);
 }
 
 async function makeCanvasFile(w,h,drawFn,name="SECRET-shot.png"){
@@ -128,14 +140,18 @@ async function tests(){
   assert(call("get_screenshot_verification_report").verification.imagesChecked===5,"verify report");
   await sendResult("demo_zip",result.zipBlob);
 
-  // Tamper check on verifyPng: alter a masked pixel and verify rejection
-  const tampered=result.outputs[0].bytes.slice();
-  let tamperFailed=false;
-  try{
-    // Pass wrong expected dimensions to verifyPng -> must fail closed
-    await verifyPng(tampered,{outWidth:10,outHeight:10,activeMasks:[]},new AbortController().signal);
-  }catch{tamperFailed=true}
-  assert(tamperFailed,"tampered PNG accepted");
+  const first=result.outputs[0],expected=resolveImageGeometry(images[0],areas);
+  assert(first.thumb.getContext("2d").getImageData(16,35,1,1).data.join()==="0,0,0,255","sidebar visible on final thumbnail");
+  await rejectsPng(first.bytes,{...expected,outWidth:10},"wrong dimensions");
+  const crc=first.bytes.slice();crc[crc.length-1]^=1;
+  await rejectsPng(crc,expected,"bad checksum");
+  const tail=new Uint8Array(first.bytes.length+1);tail.set(first.bytes);
+  await rejectsPng(tail,expected,"trailing data");
+  const altered=await makeCanvasFile(first.width,first.height,(ctx,w,h)=>{
+    ctx.fillStyle="#000";ctx.fillRect(0,0,w,h);
+    ctx.fillStyle="#fff";ctx.fillRect(265,704,1,1);
+  });
+  await rejectsPng(stripPngMetadata(new Uint8Array(await altered.arrayBuffer())),expected,"one exposed corner pixel");
 
   // Stale download revocation on revise
   $("revise").click();
@@ -145,14 +161,31 @@ async function tests(){
 
   // 3. Transparent PNG with hidden RGB under alpha=0 + EXIF/tEXt/iTXt/tIME + tiny 4x4 corner marks + deliberate paste
   const transFile=b64File("TRANSPARENT_PNG_HERE","SECRET-trans.png","image/png");
+  const hidden=stripPngMetadata(new Uint8Array(await transFile.arrayBuffer()));
+  await rejectsPng(hidden,{outWidth:240,outHeight:160,activeMasks:[]},"nonzero transparent RGB");
+  const filters=fromB64("FILTER_PNG_HERE");
+  const geometry={outWidth:3,outHeight:5,activeMasks:[{rect:[1,0,1,5]}]};
+  const filtered=await verifyPng(filters,geometry,new AbortController().signal);
+  assert(filtered.masksChecked===1,"PNG row filters");
+  release(filtered.thumb);
+  await rejectsPng(filters,{...geometry,activeMasks:[{rect:[2,0,1,5]}]},"transparent mask");
+  const pending=addFiles([transFile]);reset();await pending;
+  assert(stage==="empty"&&!images.length&&!allThumbs.size,"late import resurrected reset files");
   const dt=new DataTransfer();dt.items.add(transFile);
   const pasteEvt=new Event("paste",{cancelable:true});
   Object.defineProperty(pasteEvt,"clipboardData",{value:{files:dt.files}});
   window.dispatchEvent(pasteEvt);
   await waitFor(()=>stage==="editing"&&original&&images.length===1);
   // Mask center secret + tiny 4x4 marks at top-left (0,0) and bottom-right (W-4,H-4)
-  putMask([30,30,120,60],null);
-  putMask([0,0,4,4],null);
+  const capture=paper.setPointerCapture;paper.setPointerCapture=()=>{};
+  function pointer(x,y,type){
+    const b=paper.getBoundingClientRect();
+    paper["onpointer"+type]({isPrimary:true,button:0,pointerId:3,clientX:b.left+x*b.width/240,clientY:b.top+y*b.height/160});
+  }
+  pointer(30,30,"down");pointer(150,90,"up");
+  pointer(0,0,"down");pointer(0,0,"up");pointer(4,4,"down");pointer(4,4,"up");
+  paper.setPointerCapture=capture;
+  assert(areas.length===2&&here()[0].rect.join()==="30,30,120,60"&&here()[1].rect.join()==="0,0,4,4","drag and two-corner geometry");
   putMask([images[0].width-4,images[0].height-4,4,4],null);
   await approveAll();
   await runExport();
@@ -164,6 +197,10 @@ async function tests(){
   // 4. EXIF-rotated JPEGs (orientation 6 = 90 CW) + optional crop + crop change geometry resolution
   const exif1=b64File("EXIF_JPEG_HERE","SECRET-cam1.jpg","image/jpeg");
   const exif2=b64File("EXIF_JPEG_HERE","SECRET-cam2.jpg","image/jpeg");
+  let huge=false;
+  try{inspectImageBytes(Uint8Array.from([255,216,255,194,0,8,8,0,70,120,0,3]))}
+  catch(e){huge=e.message==="capacity"}
+  assert(huge,"huge JPEG frame reached decoder");
   await addFiles([exif1,exif2]);
   await waitFor(()=>stage==="editing"&&original&&images.length===2);
   // Raw JPEG is 400x240 with EXIF Orientation=6 -> oriented 240x400
@@ -172,8 +209,12 @@ async function tests(){
   putMask([10,340,100,40],null);  // M2 outside final crop
   putCrop([10,10,200,300]);       // initial crop
   putCrop([15,15,180,280]);       // changed crop -> resolves M1 to [5,5,120,80] and clips M2 outside!
+  $("selectNone").click();
+  assert($("cropRepeat").disabled&&images[1].crop===null,"unselected crop target");
+  $("selectCompat").click();
   $("cropRepeat").click();
   assert(images[1].crop&&images[1].crop[2]===180&&images[1].crop[3]===280,"crop repeat failed");
+  assert($("cropRepeat").disabled,"existing crop can be overwritten");
   const repExif=call("preview_repeat_mask",{revision,areaId:"M1",fromImageId:"S1",imageIds:["S2"]});
   assert(!repExif.error,"repeat on EXIF pair");
   await approveAll();
@@ -187,6 +228,25 @@ async function tests(){
   const apng=b64File("APNG_HERE","SECRET-anim.png","image/png");
   const corrupt=new File([new Uint8Array([0x89,0x50,0x4E,0x47,0x0D,0x0A,0x1A,0x0A,0,0,0,1])],"SECRET-bad.png",{type:"image/png"});
   const textFile=new File(["hello"],"SECRET.txt",{type:"text/plain"});
+  const dropFiles=new DataTransfer();dropFiles.items.add(transFile);dropFiles.items.add(textFile);
+  window.dispatchEvent(new DragEvent("drop",{dataTransfer:dropFiles,cancelable:true}));
+  await waitFor(()=>stage==="editing"&&original&&images.length===1);
+  assert(problems[0].label===t("inputItem",2),"wrong rejected input number");
+  $("issues").querySelector("button").click();
+  putMask([1,1,4,4],null);
+  $("redraw").click();$("redraw").click();assert(!replaceId,"redraw stuck");
+  await addFiles([transFile]);
+  $("undo").click();await waitFor(()=>original);
+  assert(images.length===2&&!areas.length,"undo discarded later import");
+  reorderImage(0,1);
+  assert(!$("prev").disabled&&$("next").disabled,"stale navigation after reorder");
+  $("prev").click();await waitFor(()=>currentId==="S2"&&original);
+  putCrop([0,0,40,40]);
+  assert(!$("cropRepeat").disabled,"crop without mask unavailable");
+  await showImage("S1");
+  assert($("cropRepeat").disabled&&byId("S2").crop,"null crop can clear active crop");
+  $("modeCrop").click();reset();
+  assert($("modeMask").getAttribute("aria-pressed")==="true","stale mode after reset");
   const hiDpi=await makeCanvasFile(2800,1800,(ctx,w,h)=>{
     ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);
     ctx.fillStyle="#c00";ctx.fillRect(100,100,500,300);
@@ -214,6 +274,7 @@ async function tests(){
   await showImage("S2");await waitFor(()=>original&&currentId==="S2");
   $("skipImage").click();
   assert(byId("S2").skipped&&status().review.skipped.includes("S2"),"skip status");
+  assert(call("preview_repeat_mask",{revision,areaId:"M1",fromImageId:"S1",imageIds:["S2"]}).error==="invalid_plan","assistant repeated onto skipped screenshot");
   // Verify oversized batch (>40) explicitly flags tooMany without silently dropping
   const tiny=await makeCanvasFile(16,16,(ctx)=>{ctx.fillStyle="#fff";ctx.fillRect(0,0,16,16)},"tiny.png");
   const many=Array.from({length:39},()=>tiny);

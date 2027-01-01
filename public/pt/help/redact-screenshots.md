@@ -10,6 +10,7 @@ Até 40 imagens PNG ou JPEG estáticas · 32 MiB por arquivo, 32 máscaras. Imag
 
 - Adicione ou cole capturas, desenhe uma máscara opaca ou recorte opcional e aplique a máscara às imagens selecionadas do mesmo tamanho.
 - Adiciona apenas as máscaras ausentes nas imagens selecionadas. Ajustes individuais são preservados.
+- Só serão alteradas as imagens selecionadas do mesmo tamanho e sem recorte. As ignoradas ficarão intactas.
 - Inspecione recortes lado a lado e a visualização inteira. Identifique barras deslocadas, ajuste cada imagem ou pule as que não quiser exportar.
 - Compare cada recorte pareado e a captura inteira. Mesmo com dimensões iguais, barras laterais podem mudar de posição.
 - Dimensões diferentes. Redesenhe ou remova a máscara afetada.

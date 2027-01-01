@@ -1,7 +1,7 @@
-import {MAX_IMAGES,MAX_AREAS,validPixelRect,validCrop,compatibleDimensions,marksOnImage,resolveImageGeometry,unresolvedMismatches,repeatMask,repeatCrop} from "./model.js?v=ffcba693a2a738c1";
-import {openImage,renderToCanvas,paintMasks,edgeActivity,exportScreenshots,release} from "./image.js?v=ffcba693a2a738c1";
-import {exampleScreenshots,DEMO_INITIAL_MASK} from "./example.js?v=ffcba693a2a738c1";
-import {hostAPI,enable} from "./assistant.js?v=ffcba693a2a738c1";
+import {MAX_IMAGES,MAX_AREAS,validPixelRect,validCrop,compatibleDimensions,marksOnImage,resolveImageGeometry,unresolvedMismatches,repeatMask,repeatCrop} from "./model.js?v=cb737dc470867f38";
+import {openImage,renderToCanvas,paintMasks,edgeActivity,exportScreenshots,release} from "./image.js?v=cb737dc470867f38";
+import {exampleScreenshots,DEMO_INITIAL_MASK} from "./example.js?v=cb737dc470867f38";
+import {hostAPI,enable} from "./assistant.js?v=cb737dc470867f38";
 
 const $=id=>document.getElementById(id);
 const words=JSON.parse($("strings").content.textContent);
@@ -17,7 +17,7 @@ const sampleOnly=new URLSearchParams(location.search).get("demo")==="1";
 const maskFields=["x","y","w","h"].map($),cropFields=["cx","cy","cw","ch"].map($),paper=$("paper"),groupSize=4;
 
 let images=[],problems=[],areas=[],undo=[],currentId=null,selected=null;
-let imgSerial=0,areaSerial=0,problemSerial=0,revision=1;
+let imgSerial=0,areaSerial=0,inputSerial=0,revision=1,session=0;
 let stage="empty",sample=false,result=null,progress=null,running=null,tools=null,loading=false;
 let original=null,origScale=1,anchor=null,drag=null,replaceId=null,mode="mask",view=0,offset=0,gridReady=false;
 let pendingCoords=false,pendingCrop=false;
@@ -85,6 +85,15 @@ $("optin").onchange=async()=>{
   catch{if(tools===currentTools){stopTools();$("support").textContent=t("fallback")}}
 };
 
+function revokeDownloads(){
+  if(!result)return;
+  if(result.zipUrl)URL.revokeObjectURL(result.zipUrl);
+  result.zipUrl=null;
+  for(const item of result.outputs){
+    if(item.url)URL.revokeObjectURL(item.url);
+    item.url=null;
+  }
+}
 function disposeResult(){
   closeFullModal();
   $("final").checked=false;
@@ -92,8 +101,8 @@ function disposeResult(){
   $("downloads").hidden=true;$("downloads").replaceChildren();
   $("report").replaceChildren();
   if(result){
-    if(result.zipUrl)URL.revokeObjectURL(result.zipUrl);
-    for(const item of result.outputs||[])if(item.url)URL.revokeObjectURL(item.url);
+    revokeDownloads();
+    for(const item of result.outputs)release(item.thumb);
     result=null;
   }
 }
@@ -103,13 +112,14 @@ function clearCanvas(){
   original=null;paper.width=paper.height=0;
 }
 function reset(){
+  session++;
   closeFullModal();
   running?.abort();running=null;progress=null;loading=false;
   clearCanvas();disposeResult();stopTools();
   for(const c of allThumbs)release(c);
   allThumbs.clear();
   images=[];problems=[];areas=[];undo=[];currentId=null;selected=null;
-  imgSerial=0;areaSerial=0;problemSerial=0;sample=false;mode="mask";
+  imgSerial=0;areaSerial=0;inputSerial=0;sample=false;setMode("mask");
   reviewed.clear();edgeWarnings.clear();selectedTargets.clear();
   pendingCoords=pendingCrop=false;
   $("consent").checked=false;$("grid").replaceChildren();$("issues").replaceChildren();
@@ -124,8 +134,8 @@ function layout(){
   const hasSession=images.length>0;
   $("start").hidden=hasSession;$("lead").hidden=hasSession;
   $("session").hidden=!hasSession;$("sample").hidden=!sample;
-  $("clear").hidden=(!hasSession&&!problems.length)||!!running||loading;
-  $("open").disabled=sampleOnly||loading||hasSession;$("demo").disabled=loading||hasSession;
+  $("clear").hidden=(!hasSession&&!problems.length&&!loading)||!!running;
+  $("open").disabled=sampleOnly||loading||hasSession;$("demo").disabled=loading||hasSession||!!problems.length;
   $("addMore").hidden=sampleOnly||sample||!editing;
   $("work").hidden=!editing&&!finished;$("edit").hidden=!editing;
   $("toolMode").hidden=!editing;
@@ -147,7 +157,8 @@ function renderIssues(){
     const dismiss=node("button",t("dismiss"));dismiss.type="button";
     dismiss.onclick=()=>{
       problems=problems.filter(x=>x.id!==p.id);
-      revision++;renderIssues();if(stage==="editing")editControls();layout();
+      revision++;renderIssues();if(stage==="editing")syncActions();layout();
+      if(!problems.length)tell();
     };
     row.append(dismiss);box.append(row);
   }
@@ -155,15 +166,16 @@ function renderIssues(){
 
 function renderStrip(){
   const strip=$("strip");strip.replaceChildren();
-  const list=stage==="needs_review"&&result?result.outputs.map(o=>byId(o.imageId)).filter(Boolean):images;
-  images.forEach((img,idx)=>{
+  const outputs=stage==="needs_review"?result?.outputs:null;
+  const list=outputs?outputs.map(o=>byId(o.imageId)):images;
+  list.forEach((img,idx)=>{
     const geo=resolveImageGeometry(img,areas);
     const card=node("div",undefined,"shot-card"+(img.id===currentId?" active":"")+(img.skipped?" skipped":"")+(geo.unresolved.length?" mismatch":""));
     card.setAttribute("role","listitem");
     const pick=node("button",undefined,"shot-pick");pick.type="button";
     if(img.id===currentId)pick.setAttribute("aria-current","true");
     const thumbBox=node("div",undefined,"shot-thumb");
-    thumbBox.append(img.thumb);
+    thumbBox.append(outputs?outputs[idx].thumb:img.thumb);
     const meta=node("div",undefined,"shot-meta");
     const dims=geo.cropped?img.width+"×"+img.height+" → "+geo.outWidth+"×"+geo.outHeight:img.width+"×"+img.height;
     meta.append(node("b",img.id+" · "+dims));
@@ -193,7 +205,7 @@ function renderStrip(){
       rem.onclick=()=>removeImage(img.id);
       acts.append(left,right,rem);card.append(acts);
     }
-    if(stage!=="needs_review"||list.includes(img))strip.append(card);
+    strip.append(card);
   });
 }
 
@@ -204,6 +216,8 @@ function syncSelect(){
   }else{
     images.forEach((img,i)=>sel.add(new Option((i+1)+" / "+images.length+" · "+img.id+" ("+img.width+"×"+img.height+")",img.id)));
     if(currentId)sel.value=currentId;
+    const idx=images.findIndex(i=>i.id===currentId);
+    $("prev").disabled=idx<=0;$("next").disabled=idx<0||idx>=images.length-1;
   }
 }
 
@@ -212,26 +226,44 @@ async function addFiles(fileList,isSample=false){
   if(!isSample&&(sampleOnly||sample))return;
   if(isSample&&(images.length||problems.length))return;
   if(stage!=="empty"&&stage!=="editing")return;
+  if(stage==="editing"&&(pendingCrop||pendingCoords||replaceId||anchor||drag)){
+    tell(t("bounds"),"error");focus("status");return;
+  }
+  const token=++session,previousCount=images.length;
   loading=true;if(isSample)sample=true;
   disposeResult();
   const prevStage=stage;stage="loading";revision++;layout();tell(t("loading"));
   try{
     const incoming=isSample?await exampleScreenshots():Array.from(fileList||[]);
+    if(token!==session)return;
     if(!incoming.length){stage=images.length?"editing":"empty";loading=false;layout();tell();return}
     for(const file of incoming){
+      const input=++inputSerial;
       if(images.length>=MAX_IMAGES){
-        problems.push({id:++problemSerial,label:t("inputItem",problemSerial),reason:"tooMany"});
+        problems.push({id:input,label:t("inputItem",input),reason:"tooMany"});
         continue;
       }
       try{
         const loaded=await openImage(file);
+        if(token!==session){release(loaded.thumb);return}
         loaded.id="S"+(++imgSerial);
         allThumbs.add(loaded.thumb);
         images.push(loaded);
       }catch(e){
+        if(token!==session)return;
         const reason=["animated","unsupported","capacity","invalid"].includes(e.message)?e.message:"invalid";
-        problems.push({id:++problemSerial,label:t("inputItem",problemSerial),reason});
+        problems.push({id:input,label:t("inputItem",input),reason});
       }
+    }
+    // Undoing a previous edit must never discard files imported later.
+    // Drop the oldest history through the last snapshot that cannot fit.
+    const added=images.slice(previousCount);
+    if(added.length){
+      for(let i=undo.length-1;i>=0;i--){
+        if(undo[i].images.length+added.length>MAX_IMAGES){undo.splice(0,i+1);break}
+        undo[i].images.push(...added);
+      }
+      pruneThumbs();
     }
     if(isSample&&images.length){
       selected="M"+(++areaSerial);
@@ -242,7 +274,8 @@ async function addFiles(fileList,isSample=false){
       stage="editing";revision++;reviewed.clear();$("consent").checked=false;
       renderIssues();syncSelect();layout();
       await showImage(currentId||images[0].id,selected);
-      if(isSample)tell(t("demoTip"),"ok");else tell();
+      if(token!==session)return;
+      if(original)tell();
       jump("session");
     }else{
       stage=prevStage==="editing"?"editing":"empty";
@@ -250,6 +283,7 @@ async function addFiles(fileList,isSample=false){
       tell(t(problems[0]?.reason||"invalid"),"error");focus("status");
     }
   }catch{
+    if(token!==session)return;
     loading=false;stage=images.length?"editing":"empty";if(!images.length)sample=false;
     revision++;renderIssues();layout();tell(t("failure"),"error");
   }
@@ -294,9 +328,14 @@ function cloneState(){
     currentId,selected
   };
 }
+function pruneThumbs(){
+  const live=new Set(images.map(i=>i.thumb));
+  for(const snapshot of undo)for(const img of snapshot.images)live.add(img.thumb);
+  for(const thumb of allThumbs)if(!live.has(thumb)){release(thumb);allThumbs.delete(thumb)}
+}
 function pushUndo(){
   undo.push(cloneState());
-  if(undo.length>60)undo.shift();
+  if(undo.length>60){undo.shift();pruneThumbs()}
 }
 function commit(nextAreas,nextSelected,nextImages=null){
   if(nextAreas.length>MAX_AREAS)throw Error("capacity");
@@ -314,7 +353,7 @@ function reorderImage(from,to){
   const [moved]=images.splice(from,1);
   images.splice(to,0,moved);
   revision++;reviewed.clear();$("consent").checked=false;
-  renderStrip();syncSelect();editControls();
+  renderStrip();syncSelect();$("undo").disabled=false;renderTargets();syncActions();
 }
 function removeImage(id){
   if(stage!=="editing")return;
@@ -330,7 +369,8 @@ function removeImage(id){
   const changed=currentId===id;
   const nextId=changed?images[0].id:currentId;
   renderStrip();syncSelect();
-  if(changed)showImage(nextId);else editControls();
+  if(changed)showImage(nextId);
+  else{renderTargets();syncActions();$("undo").disabled=false;$("count").textContent=t("count",placements(),includedImages().length,images.length)}
 }
 
 function setMode(next){
@@ -364,17 +404,29 @@ function renderTargets(){
   const src=currentImg();
   if(!src)return;
   for(const img of images){
-    if(img.id===src.id)continue;
+    if(img.id===src.id||img.skipped){selectedTargets.delete(img.id);continue}
     const compat=compatibleDimensions(src,img);
     const row=node("label",undefined,"target-row"+(compat?"":" incompat"));
     const cb=node("input");cb.type="checkbox";cb.checked=selectedTargets.has(img.id);
-    cb.onchange=()=>{if(cb.checked)selectedTargets.add(img.id);else selectedTargets.delete(img.id);$("repeat").disabled=!active()?.rect||!selectedTargets.size||!original};
+    cb.onchange=()=>{if(cb.checked)selectedTargets.add(img.id);else selectedTargets.delete(img.id);syncActions()};
     const info=node("span",img.id+" · "+img.width+"×"+img.height);
     const tag=node("small",compat?t("compat"):t("incompat"));
     row.append(cb,info,tag);box.append(row);
   }
 }
 
+function syncActions(){
+  const img=currentImg();
+  const ready=!!original&&!img?.skipped&&includedImages().length>1;
+  $("repeatTools").disabled=!ready||(!active()?.rect&&!img.crop);
+  $("repeat").disabled=!ready||!active()?.rect||!selectedTargets.size;
+  $("cropRule").hidden=$("cropRepeat").hidden=!img.crop;
+  $("cropRepeat").disabled=!ready||!img.crop||![...selectedTargets].some(id=>{
+    const dest=byId(id);
+    return dest&&!dest.skipped&&!dest.crop&&compatibleDimensions(img,dest);
+  });
+  $("review").disabled=!includedImages().length||!original||problems.length>0;
+}
 function editControls(){
   const img=currentImg();if(!img)return;
   const list=here();
@@ -395,11 +447,8 @@ function editControls(){
   $("create").disabled=!original;
   $("cropApply").disabled=!original;
   $("cropReset").disabled=!original||!img.crop;
-  $("cropRepeat").disabled=!original||images.length<2;
   renderTargets();
-  $("repeatTools").disabled=!active()?.rect||images.length<2||!original;
-  $("repeat").disabled=!active()?.rect||!selectedTargets.size||!original;
-  $("review").disabled=!includedImages().length||!original||problems.length>0;
+  syncActions();
   syncFields(active()?.rect);
   syncCropFields(img);
   updateTip();
@@ -420,7 +469,7 @@ async function showImage(id,markId=null){
   paper.dataset.zoom=$("zoom").value;
   // Auto-preselect compatible targets when switching image if none selected
   selectedTargets.clear();
-  for(const other of images)if(other.id!==id&&compatibleDimensions(img,other))selectedTargets.add(other.id);
+  for(const other of images)if(other.id!==id&&!other.skipped&&compatibleDimensions(img,other))selectedTargets.add(other.id);
   renderStrip();if(stage==="editing")editControls();
   try{
     const {canvas}=await renderToCanvas(img.blob,2400);
@@ -445,12 +494,14 @@ async function showOutput(idx){
   $("prev").disabled=idx<=0;$("next").disabled=idx>=result.outputs.length-1;
   paper.dataset.zoom=$("zoom").value;
   renderStrip();
+  $("final").disabled=true;
   try{
     const {canvas}=await renderToCanvas(out.blob,2400);
     if(token!==view){release(canvas);return}
     original=canvas;origScale=1;
     paper.width=canvas.width;paper.height=canvas.height;
     paper.getContext("2d").drawImage(original,0,0);
+    $("final").disabled=false;
     $("desk").scrollTo(0,0);
   }catch{
     if(token===view){disposeResult();stage="editing";revision++;reviewed.clear();layout();showImage(images[0].id);tell(t("failure"),"error")}
@@ -586,7 +637,7 @@ $("skipImage").onchange=()=>{
   const nextImages=images.map(i=>i.id===img.id?{...i,skipped:$("skipImage").checked}:i);
   commit(areas,selected,nextImages);
 };
-$("redraw").onclick=()=>{setMode("mask");anchor=null;replaceId=replaceId?null:selected;draw();updateTip();jump("work")};
+$("redraw").onclick=()=>{const next=replaceId?null:selected;setMode("mask");replaceId=next;draw();updateTip();jump("work")};
 $("remove").onclick=()=>{
   const rest=areas.map(a=>{
     if(a.id!==selected)return a;
@@ -601,8 +652,9 @@ $("create").onclick=()=>putMask(readNums(maskFields),null);
 $("cropApply").onclick=()=>putCrop(readNums(cropFields));
 $("cropReset").onclick=()=>putCrop(null);
 $("cropRepeat").onclick=()=>{
-  if(stage!=="editing"||!currentImg())return;
-  const targets=images.filter(i=>i.id!==currentId).map(i=>i.id);
+  if(stage!=="editing"||!currentImg()?.crop||currentImg().skipped)return;
+  if(drag||anchor||replaceId||pendingCoords||pendingCrop){tell(t("bounds"),"error");focus("status");return}
+  const targets=[...selectedTargets];
   if(!targets.length)return;
   const res=repeatCrop(images,currentId,targets);
   if(!res.applied.length){tell(t("noCompat"),"error");return}
@@ -615,10 +667,10 @@ $("cropRepeat").onclick=()=>{
 $("selectCompat").onclick=()=>{
   const src=currentImg();if(!src)return;
   selectedTargets.clear();
-  for(const img of images)if(img.id!==src.id&&compatibleDimensions(src,img))selectedTargets.add(img.id);
-  editControls();
+  for(const img of images)if(img.id!==src.id&&!img.skipped&&compatibleDimensions(src,img))selectedTargets.add(img.id);
+  renderTargets();syncActions();
 };
-$("selectNone").onclick=()=>{selectedTargets.clear();editControls()};
+$("selectNone").onclick=()=>{selectedTargets.clear();renderTargets();syncActions()};
 
 function propose(areaId,fromImageId,targetIds,allowMismatch=false){
   if(stage!=="editing"||!original||drag||anchor||replaceId||pendingCoords||pendingCrop)throw Error("bounds");
@@ -848,9 +900,7 @@ function start(){
   exportScreenshots(images,areas,token.signal,report).then(async output=>{
     if(running!==token)return;
     running=null;progress=null;stage="needs_review";revision++;
-    for(const item of output.outputs)item.url=URL.createObjectURL(item.blob);
-    const zipUrl=output.zipBlob?URL.createObjectURL(output.zipBlob):null;
-    result={...output,zipUrl};
+    result=output;
     $("grid").replaceChildren();
     $("report").replaceChildren(...[
       t("passed",result.imagesChecked,result.areasChecked),
@@ -863,7 +913,6 @@ function start(){
       const a=node("a",undefined,"button");
       a.download=item.filename;
       a.append(node("span",item.filename+" ("+item.imageId+" · "+item.width+"×"+item.height+")"),node("small",formatSize(item.bytes.length)));
-      a.dataset.url=item.url;
       li.append(a);
       return li;
     }));
@@ -878,11 +927,17 @@ function start(){
 }
 $("prepare").onclick=start;
 $("final").onchange=()=>{
-  const ok=stage==="needs_review"&&!!result&&$("final").checked;
+  const ok=stage==="needs_review"&&!!result&&!!original&&$("final").checked;
+  if(!ok)revokeDownloads();
   $("downloads").hidden=!ok;
-  for(const a of $("downloads").querySelectorAll("a")){
-    if(ok)a.href=a.dataset.url;else a.removeAttribute("href");
+  for(const [idx,a] of $("downloads").querySelectorAll("a").entries()){
+    if(ok){
+      const item=result.outputs[idx];
+      item.url??=URL.createObjectURL(item.blob);
+      a.href=item.url;
+    }else a.removeAttribute("href");
   }
+  if(ok&&result.zipBlob)result.zipUrl??=URL.createObjectURL(result.zipBlob);
   const hasZip=ok&&!!result.zipUrl;
   $("downloadZip").hidden=!hasZip;
   if(hasZip)$("downloadZip").href=result.zipUrl;else $("downloadZip").removeAttribute("href");

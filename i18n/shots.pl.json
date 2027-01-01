@@ -1,4 +1,7 @@
 {
+  "checking": "Sprawdzanie PNG",
+  "failure": "Nie udało się otworzyć lub sprawdzić obrazu. Spróbuj użyć mniejszych obrazów lub aktualnej przeglądarki.",
+  "cropRule": "Zmiany dotyczą tylko wybranych, nieprzyciętych obrazów o tych samych wymiarach. Pominięte obrazy pozostaną bez zmian.",
   "title": "Zaczernianie wielu zrzutów ekranu",
   "lead": "Ukryj prywatny pasek boczny, imię lub klucz na kilku zrzutach jednocześnie. Sprawdź wycinki i pobierz czyste pliki PNG w przeglądarce.",
   "drop": "Upuść zrzuty tutaj lub wybierz pliki",
@@ -42,7 +45,7 @@
   "cropActive": "Przycięty · {0}×{1} → {2}×{3} px",
   "cropApply": "Zastosuj przycięcie",
   "cropReset": "Resetuj przycięcie",
-  "cropRepeat": "Zastosuj przycięcie do zgodnych obrazów",
+  "cropRepeat": "Przytnij wybrane obrazy",
   "cropRepeated": "Zastosowano przycięcie do zgodnych obrazów: {0}.",
   "cropRepeatedMixed": "Zastosowano przycięcie do obrazów: {0}. Pominięto inne wymiary: {1}.",
   "noCompat": "Żadne inne obrazy nie mają dokładnie takich wymiarów.",

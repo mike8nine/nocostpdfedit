@@ -1,4 +1,7 @@
 {
+  "findPending": "Aggiungi i risultati selezionati o deselezionali prima della verifica. Solo i segni aggiunti verranno esportati.",
+  "findGrouped": "Questo riquadro copre {0} risultati. Per nasconderli separatamente, deselezionalo e disegna riquadri distinti.",
+  "findLimit": "Trovate più di {0} aree. Nessuna aggiunta. Cerca una frase più lunga o segna le aree a mano.",
   "overlay": "Le annotazioni possono coprire contenuti. Usa una copia senza sovrapposizioni per evitare di rivelare dati nascosti.",
   "title": "Oscura più pagine PDF",
   "lead": "Copri elementi ricorrenti con un riquadro o cerca testo in locale. Confronta ogni pagina e verifica la copia nel browser.",

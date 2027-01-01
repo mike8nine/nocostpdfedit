@@ -55,7 +55,7 @@ fieldset label{font-size:14px}
 #findSummary{font-weight:560;color:var(--ink)}
 #findAlerts{margin-top:8px;display:flex;flex-direction:column;gap:6px}
 .find-note{font-size:13px;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
-.find-note.warn{color:var(--danger);background:var(--danger-soft);border-color:var(--danger)}
+.find-note.warn,#findPending:focus{color:var(--danger);background:var(--danger-soft);border-color:var(--danger)}
 .find-note .line{margin-top:4px;gap:6px}
 .find-note button{min-height:30px;padding:4px 8px;font-size:12px}
 .find-actions{margin-top:8px;gap:10px}

@@ -10,6 +10,9 @@ One PDF · Up to 100 pages, 64 MiB input, 32 areas. Large pages or results may e
 
 - Draw a box, tap two corners, or search text locally. Repeat fixed marks or review and accept search matches.
 - Search runs locally in this tab. Queries stay off the network and out of assistant tools.
+- Add the selected matches or clear the selection before review. Only added marks will be exported.
+- Covers full text run — check width and adjust if needed.
+- Pages with images or OCR layers may still contain text that search cannot find.
 - Only adds missing marks. Skipping a page keeps any marks already there.
 - Check the page numbers. Use a range like 1-3, 5.
 - Compare each crop with the original. Adjust shifted boxes and check pages without marks.

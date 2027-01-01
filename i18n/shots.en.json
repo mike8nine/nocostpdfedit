@@ -1,4 +1,7 @@
 {
+  "checking": "Checking PNG",
+  "failure": "Could not open or verify the image. Try smaller images or an up-to-date browser.",
+  "cropRule": "Only selected images of the same size without a crop will change. Skipped images keep their settings.",
   "title": "Redact screenshots in batch",
   "lead": "Hide a private sidebar, name or key across several screenshots at once. Review every crop and download clean PNG copies in your browser.",
   "drop": "Drop screenshots here or choose files",
@@ -42,7 +45,7 @@
   "cropActive": "Cropped · {0}×{1} → {2}×{3} px",
   "cropApply": "Apply crop",
   "cropReset": "Reset crop",
-  "cropRepeat": "Apply crop to compatible images",
+  "cropRepeat": "Apply crop to selected images",
   "cropRepeated": "Crop applied to {0} compatible image(s).",
   "cropRepeatedMixed": "Crop applied to {0} image(s). Skipped different dimensions: {1}.",
   "noCompat": "No other images share these exact pixel dimensions.",
