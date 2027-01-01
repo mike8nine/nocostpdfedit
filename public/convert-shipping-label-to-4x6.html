@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Convert shipping labels to 4 × 6 · nocostpdfedit</title>
+<meta name="description" content="Keep just the label from a full sheet. Check the rotation and print one label per page.">
+<link rel="canonical" href="https://nocostpdfedit.com/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/convert-shipping-label-to-4x6">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/convert-shipping-label-to-4x6">
+<link rel="help" href="/help/shipping-label-cropper">
+<link rel="alternate" type="text/markdown" href="/help/shipping-label-cropper.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=9a5be7d930c4072e">
+<link rel="stylesheet" href="/labels/workspace.css?v=9a5be7d930c4072e">
+<script type="module" src="/labels/app.js?v=9a5be7d930c4072e"></script>
+</head>
+<body data-kind="convert">
+<header><nav class="wrap"><a class="brand" href="/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/help/shipping-label-cropper" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/#tools">All tools</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Private workspace · Files stay in this tab</div>
+<div class="line between"><h1>Convert shipping labels to 4 × 6</h1><button id="clear" hidden>Clear all</button></div>
+<p class="lead" id="lead">Keep just the label from a full sheet. Check the rotation and print one label per page.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>Drop the PDF file here</h2>
+      <p class="hint">40 pages · 64 MiB total · One label per page</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="Page −">←</button>
+          <select id="which" aria-label="Page"></select>
+          <button id="next" aria-label="Page +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">Skip</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>Original</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="Original"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>Preview</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">Suggest crop</button>
+          <button id="full">Full page</button>
+          <button id="turn">↻ Rotate 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">Drag or tap two corners to set a crop frame. Esc cancels.</p>
+        <div class="coords"><label>X mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="x"></label><label>Y mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="y"></label><label>↔ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="w"></label><label>↕ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="h"></label><button id="apply">Update here</button></div>
+        <button id="abortCrop" class="link" hidden>Cancel · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">Repeat on matching pages</button>
+          <button id="save">Save layout</button>
+          <button id="restore" hidden>Use saved layout</button>
+        </div>
+        <p class="hint">Save keeps only crop and print settings in this browser. Clear all keeps the saved layout.</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">I checked this page for readability and private details.</label>
+          <label>Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Add PDFs</button><button id="demo" disabled>Try an example</button></div>
+      <p class="notice" id="sample" hidden>Example files only. No personal documents.</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Label roll</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">Margin (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>Shrink to fit without stretching</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>Print a test label ↓</a>
+      <p class="hint">Select your roll and download a test PDF. Print at 100%, measure both lines and scan for TEST123.</p>
+      <hr>
+      <h2>PDF output</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">Private copy · 300 DPI</label>
+      <p class="hint">Only the selected area is rebuilt as an image. Excluded content and searchable text are removed.</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">High-quality print</label>
+      <p class="hint" id="vectorHint">Keeps vector detail where possible. Hidden content outside the crop can remain in the PDF. For printing only.</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">I checked the crops, scale, skipped pages and output mode.</label>
+        <button id="prepare" class="primary full" disabled>Create and check copy →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Cancel</button>
+    <section id="finished" hidden>
+      <h2>Review pages</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">Match the roll, print at actual size and scan a physical sample. A preview cannot verify a printed barcode.</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>Download PDF ↓</a>
+      <button id="edit" class="full">← Edit page</button>
+    </section>
+    <button class="link" id="forget" hidden>Forget layout</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Using an AI assistant</summary>
+  <p>An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.</p><p>Optional tools share page IDs, dimensions, settings and warnings. An assistant can arrange labels and preview after approval. You choose files, crops, export mode and download.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Enable assistant tools for this tab</label>
+  <p role="status" id="aiStatus">Assistant tools are off.</p>
+  <div class="line"><a href="/help/shipping-label-cropper.md">Markdown</a><a href="/tools.json">Tool definitions</a></div>
+</details>
+<section class="learn">
+  <h2>How it works</h2>
+  <ol><li>If available, choose the correct paper size at the source. Otherwise open your PDFs here.</li><li>Check the suggested crop or draw one. Repeat affects matching pages without manual crops. Check all warnings.</li><li>Choose the roll and output mode. Create the copy and review every page before download.</li></ol>
+  <p>Signed, encrypted and layered PDFs and interactive forms are unsupported. Keep the original.</p>
+  <div class="line"><a href="/shipping-label-cropper">Shipping Label Fixer</a><a href="/a4-to-4x6-label">A4 to 4 × 6 shipping label</a><a href="/thermal-printer-label-resizer">Resize a PDF for a thermal printer</a><a href="/batch-shipping-label-cropper">Batch shipping label cropper</a><a href="/shipping-label-print-test">Print a test label</a><a href="/privacy">Privacy</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Private workspace · Files stay in this tab&quot;,&quot;help&quot;:&quot;Quick guide&quot;,&quot;tools&quot;:&quot;All tools&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;clear&quot;:&quot;Clear all&quot;,&quot;demo&quot;:&quot;Try an example&quot;,&quot;cancel&quot;:&quot;Cancel&quot;,&quot;download&quot;:&quot;Download PDF&quot;,&quot;page&quot;:&quot;Page&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Opening…&quot;,&quot;checking&quot;:&quot;Checking PDF&quot;,&quot;cancelled&quot;:&quot;Cancelled. Your files are still here.&quot;,&quot;failure&quot;:&quot;Could not verify the PDF. Try smaller files or another document.&quot;,&quot;startup&quot;:&quot;Could not load the workspace. Reload the page.&quot;,&quot;invalid&quot;:&quot;This file could not be opened.&quot;,&quot;encrypted&quot;:&quot;Password-protected PDF. Choose an unlocked copy.&quot;,&quot;signed&quot;:&quot;Signed PDF. Keep the signed original separate.&quot;,&quot;form&quot;:&quot;Interactive form. Choose a non-interactive copy.&quot;,&quot;unsupported&quot;:&quot;Unsupported file or embedded content.&quot;,&quot;assistant&quot;:&quot;Using an AI assistant&quot;,&quot;observe&quot;:&quot;An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.&quot;,&quot;enable&quot;:&quot;Enable assistant tools for this tab&quot;,&quot;on&quot;:&quot;Assistant tools enabled. Changes appear here.&quot;,&quot;off&quot;:&quot;Assistant tools are off.&quot;,&quot;fallback&quot;:&quot;This browser does not support direct tools. Use the regular controls.&quot;,&quot;commands&quot;:&quot;Tool definitions&quot;,&quot;exampleNote&quot;:&quot;Example files only. No personal documents.&quot;,&quot;rotate&quot;:&quot;Rotate&quot;,&quot;overlay&quot;:&quot;This PDF has drawn annotations that may cover content. Use a copy without overlays to avoid revealing hidden details.&quot;,&quot;limits&quot;:&quot;Signed, encrypted and layered PDFs and interactive forms are unsupported. Keep the original.&quot;,&quot;prepare&quot;:&quot;Create and check copy&quot;,&quot;noMeta&quot;:&quot;No source metadata detected&quot;,&quot;noText&quot;:&quot;No text layer detected&quot;,&quot;review&quot;:&quot;Review pages&quot;,&quot;building&quot;:&quot;Creating copy&quot;,&quot;except&quot;:&quot;Skip&quot;,&quot;mismatch&quot;:&quot;Different layout. Redraw or remove the affected mark.&quot;,&quot;apply&quot;:&quot;Update here&quot;,&quot;adjustPage&quot;:&quot;Edit page&quot;,&quot;cropTip&quot;:&quot;Drag or tap two corners to set a crop frame. Esc cancels.&quot;,&quot;bounds&quot;:&quot;Finish the rectangle inside the image or cancel it.&quot;,&quot;second&quot;:&quot;Choose the opposite corner. Esc cancels.&quot;,&quot;how&quot;:&quot;How it works&quot;,&quot;margin&quot;:&quot;Margin&quot;,&quot;checked&quot;:&quot;I checked this page for readability and private details.&quot;,&quot;drop&quot;:&quot;Drop the PDF file here&quot;,&quot;title&quot;:&quot;Shipping Label Fixer&quot;,&quot;lead&quot;:&quot;Crop a shipping label out of a PDF, leave the receipt behind and check the print size. Your files stay in this tab.&quot;,&quot;convert&quot;:&quot;Convert shipping labels to 4 × 6&quot;,&quot;convertTip&quot;:&quot;Keep just the label from a full sheet. Check the rotation and print one label per page.&quot;,&quot;a4&quot;:&quot;A4 to 4 × 6 shipping label&quot;,&quot;a4Tip&quot;:&quot;Select the label on your A4 page. Leave white space around every barcode and check the preview.&quot;,&quot;resize&quot;:&quot;Resize a PDF for a thermal printer&quot;,&quot;resizeTip&quot;:&quot;Match the roll exactly. 100 × 150 mm is slightly smaller than 4 × 6 inches. Check any change in scale.&quot;,&quot;batch&quot;:&quot;Batch shipping label cropper&quot;,&quot;batchTip&quot;:&quot;Apply a crop to matching pages. Check for shifted labels, skip receipts and review the final order.&quot;,&quot;test&quot;:&quot;Print a test label&quot;,&quot;testTip&quot;:&quot;Select your roll and download a test PDF. Print at 100%, measure both lines and scan for TEST123.&quot;,&quot;add&quot;:&quot;Add PDFs&quot;,&quot;capacity&quot;:&quot;40 pages · 64 MiB total · One label per page&quot;,&quot;preview&quot;:&quot;Preview&quot;,&quot;detect&quot;:&quot;Suggest crop&quot;,&quot;full&quot;:&quot;Full page&quot;,&quot;repeat&quot;:&quot;Repeat on matching pages&quot;,&quot;save&quot;:&quot;Save layout&quot;,&quot;saved&quot;:&quot;Layout saved&quot;,&quot;restore&quot;:&quot;Use saved layout&quot;,&quot;forget&quot;:&quot;Forget layout&quot;,&quot;templateHint&quot;:&quot;Save keeps only crop and print settings in this browser. Clear all keeps the saved layout.&quot;,&quot;stock&quot;:&quot;Label roll&quot;,&quot;fit&quot;:&quot;Shrink to fit without stretching&quot;,&quot;mode&quot;:&quot;PDF output&quot;,&quot;clean&quot;:&quot;Private copy · 300 DPI&quot;,&quot;cleanHint&quot;:&quot;Only the selected area is rebuilt as an image. Excluded content and searchable text are removed.&quot;,&quot;vector&quot;:&quot;High-quality print&quot;,&quot;vectorHint&quot;:&quot;Keeps vector detail where possible. Hidden content outside the crop can remain in the PDF. For printing only.&quot;,&quot;approve&quot;:&quot;I checked the crops, scale, skipped pages and output mode.&quot;,&quot;print&quot;:&quot;Match the roll, print at actual size and scan a physical sample. A preview cannot verify a printed barcode.&quot;,&quot;clipped&quot;:&quot;Clipping. Enable fit, reduce the margin or adjust the crop.&quot;,&quot;reduced&quot;:&quot;Reduced size. Check the barcode.&quot;,&quot;uncertain&quot;:&quot;Check this crop manually.&quot;,&quot;blank&quot;:&quot;Empty area. Adjust the crop or skip this page.&quot;,&quot;edge&quot;:&quot;Ink near the edge. Leave clear space around barcodes.&quot;,&quot;step1&quot;:&quot;If available, choose the correct paper size at the source. Otherwise open your PDFs here.&quot;,&quot;step2&quot;:&quot;Check the suggested crop or draw one. Repeat affects matching pages without manual crops. Check all warnings.&quot;,&quot;step3&quot;:&quot;Choose the roll and output mode. Create the copy and review every page before download.&quot;,&quot;aiNote&quot;:&quot;Optional tools share page IDs, dimensions, settings and warnings. An assistant can arrange labels and preview after approval. You choose files, crops, export mode and download.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

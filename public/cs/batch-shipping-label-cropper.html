@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hromadný ořez štítků · nocostpdfedit</title>
+<meta name="description" content="Zopakujte ořez na odpovídajících stránkách. Zkontrolujte posunutí, přeskočte potvrzení a ověřte pořadí.">
+<link rel="canonical" href="https://nocostpdfedit.com/cs/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/batch-shipping-label-cropper">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/batch-shipping-label-cropper">
+<link rel="help" href="/cs/help/shipping-label-cropper">
+<link rel="alternate" type="text/markdown" href="/cs/help/shipping-label-cropper.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=9a5be7d930c4072e">
+<link rel="stylesheet" href="/labels/workspace.css?v=9a5be7d930c4072e">
+<script type="module" src="/labels/app.js?v=9a5be7d930c4072e"></script>
+</head>
+<body data-kind="batch">
+<header><nav class="wrap"><a class="brand" href="/cs/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/cs/help/shipping-label-cropper" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/#tools">Všechny nástroje</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Soubory zůstávají na této kartě</div>
+<div class="line between"><h1>Hromadný ořez štítků</h1><button id="clear" hidden>Vymazat vše</button></div>
+<p class="lead" id="lead">Zopakujte ořez na odpovídajících stránkách. Zkontrolujte posunutí, přeskočte potvrzení a ověřte pořadí.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>Přetáhněte soubor PDF sem</h2>
+      <p class="hint">40 stran · Celkem 64 MiB · Jeden štítek na stránku</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="Stránka −">←</button>
+          <select id="which" aria-label="Stránka"></select>
+          <button id="next" aria-label="Stránka +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">Vynechat</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>Originál</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="Originál"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>Náhled</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">Navrhnout ořez</button>
+          <button id="full">Celá stránka</button>
+          <button id="turn">↻ Otočit 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">Táhněte nebo klepněte na dva rohy pro nastavení ořezu. Esc akci zruší.</p>
+        <div class="coords"><label>X mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="x"></label><label>Y mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="y"></label><label>↔ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="w"></label><label>↕ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="h"></label><button id="apply">Zde upravit</button></div>
+        <button id="abortCrop" class="link" hidden>Zrušit · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">Opakovat na odpovídajících stránkách</button>
+          <button id="save">Uložit rozložení</button>
+          <button id="restore" hidden>Použít rozložení</button>
+        </div>
+        <p class="hint">Prohlížeč ukládá jen ořez a nastavení tisku. Vymazání všeho ponechá uložené rozložení.</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">Zkontroloval(a) jsem čitelnost a soukromé údaje na této stránce.</label>
+          <label>Přiblížení <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Přidat PDF</button><button id="demo" disabled>Vyzkoušet ukázku</button></div>
+      <p class="notice" id="sample" hidden>Pouze ukázkové soubory. Žádné osobní dokumenty.</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Role štítků</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">Okraj (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>Zmenšit bez deformace</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>Vytisknout zkušební štítek ↓</a>
+      <p class="hint">Vyberte roli a stáhněte test. Tiskněte na 100 %, změřte obě čáry a načtěte kód TEST123.</p>
+      <hr>
+      <h2>Výstupní PDF</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">Soukromá kopie · 300 DPI</label>
+      <p class="hint">Pouze výběr se převede na obrázek. Zbytek i prohledávatelný text se odstraní.</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">Vysoce kvalitní tisk</label>
+      <p class="hint" id="vectorHint">Pokud lze, zachová vektory. PDF může obsahovat skrytá data mimo výřez. Jen pro tisk.</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Ověřil(a) jsem ořezy, měřítko, přeskočené stránky a režim.</label>
+        <button id="prepare" class="primary full" disabled>Vytvořit a ověřit kopii →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Zrušit</button>
+    <section id="finished" hidden>
+      <h2>Projít strany</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">Vyberte roli, tiskněte ve skutečné velikosti a načtěte vzorek. Náhled neověří vytištěný kód.</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>Stáhnout PDF ↓</a>
+      <button id="edit" class="full">← Upravit stranu</button>
+    </section>
+    <button class="link" id="forget" hidden>Zapomenout rozložení</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Použít AI asistenta</summary>
+  <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p>Volitelné nástroje sdílejí ID, rozměry, nastavení a upozornění. Asistent může řadit štítky a se souhlasem spustit náhled. Soubory, ořez, režim a stažení řídíte vy.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Povolit nástroje asistenta pro tuto kartu</label>
+  <p role="status" id="aiStatus">Nástroje asistenta jsou vypnuté.</p>
+  <div class="line"><a href="/cs/help/shipping-label-cropper.md">Markdown</a><a href="/tools.json">Definice nástrojů</a></div>
+</details>
+<section class="learn">
+  <h2>Jak na to</h2>
+  <ol><li>Pokud lze, vyberte rozměr už u zdroje. Jinak zde otevřete PDF.</li><li>Zkontrolujte návrh nebo nakreslete výřez. Opakování platí pro odpovídající stránky bez ručního ořezu. Zkontrolujte varování.</li><li>Vyberte roli a režim. Vytvořte kopii a před stažením zkontrolujte všechny stránky.</li></ol>
+  <p>Podepsané, šifrované a vrstvené PDF ani interaktivní formuláře nejsou podporovány. Originál si ponechte.</p>
+  <div class="line"><a href="/cs/shipping-label-cropper">Upravit přepravní štítky</a><a href="/cs/convert-shipping-label-to-4x6">Štítky na 4 × 6 palců</a><a href="/cs/a4-to-4x6-label">Z A4 na štítek 4 × 6 palců</a><a href="/cs/thermal-printer-label-resizer">Upravit PDF pro termotiskárnu</a><a href="/cs/shipping-label-print-test">Vytisknout zkušební štítek</a><a href="/cs/privacy">Soukromí</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Soukromý prostor · Soubory zůstávají na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;download&quot;:&quot;Stáhnout PDF&quot;,&quot;page&quot;:&quot;Stránka&quot;,&quot;zoom&quot;:&quot;Přiblížení&quot;,&quot;before&quot;:&quot;Originál&quot;,&quot;loading&quot;:&quot;Otevírání…&quot;,&quot;checking&quot;:&quot;Kontrola PDF&quot;,&quot;cancelled&quot;:&quot;Zrušeno. Soubory zůstávají zde.&quot;,&quot;failure&quot;:&quot;PDF nelze ověřit. Zkuste menší soubory nebo jiný dokument.&quot;,&quot;startup&quot;:&quot;Prostor se nepodařilo načíst. Obnovte stránku.&quot;,&quot;invalid&quot;:&quot;Soubor se nepodařilo otevřít.&quot;,&quot;encrypted&quot;:&quot;PDF chráněné heslem. Vyberte odemčenou kopii.&quot;,&quot;signed&quot;:&quot;Podepsané PDF. Podepsaný originál uchovejte zvlášť.&quot;,&quot;form&quot;:&quot;Interaktivní formulář. Vyberte neinteraktivní kopii.&quot;,&quot;unsupported&quot;:&quot;Nepodporovaný soubor nebo vložený obsah.&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Pouze ukázkové soubory. Žádné osobní dokumenty.&quot;,&quot;rotate&quot;:&quot;Otočit&quot;,&quot;overlay&quot;:&quot;Anotace mohou zakrývat obsah. Použijte kopii bez překryvů, aby se neodhalily skryté údaje.&quot;,&quot;limits&quot;:&quot;Podepsané, šifrované a vrstvené PDF ani interaktivní formuláře nejsou podporovány. Originál si ponechte.&quot;,&quot;prepare&quot;:&quot;Vytvořit a ověřit kopii&quot;,&quot;noMeta&quot;:&quot;Původní metadata nenalezena&quot;,&quot;noText&quot;:&quot;Textová vrstva nenalezena&quot;,&quot;review&quot;:&quot;Projít strany&quot;,&quot;building&quot;:&quot;Vytváření kopie&quot;,&quot;except&quot;:&quot;Vynechat&quot;,&quot;mismatch&quot;:&quot;Jiné rozložení. Překreslete značku nebo ji odeberte.&quot;,&quot;apply&quot;:&quot;Zde upravit&quot;,&quot;adjustPage&quot;:&quot;Upravit stranu&quot;,&quot;cropTip&quot;:&quot;Táhněte nebo klepněte na dva rohy pro nastavení ořezu. Esc akci zruší.&quot;,&quot;bounds&quot;:&quot;Dokončete obdélník uvnitř obrázku nebo akci zrušte.&quot;,&quot;second&quot;:&quot;Zvolte protější roh. Esc akci zruší.&quot;,&quot;how&quot;:&quot;Jak na to&quot;,&quot;margin&quot;:&quot;Okraj&quot;,&quot;checked&quot;:&quot;Zkontroloval(a) jsem čitelnost a soukromé údaje na této stránce.&quot;,&quot;drop&quot;:&quot;Přetáhněte soubor PDF sem&quot;,&quot;title&quot;:&quot;Upravit přepravní štítky&quot;,&quot;lead&quot;:&quot;Vyřízněte štítek z PDF, vynechte potvrzení a ověřte rozměry. Soubory zůstanou v této kartě.&quot;,&quot;convert&quot;:&quot;Štítky na 4 × 6 palců&quot;,&quot;convertTip&quot;:&quot;Ponechte jen štítek. Zkontrolujte otočení a vytiskněte jeden štítek na stránku.&quot;,&quot;a4&quot;:&quot;Z A4 na štítek 4 × 6 palců&quot;,&quot;a4Tip&quot;:&quot;Označte štítek na A4. Nechte bílé místo kolem kódů a zkontrolujte náhled.&quot;,&quot;resize&quot;:&quot;Upravit PDF pro termotiskárnu&quot;,&quot;resizeTip&quot;:&quot;Vyberte přesný rozměr role. 100 × 150 mm je o něco menší než 4 × 6 palců. Ověřte měřítko.&quot;,&quot;batch&quot;:&quot;Hromadný ořez štítků&quot;,&quot;batchTip&quot;:&quot;Zopakujte ořez na odpovídajících stránkách. Zkontrolujte posunutí, přeskočte potvrzení a ověřte pořadí.&quot;,&quot;test&quot;:&quot;Vytisknout zkušební štítek&quot;,&quot;testTip&quot;:&quot;Vyberte roli a stáhněte test. Tiskněte na 100 %, změřte obě čáry a načtěte kód TEST123.&quot;,&quot;add&quot;:&quot;Přidat PDF&quot;,&quot;capacity&quot;:&quot;40 stran · Celkem 64 MiB · Jeden štítek na stránku&quot;,&quot;preview&quot;:&quot;Náhled&quot;,&quot;detect&quot;:&quot;Navrhnout ořez&quot;,&quot;full&quot;:&quot;Celá stránka&quot;,&quot;repeat&quot;:&quot;Opakovat na odpovídajících stránkách&quot;,&quot;save&quot;:&quot;Uložit rozložení&quot;,&quot;saved&quot;:&quot;Rozložení uloženo&quot;,&quot;restore&quot;:&quot;Použít rozložení&quot;,&quot;forget&quot;:&quot;Zapomenout rozložení&quot;,&quot;templateHint&quot;:&quot;Prohlížeč ukládá jen ořez a nastavení tisku. Vymazání všeho ponechá uložené rozložení.&quot;,&quot;stock&quot;:&quot;Role štítků&quot;,&quot;fit&quot;:&quot;Zmenšit bez deformace&quot;,&quot;mode&quot;:&quot;Výstupní PDF&quot;,&quot;clean&quot;:&quot;Soukromá kopie · 300 DPI&quot;,&quot;cleanHint&quot;:&quot;Pouze výběr se převede na obrázek. Zbytek i prohledávatelný text se odstraní.&quot;,&quot;vector&quot;:&quot;Vysoce kvalitní tisk&quot;,&quot;vectorHint&quot;:&quot;Pokud lze, zachová vektory. PDF může obsahovat skrytá data mimo výřez. Jen pro tisk.&quot;,&quot;approve&quot;:&quot;Ověřil(a) jsem ořezy, měřítko, přeskočené stránky a režim.&quot;,&quot;print&quot;:&quot;Vyberte roli, tiskněte ve skutečné velikosti a načtěte vzorek. Náhled neověří vytištěný kód.&quot;,&quot;clipped&quot;:&quot;Obsah je oříznut. Zapněte zmenšení, zmenšete okraj nebo upravte výřez.&quot;,&quot;reduced&quot;:&quot;Zmenšeno. Zkontrolujte kód.&quot;,&quot;uncertain&quot;:&quot;Zkontrolujte tento výřez ručně.&quot;,&quot;blank&quot;:&quot;Prázdná oblast. Upravte výřez nebo přeskočte stránku.&quot;,&quot;edge&quot;:&quot;Obsah blízko okraje. Nechte místo kolem kódů.&quot;,&quot;step1&quot;:&quot;Pokud lze, vyberte rozměr už u zdroje. Jinak zde otevřete PDF.&quot;,&quot;step2&quot;:&quot;Zkontrolujte návrh nebo nakreslete výřez. Opakování platí pro odpovídající stránky bez ručního ořezu. Zkontrolujte varování.&quot;,&quot;step3&quot;:&quot;Vyberte roli a režim. Vytvořte kopii a před stažením zkontrolujte všechny stránky.&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje sdílejí ID, rozměry, nastavení a upozornění. Asistent může řadit štítky a se souhlasem spustit náhled. Soubory, ořez, režim a stažení řídíte vy.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Ajustar etiquetas de envio · nocostpdfedit</title>
+<meta name="description" content="Recorte a etiqueta no PDF, exclua o recibo e confira o tamanho. Os arquivos ficam nesta aba.">
+<link rel="canonical" href="https://nocostpdfedit.com/pt/shipping-label-cropper">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/shipping-label-cropper">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/shipping-label-cropper">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/shipping-label-cropper">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/shipping-label-cropper">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/shipping-label-cropper">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/shipping-label-cropper">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/shipping-label-cropper">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/shipping-label-cropper">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/shipping-label-cropper">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/shipping-label-cropper">
+<link rel="help" href="/pt/help/shipping-label-cropper">
+<link rel="alternate" type="text/markdown" href="/pt/help/shipping-label-cropper.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=9a5be7d930c4072e">
+<link rel="stylesheet" href="/labels/workspace.css?v=9a5be7d930c4072e">
+<script type="module" src="/labels/app.js?v=9a5be7d930c4072e"></script>
+</head>
+<body data-kind="title">
+<header><nav class="wrap"><a class="brand" href="/pt/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/pt/help/shipping-label-cropper" target="_blank" rel="noopener noreferrer">Guia rápido ↗</a><a href="/pt/#tools">Todas as ferramentas</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Espaço privado · Os arquivos ficam nesta aba</div>
+<div class="line between"><h1>Ajustar etiquetas de envio</h1><button id="clear" hidden>Limpar tudo</button></div>
+<p class="lead" id="lead">Recorte a etiqueta no PDF, exclua o recibo e confira o tamanho. Os arquivos ficam nesta aba.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>Solte o arquivo PDF aqui</h2>
+      <p class="hint">40 páginas · 64 MiB no total · Uma etiqueta por página</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="Página −">←</button>
+          <select id="which" aria-label="Página"></select>
+          <button id="next" aria-label="Página +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">Pular</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>Original</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="Original"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>Prévia</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">Sugerir recorte</button>
+          <button id="full">Página inteira</button>
+          <button id="turn">↻ Girar 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">Arraste ou toque em dois cantos para definir o recorte. Esc para cancelar.</p>
+        <div class="coords"><label>X mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="x"></label><label>Y mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="y"></label><label>↔ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="w"></label><label>↕ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="h"></label><button id="apply">Atualizar aqui</button></div>
+        <button id="abortCrop" class="link" hidden>Cancelar · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">Repetir nas páginas compatíveis</button>
+          <button id="save">Salvar layout</button>
+          <button id="restore" hidden>Usar layout salvo</button>
+        </div>
+        <p class="hint">Só o recorte e os ajustes de impressão são salvos no navegador. Limpar tudo mantém o layout.</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">Conferi a legibilidade e os dados privados desta página.</label>
+          <label>Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Adicionar PDFs</button><button id="demo" disabled>Testar exemplo</button></div>
+      <p class="notice" id="sample" hidden>Apenas exemplos. Nenhum documento pessoal.</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Rolo de etiquetas</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">Margem (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>Reduzir sem distorcer</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>Imprimir etiqueta de teste ↓</a>
+      <p class="hint">Escolha o rolo e baixe o teste. Imprima a 100%, meça as linhas e escaneie para ler TEST123.</p>
+      <hr>
+      <h2>PDF final</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">Cópia privada · 300 DPI</label>
+      <p class="hint">Apenas a seleção vira imagem. O restante e o texto pesquisável são removidos.</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">Impressão de alta qualidade</label>
+      <p class="hint" id="vectorHint">Mantém vetores quando possível. Dados ocultos fora do recorte podem ficar no PDF. Apenas para impressão.</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Conferi recortes, escala, páginas puladas e modo de saída.</label>
+        <button id="prepare" class="primary full" disabled>Criar e verificar cópia →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Cancelar</button>
+    <section id="finished" hidden>
+      <h2>Revisar páginas</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">Escolha o rolo, imprima em tamanho real e escaneie uma amostra. A prévia não verifica códigos impressos.</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>Baixar PDF ↓</a>
+      <button id="edit" class="full">← Editar página</button>
+    </section>
+    <button class="link" id="forget" hidden>Esquecer layout</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Usar um assistente de IA</summary>
+  <p>Um assistente com acesso ao navegador ou à tela pode ver conteúdo privado. Teste o exemplo, encerre o acesso e só depois abra seus arquivos em uma nova aba.</p><p>As ferramentas opcionais compartilham IDs, medidas, ajustes e avisos. O assistente organiza e inicia a prévia com sua autorização. Você controla arquivos, recortes, modo e download.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Ativar ferramentas do assistente nesta aba</label>
+  <p role="status" id="aiStatus">Ferramentas do assistente desativadas.</p>
+  <div class="line"><a href="/pt/help/shipping-label-cropper.md">Markdown</a><a href="/tools.json">Definições das ferramentas</a></div>
+</details>
+<section class="learn">
+  <h2>Como funciona</h2>
+  <ol><li>Se possível, escolha o formato na origem. Caso contrário, abra os PDFs aqui.</li><li>Confira a sugestão ou desenhe um quadro. Repetir afeta páginas compatíveis sem recorte manual. Confira os avisos.</li><li>Escolha rolo e modo de saída. Crie a cópia e confira cada página antes de baixar.</li></ol>
+  <p>PDFs assinados, criptografados, com camadas ou formulários interativos não são aceitos. Guarde o original.</p>
+  <div class="line"><a href="/pt/convert-shipping-label-to-4x6">Converter etiquetas para 4 × 6 polegadas</a><a href="/pt/a4-to-4x6-label">De A4 para etiqueta de 4 × 6 polegadas</a><a href="/pt/thermal-printer-label-resizer">Ajustar PDF para impressora térmica</a><a href="/pt/batch-shipping-label-cropper">Recortar etiquetas em lote</a><a href="/pt/shipping-label-print-test">Imprimir etiqueta de teste</a><a href="/pt/privacy">Privacidade</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Espaço privado · Os arquivos ficam nesta aba&quot;,&quot;help&quot;:&quot;Guia rápido&quot;,&quot;tools&quot;:&quot;Todas as ferramentas&quot;,&quot;privacy&quot;:&quot;Privacidade&quot;,&quot;clear&quot;:&quot;Limpar tudo&quot;,&quot;demo&quot;:&quot;Testar exemplo&quot;,&quot;cancel&quot;:&quot;Cancelar&quot;,&quot;download&quot;:&quot;Baixar PDF&quot;,&quot;page&quot;:&quot;Página&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Abrindo…&quot;,&quot;checking&quot;:&quot;Verificando PDF&quot;,&quot;cancelled&quot;:&quot;Cancelado. Os arquivos continuam aqui.&quot;,&quot;failure&quot;:&quot;Não foi possível verificar o PDF. Tente arquivos menores ou outro documento.&quot;,&quot;startup&quot;:&quot;Erro ao abrir o espaço. Recarregue a página.&quot;,&quot;invalid&quot;:&quot;Não foi possível abrir o arquivo.&quot;,&quot;encrypted&quot;:&quot;PDF protegido. Use uma cópia desbloqueada.&quot;,&quot;signed&quot;:&quot;PDF assinado. Guarde o original assinado separadamente.&quot;,&quot;form&quot;:&quot;Formulário interativo. Escolha uma cópia não interativa.&quot;,&quot;unsupported&quot;:&quot;Arquivo ou conteúdo incorporado incompatível.&quot;,&quot;assistant&quot;:&quot;Usar um assistente de IA&quot;,&quot;observe&quot;:&quot;Um assistente com acesso ao navegador ou à tela pode ver conteúdo privado. Teste o exemplo, encerre o acesso e só depois abra seus arquivos em uma nova aba.&quot;,&quot;enable&quot;:&quot;Ativar ferramentas do assistente nesta aba&quot;,&quot;on&quot;:&quot;Ferramentas ativas. As mudanças aparecem aqui.&quot;,&quot;off&quot;:&quot;Ferramentas do assistente desativadas.&quot;,&quot;fallback&quot;:&quot;Este navegador não aceita ferramentas diretas. Use os controles normais.&quot;,&quot;commands&quot;:&quot;Definições das ferramentas&quot;,&quot;exampleNote&quot;:&quot;Apenas exemplos. Nenhum documento pessoal.&quot;,&quot;rotate&quot;:&quot;Girar&quot;,&quot;overlay&quot;:&quot;As anotações podem encobrir informações. Use uma cópia sem sobreposições para evitar revelar dados ocultos.&quot;,&quot;limits&quot;:&quot;PDFs assinados, criptografados, com camadas ou formulários interativos não são aceitos. Guarde o original.&quot;,&quot;prepare&quot;:&quot;Criar e verificar cópia&quot;,&quot;noMeta&quot;:&quot;Nenhum metadado de origem detectado&quot;,&quot;noText&quot;:&quot;Nenhuma camada de texto detectada&quot;,&quot;review&quot;:&quot;Revisar páginas&quot;,&quot;building&quot;:&quot;Criando cópia&quot;,&quot;except&quot;:&quot;Pular&quot;,&quot;mismatch&quot;:&quot;Layout diferente. Redesenhe ou remova a marca.&quot;,&quot;apply&quot;:&quot;Atualizar aqui&quot;,&quot;adjustPage&quot;:&quot;Editar página&quot;,&quot;cropTip&quot;:&quot;Arraste ou toque em dois cantos para definir o recorte. Esc para cancelar.&quot;,&quot;bounds&quot;:&quot;Termine o retângulo dentro da imagem ou cancele.&quot;,&quot;second&quot;:&quot;Escolha o canto oposto. Esc para cancelar.&quot;,&quot;how&quot;:&quot;Como funciona&quot;,&quot;margin&quot;:&quot;Margem&quot;,&quot;checked&quot;:&quot;Conferi a legibilidade e os dados privados desta página.&quot;,&quot;drop&quot;:&quot;Solte o arquivo PDF aqui&quot;,&quot;title&quot;:&quot;Ajustar etiquetas de envio&quot;,&quot;lead&quot;:&quot;Recorte a etiqueta no PDF, exclua o recibo e confira o tamanho. Os arquivos ficam nesta aba.&quot;,&quot;convert&quot;:&quot;Converter etiquetas para 4 × 6 polegadas&quot;,&quot;convertTip&quot;:&quot;Mantenha só a etiqueta. Confira a rotação e imprima uma por página.&quot;,&quot;a4&quot;:&quot;De A4 para etiqueta de 4 × 6 polegadas&quot;,&quot;a4Tip&quot;:&quot;Selecione a etiqueta no A4. Deixe espaço branco ao redor dos códigos e confira a prévia.&quot;,&quot;resize&quot;:&quot;Ajustar PDF para impressora térmica&quot;,&quot;resizeTip&quot;:&quot;Escolha o rolo correto. 100 × 150 mm é um pouco menor que 4 × 6 polegadas. Confira a escala.&quot;,&quot;batch&quot;:&quot;Recortar etiquetas em lote&quot;,&quot;batchTip&quot;:&quot;Repita em páginas compatíveis. Confira deslocamentos, pule recibos e verifique a ordem.&quot;,&quot;test&quot;:&quot;Imprimir etiqueta de teste&quot;,&quot;testTip&quot;:&quot;Escolha o rolo e baixe o teste. Imprima a 100%, meça as linhas e escaneie para ler TEST123.&quot;,&quot;add&quot;:&quot;Adicionar PDFs&quot;,&quot;capacity&quot;:&quot;40 páginas · 64 MiB no total · Uma etiqueta por página&quot;,&quot;preview&quot;:&quot;Prévia&quot;,&quot;detect&quot;:&quot;Sugerir recorte&quot;,&quot;full&quot;:&quot;Página inteira&quot;,&quot;repeat&quot;:&quot;Repetir nas páginas compatíveis&quot;,&quot;save&quot;:&quot;Salvar layout&quot;,&quot;saved&quot;:&quot;Layout salvo&quot;,&quot;restore&quot;:&quot;Usar layout salvo&quot;,&quot;forget&quot;:&quot;Esquecer layout&quot;,&quot;templateHint&quot;:&quot;Só o recorte e os ajustes de impressão são salvos no navegador. Limpar tudo mantém o layout.&quot;,&quot;stock&quot;:&quot;Rolo de etiquetas&quot;,&quot;fit&quot;:&quot;Reduzir sem distorcer&quot;,&quot;mode&quot;:&quot;PDF final&quot;,&quot;clean&quot;:&quot;Cópia privada · 300 DPI&quot;,&quot;cleanHint&quot;:&quot;Apenas a seleção vira imagem. O restante e o texto pesquisável são removidos.&quot;,&quot;vector&quot;:&quot;Impressão de alta qualidade&quot;,&quot;vectorHint&quot;:&quot;Mantém vetores quando possível. Dados ocultos fora do recorte podem ficar no PDF. Apenas para impressão.&quot;,&quot;approve&quot;:&quot;Conferi recortes, escala, páginas puladas e modo de saída.&quot;,&quot;print&quot;:&quot;Escolha o rolo, imprima em tamanho real e escaneie uma amostra. A prévia não verifica códigos impressos.&quot;,&quot;clipped&quot;:&quot;Conteúdo cortado. Ative a redução, diminua a margem ou ajuste o recorte.&quot;,&quot;reduced&quot;:&quot;Tamanho reduzido. Confira o código.&quot;,&quot;uncertain&quot;:&quot;Confira este recorte manualmente.&quot;,&quot;blank&quot;:&quot;Área vazia. Ajuste o recorte ou pule a página.&quot;,&quot;edge&quot;:&quot;Tinta perto da borda. Deixe espaço ao redor dos códigos.&quot;,&quot;step1&quot;:&quot;Se possível, escolha o formato na origem. Caso contrário, abra os PDFs aqui.&quot;,&quot;step2&quot;:&quot;Confira a sugestão ou desenhe um quadro. Repetir afeta páginas compatíveis sem recorte manual. Confira os avisos.&quot;,&quot;step3&quot;:&quot;Escolha rolo e modo de saída. Crie a cópia e confira cada página antes de baixar.&quot;,&quot;aiNote&quot;:&quot;As ferramentas opcionais compartilham IDs, medidas, ajustes e avisos. O assistente organiza e inicia a prévia com sua autorização. Você controla arquivos, recortes, modo e download.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

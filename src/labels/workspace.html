@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{title}} · nocostpdfedit</title>
+<meta name="description" content="{{lead}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="help" href="{{guide}}">
+<link rel="alternate" type="text/markdown" href="{{guide}}.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v={{version}}">
+<link rel="stylesheet" href="/labels/workspace.css?v={{version}}">
+<script type="module" src="/labels/app.js?v={{version}}"></script>
+</head>
+<body data-kind="{{kind}}">
+<header><nav class="wrap"><a class="brand" href="{{base}}/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/#tools">{{tools}}</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>{{private}}</div>
+<div class="line between"><h1>{{title}}</h1><button id="clear" hidden>{{clear}}</button></div>
+<p class="lead" id="lead">{{lead}}</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>{{drop}}</h2>
+      <p class="hint">{{capacity}}</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="{{page}} −">←</button>
+          <select id="which" aria-label="{{page}}"></select>
+          <button id="next" aria-label="{{page}} +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">{{except}}</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>{{before}}</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="{{before}}"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>{{preview}}</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">{{detect}}</button>
+          <button id="full">{{full}}</button>
+          <button id="turn">↻ {{rotate}} 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">{{cropTip}}</p>
+        <div class="coords">{{coords}}<button id="apply">{{apply}}</button></div>
+        <button id="abortCrop" class="link" hidden>{{cancel}} · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">{{repeat}}</button>
+          <button id="save">{{save}}</button>
+          <button id="restore" hidden>{{restore}}</button>
+        </div>
+        <p class="hint">{{templateHint}}</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">{{checked}}</label>
+          <label>{{zoom}} <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ {{add}}</button><button id="demo" disabled>{{demo}}</button></div>
+      <p class="notice" id="sample" hidden>{{exampleNote}}</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>{{stock}}</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">{{margin}} (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>{{fit}}</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>{{test}} ↓</a>
+      <p class="hint">{{testTip}}</p>
+      <hr>
+      <h2>{{mode}}</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">{{clean}}</label>
+      <p class="hint">{{cleanHint}}</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">{{vector}}</label>
+      <p class="hint" id="vectorHint">{{vectorHint}}</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">{{approve}}</label>
+        <button id="prepare" class="primary full" disabled>{{prepare}} →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>{{cancel}}</button>
+    <section id="finished" hidden>
+      <h2>{{review}}</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">{{print}}</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>{{download}} ↓</a>
+      <button id="edit" class="full">← {{adjustPage}}</button>
+    </section>
+    <button class="link" id="forget" hidden>{{forget}}</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>{{assistant}}</summary>
+  <p>{{observe}}</p><p>{{aiNote}}</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">{{enable}}</label>
+  <p role="status" id="aiStatus">{{off}}</p>
+  <div class="line"><a href="{{guide}}.md">Markdown</a><a href="/tools.json">{{commands}}</a></div>
+</details>
+<section class="learn">
+  <h2>{{how}}</h2>
+  <ol>{{steps}}</ol>
+  <p>{{limits}}</p>
+  <div class="line">{{related}}<a href="{{base}}/privacy">{{privacy}}</a></div>
+</section>
+</main>
+<template id="strings">{{strings}}</template>
+<noscript>JavaScript</noscript>
+</body></html>

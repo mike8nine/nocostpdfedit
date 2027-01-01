@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Ajuster les étiquettes d’envoi · nocostpdfedit</title>
+<meta name="description" content="Découpez l’étiquette du PDF, écartez le reçu et vérifiez les dimensions. Vos fichiers restent dans cet onglet.">
+<link rel="canonical" href="https://nocostpdfedit.com/fr/shipping-label-cropper">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/shipping-label-cropper">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/shipping-label-cropper">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/shipping-label-cropper">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/shipping-label-cropper">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/shipping-label-cropper">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/shipping-label-cropper">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/shipping-label-cropper">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/shipping-label-cropper">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/shipping-label-cropper">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/shipping-label-cropper">
+<link rel="help" href="/fr/help/shipping-label-cropper">
+<link rel="alternate" type="text/markdown" href="/fr/help/shipping-label-cropper.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=9a5be7d930c4072e">
+<link rel="stylesheet" href="/labels/workspace.css?v=9a5be7d930c4072e">
+<script type="module" src="/labels/app.js?v=9a5be7d930c4072e"></script>
+</head>
+<body data-kind="title">
+<header><nav class="wrap"><a class="brand" href="/fr/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/fr/help/shipping-label-cropper" target="_blank" rel="noopener noreferrer">Guide rapide ↗</a><a href="/fr/#tools">Tous les outils</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Espace privé · Les fichiers restent dans cet onglet</div>
+<div class="line between"><h1>Ajuster les étiquettes d’envoi</h1><button id="clear" hidden>Tout effacer</button></div>
+<p class="lead" id="lead">Découpez l’étiquette du PDF, écartez le reçu et vérifiez les dimensions. Vos fichiers restent dans cet onglet.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>Déposez le fichier PDF ici</h2>
+      <p class="hint">40 pages · 64 Mio au total · Une étiquette par page</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="Page −">←</button>
+          <select id="which" aria-label="Page"></select>
+          <button id="next" aria-label="Page +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">Ignorer</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>Original</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="Original"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>Aperçu</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">Suggérer un cadre</button>
+          <button id="full">Page entière</button>
+          <button id="turn">↻ Tourner 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">Glissez ou touchez deux coins pour définir le recadrage. Échap pour annuler.</p>
+        <div class="coords"><label>X mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="x"></label><label>Y mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="y"></label><label>↔ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="w"></label><label>↕ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="h"></label><button id="apply">Modifier ici</button></div>
+        <button id="abortCrop" class="link" hidden>Annuler · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">Répéter sur les pages compatibles</button>
+          <button id="save">Enregistrer le cadre</button>
+          <button id="restore" hidden>Charger le cadre</button>
+        </div>
+        <p class="hint">Seuls le cadre et les réglages d’impression sont enregistrés dans le navigateur. Tout effacer conserve le cadre.</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">J’ai vérifié la lisibilité et les données privées de cette page.</label>
+          <label>Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Ajouter des PDF</button><button id="demo" disabled>Essayer un exemple</button></div>
+      <p class="notice" id="sample" hidden>Exemples uniquement. Aucun document personnel.</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Rouleau</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">Marge (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>Réduire sans déformer</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>Imprimer une étiquette test ↓</a>
+      <p class="hint">Choisissez le rouleau et téléchargez le test. Imprimez à 100 %, mesurez les deux lignes et scannez pour lire TEST123.</p>
+      <hr>
+      <h2>Sortie PDF</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">Copie privée · 300 DPI</label>
+      <p class="hint">Seule la sélection devient une image. Le reste et le texte consultable sont supprimés.</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">Impression haute qualité</label>
+      <p class="hint" id="vectorHint">Préserve les vecteurs si possible. Du contenu masqué hors cadre peut rester dans le PDF. Pour impression uniquement.</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">J’ai vérifié cadres, échelle, pages ignorées et mode de sortie.</label>
+        <button id="prepare" class="primary full" disabled>Créer et vérifier la copie →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Annuler</button>
+    <section id="finished" hidden>
+      <h2>Revoir les pages</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">Choisissez le rouleau, imprimez en taille réelle et scannez un exemplaire. L’aperçu ne vérifie pas les codes imprimés.</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>Télécharger le PDF ↓</a>
+      <button id="edit" class="full">← Modifier la page</button>
+    </section>
+    <button class="link" id="forget" hidden>Oublier le cadre</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Utiliser un assistant IA</summary>
+  <p>Un assistant qui accède au navigateur ou à l’écran peut voir des données privées. Essayez l’exemple, coupez son accès puis ouvrez vos fichiers dans un nouvel onglet.</p><p>Les outils facultatifs partagent identifiants, dimensions, réglages et alertes. L’assistant organise et prépare l’aperçu avec votre accord. Vous gérez fichiers, cadres, sortie et téléchargement.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Activer les outils de l’assistant pour cet onglet</label>
+  <p role="status" id="aiStatus">Outils de l’assistant désactivés.</p>
+  <div class="line"><a href="/fr/help/shipping-label-cropper.md">Markdown</a><a href="/tools.json">Définitions des outils</a></div>
+</details>
+<section class="learn">
+  <h2>Mode d’emploi</h2>
+  <ol><li>Si possible, choisissez le format à la source. Sinon, ouvrez vos PDF ici.</li><li>Vérifiez la suggestion ou tracez un cadre. La répétition concerne les pages compatibles sans cadrage manuel. Vérifiez les alertes.</li><li>Choisissez le rouleau et la sortie. Créez la copie et vérifiez chaque page avant le téléchargement.</li></ol>
+  <p>Les PDF signés, chiffrés, avec calques ou formulaires interactifs ne sont pas pris en charge. Gardez l’original.</p>
+  <div class="line"><a href="/fr/convert-shipping-label-to-4x6">Convertir les étiquettes en 4 × 6 pouces</a><a href="/fr/a4-to-4x6-label">De l’A4 au format 4 × 6 pouces</a><a href="/fr/thermal-printer-label-resizer">Ajuster un PDF à une imprimante thermique</a><a href="/fr/batch-shipping-label-cropper">Recadrer des étiquettes par lot</a><a href="/fr/shipping-label-print-test">Imprimer une étiquette test</a><a href="/fr/privacy">Confidentialité</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Espace privé · Les fichiers restent dans cet onglet&quot;,&quot;help&quot;:&quot;Guide rapide&quot;,&quot;tools&quot;:&quot;Tous les outils&quot;,&quot;privacy&quot;:&quot;Confidentialité&quot;,&quot;clear&quot;:&quot;Tout effacer&quot;,&quot;demo&quot;:&quot;Essayer un exemple&quot;,&quot;cancel&quot;:&quot;Annuler&quot;,&quot;download&quot;:&quot;Télécharger le PDF&quot;,&quot;page&quot;:&quot;Page&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Ouverture…&quot;,&quot;checking&quot;:&quot;Vérification du PDF&quot;,&quot;cancelled&quot;:&quot;Annulé. Vos fichiers restent ici.&quot;,&quot;failure&quot;:&quot;Impossible de vérifier le PDF. Essayez des fichiers plus petits ou un autre document.&quot;,&quot;startup&quot;:&quot;Chargement impossible. Actualisez la page.&quot;,&quot;invalid&quot;:&quot;Impossible d’ouvrir ce fichier.&quot;,&quot;encrypted&quot;:&quot;PDF protégé. Choisissez une copie déverrouillée.&quot;,&quot;signed&quot;:&quot;PDF signé. Gardez l’original signé à part.&quot;,&quot;form&quot;:&quot;Formulaire interactif. Choisissez une copie non interactive.&quot;,&quot;unsupported&quot;:&quot;Fichier ou contenu intégré non pris en charge.&quot;,&quot;assistant&quot;:&quot;Utiliser un assistant IA&quot;,&quot;observe&quot;:&quot;Un assistant qui accède au navigateur ou à l’écran peut voir des données privées. Essayez l’exemple, coupez son accès puis ouvrez vos fichiers dans un nouvel onglet.&quot;,&quot;enable&quot;:&quot;Activer les outils de l’assistant pour cet onglet&quot;,&quot;on&quot;:&quot;Outils activés. Les modifications apparaissent ici.&quot;,&quot;off&quot;:&quot;Outils de l’assistant désactivés.&quot;,&quot;fallback&quot;:&quot;Ce navigateur ne prend pas en charge les outils directs. Utilisez les commandes habituelles.&quot;,&quot;commands&quot;:&quot;Définitions des outils&quot;,&quot;exampleNote&quot;:&quot;Exemples uniquement. Aucun document personnel.&quot;,&quot;rotate&quot;:&quot;Tourner&quot;,&quot;overlay&quot;:&quot;Des annotations peuvent masquer du contenu. Utilisez une copie sans superpositions pour éviter de révéler des détails cachés.&quot;,&quot;limits&quot;:&quot;Les PDF signés, chiffrés, avec calques ou formulaires interactifs ne sont pas pris en charge. Gardez l’original.&quot;,&quot;prepare&quot;:&quot;Créer et vérifier la copie&quot;,&quot;noMeta&quot;:&quot;Aucune métadonnée source détectée&quot;,&quot;noText&quot;:&quot;Aucun calque de texte détecté&quot;,&quot;review&quot;:&quot;Revoir les pages&quot;,&quot;building&quot;:&quot;Création de la copie&quot;,&quot;except&quot;:&quot;Ignorer&quot;,&quot;mismatch&quot;:&quot;Mise en page différente. Retracez ou retirez la marque.&quot;,&quot;apply&quot;:&quot;Modifier ici&quot;,&quot;adjustPage&quot;:&quot;Modifier la page&quot;,&quot;cropTip&quot;:&quot;Glissez ou touchez deux coins pour définir le recadrage. Échap pour annuler.&quot;,&quot;bounds&quot;:&quot;Terminez le rectangle dans l’image ou annulez.&quot;,&quot;second&quot;:&quot;Choisissez le coin opposé. Échap pour annuler.&quot;,&quot;how&quot;:&quot;Mode d’emploi&quot;,&quot;margin&quot;:&quot;Marge&quot;,&quot;checked&quot;:&quot;J’ai vérifié la lisibilité et les données privées de cette page.&quot;,&quot;drop&quot;:&quot;Déposez le fichier PDF ici&quot;,&quot;title&quot;:&quot;Ajuster les étiquettes d’envoi&quot;,&quot;lead&quot;:&quot;Découpez l’étiquette du PDF, écartez le reçu et vérifiez les dimensions. Vos fichiers restent dans cet onglet.&quot;,&quot;convert&quot;:&quot;Convertir les étiquettes en 4 × 6 pouces&quot;,&quot;convertTip&quot;:&quot;Gardez uniquement l’étiquette. Vérifiez la rotation et imprimez une étiquette par page.&quot;,&quot;a4&quot;:&quot;De l’A4 au format 4 × 6 pouces&quot;,&quot;a4Tip&quot;:&quot;Sélectionnez l’étiquette sur la feuille A4. Laissez du blanc autour des codes et vérifiez l’aperçu.&quot;,&quot;resize&quot;:&quot;Ajuster un PDF à une imprimante thermique&quot;,&quot;resizeTip&quot;:&quot;Choisissez le bon rouleau. Le format 100 × 150 mm est légèrement plus petit que 4 × 6 pouces. Vérifiez l’échelle.&quot;,&quot;batch&quot;:&quot;Recadrer des étiquettes par lot&quot;,&quot;batchTip&quot;:&quot;Répétez le cadrage sur les pages compatibles. Repérez les décalages, ignorez les reçus et vérifiez l’ordre.&quot;,&quot;test&quot;:&quot;Imprimer une étiquette test&quot;,&quot;testTip&quot;:&quot;Choisissez le rouleau et téléchargez le test. Imprimez à 100 %, mesurez les deux lignes et scannez pour lire TEST123.&quot;,&quot;add&quot;:&quot;Ajouter des PDF&quot;,&quot;capacity&quot;:&quot;40 pages · 64 Mio au total · Une étiquette par page&quot;,&quot;preview&quot;:&quot;Aperçu&quot;,&quot;detect&quot;:&quot;Suggérer un cadre&quot;,&quot;full&quot;:&quot;Page entière&quot;,&quot;repeat&quot;:&quot;Répéter sur les pages compatibles&quot;,&quot;save&quot;:&quot;Enregistrer le cadre&quot;,&quot;saved&quot;:&quot;Cadre enregistré&quot;,&quot;restore&quot;:&quot;Charger le cadre&quot;,&quot;forget&quot;:&quot;Oublier le cadre&quot;,&quot;templateHint&quot;:&quot;Seuls le cadre et les réglages d’impression sont enregistrés dans le navigateur. Tout effacer conserve le cadre.&quot;,&quot;stock&quot;:&quot;Rouleau&quot;,&quot;fit&quot;:&quot;Réduire sans déformer&quot;,&quot;mode&quot;:&quot;Sortie PDF&quot;,&quot;clean&quot;:&quot;Copie privée · 300 DPI&quot;,&quot;cleanHint&quot;:&quot;Seule la sélection devient une image. Le reste et le texte consultable sont supprimés.&quot;,&quot;vector&quot;:&quot;Impression haute qualité&quot;,&quot;vectorHint&quot;:&quot;Préserve les vecteurs si possible. Du contenu masqué hors cadre peut rester dans le PDF. Pour impression uniquement.&quot;,&quot;approve&quot;:&quot;J’ai vérifié cadres, échelle, pages ignorées et mode de sortie.&quot;,&quot;print&quot;:&quot;Choisissez le rouleau, imprimez en taille réelle et scannez un exemplaire. L’aperçu ne vérifie pas les codes imprimés.&quot;,&quot;clipped&quot;:&quot;Contenu coupé. Activez la réduction, diminuez la marge ou ajustez le cadre.&quot;,&quot;reduced&quot;:&quot;Taille réduite. Vérifiez le code.&quot;,&quot;uncertain&quot;:&quot;Vérifiez ce cadre manuellement.&quot;,&quot;blank&quot;:&quot;Zone vide. Modifiez le cadre ou ignorez la page.&quot;,&quot;edge&quot;:&quot;Encre près du bord. Laissez du blanc autour des codes.&quot;,&quot;step1&quot;:&quot;Si possible, choisissez le format à la source. Sinon, ouvrez vos PDF ici.&quot;,&quot;step2&quot;:&quot;Vérifiez la suggestion ou tracez un cadre. La répétition concerne les pages compatibles sans cadrage manuel. Vérifiez les alertes.&quot;,&quot;step3&quot;:&quot;Choisissez le rouleau et la sortie. Créez la copie et vérifiez chaque page avant le téléchargement.&quot;,&quot;aiNote&quot;:&quot;Les outils facultatifs partagent identifiants, dimensions, réglages et alertes. L’assistant organise et prépare l’aperçu avec votre accord. Vous gérez fichiers, cadres, sortie et téléchargement.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

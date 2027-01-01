@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Настройка этикеток для отправки · nocostpdfedit</title>
+<meta name="description" content="Вырежьте этикетку из PDF без квитанции и проверьте размер печати. Файлы остаются в этой вкладке.">
+<link rel="canonical" href="https://nocostpdfedit.com/ru/shipping-label-cropper">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/shipping-label-cropper">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/shipping-label-cropper">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/shipping-label-cropper">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/shipping-label-cropper">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/shipping-label-cropper">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/shipping-label-cropper">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/shipping-label-cropper">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/shipping-label-cropper">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/shipping-label-cropper">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/shipping-label-cropper">
+<link rel="help" href="/ru/help/shipping-label-cropper">
+<link rel="alternate" type="text/markdown" href="/ru/help/shipping-label-cropper.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=9a5be7d930c4072e">
+<link rel="stylesheet" href="/labels/workspace.css?v=9a5be7d930c4072e">
+<script type="module" src="/labels/app.js?v=9a5be7d930c4072e"></script>
+</head>
+<body data-kind="title">
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/shipping-label-cropper" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Приватный режим · Файлы остаются в этой вкладке</div>
+<div class="line between"><h1>Настройка этикеток для отправки</h1><button id="clear" hidden>Очистить всё</button></div>
+<p class="lead" id="lead">Вырежьте этикетку из PDF без квитанции и проверьте размер печати. Файлы остаются в этой вкладке.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>Перетащите PDF-файл сюда</h2>
+      <p class="hint">40 страниц · Всего 64 МиБ · Одна этикетка на страницу</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="Страница −">←</button>
+          <select id="which" aria-label="Страница"></select>
+          <button id="next" aria-label="Страница +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">Пропустить</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>Оригинал</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="Оригинал"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>Просмотр</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">Предложить рамку</button>
+          <button id="full">Вся страница</button>
+          <button id="turn">↻ Повернуть 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">Проведите или коснитесь двух углов для рамки обрезки. Esc для отмены.</p>
+        <div class="coords"><label>X mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="x"></label><label>Y mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="y"></label><label>↔ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="w"></label><label>↕ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="h"></label><button id="apply">Обновить здесь</button></div>
+        <button id="abortCrop" class="link" hidden>Отменить · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">Повторить на подходящих страницах</button>
+          <button id="save">Сохранить макет</button>
+          <button id="restore" hidden>Применить макет</button>
+        </div>
+        <p class="hint">Браузер сохраняет только рамку и параметры печати. При очистке макет остаётся.</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">Я проверил читаемость и личные данные на этой странице.</label>
+          <label>Масштаб <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Добавить PDF</button><button id="demo" disabled>Открыть пример</button></div>
+      <p class="notice" id="sample" hidden>Только примеры. Без личных документов.</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Рулон этикеток</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">Поля (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>Уменьшить пропорционально</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>Печать пробной этикетки ↓</a>
+      <p class="hint">Выберите рулон и скачайте тест. Печатайте в масштабе 100 %, измерьте обе линии и отсканируйте код TEST123.</p>
+      <hr>
+      <h2>Выходной PDF</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">Приватная копия · 300 DPI</label>
+      <p class="hint">Только выделенная часть станет изображением. Всё остальное и текстовый слой удаляются.</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">Качественная печать</label>
+      <p class="hint" id="vectorHint">По возможности сохраняет векторы. В PDF могут остаться скрытые данные за рамкой. Только для печати.</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Я проверил рамки, масштаб, пропущенные страницы и режим.</label>
+        <button id="prepare" class="primary full" disabled>Создать и проверить копию →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Отменить</button>
+    <section id="finished" hidden>
+      <h2>Просмотреть</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">Выберите рулон, печатайте в реальном размере и отсканируйте образец. Просмотр не проверяет печатный штрихкод.</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>Скачать PDF ↓</a>
+      <button id="edit" class="full">← Изменить страницу</button>
+    </section>
+    <button class="link" id="forget" hidden>Забыть макет</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Работа с ИИ-помощником</summary>
+  <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p>Дополнительные инструменты передают идентификаторы, размеры, настройки и предупреждения. Помощник может настроить этикетки и с согласия открыть просмотр. Файлы, рамки, режим и скачивание контролируете вы.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Разрешить инструменты помощника в этой вкладке</label>
+  <p role="status" id="aiStatus">Инструменты помощника выключены.</p>
+  <div class="line"><a href="/ru/help/shipping-label-cropper.md">Markdown</a><a href="/tools.json">Описание инструментов</a></div>
+</details>
+<section class="learn">
+  <h2>Как это работает</h2>
+  <ol><li>Если возможно, выберите размер бумаги у источника. Иначе откройте PDF здесь.</li><li>Проверьте предложение или нарисуйте рамку. Повтор затронет подходящие страницы без ручной рамки. Проверьте предупреждения.</li><li>Выберите рулон и режим. Создайте копию и проверьте каждую страницу перед скачиванием.</li></ol>
+  <p>PDF с подписями, шифрованием, слоями и интерактивными формами не поддерживаются. Сохраните оригинал.</p>
+  <div class="line"><a href="/ru/convert-shipping-label-to-4x6">Этикетки 4 × 6 дюймов</a><a href="/ru/a4-to-4x6-label">Из A4 в этикетку 4 × 6 дюймов</a><a href="/ru/thermal-printer-label-resizer">Настроить PDF для термопринтера</a><a href="/ru/batch-shipping-label-cropper">Пакетная обрезка этикеток</a><a href="/ru/shipping-label-print-test">Печать пробной этикетки</a><a href="/ru/privacy">Конфиденциальность</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Приватный режим · Файлы остаются в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;download&quot;:&quot;Скачать PDF&quot;,&quot;page&quot;:&quot;Страница&quot;,&quot;zoom&quot;:&quot;Масштаб&quot;,&quot;before&quot;:&quot;Оригинал&quot;,&quot;loading&quot;:&quot;Открытие…&quot;,&quot;checking&quot;:&quot;Проверка PDF&quot;,&quot;cancelled&quot;:&quot;Отменено. Файлы остались на месте.&quot;,&quot;failure&quot;:&quot;Не удалось проверить PDF. Попробуйте файлы поменьше или другой документ.&quot;,&quot;startup&quot;:&quot;Не удалось загрузить инструмент. Обновите страницу.&quot;,&quot;invalid&quot;:&quot;Не удалось открыть файл.&quot;,&quot;encrypted&quot;:&quot;PDF защищён паролем. Выберите разблокированную копию.&quot;,&quot;signed&quot;:&quot;Подписанный PDF. Храните подписанный оригинал отдельно.&quot;,&quot;form&quot;:&quot;Интерактивная форма. Выберите неинтерактивную копию.&quot;,&quot;unsupported&quot;:&quot;Файл или вложенные данные не поддерживаются.&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Только примеры. Без личных документов.&quot;,&quot;rotate&quot;:&quot;Повернуть&quot;,&quot;overlay&quot;:&quot;Аннотации могут закрывать данные. Используйте копию без наложений, чтобы не раскрыть скрытые сведения.&quot;,&quot;limits&quot;:&quot;PDF с подписями, шифрованием, слоями и интерактивными формами не поддерживаются. Сохраните оригинал.&quot;,&quot;prepare&quot;:&quot;Создать и проверить копию&quot;,&quot;noMeta&quot;:&quot;Исходные метаданные не обнаружены&quot;,&quot;noText&quot;:&quot;Текстовый слой не обнаружен&quot;,&quot;review&quot;:&quot;Просмотреть&quot;,&quot;building&quot;:&quot;Создание копии&quot;,&quot;except&quot;:&quot;Пропустить&quot;,&quot;mismatch&quot;:&quot;Другая разметка. Заново выделите область или удалите отметку.&quot;,&quot;apply&quot;:&quot;Обновить здесь&quot;,&quot;adjustPage&quot;:&quot;Изменить страницу&quot;,&quot;cropTip&quot;:&quot;Проведите или коснитесь двух углов для рамки обрезки. Esc для отмены.&quot;,&quot;bounds&quot;:&quot;Завершите прямоугольник внутри изображения или отмените действие.&quot;,&quot;second&quot;:&quot;Выберите противоположный угол. Esc для отмены.&quot;,&quot;how&quot;:&quot;Как это работает&quot;,&quot;margin&quot;:&quot;Поля&quot;,&quot;checked&quot;:&quot;Я проверил читаемость и личные данные на этой странице.&quot;,&quot;drop&quot;:&quot;Перетащите PDF-файл сюда&quot;,&quot;title&quot;:&quot;Настройка этикеток для отправки&quot;,&quot;lead&quot;:&quot;Вырежьте этикетку из PDF без квитанции и проверьте размер печати. Файлы остаются в этой вкладке.&quot;,&quot;convert&quot;:&quot;Этикетки 4 × 6 дюймов&quot;,&quot;convertTip&quot;:&quot;Оставьте только этикетку. Проверьте поворот и печатайте по одной на странице.&quot;,&quot;a4&quot;:&quot;Из A4 в этикетку 4 × 6 дюймов&quot;,&quot;a4Tip&quot;:&quot;Выделите этикетку на A4. Оставьте поля вокруг штрихкодов и проверьте результат.&quot;,&quot;resize&quot;:&quot;Настроить PDF для термопринтера&quot;,&quot;resizeTip&quot;:&quot;Выберите размер рулона. 100 × 150 мм чуть меньше 4 × 6 дюймов. Проверьте масштаб.&quot;,&quot;batch&quot;:&quot;Пакетная обрезка этикеток&quot;,&quot;batchTip&quot;:&quot;Повторите обрезку на подходящих страницах. Проверьте смещения, пропустите квитанции и проверьте порядок.&quot;,&quot;test&quot;:&quot;Печать пробной этикетки&quot;,&quot;testTip&quot;:&quot;Выберите рулон и скачайте тест. Печатайте в масштабе 100 %, измерьте обе линии и отсканируйте код TEST123.&quot;,&quot;add&quot;:&quot;Добавить PDF&quot;,&quot;capacity&quot;:&quot;40 страниц · Всего 64 МиБ · Одна этикетка на страницу&quot;,&quot;preview&quot;:&quot;Просмотр&quot;,&quot;detect&quot;:&quot;Предложить рамку&quot;,&quot;full&quot;:&quot;Вся страница&quot;,&quot;repeat&quot;:&quot;Повторить на подходящих страницах&quot;,&quot;save&quot;:&quot;Сохранить макет&quot;,&quot;saved&quot;:&quot;Макет сохранён&quot;,&quot;restore&quot;:&quot;Применить макет&quot;,&quot;forget&quot;:&quot;Забыть макет&quot;,&quot;templateHint&quot;:&quot;Браузер сохраняет только рамку и параметры печати. При очистке макет остаётся.&quot;,&quot;stock&quot;:&quot;Рулон этикеток&quot;,&quot;fit&quot;:&quot;Уменьшить пропорционально&quot;,&quot;mode&quot;:&quot;Выходной PDF&quot;,&quot;clean&quot;:&quot;Приватная копия · 300 DPI&quot;,&quot;cleanHint&quot;:&quot;Только выделенная часть станет изображением. Всё остальное и текстовый слой удаляются.&quot;,&quot;vector&quot;:&quot;Качественная печать&quot;,&quot;vectorHint&quot;:&quot;По возможности сохраняет векторы. В PDF могут остаться скрытые данные за рамкой. Только для печати.&quot;,&quot;approve&quot;:&quot;Я проверил рамки, масштаб, пропущенные страницы и режим.&quot;,&quot;print&quot;:&quot;Выберите рулон, печатайте в реальном размере и отсканируйте образец. Просмотр не проверяет печатный штрихкод.&quot;,&quot;clipped&quot;:&quot;Часть обрезана. Включите уменьшение, сократите поля или измените рамку.&quot;,&quot;reduced&quot;:&quot;Размер уменьшен. Проверьте штрихкод.&quot;,&quot;uncertain&quot;:&quot;Проверьте рамку вручную.&quot;,&quot;blank&quot;:&quot;Пустая область. Измените рамку или пропустите страницу.&quot;,&quot;edge&quot;:&quot;Печать близко к краю. Оставьте место вокруг штрихкодов.&quot;,&quot;step1&quot;:&quot;Если возможно, выберите размер бумаги у источника. Иначе откройте PDF здесь.&quot;,&quot;step2&quot;:&quot;Проверьте предложение или нарисуйте рамку. Повтор затронет подходящие страницы без ручной рамки. Проверьте предупреждения.&quot;,&quot;step3&quot;:&quot;Выберите рулон и режим. Создайте копию и проверьте каждую страницу перед скачиванием.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты передают идентификаторы, размеры, настройки и предупреждения. Помощник может настроить этикетки и с согласия открыть просмотр. Файлы, рамки, режим и скачивание контролируете вы.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

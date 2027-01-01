@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>调整快递面单 · nocostpdfedit</title>
+<meta name="description" content="从 PDF 中裁出面单，去掉收据并检查打印尺寸。文件保留在此标签页内。">
+<link rel="canonical" href="https://nocostpdfedit.com/zh/shipping-label-cropper">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/shipping-label-cropper">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/shipping-label-cropper">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/shipping-label-cropper">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/shipping-label-cropper">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/shipping-label-cropper">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/shipping-label-cropper">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/shipping-label-cropper">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/shipping-label-cropper">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/shipping-label-cropper">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/shipping-label-cropper">
+<link rel="help" href="/zh/help/shipping-label-cropper">
+<link rel="alternate" type="text/markdown" href="/zh/help/shipping-label-cropper.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=9a5be7d930c4072e">
+<link rel="stylesheet" href="/labels/workspace.css?v=9a5be7d930c4072e">
+<script type="module" src="/labels/app.js?v=9a5be7d930c4072e"></script>
+</head>
+<body data-kind="title">
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/shipping-label-cropper" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<div class="line between"><h1>调整快递面单</h1><button id="clear" hidden>全部清除</button></div>
+<p class="lead" id="lead">从 PDF 中裁出面单，去掉收据并检查打印尺寸。文件保留在此标签页内。</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>把PDF文件拖到这里</h2>
+      <p class="hint">最多 40 页 · 共 64 MiB · 每页一张面单</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="页 −">←</button>
+          <select id="which" aria-label="页"></select>
+          <button id="next" aria-label="页 +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">跳过</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>原件</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="原件"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>预览</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">建议裁剪</button>
+          <button id="full">整页</button>
+          <button id="turn">↻ 旋转 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">拖动或点按两个对角以设置裁剪区域。按 Esc 取消。</p>
+        <div class="coords"><label>X mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="x"></label><label>Y mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="y"></label><label>↔ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="w"></label><label>↕ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="h"></label><button id="apply">更新本页</button></div>
+        <button id="abortCrop" class="link" hidden>取消 · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">应用到匹配的页面</button>
+          <button id="save">保存布局</button>
+          <button id="restore" hidden>使用已保存布局</button>
+        </div>
+        <p class="hint">浏览器仅保存裁剪范围和打印设置。全部清除时保留已保存的布局。</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">我已检查本页的清晰度和隐私信息。</label>
+          <label>缩放 <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ 添加 PDF</button><button id="demo" disabled>试用示例</button></div>
+      <p class="notice" id="sample" hidden>仅含示例文件，没有个人文档。</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>标签纸卷</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">页边距 (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>按比例缩小以适应纸张</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>打印测试标签 ↓</a>
+      <p class="hint">选择纸卷并下载测试 PDF。按 100% 打印，测量两条线并扫码确认结果为 TEST123。</p>
+      <hr>
+      <h2>PDF 输出</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">隐私副本 · 300 DPI</label>
+      <p class="hint">仅将选中区域重建为图片。删除其余内容及可搜索文本。</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">高质量打印</label>
+      <p class="hint" id="vectorHint">尽可能保留矢量细节。PDF 中可能仍含有裁剪区域以外的隐藏信息。仅供打印。</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">我已检查裁剪范围、比例、跳过的页面和输出模式。</label>
+        <button id="prepare" class="primary full" disabled>创建并验证副本 →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>取消</button>
+    <section id="finished" hidden>
+      <h2>逐页检查</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">选择对应纸卷，按实际大小打印并扫描样张。预览无法验证实体条码。</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>下载 PDF ↓</a>
+      <button id="edit" class="full">← 编辑本页</button>
+    </section>
+    <button class="link" id="forget" hidden>忘记布局</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>使用 AI 助手</summary>
+  <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p>可选工具共享页面编号、尺寸、设置和警告。助手可排列面单并在你同意后生成预览。文件、裁剪、输出模式和下载由你控制。</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">在此标签页启用助手工具</label>
+  <p role="status" id="aiStatus">助手工具已关闭。</p>
+  <div class="line"><a href="/zh/help/shipping-label-cropper.md">Markdown</a><a href="/tools.json">工具定义</a></div>
+</details>
+<section class="learn">
+  <h2>使用方法</h2>
+  <ol><li>尽可能在来源处选择正确的纸张尺寸。否则在此打开 PDF。</li><li>检查建议范围或自行画框。仅对未手动裁剪的匹配页面重复操作。检查所有警告。</li><li>选择纸卷和输出模式。生成副本并逐页检查后再下载。</li></ol>
+  <p>不支持已签名、已加密、带图层或交互表单的 PDF。请保留原件。</p>
+  <div class="line"><a href="/zh/convert-shipping-label-to-4x6">将面单转换为 4 × 6 英寸</a><a href="/zh/a4-to-4x6-label">将 A4 转为 4 × 6 英寸面单</a><a href="/zh/thermal-printer-label-resizer">为热敏打印机调整 PDF 尺寸</a><a href="/zh/batch-shipping-label-cropper">批量裁剪快递面单</a><a href="/zh/shipping-label-print-test">打印测试标签</a><a href="/zh/privacy">隐私</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载 PDF&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;cancelled&quot;:&quot;已取消。文件仍在这里。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;signed&quot;:&quot;已签名的 PDF。请单独保留签名原件。&quot;,&quot;form&quot;:&quot;交互式表单。请使用非交互式副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;rotate&quot;:&quot;旋转&quot;,&quot;overlay&quot;:&quot;此 PDF 中的批注可能遮住了内容。请使用不含覆盖层的副本，以免露出隐藏信息。&quot;,&quot;limits&quot;:&quot;不支持已签名、已加密、带图层或交互表单的 PDF。请保留原件。&quot;,&quot;prepare&quot;:&quot;创建并验证副本&quot;,&quot;noMeta&quot;:&quot;未检测到源文件元数据&quot;,&quot;noText&quot;:&quot;未检测到文本层&quot;,&quot;review&quot;:&quot;逐页检查&quot;,&quot;building&quot;:&quot;正在创建副本&quot;,&quot;except&quot;:&quot;跳过&quot;,&quot;mismatch&quot;:&quot;页面布局不同。请重新框选或移除该标记。&quot;,&quot;apply&quot;:&quot;更新本页&quot;,&quot;adjustPage&quot;:&quot;编辑本页&quot;,&quot;cropTip&quot;:&quot;拖动或点按两个对角以设置裁剪区域。按 Esc 取消。&quot;,&quot;bounds&quot;:&quot;请在图像范围内完成矩形框选或取消。&quot;,&quot;second&quot;:&quot;请选择对角。按 Esc 取消。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;margin&quot;:&quot;页边距&quot;,&quot;checked&quot;:&quot;我已检查本页的清晰度和隐私信息。&quot;,&quot;drop&quot;:&quot;把PDF文件拖到这里&quot;,&quot;title&quot;:&quot;调整快递面单&quot;,&quot;lead&quot;:&quot;从 PDF 中裁出面单，去掉收据并检查打印尺寸。文件保留在此标签页内。&quot;,&quot;convert&quot;:&quot;将面单转换为 4 × 6 英寸&quot;,&quot;convertTip&quot;:&quot;从整张纸中只保留面单。确认方向，每页打印一张。&quot;,&quot;a4&quot;:&quot;将 A4 转为 4 × 6 英寸面单&quot;,&quot;a4Tip&quot;:&quot;在 A4 页面上选中面单。在条码周围留白并检查预览。&quot;,&quot;resize&quot;:&quot;为热敏打印机调整 PDF 尺寸&quot;,&quot;resizeTip&quot;:&quot;请选择准确的纸卷尺寸。100 × 150 毫米略小于 4 × 6 英寸。请检查缩放比例。&quot;,&quot;batch&quot;:&quot;批量裁剪快递面单&quot;,&quot;batchTip&quot;:&quot;对匹配的页面重复裁剪。检查位置偏移，跳过收据并确认顺序。&quot;,&quot;test&quot;:&quot;打印测试标签&quot;,&quot;testTip&quot;:&quot;选择纸卷并下载测试 PDF。按 100% 打印，测量两条线并扫码确认结果为 TEST123。&quot;,&quot;add&quot;:&quot;添加 PDF&quot;,&quot;capacity&quot;:&quot;最多 40 页 · 共 64 MiB · 每页一张面单&quot;,&quot;preview&quot;:&quot;预览&quot;,&quot;detect&quot;:&quot;建议裁剪&quot;,&quot;full&quot;:&quot;整页&quot;,&quot;repeat&quot;:&quot;应用到匹配的页面&quot;,&quot;save&quot;:&quot;保存布局&quot;,&quot;saved&quot;:&quot;已保存布局&quot;,&quot;restore&quot;:&quot;使用已保存布局&quot;,&quot;forget&quot;:&quot;忘记布局&quot;,&quot;templateHint&quot;:&quot;浏览器仅保存裁剪范围和打印设置。全部清除时保留已保存的布局。&quot;,&quot;stock&quot;:&quot;标签纸卷&quot;,&quot;fit&quot;:&quot;按比例缩小以适应纸张&quot;,&quot;mode&quot;:&quot;PDF 输出&quot;,&quot;clean&quot;:&quot;隐私副本 · 300 DPI&quot;,&quot;cleanHint&quot;:&quot;仅将选中区域重建为图片。删除其余内容及可搜索文本。&quot;,&quot;vector&quot;:&quot;高质量打印&quot;,&quot;vectorHint&quot;:&quot;尽可能保留矢量细节。PDF 中可能仍含有裁剪区域以外的隐藏信息。仅供打印。&quot;,&quot;approve&quot;:&quot;我已检查裁剪范围、比例、跳过的页面和输出模式。&quot;,&quot;print&quot;:&quot;选择对应纸卷，按实际大小打印并扫描样张。预览无法验证实体条码。&quot;,&quot;clipped&quot;:&quot;内容被切断。请启用缩放、缩小边距或调整裁剪。&quot;,&quot;reduced&quot;:&quot;尺寸已缩小。请检查条码。&quot;,&quot;uncertain&quot;:&quot;请手动检查此裁剪范围。&quot;,&quot;blank&quot;:&quot;空白区域。请调整裁剪或跳过此页。&quot;,&quot;edge&quot;:&quot;边缘附近有内容。请在条码周围留白。&quot;,&quot;step1&quot;:&quot;尽可能在来源处选择正确的纸张尺寸。否则在此打开 PDF。&quot;,&quot;step2&quot;:&quot;检查建议范围或自行画框。仅对未手动裁剪的匹配页面重复操作。检查所有警告。&quot;,&quot;step3&quot;:&quot;选择纸卷和输出模式。生成副本并逐页检查后再下载。&quot;,&quot;aiNote&quot;:&quot;可选工具共享页面编号、尺寸、设置和警告。助手可排列面单并在你同意后生成预览。文件、裁剪、输出模式和下载由你控制。&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

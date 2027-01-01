@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Z A4 na etykietę 4 × 6 cali · nocostpdfedit</title>
+<meta name="description" content="Zaznacz etykietę na A4. Zostaw białe pole wokół kodów i sprawdź podgląd.">
+<link rel="canonical" href="https://nocostpdfedit.com/pl/a4-to-4x6-label">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/a4-to-4x6-label">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/a4-to-4x6-label">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/a4-to-4x6-label">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/a4-to-4x6-label">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/a4-to-4x6-label">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/a4-to-4x6-label">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/a4-to-4x6-label">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/a4-to-4x6-label">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/a4-to-4x6-label">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/a4-to-4x6-label">
+<link rel="help" href="/pl/help/shipping-label-cropper">
+<link rel="alternate" type="text/markdown" href="/pl/help/shipping-label-cropper.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=9a5be7d930c4072e">
+<link rel="stylesheet" href="/labels/workspace.css?v=9a5be7d930c4072e">
+<script type="module" src="/labels/app.js?v=9a5be7d930c4072e"></script>
+</head>
+<body data-kind="a4">
+<header><nav class="wrap"><a class="brand" href="/pl/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/pl/help/shipping-label-cropper" target="_blank" rel="noopener noreferrer">Krótka instrukcja ↗</a><a href="/pl/#tools">Narzędzia</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Prywatny obszar · Pliki zostają na tej karcie</div>
+<div class="line between"><h1>Z A4 na etykietę 4 × 6 cali</h1><button id="clear" hidden>Wyczyść wszystko</button></div>
+<p class="lead" id="lead">Zaznacz etykietę na A4. Zostaw białe pole wokół kodów i sprawdź podgląd.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>Upuść tutaj plik PDF</h2>
+      <p class="hint">40 stron · Razem 64 MiB · Jedna etykieta na stronę</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="Strona −">←</button>
+          <select id="which" aria-label="Strona"></select>
+          <button id="next" aria-label="Strona +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">Pomiń</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>Oryginał</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="Oryginał"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>Podgląd</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">Zaproponuj kadr</button>
+          <button id="full">Cała strona</button>
+          <button id="turn">↻ Obróć 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">Przeciągnij lub dotknij dwóch rogów, aby ustawić przycięcie. Esc anuluje.</p>
+        <div class="coords"><label>X mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="x"></label><label>Y mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="y"></label><label>↔ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="w"></label><label>↕ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="h"></label><button id="apply">Zmień tutaj</button></div>
+        <button id="abortCrop" class="link" hidden>Anuluj · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">Powtórz na pasujących stronach</button>
+          <button id="save">Zapisz układ</button>
+          <button id="restore" hidden>Użyj układu</button>
+        </div>
+        <p class="hint">Przeglądarka zachowuje tylko kadr i ustawienia druku. Wyczyszczenie nie usuwa zapisanego układu.</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">Sprawdziłem czytelność i dane prywatne na tej stronie.</label>
+          <label>Powiększenie <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Dodaj PDF</button><button id="demo" disabled>Wypróbuj przykład</button></div>
+      <p class="notice" id="sample" hidden>Tylko przykłady. Bez dokumentów osobistych.</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Rolka etykiet</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">Margines (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>Zmniejsz proporcjonalnie</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>Wydrukuj etykietę testową ↓</a>
+      <p class="hint">Wybierz rolkę i pobierz test. Drukuj w skali 100%, zmierz linie i zeskanuj kod TEST123.</p>
+      <hr>
+      <h2>Wynikowy PDF</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">Kopia prywatna · 300 DPI</label>
+      <p class="hint">Tylko wybrany obszar staje się obrazem. Reszta i tekst do wyszukiwania zostaną usunięte.</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">Druk wysokiej jakości</label>
+      <p class="hint" id="vectorHint">W miarę możliwości zachowuje wektory. PDF może zawierać ukryte dane poza kadrem. Tylko do druku.</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Sprawdzono kadry, skalę, pominięte strony i tryb.</label>
+        <button id="prepare" class="primary full" disabled>Utwórz i sprawdź kopię →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Anuluj</button>
+    <section id="finished" hidden>
+      <h2>Przejrzyj strony</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">Dopasuj rolkę, drukuj w rzeczywistym rozmiarze i zeskanuj próbkę. Podgląd nie sprawdza wydrukowanych kodów.</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>Pobierz PDF ↓</a>
+      <button id="edit" class="full">← Edytuj stronę</button>
+    </section>
+    <button class="link" id="forget" hidden>Zapomnij układ</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Korzystanie z asystenta AI</summary>
+  <p>Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.</p><p>Opcjonalne narzędzia udostępniają identyfikatory, wymiary, ustawienia i ostrzeżenia. Asystent układa etykiety i za zgodą uruchamia podgląd. Ty wybierasz pliki, kadry, tryb i pobranie.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Włącz narzędzia asystenta na tej karcie</label>
+  <p role="status" id="aiStatus">Narzędzia asystenta wyłączone.</p>
+  <div class="line"><a href="/pl/help/shipping-label-cropper.md">Markdown</a><a href="/tools.json">Definicje narzędzi</a></div>
+</details>
+<section class="learn">
+  <h2>Jak to działa</h2>
+  <ol><li>Jeśli możesz, wybierz format u źródła. W przeciwnym razie otwórz tutaj PDF.</li><li>Sprawdź propozycję lub narysuj kadr. Powtarzanie obejmuje pasujące strony bez ręcznego kadru. Sprawdź ostrzeżenia.</li><li>Wybierz rolkę i tryb. Utwórz kopię i sprawdź każdą stronę przed pobraniem.</li></ol>
+  <p>Pliki podpisane, zaszyfrowane, z warstwami lub formularzami interaktywnymi nie są obsługiwane. Zachowaj oryginał.</p>
+  <div class="line"><a href="/pl/shipping-label-cropper">Dopasuj etykiety wysyłkowe</a><a href="/pl/convert-shipping-label-to-4x6">Etykiety 4 × 6 cali</a><a href="/pl/thermal-printer-label-resizer">Dopasuj PDF do drukarki termicznej</a><a href="/pl/batch-shipping-label-cropper">Przycinanie wielu etykiet</a><a href="/pl/shipping-label-print-test">Wydrukuj etykietę testową</a><a href="/pl/privacy">Prywatność</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Prywatny obszar · Pliki zostają na tej karcie&quot;,&quot;help&quot;:&quot;Krótka instrukcja&quot;,&quot;tools&quot;:&quot;Narzędzia&quot;,&quot;privacy&quot;:&quot;Prywatność&quot;,&quot;clear&quot;:&quot;Wyczyść wszystko&quot;,&quot;demo&quot;:&quot;Wypróbuj przykład&quot;,&quot;cancel&quot;:&quot;Anuluj&quot;,&quot;download&quot;:&quot;Pobierz PDF&quot;,&quot;page&quot;:&quot;Strona&quot;,&quot;zoom&quot;:&quot;Powiększenie&quot;,&quot;before&quot;:&quot;Oryginał&quot;,&quot;loading&quot;:&quot;Otwieranie…&quot;,&quot;checking&quot;:&quot;Sprawdzanie PDF&quot;,&quot;cancelled&quot;:&quot;Anulowano. Pliki są nadal tutaj.&quot;,&quot;failure&quot;:&quot;Nie można zweryfikować PDF. Spróbuj mniejszych plików lub innego dokumentu.&quot;,&quot;startup&quot;:&quot;Nie udało się załadować narzędzia. Odśwież stronę.&quot;,&quot;invalid&quot;:&quot;Nie można otworzyć pliku.&quot;,&quot;encrypted&quot;:&quot;PDF chroniony hasłem. Wybierz odblokowaną kopię.&quot;,&quot;signed&quot;:&quot;Podpisany PDF. Zachowaj oryginał oddzielnie.&quot;,&quot;form&quot;:&quot;Formularz interaktywny. Wybierz nieinteraktywną kopię.&quot;,&quot;unsupported&quot;:&quot;Nieobsługiwany plik lub osadzona zawartość.&quot;,&quot;assistant&quot;:&quot;Korzystanie z asystenta AI&quot;,&quot;observe&quot;:&quot;Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.&quot;,&quot;enable&quot;:&quot;Włącz narzędzia asystenta na tej karcie&quot;,&quot;on&quot;:&quot;Narzędzia włączone. Zmiany zobaczysz tutaj.&quot;,&quot;off&quot;:&quot;Narzędzia asystenta wyłączone.&quot;,&quot;fallback&quot;:&quot;Ta przeglądarka nie obsługuje narzędzi bezpośrednich. Użyj zwykłych przycisków.&quot;,&quot;commands&quot;:&quot;Definicje narzędzi&quot;,&quot;exampleNote&quot;:&quot;Tylko przykłady. Bez dokumentów osobistych.&quot;,&quot;rotate&quot;:&quot;Obróć&quot;,&quot;overlay&quot;:&quot;Adnotacje mogą zasłaniać treść. Użyj kopii bez nakładek, aby nie ujawnić ukrytych danych.&quot;,&quot;limits&quot;:&quot;Pliki podpisane, zaszyfrowane, z warstwami lub formularzami interaktywnymi nie są obsługiwane. Zachowaj oryginał.&quot;,&quot;prepare&quot;:&quot;Utwórz i sprawdź kopię&quot;,&quot;noMeta&quot;:&quot;Nie wykryto metadanych źródłowych&quot;,&quot;noText&quot;:&quot;Nie wykryto warstwy tekstowej&quot;,&quot;review&quot;:&quot;Przejrzyj strony&quot;,&quot;building&quot;:&quot;Tworzenie kopii&quot;,&quot;except&quot;:&quot;Pomiń&quot;,&quot;mismatch&quot;:&quot;Inny układ. Narysuj oznaczenie ponownie lub je usuń.&quot;,&quot;apply&quot;:&quot;Zmień tutaj&quot;,&quot;adjustPage&quot;:&quot;Edytuj stronę&quot;,&quot;cropTip&quot;:&quot;Przeciągnij lub dotknij dwóch rogów, aby ustawić przycięcie. Esc anuluje.&quot;,&quot;bounds&quot;:&quot;Dokończ prostokąt wewnątrz obrazu lub anuluj.&quot;,&quot;second&quot;:&quot;Wybierz przeciwległy róg. Esc anuluje.&quot;,&quot;how&quot;:&quot;Jak to działa&quot;,&quot;margin&quot;:&quot;Margines&quot;,&quot;checked&quot;:&quot;Sprawdziłem czytelność i dane prywatne na tej stronie.&quot;,&quot;drop&quot;:&quot;Upuść tutaj plik PDF&quot;,&quot;title&quot;:&quot;Dopasuj etykiety wysyłkowe&quot;,&quot;lead&quot;:&quot;Wytnij etykietę z PDF, pomiń potwierdzenie i sprawdź rozmiar. Pliki zostają w tej karcie.&quot;,&quot;convert&quot;:&quot;Etykiety 4 × 6 cali&quot;,&quot;convertTip&quot;:&quot;Zachowaj samą etykietę. Sprawdź obrót i wydrukuj po jednej na stronie.&quot;,&quot;a4&quot;:&quot;Z A4 na etykietę 4 × 6 cali&quot;,&quot;a4Tip&quot;:&quot;Zaznacz etykietę na A4. Zostaw białe pole wokół kodów i sprawdź podgląd.&quot;,&quot;resize&quot;:&quot;Dopasuj PDF do drukarki termicznej&quot;,&quot;resizeTip&quot;:&quot;Wybierz dokładny rozmiar rolki. 100 × 150 mm jest nieco mniejsze niż 4 × 6 cali. Sprawdź skalę.&quot;,&quot;batch&quot;:&quot;Przycinanie wielu etykiet&quot;,&quot;batchTip&quot;:&quot;Powtórz kadr na pasujących stronach. Sprawdź przesunięcia, pomiń potwierdzenia i sprawdź kolejność.&quot;,&quot;test&quot;:&quot;Wydrukuj etykietę testową&quot;,&quot;testTip&quot;:&quot;Wybierz rolkę i pobierz test. Drukuj w skali 100%, zmierz linie i zeskanuj kod TEST123.&quot;,&quot;add&quot;:&quot;Dodaj PDF&quot;,&quot;capacity&quot;:&quot;40 stron · Razem 64 MiB · Jedna etykieta na stronę&quot;,&quot;preview&quot;:&quot;Podgląd&quot;,&quot;detect&quot;:&quot;Zaproponuj kadr&quot;,&quot;full&quot;:&quot;Cała strona&quot;,&quot;repeat&quot;:&quot;Powtórz na pasujących stronach&quot;,&quot;save&quot;:&quot;Zapisz układ&quot;,&quot;saved&quot;:&quot;Zapisano układ&quot;,&quot;restore&quot;:&quot;Użyj układu&quot;,&quot;forget&quot;:&quot;Zapomnij układ&quot;,&quot;templateHint&quot;:&quot;Przeglądarka zachowuje tylko kadr i ustawienia druku. Wyczyszczenie nie usuwa zapisanego układu.&quot;,&quot;stock&quot;:&quot;Rolka etykiet&quot;,&quot;fit&quot;:&quot;Zmniejsz proporcjonalnie&quot;,&quot;mode&quot;:&quot;Wynikowy PDF&quot;,&quot;clean&quot;:&quot;Kopia prywatna · 300 DPI&quot;,&quot;cleanHint&quot;:&quot;Tylko wybrany obszar staje się obrazem. Reszta i tekst do wyszukiwania zostaną usunięte.&quot;,&quot;vector&quot;:&quot;Druk wysokiej jakości&quot;,&quot;vectorHint&quot;:&quot;W miarę możliwości zachowuje wektory. PDF może zawierać ukryte dane poza kadrem. Tylko do druku.&quot;,&quot;approve&quot;:&quot;Sprawdzono kadry, skalę, pominięte strony i tryb.&quot;,&quot;print&quot;:&quot;Dopasuj rolkę, drukuj w rzeczywistym rozmiarze i zeskanuj próbkę. Podgląd nie sprawdza wydrukowanych kodów.&quot;,&quot;clipped&quot;:&quot;Treść ucięta. Włącz zmniejszanie, zmniejsz margines lub popraw kadr.&quot;,&quot;reduced&quot;:&quot;Zmniejszono rozmiar. Sprawdź kod.&quot;,&quot;uncertain&quot;:&quot;Sprawdź ten kadr ręcznie.&quot;,&quot;blank&quot;:&quot;Pusty obszar. Popraw kadr lub pomiń stronę.&quot;,&quot;edge&quot;:&quot;Treść blisko krawędzi. Zostaw miejsce wokół kodów.&quot;,&quot;step1&quot;:&quot;Jeśli możesz, wybierz format u źródła. W przeciwnym razie otwórz tutaj PDF.&quot;,&quot;step2&quot;:&quot;Sprawdź propozycję lub narysuj kadr. Powtarzanie obejmuje pasujące strony bez ręcznego kadru. Sprawdź ostrzeżenia.&quot;,&quot;step3&quot;:&quot;Wybierz rolkę i tryb. Utwórz kopię i sprawdź każdą stronę przed pobraniem.&quot;,&quot;aiNote&quot;:&quot;Opcjonalne narzędzia udostępniają identyfikatory, wymiary, ustawienia i ostrzeżenia. Asystent układa etykiety i za zgodą uruchamia podgląd. Ty wybierasz pliki, kadry, tryb i pobranie.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

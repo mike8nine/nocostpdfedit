@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Stampa etichetta di prova · nocostpdfedit</title>
+<meta name="description" content="Scegli il rotolo e scarica il test. Stampa al 100%, misura le linee e scansiona per leggere TEST123.">
+<link rel="canonical" href="https://nocostpdfedit.com/it/shipping-label-print-test">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/shipping-label-print-test">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/shipping-label-print-test">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/shipping-label-print-test">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/shipping-label-print-test">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/shipping-label-print-test">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/shipping-label-print-test">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/shipping-label-print-test">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/shipping-label-print-test">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/shipping-label-print-test">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/shipping-label-print-test">
+<link rel="help" href="/it/help/shipping-label-cropper">
+<link rel="alternate" type="text/markdown" href="/it/help/shipping-label-cropper.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=9a5be7d930c4072e">
+<link rel="stylesheet" href="/labels/workspace.css?v=9a5be7d930c4072e">
+<script type="module" src="/labels/app.js?v=9a5be7d930c4072e"></script>
+</head>
+<body data-kind="test">
+<header><nav class="wrap"><a class="brand" href="/it/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/it/help/shipping-label-cropper" target="_blank" rel="noopener noreferrer">Guida rapida ↗</a><a href="/it/#tools">Tutti gli strumenti</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Spazio privato · I file restano in questa scheda</div>
+<div class="line between"><h1>Stampa etichetta di prova</h1><button id="clear" hidden>Cancella tutto</button></div>
+<p class="lead" id="lead">Scegli il rotolo e scarica il test. Stampa al 100%, misura le linee e scansiona per leggere TEST123.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>Trascina qui il file PDF</h2>
+      <p class="hint">40 pagine · 64 MiB totali · Un’etichetta per pagina</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="Pagina −">←</button>
+          <select id="which" aria-label="Pagina"></select>
+          <button id="next" aria-label="Pagina +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">Salta</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>Originale</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="Originale"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>Anteprima</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">Suggerisci ritaglio</button>
+          <button id="full">Pagina intera</button>
+          <button id="turn">↻ Ruota 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">Trascina o tocca due angoli per impostare il ritaglio. Esc per annullare.</p>
+        <div class="coords"><label>X mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="x"></label><label>Y mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="y"></label><label>↔ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="w"></label><label>↕ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="h"></label><button id="apply">Aggiorna qui</button></div>
+        <button id="abortCrop" class="link" hidden>Annulla · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">Ripeti sulle pagine compatibili</button>
+          <button id="save">Salva layout</button>
+          <button id="restore" hidden>Usa layout salvato</button>
+        </div>
+        <p class="hint">Il browser salva solo ritaglio e impostazioni di stampa. Cancella tutto conserva il layout.</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">Ho verificato leggibilità e dati privati della pagina.</label>
+          <label>Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ Aggiungi PDF</button><button id="demo" disabled>Prova un esempio</button></div>
+      <p class="notice" id="sample" hidden>Solo esempi. Nessun documento personale.</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Rotolo</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">Margine (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>Riduci senza deformare</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>Stampa etichetta di prova ↓</a>
+      <p class="hint">Scegli il rotolo e scarica il test. Stampa al 100%, misura le linee e scansiona per leggere TEST123.</p>
+      <hr>
+      <h2>PDF finale</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">Copia privata · 300 DPI</label>
+      <p class="hint">Solo la selezione diventa un’immagine. Il resto e il testo ricercabile vengono rimossi.</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">Stampa di alta qualità</label>
+      <p class="hint" id="vectorHint">Conserva i vettori se possibile. Il PDF può conservare dati nascosti fuori dal ritaglio. Solo per la stampa.</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Ho verificato ritagli, scala, pagine saltate e modalità.</label>
+        <button id="prepare" class="primary full" disabled>Crea e verifica copia →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Annulla</button>
+    <section id="finished" hidden>
+      <h2>Rivedi pagine</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">Scegli il rotolo, stampa in dimensioni reali e scansiona un campione. L’anteprima non verifica i codici stampati.</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>Scarica PDF ↓</a>
+      <button id="edit" class="full">← Modifica pagina</button>
+    </section>
+    <button class="link" id="forget" hidden>Dimentica layout</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Usare un assistente IA</summary>
+  <p>Un assistente con accesso allo schermo o al browser può vedere dati privati. Prova l’esempio, interrompi l’accesso e apri i tuoi file in una nuova scheda.</p><p>Gli strumenti opzionali condividono ID, misure, impostazioni e avvisi. L’assistente organizza e avvia l’anteprima con il tuo consenso. Tu gestisci file, ritagli, modalità e download.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Abilita gli strumenti dell’assistente per questa scheda</label>
+  <p role="status" id="aiStatus">Strumenti dell’assistente disattivati.</p>
+  <div class="line"><a href="/it/help/shipping-label-cropper.md">Markdown</a><a href="/tools.json">Definizioni degli strumenti</a></div>
+</details>
+<section class="learn">
+  <h2>Come funziona</h2>
+  <ol><li>Se possibile seleziona il formato alla fonte. Altrimenti apri qui i PDF.</li><li>Verifica la proposta o traccia un riquadro. Ripeti agisce sulle pagine compatibili senza ritaglio manuale. Controlla gli avvisi.</li><li>Scegli rotolo e modalità. Crea la copia e verifica ogni pagina prima di scaricarla.</li></ol>
+  <p>PDF firmati, cifrati, con livelli o moduli interattivi non supportati. Conserva l’originale.</p>
+  <div class="line"><a href="/it/shipping-label-cropper">Adatta etichette di spedizione</a><a href="/it/convert-shipping-label-to-4x6">Converti etichette in 4 × 6 pollici</a><a href="/it/a4-to-4x6-label">Da A4 a etichetta 4 × 6 pollici</a><a href="/it/thermal-printer-label-resizer">Adatta PDF per stampante termica</a><a href="/it/batch-shipping-label-cropper">Ritaglia etichette in serie</a><a href="/it/privacy">Privacy</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Spazio privato · I file restano in questa scheda&quot;,&quot;help&quot;:&quot;Guida rapida&quot;,&quot;tools&quot;:&quot;Tutti gli strumenti&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;clear&quot;:&quot;Cancella tutto&quot;,&quot;demo&quot;:&quot;Prova un esempio&quot;,&quot;cancel&quot;:&quot;Annulla&quot;,&quot;download&quot;:&quot;Scarica PDF&quot;,&quot;page&quot;:&quot;Pagina&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Originale&quot;,&quot;loading&quot;:&quot;Apertura…&quot;,&quot;checking&quot;:&quot;Verifica PDF&quot;,&quot;cancelled&quot;:&quot;Annullato. I file sono ancora qui.&quot;,&quot;failure&quot;:&quot;Impossibile verificare il PDF. Prova file più piccoli o un altro documento.&quot;,&quot;startup&quot;:&quot;Impossibile caricare lo spazio. Ricarica la pagina.&quot;,&quot;invalid&quot;:&quot;Impossibile aprire il file.&quot;,&quot;encrypted&quot;:&quot;PDF protetto. Scegli una copia sbloccata.&quot;,&quot;signed&quot;:&quot;PDF firmato. Conserva separatamente l’originale firmato.&quot;,&quot;form&quot;:&quot;Modulo interattivo. Scegli una copia non interattiva.&quot;,&quot;unsupported&quot;:&quot;File o contenuto incorporato non supportato.&quot;,&quot;assistant&quot;:&quot;Usare un assistente IA&quot;,&quot;observe&quot;:&quot;Un assistente con accesso allo schermo o al browser può vedere dati privati. Prova l’esempio, interrompi l’accesso e apri i tuoi file in una nuova scheda.&quot;,&quot;enable&quot;:&quot;Abilita gli strumenti dell’assistente per questa scheda&quot;,&quot;on&quot;:&quot;Strumenti attivi. Le modifiche appaiono qui.&quot;,&quot;off&quot;:&quot;Strumenti dell’assistente disattivati.&quot;,&quot;fallback&quot;:&quot;Il browser non supporta gli strumenti diretti. Usa i comandi normali.&quot;,&quot;commands&quot;:&quot;Definizioni degli strumenti&quot;,&quot;exampleNote&quot;:&quot;Solo esempi. Nessun documento personale.&quot;,&quot;rotate&quot;:&quot;Ruota&quot;,&quot;overlay&quot;:&quot;Le annotazioni possono coprire contenuti. Usa una copia senza sovrapposizioni per evitare di rivelare dati nascosti.&quot;,&quot;limits&quot;:&quot;PDF firmati, cifrati, con livelli o moduli interattivi non supportati. Conserva l’originale.&quot;,&quot;prepare&quot;:&quot;Crea e verifica copia&quot;,&quot;noMeta&quot;:&quot;Nessun metadato di origine rilevato&quot;,&quot;noText&quot;:&quot;Nessun livello di testo rilevato&quot;,&quot;review&quot;:&quot;Rivedi pagine&quot;,&quot;building&quot;:&quot;Creazione copia&quot;,&quot;except&quot;:&quot;Salta&quot;,&quot;mismatch&quot;:&quot;Layout diverso. Ridisegna o rimuovi il segno.&quot;,&quot;apply&quot;:&quot;Aggiorna qui&quot;,&quot;adjustPage&quot;:&quot;Modifica pagina&quot;,&quot;cropTip&quot;:&quot;Trascina o tocca due angoli per impostare il ritaglio. Esc per annullare.&quot;,&quot;bounds&quot;:&quot;Completa il rettangolo dentro l’immagine o annulla.&quot;,&quot;second&quot;:&quot;Scegli l’angolo opposto. Esc per annullare.&quot;,&quot;how&quot;:&quot;Come funziona&quot;,&quot;margin&quot;:&quot;Margine&quot;,&quot;checked&quot;:&quot;Ho verificato leggibilità e dati privati della pagina.&quot;,&quot;drop&quot;:&quot;Trascina qui il file PDF&quot;,&quot;title&quot;:&quot;Adatta etichette di spedizione&quot;,&quot;lead&quot;:&quot;Ritaglia l’etichetta dal PDF, escludi la ricevuta e verifica la misura. I file restano nella scheda.&quot;,&quot;convert&quot;:&quot;Converti etichette in 4 × 6 pollici&quot;,&quot;convertTip&quot;:&quot;Conserva solo l’etichetta. Verifica la rotazione e stampa un’etichetta per pagina.&quot;,&quot;a4&quot;:&quot;Da A4 a etichetta 4 × 6 pollici&quot;,&quot;a4Tip&quot;:&quot;Seleziona l’etichetta sul foglio A4. Lascia spazio intorno ai codici e controlla l’anteprima.&quot;,&quot;resize&quot;:&quot;Adatta PDF per stampante termica&quot;,&quot;resizeTip&quot;:&quot;Scegli il rotolo esatto. 100 × 150 mm è leggermente più piccolo di 4 × 6 pollici. Controlla la scala.&quot;,&quot;batch&quot;:&quot;Ritaglia etichette in serie&quot;,&quot;batchTip&quot;:&quot;Ripeti sulle pagine compatibili. Controlla gli spostamenti, salta le ricevute e verifica l’ordine.&quot;,&quot;test&quot;:&quot;Stampa etichetta di prova&quot;,&quot;testTip&quot;:&quot;Scegli il rotolo e scarica il test. Stampa al 100%, misura le linee e scansiona per leggere TEST123.&quot;,&quot;add&quot;:&quot;Aggiungi PDF&quot;,&quot;capacity&quot;:&quot;40 pagine · 64 MiB totali · Un’etichetta per pagina&quot;,&quot;preview&quot;:&quot;Anteprima&quot;,&quot;detect&quot;:&quot;Suggerisci ritaglio&quot;,&quot;full&quot;:&quot;Pagina intera&quot;,&quot;repeat&quot;:&quot;Ripeti sulle pagine compatibili&quot;,&quot;save&quot;:&quot;Salva layout&quot;,&quot;saved&quot;:&quot;Layout salvato&quot;,&quot;restore&quot;:&quot;Usa layout salvato&quot;,&quot;forget&quot;:&quot;Dimentica layout&quot;,&quot;templateHint&quot;:&quot;Il browser salva solo ritaglio e impostazioni di stampa. Cancella tutto conserva il layout.&quot;,&quot;stock&quot;:&quot;Rotolo&quot;,&quot;fit&quot;:&quot;Riduci senza deformare&quot;,&quot;mode&quot;:&quot;PDF finale&quot;,&quot;clean&quot;:&quot;Copia privata · 300 DPI&quot;,&quot;cleanHint&quot;:&quot;Solo la selezione diventa un’immagine. Il resto e il testo ricercabile vengono rimossi.&quot;,&quot;vector&quot;:&quot;Stampa di alta qualità&quot;,&quot;vectorHint&quot;:&quot;Conserva i vettori se possibile. Il PDF può conservare dati nascosti fuori dal ritaglio. Solo per la stampa.&quot;,&quot;approve&quot;:&quot;Ho verificato ritagli, scala, pagine saltate e modalità.&quot;,&quot;print&quot;:&quot;Scegli il rotolo, stampa in dimensioni reali e scansiona un campione. L’anteprima non verifica i codici stampati.&quot;,&quot;clipped&quot;:&quot;Contenuto tagliato. Attiva la riduzione, riduci il margine o correggi il ritaglio.&quot;,&quot;reduced&quot;:&quot;Dimensioni ridotte. Verifica il codice.&quot;,&quot;uncertain&quot;:&quot;Controlla manualmente il ritaglio.&quot;,&quot;blank&quot;:&quot;Area vuota. Correggi il ritaglio o salta la pagina.&quot;,&quot;edge&quot;:&quot;Inchiostro vicino al bordo. Lascia spazio intorno ai codici.&quot;,&quot;step1&quot;:&quot;Se possibile seleziona il formato alla fonte. Altrimenti apri qui i PDF.&quot;,&quot;step2&quot;:&quot;Verifica la proposta o traccia un riquadro. Ripeti agisce sulle pagine compatibili senza ritaglio manuale. Controlla gli avvisi.&quot;,&quot;step3&quot;:&quot;Scegli rotolo e modalità. Crea la copia e verifica ogni pagina prima di scaricarla.&quot;,&quot;aiNote&quot;:&quot;Gli strumenti opzionali condividono ID, misure, impostazioni e avvisi. L’assistente organizza e avvia l’anteprima con il tuo consenso. Tu gestisci file, ritagli, modalità e download.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

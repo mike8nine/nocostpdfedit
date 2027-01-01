@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>PDF für Thermodrucker anpassen · nocostpdfedit</title>
+<meta name="description" content="Rolle genau wählen. 100 × 150 mm ist etwas kleiner als 4 × 6 Zoll. Maßstab prüfen.">
+<link rel="canonical" href="https://nocostpdfedit.com/de/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/thermal-printer-label-resizer">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/thermal-printer-label-resizer">
+<link rel="help" href="/de/help/shipping-label-cropper">
+<link rel="alternate" type="text/markdown" href="/de/help/shipping-label-cropper.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=9a5be7d930c4072e">
+<link rel="stylesheet" href="/labels/workspace.css?v=9a5be7d930c4072e">
+<script type="module" src="/labels/app.js?v=9a5be7d930c4072e"></script>
+</head>
+<body data-kind="resize">
+<header><nav class="wrap"><a class="brand" href="/de/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/de/help/shipping-label-cropper" target="_blank" rel="noopener noreferrer">Kurzanleitung ↗</a><a href="/de/#tools">Alle Werkzeuge</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Privater Bereich · Dateien bleiben in diesem Tab</div>
+<div class="line between"><h1>PDF für Thermodrucker anpassen</h1><button id="clear" hidden>Alles löschen</button></div>
+<p class="lead" id="lead">Rolle genau wählen. 100 × 150 mm ist etwas kleiner als 4 × 6 Zoll. Maßstab prüfen.</p>
+<div class="layout">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 310 179" width="297" aria-hidden="true">
+        <defs>
+          <g id="tag">
+            <rect width="86" height="129" rx="3" fill="white" stroke="#998e85"/>
+            <rect x="6" y="6" width="24" height="23" rx="2" fill="#116a60"/>
+            <path d="M37 10h42M37 18h33M37 26h21M8 40h34M8 48h45M8 56h35M8 72h68M8 80h68" stroke="#453f3b" fill="none" stroke-width="3"/>
+            <path d="M8 92v21m6-21v21m4-21v21m8-21v21m4-21v21m8-21v21m6-21v21m6-21v21m4-21v21m10-21v21m5-21v21m5-21v21" stroke="#28211d" stroke-width="2.5"/>
+            <path d="M61 39h18v18H61z" fill="#453f3b"/>
+          </g>
+        </defs>
+        <rect x="13" y="8" width="125" height="161" rx="5" fill="#fff" stroke="#b1a399"/>
+        <use href="#tag" transform="translate(24 84) rotate(-90) scale(.8)"/>
+        <rect x="21" y="12" width="110" height="75" fill="none" rx="3" stroke="#c74019" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M25 104h63m-63 14h101m-101 12h92m-92 12h72" stroke="#d6d0ca" stroke-width="5"/>
+        <path d="M152 87h30m-10-10 10 10-10 10" stroke="#c74019" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <use href="#tag" transform="translate(197 14) scale(1.15)"/>
+      </svg>
+      <h2>PDF-Datei hier ablegen</h2>
+      <p class="hint">40 Seiten · Insgesamt 64 MiB · Ein Etikett je Seite</p>
+    </div>
+    <div id="stage" hidden>
+      <div class="line between">
+        <div class="line">
+          <button id="prev" aria-label="Seite −">←</button>
+          <select id="which" aria-label="Seite"></select>
+          <button id="next" aria-label="Seite +">→</button>
+        </div>
+        <label id="skipRow" class="check"><input id="skip" type="checkbox">Auslassen</label>
+      </div>
+      <div id="pair">
+        <div id="original">
+          <div class="caption"><strong>Original</strong> <span id="sourceSize"></span></div>
+          <div id="mat"><canvas id="source" aria-label="Original"></canvas></div>
+        </div>
+        <div id="result">
+          <div class="caption"><strong>Vorschau</strong> <span id="roll"></span></div>
+          <div id="paper" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="line between" id="metrics"><strong id="scale"></strong><small id="position"></small></div>
+      <div id="issues" aria-live="polite"></div>
+      <fieldset id="cropControls">
+        <div class="line toolbar">
+          <button id="detect">Zuschnitt vorschlagen</button>
+          <button id="full">Ganze Seite</button>
+          <button id="turn">↻ Drehen 90°</button>
+        </div>
+        <p id="tip" class="hint" role="status">Ziehen oder zwei Ecken antippen, um den Zuschnitt festzulegen. Esc zum Abbrechen.</p>
+        <div class="coords"><label>X mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="x"></label><label>Y mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="y"></label><label>↔ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="w"></label><label>↕ mm<input autocomplete="off" type="number" step=".01" min="0" max="600" required id="h"></label><button id="apply">Hier ändern</button></div>
+        <button id="abortCrop" class="link" hidden>Abbrechen · Esc</button>
+        <div class="line toolbar">
+          <button id="repeat">Auf passenden Seiten wiederholen</button>
+          <button id="save">Layout speichern</button>
+          <button id="restore" hidden>Layout laden</button>
+        </div>
+        <p class="hint">Nur Zuschnitt und Druckeinstellungen werden im Browser gespeichert. Beim Leeren bleibt das Layout erhalten.</p>
+      </fieldset>
+      <div id="reviewControls" hidden>
+        <div class="line between">
+          <label class="check"><input id="reviewed" type="checkbox">Ich habe Lesbarkeit und private Angaben auf dieser Seite geprüft.</label>
+          <label>Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="inputs">
+      <input id="picker" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <div class="line buttons"><button class="primary" id="add" disabled>＋ PDFs hinzufügen</button><button id="demo" disabled>Beispiel testen</button></div>
+      <p class="notice" id="sample" hidden>Nur Beispiele. Keine persönlichen Dokumente.</p>
+    </div>
+  </section>
+  <aside class="panel">
+    <fieldset id="settings" disabled>
+      <h2>Etikettenrolle</h2>
+      <div class="line" id="presets">
+        <button data-stock="inch" aria-pressed="true">4 × 6 in <small>101.6 × 152.4 mm</small></button>
+        <button data-stock="metric" aria-pressed="false">100 × 150 mm <small>3.94 × 5.91 in</small></button>
+      </div>
+      <div class="line between">
+        <label class="line">Rand (mm) <input type="number" id="margin" min="0" max="15" value="0" step=".01" required></label>
+      </div>
+      <label class="check"><input id="fit" type="checkbox" checked>Proportional verkleinern</label>
+      <a class="button full" id="test" download="print-test.pdf" hidden>Testetikett drucken ↓</a>
+      <p class="hint">Rolle wählen, Test-PDF herunterladen, bei 100 % drucken, beide Linien messen und TEST123 scannen.</p>
+      <hr>
+      <h2>PDF-Ausgabe</h2>
+      <label class="check"><input type="radio" name="mode" id="clean" checked autocomplete="off">Private Kopie · 300 DPI</label>
+      <p class="hint">Nur der ausgewählte Bereich wird als Bild erstellt. Der Rest und durchsuchbarer Text werden entfernt.</p>
+      <label class="check"><input type="radio" name="mode" id="vector" autocomplete="off">Hochwertiger Druck</label>
+      <p class="hint" id="vectorHint">Erhält Vektoren nach Möglichkeit. Verborgene Inhalte außerhalb des Ausschnitts können in der PDF bleiben. Nur zum Drucken.</p>
+      <div id="approval" hidden>
+        <hr>
+        <strong id="total"></strong>
+        <p class="hint" id="flags"></p>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Zuschnitt, Maßstab, übersprungene Seiten und Ausgabe geprüft.</label>
+        <button id="prepare" class="primary full" disabled>Kopie erstellen und prüfen →</button>
+      </div>
+    </fieldset>
+    <div id="status" role="status" aria-live="polite"></div>
+    <button class="full" id="cancel" hidden>Abbrechen</button>
+    <section id="finished" hidden>
+      <h2>Seiten prüfen</h2>
+      <div id="size"></div>
+      <p class="notice" id="passed"></p>
+      <p class="hint" id="modeNote"></p>
+      <p class="hint">Rolle wählen, in Originalgröße drucken und einen Ausdruck scannen. Die Vorschau kann den gedruckten Barcode nicht prüfen.</p>
+      <p id="remaining"></p>
+      <a id="download" class="primary full button" download="shipping-labels.pdf" hidden>PDF herunterladen ↓</a>
+      <button id="edit" class="full">← Seite bearbeiten</button>
+    </section>
+    <button class="link" id="forget" hidden>Layout vergessen</button>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>KI-Assistent verwenden</summary>
+  <p>Ein Assistent mit Browser- oder Bildschirmzugriff kann private Inhalte sehen. Übe mit dem Beispiel, beende den Zugriff und öffne eigene Dateien in einem neuen Tab.</p><p>Optionale Werkzeuge teilen Seiten-IDs, Maße, Einstellungen und Warnungen. Die Assistenz darf anordnen und nach Freigabe die Vorschau starten. Dateien, Zuschnitte, Ausgabe und Download bestimmst du.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Assistenzwerkzeuge in diesem Tab aktivieren</label>
+  <p role="status" id="aiStatus">Assistenzwerkzeuge aus.</p>
+  <div class="line"><a href="/de/help/shipping-label-cropper.md">Markdown</a><a href="/tools.json">Werkzeugdefinitionen</a></div>
+</details>
+<section class="learn">
+  <h2>So geht’s</h2>
+  <ol><li>Wenn möglich gleich beim Anbieter das Papierformat wählen. Sonst PDFs hier öffnen.</li><li>Vorschlag prüfen oder Rahmen zeichnen. Wiederholen betrifft passende Seiten ohne manuellen Zuschnitt. Alle Warnungen prüfen.</li><li>Rolle und Ausgabe wählen. Kopie erstellen und vor dem Download jede Seite prüfen.</li></ol>
+  <p>Signierte, verschlüsselte PDFs, Ebenen und interaktive Formulare werden nicht unterstützt. Behalte das Original.</p>
+  <div class="line"><a href="/de/shipping-label-cropper">Versandetiketten anpassen</a><a href="/de/convert-shipping-label-to-4x6">Etiketten auf 4 × 6 Zoll bringen</a><a href="/de/a4-to-4x6-label">A4 auf 4 × 6 Zoll zuschneiden</a><a href="/de/batch-shipping-label-cropper">Versandetiketten in Serie zuschneiden</a><a href="/de/shipping-label-print-test">Testetikett drucken</a><a href="/de/privacy">Datenschutz</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Privater Bereich · Dateien bleiben in diesem Tab&quot;,&quot;help&quot;:&quot;Kurzanleitung&quot;,&quot;tools&quot;:&quot;Alle Werkzeuge&quot;,&quot;privacy&quot;:&quot;Datenschutz&quot;,&quot;clear&quot;:&quot;Alles löschen&quot;,&quot;demo&quot;:&quot;Beispiel testen&quot;,&quot;cancel&quot;:&quot;Abbrechen&quot;,&quot;download&quot;:&quot;PDF herunterladen&quot;,&quot;page&quot;:&quot;Seite&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Öffnen…&quot;,&quot;checking&quot;:&quot;PDF prüfen&quot;,&quot;cancelled&quot;:&quot;Abgebrochen. Die Dateien bleiben hier.&quot;,&quot;failure&quot;:&quot;PDF konnte nicht geprüft werden. Versuche kleinere Dateien oder ein anderes Dokument.&quot;,&quot;startup&quot;:&quot;Arbeitsbereich nicht geladen. Lade die Seite neu.&quot;,&quot;invalid&quot;:&quot;Datei konnte nicht geöffnet werden.&quot;,&quot;encrypted&quot;:&quot;Passwortgeschützte PDF. Wähle eine entsperrte Kopie.&quot;,&quot;signed&quot;:&quot;Signierte PDF. Bewahre das signierte Original separat auf.&quot;,&quot;form&quot;:&quot;Interaktives Formular. Wähle eine nicht interaktive Kopie.&quot;,&quot;unsupported&quot;:&quot;Datei oder eingebetteter Inhalt nicht unterstützt.&quot;,&quot;assistant&quot;:&quot;KI-Assistent verwenden&quot;,&quot;observe&quot;:&quot;Ein Assistent mit Browser- oder Bildschirmzugriff kann private Inhalte sehen. Übe mit dem Beispiel, beende den Zugriff und öffne eigene Dateien in einem neuen Tab.&quot;,&quot;enable&quot;:&quot;Assistenzwerkzeuge in diesem Tab aktivieren&quot;,&quot;on&quot;:&quot;Assistenz aktiv. Änderungen erscheinen hier.&quot;,&quot;off&quot;:&quot;Assistenzwerkzeuge aus.&quot;,&quot;fallback&quot;:&quot;Dieser Browser unterstützt keine direkten Werkzeuge. Nutze die normalen Bedienelemente.&quot;,&quot;commands&quot;:&quot;Werkzeugdefinitionen&quot;,&quot;exampleNote&quot;:&quot;Nur Beispiele. Keine persönlichen Dokumente.&quot;,&quot;rotate&quot;:&quot;Drehen&quot;,&quot;overlay&quot;:&quot;Anmerkungen in dieser PDF können Inhalte verdecken. Verwende eine Kopie ohne Überlagerungen, damit keine verborgenen Angaben sichtbar werden.&quot;,&quot;limits&quot;:&quot;Signierte, verschlüsselte PDFs, Ebenen und interaktive Formulare werden nicht unterstützt. Behalte das Original.&quot;,&quot;prepare&quot;:&quot;Kopie erstellen und prüfen&quot;,&quot;noMeta&quot;:&quot;Keine ursprünglichen Metadaten erkannt&quot;,&quot;noText&quot;:&quot;Keine Textebene erkannt&quot;,&quot;review&quot;:&quot;Seiten prüfen&quot;,&quot;building&quot;:&quot;Kopie wird erstellt&quot;,&quot;except&quot;:&quot;Auslassen&quot;,&quot;mismatch&quot;:&quot;Abweichendes Layout. Zeichne die Markierung neu oder entferne sie.&quot;,&quot;apply&quot;:&quot;Hier ändern&quot;,&quot;adjustPage&quot;:&quot;Seite bearbeiten&quot;,&quot;cropTip&quot;:&quot;Ziehen oder zwei Ecken antippen, um den Zuschnitt festzulegen. Esc zum Abbrechen.&quot;,&quot;bounds&quot;:&quot;Schließe das Rechteck innerhalb des Bildes ab oder brich ab.&quot;,&quot;second&quot;:&quot;Wähle die gegenüberliegende Ecke. Esc zum Abbrechen.&quot;,&quot;how&quot;:&quot;So geht’s&quot;,&quot;margin&quot;:&quot;Rand&quot;,&quot;checked&quot;:&quot;Ich habe Lesbarkeit und private Angaben auf dieser Seite geprüft.&quot;,&quot;drop&quot;:&quot;PDF-Datei hier ablegen&quot;,&quot;title&quot;:&quot;Versandetiketten anpassen&quot;,&quot;lead&quot;:&quot;Etikett aus der PDF ausschneiden, Beleg weglassen und Druckgröße prüfen. Dateien bleiben in diesem Tab.&quot;,&quot;convert&quot;:&quot;Etiketten auf 4 × 6 Zoll bringen&quot;,&quot;convertTip&quot;:&quot;Nur das Etikett vom ganzen Blatt übernehmen. Drehung prüfen und pro Seite ein Etikett drucken.&quot;,&quot;a4&quot;:&quot;A4 auf 4 × 6 Zoll zuschneiden&quot;,&quot;a4Tip&quot;:&quot;Etikett auf dem A4-Blatt auswählen. Um Barcodes Platz lassen und Vorschau prüfen.&quot;,&quot;resize&quot;:&quot;PDF für Thermodrucker anpassen&quot;,&quot;resizeTip&quot;:&quot;Rolle genau wählen. 100 × 150 mm ist etwas kleiner als 4 × 6 Zoll. Maßstab prüfen.&quot;,&quot;batch&quot;:&quot;Versandetiketten in Serie zuschneiden&quot;,&quot;batchTip&quot;:&quot;Zuschnitt auf passende Seiten anwenden. Verschobene Etiketten prüfen, Belege überspringen und Reihenfolge prüfen.&quot;,&quot;test&quot;:&quot;Testetikett drucken&quot;,&quot;testTip&quot;:&quot;Rolle wählen, Test-PDF herunterladen, bei 100 % drucken, beide Linien messen und TEST123 scannen.&quot;,&quot;add&quot;:&quot;PDFs hinzufügen&quot;,&quot;capacity&quot;:&quot;40 Seiten · Insgesamt 64 MiB · Ein Etikett je Seite&quot;,&quot;preview&quot;:&quot;Vorschau&quot;,&quot;detect&quot;:&quot;Zuschnitt vorschlagen&quot;,&quot;full&quot;:&quot;Ganze Seite&quot;,&quot;repeat&quot;:&quot;Auf passenden Seiten wiederholen&quot;,&quot;save&quot;:&quot;Layout speichern&quot;,&quot;saved&quot;:&quot;Layout gespeichert&quot;,&quot;restore&quot;:&quot;Layout laden&quot;,&quot;forget&quot;:&quot;Layout vergessen&quot;,&quot;templateHint&quot;:&quot;Nur Zuschnitt und Druckeinstellungen werden im Browser gespeichert. Beim Leeren bleibt das Layout erhalten.&quot;,&quot;stock&quot;:&quot;Etikettenrolle&quot;,&quot;fit&quot;:&quot;Proportional verkleinern&quot;,&quot;mode&quot;:&quot;PDF-Ausgabe&quot;,&quot;clean&quot;:&quot;Private Kopie · 300 DPI&quot;,&quot;cleanHint&quot;:&quot;Nur der ausgewählte Bereich wird als Bild erstellt. Der Rest und durchsuchbarer Text werden entfernt.&quot;,&quot;vector&quot;:&quot;Hochwertiger Druck&quot;,&quot;vectorHint&quot;:&quot;Erhält Vektoren nach Möglichkeit. Verborgene Inhalte außerhalb des Ausschnitts können in der PDF bleiben. Nur zum Drucken.&quot;,&quot;approve&quot;:&quot;Zuschnitt, Maßstab, übersprungene Seiten und Ausgabe geprüft.&quot;,&quot;print&quot;:&quot;Rolle wählen, in Originalgröße drucken und einen Ausdruck scannen. Die Vorschau kann den gedruckten Barcode nicht prüfen.&quot;,&quot;clipped&quot;:&quot;Inhalt abgeschnitten. Verkleinern, Rand reduzieren oder Zuschnitt ändern.&quot;,&quot;reduced&quot;:&quot;Verkleinert. Barcode prüfen.&quot;,&quot;uncertain&quot;:&quot;Zuschnitt von Hand prüfen.&quot;,&quot;blank&quot;:&quot;Leerer Bereich. Zuschnitt ändern oder Seite überspringen.&quot;,&quot;edge&quot;:&quot;Druck nahe am Rand. Platz um Barcodes lassen.&quot;,&quot;step1&quot;:&quot;Wenn möglich gleich beim Anbieter das Papierformat wählen. Sonst PDFs hier öffnen.&quot;,&quot;step2&quot;:&quot;Vorschlag prüfen oder Rahmen zeichnen. Wiederholen betrifft passende Seiten ohne manuellen Zuschnitt. Alle Warnungen prüfen.&quot;,&quot;step3&quot;:&quot;Rolle und Ausgabe wählen. Kopie erstellen und vor dem Download jede Seite prüfen.&quot;,&quot;aiNote&quot;:&quot;Optionale Werkzeuge teilen Seiten-IDs, Maße, Einstellungen und Warnungen. Die Assistenz darf anordnen und nach Freigabe die Vorschau starten. Dateien, Zuschnitte, Ausgabe und Download bestimmst du.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>
