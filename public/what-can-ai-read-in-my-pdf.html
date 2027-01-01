@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>What can AI read in my PDF? · nocostpdfedit</title>
+<meta name="description" content="Compare extracted text with the visible page. AI tools can also read images and may interpret files differently.">
+<link rel="canonical" href="https://nocostpdfedit.com/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/what-can-ai-read-in-my-pdf">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/what-can-ai-read-in-my-pdf">
+<link rel="help" href="/help/pdf-privacy-checker">
+<link rel="alternate" type="text/markdown" href="/help/pdf-privacy-checker.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=4229628f56cb987d">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=4229628f56cb987d">
+<script type="module" src="/privacy-check/app.js?v=4229628f56cb987d"></script>
+</head>
+<body data-kind="readAI">
+<header><nav class="wrap"><a class="brand" href="/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/#tools">All tools</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Private workspace · Files stay in this tab</div>
+<div class="line between"><h1>What can AI read in my PDF?</h1><button id="clear" hidden>Clear all</button></div>
+<p class="lead" id="lead">Compare extracted text with the visible page. AI tools can also read images and may interpret files differently.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>Cancel</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>Drop the PDF file here</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>Choose PDF</button>
+      <button id="demo" disabled>Try an example</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 PDF · 100 pages · 64 MiB · 100 masks per page</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>What we check</h2>
+    <ul><li>Possible text under dark boxes</li><li>Metadata</li><li>Notes &amp; comments</li><li>Links</li><li>Attachments</li></ul><p class="hint">Check the visible details. Automated checks cannot find every missed occurrence.</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="Page"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">Original</button><button id="text">Extractable text</button><button id="info">Hidden information</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">Mark areas</button><button id="trim">Crop image</button>
+          <button id="undo">↶ Undo last mask</button><button id="resetCrop">Reset crop</button></div>
+        <p id="drawTip" class="hint">Drag or tap two corners to add an opaque mask. Switch to Crop image to trim edges.</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="Original"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">I checked this page for readability and private details.</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">Original text can reveal covered details. Masks and crops do not change this text. Review every word before copying.</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="Extractable text"></textarea>
+      <button id="addText">Add highlighted text</button>
+      <label class="stack">Review and edit your excerpt<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>Copy excerpt</button><span id="copied" role="status"></span>
+    </section>
+    <section id="properties" hidden><h2>Hidden information</h2><p class="hint">Check the visible details. Automated checks cannot find every missed occurrence.</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>Privacy report</h2>
+      <p class="hint">Check the visible details. Automated checks cannot find every missed occurrence.</p>
+      <div id="findings"></div>
+      <p class="hint">Dark boxes are estimated. Light covers, scans, old revisions and other hidden data can be missed. No OCR. Check the visible page too.</p>
+      <button id="rescan" class="link">Run checks again</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>Private copy</h2>
+      <p id="blocked" class="alert" hidden>Inspection only. Complex or partially inspected files cannot be exported here. Keep the original.</p>
+      <button id="back" class="full" hidden>← Back to page</button>
+      <div id="options">
+        <p class="hint">Page preview omits notes and links. Review the rebuilt copy before sharing.</p>
+        <label class="stack">Page range<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">Higher detail · 2600 px</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · current page only</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">I checked my selection. The copy keeps visible pixels only. Search, accessible text, links, notes and attachments will be lost.</label>
+        <button id="prepare" class="primary full" disabled>Create and check copy →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>Review pages</h2><p id="proof" class="notice"></p>
+      <p class="hint">Check the visible details. Automated checks cannot find every missed occurrence.</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← Edit page</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Using an AI assistant</summary>
+  <p>An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.</p><p>Optional tools can read counts, categories and page numbers, set pages and resolution and check an approved PDF. You control content, approval, copying and download.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Enable assistant tools for this tab</label>
+  <p role="status" id="aiStatus">Assistant tools are off.</p>
+  <div class="line"><a href="/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">Tool definitions</a></div>
+</details>
+<section class="learn">
+  <h2>How it works</h2>
+  <ol><li>Check for selectable text under dark boxes. Orange outlines mark possible overlaps. Compare each one with the original text.</li><li>Share less. Choose just the pages, image or text you need and review it locally before using AI.</li><li>Rebuild selected pages as images. Reopen the new PDF and check for hidden data before download.</li></ol>
+  <p>Dark boxes are estimated. Light covers, scans, old revisions and other hidden data can be missed. No OCR. Check the visible page too.</p>
+  <div class="line"><a href="/pdf-privacy-checker">PDF Privacy Checker</a><a href="/check-pdf-redaction">Check PDF redactions</a><a href="/remove-pdf-metadata">Remove PDF metadata</a><a href="/prepare-pdf-for-ai">Prepare a PDF for AI</a><a href="/extract-pdf-section">Extract a PDF section</a><a href="/sanitize-pdf">Sanitize a PDF</a><a href="/privacy">Privacy</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Private workspace · Files stay in this tab&quot;,&quot;help&quot;:&quot;Quick guide&quot;,&quot;tools&quot;:&quot;All tools&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;clear&quot;:&quot;Clear all&quot;,&quot;demo&quot;:&quot;Try an example&quot;,&quot;cancel&quot;:&quot;Cancel&quot;,&quot;download&quot;:&quot;Download PDF&quot;,&quot;page&quot;:&quot;Page&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Opening…&quot;,&quot;checking&quot;:&quot;Checking PDF&quot;,&quot;startup&quot;:&quot;Could not load the workspace. Reload the page.&quot;,&quot;invalid&quot;:&quot;This file could not be opened.&quot;,&quot;failure&quot;:&quot;Could not verify the PDF. Try smaller files or another document.&quot;,&quot;encrypted&quot;:&quot;Password-protected PDF. Choose an unlocked copy.&quot;,&quot;unsupported&quot;:&quot;Unsupported file or embedded content.&quot;,&quot;assistant&quot;:&quot;Using an AI assistant&quot;,&quot;observe&quot;:&quot;An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.&quot;,&quot;enable&quot;:&quot;Enable assistant tools for this tab&quot;,&quot;on&quot;:&quot;Assistant tools enabled. Changes appear here.&quot;,&quot;off&quot;:&quot;Assistant tools are off.&quot;,&quot;fallback&quot;:&quot;This browser does not support direct tools. Use the regular controls.&quot;,&quot;commands&quot;:&quot;Tool definitions&quot;,&quot;exampleNote&quot;:&quot;Example files only. No personal documents.&quot;,&quot;mark&quot;:&quot;Mark areas&quot;,&quot;remove&quot;:&quot;Remove here&quot;,&quot;one&quot;:&quot;Choose one PDF at a time.&quot;,&quot;how&quot;:&quot;How it works&quot;,&quot;prepare&quot;:&quot;Create and check copy&quot;,&quot;noMeta&quot;:&quot;No source metadata detected&quot;,&quot;noNotes&quot;:&quot;No annotations or attachments detected&quot;,&quot;noText&quot;:&quot;No text layer detected&quot;,&quot;review&quot;:&quot;Review pages&quot;,&quot;building&quot;:&quot;Creating copy&quot;,&quot;adjustPage&quot;:&quot;Edit page&quot;,&quot;range&quot;:&quot;Page range&quot;,&quot;rangeError&quot;:&quot;Check the page numbers. Use a range like 1-3, 5.&quot;,&quot;warning&quot;:&quot;Check the visible details. Automated checks cannot find every missed occurrence.&quot;,&quot;draw&quot;:&quot;Drag or tap two corners to add an opaque mask. Switch to Crop image to trim edges.&quot;,&quot;cropMode&quot;:&quot;Crop image&quot;,&quot;cropReset&quot;:&quot;Reset crop&quot;,&quot;cropTip&quot;:&quot;Drag or tap two corners to set a crop frame. Esc cancels.&quot;,&quot;bounds&quot;:&quot;Finish the rectangle inside the image or cancel it.&quot;,&quot;second&quot;:&quot;Choose the opposite corner. Esc cancels.&quot;,&quot;checked&quot;:&quot;I checked this page for readability and private details.&quot;,&quot;drop&quot;:&quot;Drop the PDF file here&quot;,&quot;title&quot;:&quot;PDF Privacy Checker&quot;,&quot;leaks&quot;:&quot;Check PDF redactions&quot;,&quot;strip&quot;:&quot;Remove PDF metadata&quot;,&quot;prepareAI&quot;:&quot;Prepare a PDF for AI&quot;,&quot;readAI&quot;:&quot;What can AI read in my PDF?&quot;,&quot;section&quot;:&quot;Extract a PDF section&quot;,&quot;sanitize&quot;:&quot;Sanitize a PDF&quot;,&quot;titleTip&quot;:&quot;See what your PDF could reveal before sharing it. Check hidden details and create a private copy in your browser.&quot;,&quot;leaksTip&quot;:&quot;Check for selectable text under dark boxes. Orange outlines mark possible overlaps. Compare each one with the original text.&quot;,&quot;stripTip&quot;:&quot;Inspect author details and embedded information. Rebuild selected pages without the original metadata.&quot;,&quot;prepareAITip&quot;:&quot;Share less. Choose just the pages, image or text you need and review it locally before using AI.&quot;,&quot;readAITip&quot;:&quot;Compare extracted text with the visible page. AI tools can also read images and may interpret files differently.&quot;,&quot;sectionTip&quot;:&quot;Choose a page and draw a crop. Check the edges before saving a PNG or switch to PDF.&quot;,&quot;sanitizeTip&quot;:&quot;Rebuild selected pages as images. Reopen the new PDF and check for hidden data before download.&quot;,&quot;choose&quot;:&quot;Choose PDF&quot;,&quot;report&quot;:&quot;Privacy report&quot;,&quot;info&quot;:&quot;Hidden information&quot;,&quot;text&quot;:&quot;Extractable text&quot;,&quot;output&quot;:&quot;Private copy&quot;,&quot;again&quot;:&quot;Run checks again&quot;,&quot;metadata&quot;:&quot;Metadata&quot;,&quot;comments&quot;:&quot;Notes &amp; comments&quot;,&quot;links&quot;:&quot;Links&quot;,&quot;attachments&quot;:&quot;Attachments&quot;,&quot;covers&quot;:&quot;Possible text under dark boxes&quot;,&quot;images&quot;:&quot;Pages with images&quot;,&quot;emptyText&quot;:&quot;No text extracted&quot;,&quot;outside&quot;:&quot;Crop or off-page content&quot;,&quot;forms&quot;:&quot;Form fields&quot;,&quot;layers&quot;:&quot;Layers&quot;,&quot;signed&quot;:&quot;Signature indicators&quot;,&quot;overlay&quot;:&quot;Complex annotations&quot;,&quot;actions&quot;:&quot;Actions&quot;,&quot;partial&quot;:&quot;Incomplete inspection&quot;,&quot;textWarning&quot;:&quot;Original text can reveal covered details. Masks and crops do not change this text. Review every word before copying.&quot;,&quot;excerpt&quot;:&quot;Add highlighted text&quot;,&quot;draft&quot;:&quot;Review and edit your excerpt&quot;,&quot;copy&quot;:&quot;Copy excerpt&quot;,&quot;detail&quot;:&quot;Higher detail · 2600 px&quot;,&quot;image&quot;:&quot;PNG · current page only&quot;,&quot;approve&quot;:&quot;I checked my selection. The copy keeps visible pixels only. Search, accessible text, links, notes and attachments will be lost.&quot;,&quot;blocked&quot;:&quot;Inspection only. Complex or partially inspected files cannot be exported here. Keep the original.&quot;,&quot;limits&quot;:&quot;Dark boxes are estimated. Light covers, scans, old revisions and other hidden data can be missed. No OCR. Check the visible page too.&quot;,&quot;capacity&quot;:&quot;1 PDF · 100 pages · 64 MiB · 100 masks per page&quot;,&quot;aiNote&quot;:&quot;Optional tools can read counts, categories and page numbers, set pages and resolution and check an approved PDF. You control content, approval, copying and download.&quot;,&quot;demoTip&quot;:&quot;Try page 1. Compare the black box with the extracted text. Check the author and attachment, then create and review a copy of page 2.&quot;,&quot;characters&quot;:&quot;Extractable characters&quot;,&quot;undoMask&quot;:&quot;Undo last mask&quot;,&quot;pick&quot;:&quot;Choose a tool, then drag or tap two corners. Tap the active tool again to scroll.&quot;,&quot;back&quot;:&quot;Back to page&quot;,&quot;checklist&quot;:&quot;What we check&quot;,&quot;omitted&quot;:&quot;Page preview omits notes and links. Review the rebuilt copy before sharing.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

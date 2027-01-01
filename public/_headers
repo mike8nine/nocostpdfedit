@@ -198,3 +198,78 @@
 /labels/*
   Cache-Control: public, max-age=0, must-revalidate
   Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'
+
+# PDF Privacy Checker
+/pdf-privacy-checker
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/pdf-privacy-checker
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/check-pdf-redaction
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/check-pdf-redaction
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/remove-pdf-metadata
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/remove-pdf-metadata
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/prepare-pdf-for-ai
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/prepare-pdf-for-ai
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/what-can-ai-read-in-my-pdf
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/what-can-ai-read-in-my-pdf
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/extract-pdf-section
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/extract-pdf-section
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/sanitize-pdf
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/sanitize-pdf
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/privacy-check/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'

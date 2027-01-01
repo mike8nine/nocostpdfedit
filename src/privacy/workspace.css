@@ -1,0 +1,36 @@
+#empty{margin:0;padding:24px 12px}
+#empty svg{max-width:81%;height:auto}
+#empty .openActions{justify-content:center;margin:20px auto 12px}
+#clear{margin-bottom:10px}
+#intro ul{padding:0;list-style:none}
+#intro li{padding:8px 0;display:flex;gap:12px;border-bottom:1px solid var(--line)}
+#intro li:before{content:"◦";font-weight:750;color:var(--safe)}
+#drop.over{border-color:var(--safe)}
+#tabs,#draw .line{margin:14px 0 0}
+#tabs{padding-bottom:14px;border-bottom:1px solid var(--line)}
+#tabs button,#draw button{font-size:13px;padding:7px 10px;flex:auto}
+button[aria-pressed=true]{color:var(--safe);background:color-mix(in srgb,var(--safe) 8%,var(--sheet));border-color:var(--safe)}
+#paper{overflow:auto;max-height:76dvh;background:var(--bg);margin-top:14px;border:1px solid var(--line)}
+#canvas{display:block;width:100%;height:auto}
+#canvas.active{touch-action:none;cursor:crosshair}
+#paper[data-zoom="2"] canvas{width:200%}
+#paper[data-zoom="3"] canvas{width:300%}
+#viewer{position:sticky;top:10px}
+#output{margin-top:14px}
+#range,textarea{width:100%;font-size:16px;padding:10px;margin:6px 0}
+textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;resize:vertical;font:14px/1.5 monospace}
+.stack{display:block;font-weight:600;margin-top:12px}
+#findings button{width:100%;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;font-weight:500;gap:12px}
+#findings strong{padding:2px 9px;border-radius:20px;background:var(--bg);font-variant-numeric:tabular-nums}
+#findings small{display:block;font-size:12px}
+.alert,#findings .warn strong{color:#8f390e;background:#fff0df}
+.alert{padding:10px;margin:12px 0;border-radius:8px;font-size:14px}
+#details pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;padding:10px;background:var(--bg);font-size:13px;border-radius:8px}
+#properties h2,#details h3,#reviews,#cancel{margin:14px 0 8px}
+#copied{margin-left:10px}
+#included{overflow-wrap:anywhere}
+#included.bad{color:var(--danger)}
+#viewer select{max-width:145px}
+#viewer,#output,#source,#result{overflow-wrap:anywhere}
+@media(max-width:850px),(max-height:780px){#viewer{position:static}}
+@media(max-width:555px){#empty{padding:12px 6px}#viewer .line{gap:6px}#paper{max-height:58dvh}#work button{min-height:42px}#viewer select{font-size:16px}}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sprawdź prywatność PDF · nocostpdfedit</title>
+<meta name="description" content="Sprawdź, co ujawnia PDF przed udostępnieniem. Przejrzyj ukryte dane i utwórz prywatną kopię w przeglądarce.">
+<link rel="canonical" href="https://nocostpdfedit.com/pl/pdf-privacy-checker">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/pdf-privacy-checker">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/pdf-privacy-checker">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/pdf-privacy-checker">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/pdf-privacy-checker">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/pdf-privacy-checker">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/pdf-privacy-checker">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/pdf-privacy-checker">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/pdf-privacy-checker">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/pdf-privacy-checker">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/pdf-privacy-checker">
+<link rel="help" href="/pl/help/pdf-privacy-checker">
+<link rel="alternate" type="text/markdown" href="/pl/help/pdf-privacy-checker.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=4229628f56cb987d">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=4229628f56cb987d">
+<script type="module" src="/privacy-check/app.js?v=4229628f56cb987d"></script>
+</head>
+<body data-kind="title">
+<header><nav class="wrap"><a class="brand" href="/pl/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/pl/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">Krótka instrukcja ↗</a><a href="/pl/#tools">Narzędzia</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Prywatny obszar · Pliki zostają na tej karcie</div>
+<div class="line between"><h1>Sprawdź prywatność PDF</h1><button id="clear" hidden>Wyczyść wszystko</button></div>
+<p class="lead" id="lead">Sprawdź, co ujawnia PDF przed udostępnieniem. Przejrzyj ukryte dane i utwórz prywatną kopię w przeglądarce.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>Anuluj</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>Upuść tutaj plik PDF</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>Wybierz PDF</button>
+      <button id="demo" disabled>Wypróbuj przykład</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 PDF · 100 stron · 64 MiB · 100 masek na stronę</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>Co sprawdzamy</h2>
+    <ul><li>Możliwy tekst pod ciemnymi polami</li><li>Metadane</li><li>Notatki i komentarze</li><li>Łącza</li><li>Załączniki</li></ul><p class="hint">Sprawdź widoczne szczegóły. Automatyczna kontrola może przeoczyć niektóre wystąpienia.</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="Strona"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">Powiększenie <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">Oryginał</button><button id="text">Tekst do odczytu</button><button id="info">Ukryte informacje</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">Zaznacz obszary</button><button id="trim">Przytnij obraz</button>
+          <button id="undo">↶ Cofnij ostatnią maskę</button><button id="resetCrop">Resetuj przycięcie</button></div>
+        <p id="drawTip" class="hint">Przeciągnij lub dotknij dwóch rogów, aby dodać pełną maskę. Przełącz na Przytnij obraz, by obciąć krawędzie.</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="Oryginał"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">Sprawdziłem czytelność i dane prywatne na tej stronie.</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">Oryginalny tekst może ujawnić zakryte dane. Maski i kadrowanie nie zmieniają tego tekstu. Sprawdź każde słowo przed skopiowaniem.</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="Tekst do odczytu"></textarea>
+      <button id="addText">Dodaj zaznaczony tekst</button>
+      <label class="stack">Sprawdź i popraw fragment<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>Kopiuj fragment</button><span id="copied" role="status"></span>
+    </section>
+    <section id="properties" hidden><h2>Ukryte informacje</h2><p class="hint">Sprawdź widoczne szczegóły. Automatyczna kontrola może przeoczyć niektóre wystąpienia.</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>Raport prywatności</h2>
+      <p class="hint">Sprawdź widoczne szczegóły. Automatyczna kontrola może przeoczyć niektóre wystąpienia.</p>
+      <div id="findings"></div>
+      <p class="hint">Wykrywanie jest przybliżone. Jasne przesłony, skany, stare wersje i inne ukryte dane mogą zostać pominięte. Bez OCR. Sprawdź też widoczną stronę.</p>
+      <button id="rescan" class="link">Sprawdź ponownie</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>Prywatna kopia</h2>
+      <p id="blocked" class="alert" hidden>Tylko podgląd. Nie można eksportować złożonych lub częściowo sprawdzonych plików. Zachowaj oryginał.</p>
+      <button id="back" class="full" hidden>← Wróć do strony</button>
+      <div id="options">
+        <p class="hint">Podgląd pomija notatki i łącza. Sprawdź kopię przed udostępnieniem.</p>
+        <label class="stack">Zakres stron<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">Więcej szczegółów · 2600 px</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · tylko bieżąca strona</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Wybór sprawdzony. Kopia zachowa tylko widoczne piksele. Wyszukiwanie, tekst dla czytników, łącza, notatki i załączniki znikną.</label>
+        <button id="prepare" class="primary full" disabled>Utwórz i sprawdź kopię →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>Przejrzyj strony</h2><p id="proof" class="notice"></p>
+      <p class="hint">Sprawdź widoczne szczegóły. Automatyczna kontrola może przeoczyć niektóre wystąpienia.</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← Edytuj stronę</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Korzystanie z asystenta AI</summary>
+  <p>Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.</p><p>Opcjonalne narzędzia odczytują liczby, kategorie i numery stron, ustawiają strony i rozdzielczość oraz sprawdzają zatwierdzony PDF. Ty decydujesz o treści, akceptacji, kopiowaniu i pobraniu.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Włącz narzędzia asystenta na tej karcie</label>
+  <p role="status" id="aiStatus">Narzędzia asystenta wyłączone.</p>
+  <div class="line"><a href="/pl/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">Definicje narzędzi</a></div>
+</details>
+<section class="learn">
+  <h2>Jak to działa</h2>
+  <ol><li>Sprawdź, czy pod ciemnymi polami można zaznaczyć tekst. Porównaj obszary oznaczone na pomarańczowo z oryginalnym tekstem.</li><li>Udostępnij mniej. Wybierz potrzebne strony, obraz lub tekst i sprawdź je lokalnie przed użyciem AI.</li><li>Odtwórz wybrane strony jako obrazy. Otwórz ponownie nowy PDF i sprawdź ukryte dane przed pobraniem.</li></ol>
+  <p>Wykrywanie jest przybliżone. Jasne przesłony, skany, stare wersje i inne ukryte dane mogą zostać pominięte. Bez OCR. Sprawdź też widoczną stronę.</p>
+  <div class="line"><a href="/pl/check-pdf-redaction">Sprawdź zaczernienia w PDF</a><a href="/pl/remove-pdf-metadata">Usuń metadane PDF</a><a href="/pl/prepare-pdf-for-ai">Przygotuj PDF dla AI</a><a href="/pl/what-can-ai-read-in-my-pdf">Co AI odczyta z mojego PDF?</a><a href="/pl/extract-pdf-section">Wyodrębnij fragment PDF</a><a href="/pl/sanitize-pdf">Oczyść PDF</a><a href="/pl/privacy">Prywatność</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Prywatny obszar · Pliki zostają na tej karcie&quot;,&quot;help&quot;:&quot;Krótka instrukcja&quot;,&quot;tools&quot;:&quot;Narzędzia&quot;,&quot;privacy&quot;:&quot;Prywatność&quot;,&quot;clear&quot;:&quot;Wyczyść wszystko&quot;,&quot;demo&quot;:&quot;Wypróbuj przykład&quot;,&quot;cancel&quot;:&quot;Anuluj&quot;,&quot;download&quot;:&quot;Pobierz PDF&quot;,&quot;page&quot;:&quot;Strona&quot;,&quot;zoom&quot;:&quot;Powiększenie&quot;,&quot;before&quot;:&quot;Oryginał&quot;,&quot;loading&quot;:&quot;Otwieranie…&quot;,&quot;checking&quot;:&quot;Sprawdzanie PDF&quot;,&quot;startup&quot;:&quot;Nie udało się załadować narzędzia. Odśwież stronę.&quot;,&quot;invalid&quot;:&quot;Nie można otworzyć pliku.&quot;,&quot;failure&quot;:&quot;Nie można zweryfikować PDF. Spróbuj mniejszych plików lub innego dokumentu.&quot;,&quot;encrypted&quot;:&quot;PDF chroniony hasłem. Wybierz odblokowaną kopię.&quot;,&quot;unsupported&quot;:&quot;Nieobsługiwany plik lub osadzona zawartość.&quot;,&quot;assistant&quot;:&quot;Korzystanie z asystenta AI&quot;,&quot;observe&quot;:&quot;Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.&quot;,&quot;enable&quot;:&quot;Włącz narzędzia asystenta na tej karcie&quot;,&quot;on&quot;:&quot;Narzędzia włączone. Zmiany zobaczysz tutaj.&quot;,&quot;off&quot;:&quot;Narzędzia asystenta wyłączone.&quot;,&quot;fallback&quot;:&quot;Ta przeglądarka nie obsługuje narzędzi bezpośrednich. Użyj zwykłych przycisków.&quot;,&quot;commands&quot;:&quot;Definicje narzędzi&quot;,&quot;exampleNote&quot;:&quot;Tylko przykłady. Bez dokumentów osobistych.&quot;,&quot;mark&quot;:&quot;Zaznacz obszary&quot;,&quot;remove&quot;:&quot;Usuń tutaj&quot;,&quot;one&quot;:&quot;Wybierz jeden plik PDF.&quot;,&quot;how&quot;:&quot;Jak to działa&quot;,&quot;prepare&quot;:&quot;Utwórz i sprawdź kopię&quot;,&quot;noMeta&quot;:&quot;Nie wykryto metadanych źródłowych&quot;,&quot;noNotes&quot;:&quot;Nie wykryto adnotacji ani załączników&quot;,&quot;noText&quot;:&quot;Nie wykryto warstwy tekstowej&quot;,&quot;review&quot;:&quot;Przejrzyj strony&quot;,&quot;building&quot;:&quot;Tworzenie kopii&quot;,&quot;adjustPage&quot;:&quot;Edytuj stronę&quot;,&quot;range&quot;:&quot;Zakres stron&quot;,&quot;rangeError&quot;:&quot;Sprawdź numery stron. Przykład 1-3, 5.&quot;,&quot;warning&quot;:&quot;Sprawdź widoczne szczegóły. Automatyczna kontrola może przeoczyć niektóre wystąpienia.&quot;,&quot;draw&quot;:&quot;Przeciągnij lub dotknij dwóch rogów, aby dodać pełną maskę. Przełącz na Przytnij obraz, by obciąć krawędzie.&quot;,&quot;cropMode&quot;:&quot;Przytnij obraz&quot;,&quot;cropReset&quot;:&quot;Resetuj przycięcie&quot;,&quot;cropTip&quot;:&quot;Przeciągnij lub dotknij dwóch rogów, aby ustawić przycięcie. Esc anuluje.&quot;,&quot;bounds&quot;:&quot;Dokończ prostokąt wewnątrz obrazu lub anuluj.&quot;,&quot;second&quot;:&quot;Wybierz przeciwległy róg. Esc anuluje.&quot;,&quot;checked&quot;:&quot;Sprawdziłem czytelność i dane prywatne na tej stronie.&quot;,&quot;drop&quot;:&quot;Upuść tutaj plik PDF&quot;,&quot;title&quot;:&quot;Sprawdź prywatność PDF&quot;,&quot;leaks&quot;:&quot;Sprawdź zaczernienia w PDF&quot;,&quot;strip&quot;:&quot;Usuń metadane PDF&quot;,&quot;prepareAI&quot;:&quot;Przygotuj PDF dla AI&quot;,&quot;readAI&quot;:&quot;Co AI odczyta z mojego PDF?&quot;,&quot;section&quot;:&quot;Wyodrębnij fragment PDF&quot;,&quot;sanitize&quot;:&quot;Oczyść PDF&quot;,&quot;titleTip&quot;:&quot;Sprawdź, co ujawnia PDF przed udostępnieniem. Przejrzyj ukryte dane i utwórz prywatną kopię w przeglądarce.&quot;,&quot;leaksTip&quot;:&quot;Sprawdź, czy pod ciemnymi polami można zaznaczyć tekst. Porównaj obszary oznaczone na pomarańczowo z oryginalnym tekstem.&quot;,&quot;stripTip&quot;:&quot;Sprawdź autora i osadzone dane. Odtwórz wybrane strony bez oryginalnych metadanych.&quot;,&quot;prepareAITip&quot;:&quot;Udostępnij mniej. Wybierz potrzebne strony, obraz lub tekst i sprawdź je lokalnie przed użyciem AI.&quot;,&quot;readAITip&quot;:&quot;Porównaj wyodrębniony tekst z widoczną stroną. Narzędzia AI mogą też czytać obrazy i różnie interpretować pliki.&quot;,&quot;sectionTip&quot;:&quot;Wybierz stronę i narysuj kadr. Sprawdź krawędzie przed zapisem PNG lub przełącz na PDF.&quot;,&quot;sanitizeTip&quot;:&quot;Odtwórz wybrane strony jako obrazy. Otwórz ponownie nowy PDF i sprawdź ukryte dane przed pobraniem.&quot;,&quot;choose&quot;:&quot;Wybierz PDF&quot;,&quot;report&quot;:&quot;Raport prywatności&quot;,&quot;info&quot;:&quot;Ukryte informacje&quot;,&quot;text&quot;:&quot;Tekst do odczytu&quot;,&quot;output&quot;:&quot;Prywatna kopia&quot;,&quot;again&quot;:&quot;Sprawdź ponownie&quot;,&quot;metadata&quot;:&quot;Metadane&quot;,&quot;comments&quot;:&quot;Notatki i komentarze&quot;,&quot;links&quot;:&quot;Łącza&quot;,&quot;attachments&quot;:&quot;Załączniki&quot;,&quot;covers&quot;:&quot;Możliwy tekst pod ciemnymi polami&quot;,&quot;images&quot;:&quot;Strony z obrazami&quot;,&quot;emptyText&quot;:&quot;Nie odczytano tekstu&quot;,&quot;outside&quot;:&quot;Kadrowanie lub treść poza stroną&quot;,&quot;forms&quot;:&quot;Pola formularzy&quot;,&quot;layers&quot;:&quot;Warstwy&quot;,&quot;signed&quot;:&quot;Oznaki podpisu&quot;,&quot;overlay&quot;:&quot;Złożone adnotacje&quot;,&quot;actions&quot;:&quot;Akcje&quot;,&quot;partial&quot;:&quot;Niepełne sprawdzenie&quot;,&quot;textWarning&quot;:&quot;Oryginalny tekst może ujawnić zakryte dane. Maski i kadrowanie nie zmieniają tego tekstu. Sprawdź każde słowo przed skopiowaniem.&quot;,&quot;excerpt&quot;:&quot;Dodaj zaznaczony tekst&quot;,&quot;draft&quot;:&quot;Sprawdź i popraw fragment&quot;,&quot;copy&quot;:&quot;Kopiuj fragment&quot;,&quot;detail&quot;:&quot;Więcej szczegółów · 2600 px&quot;,&quot;image&quot;:&quot;PNG · tylko bieżąca strona&quot;,&quot;approve&quot;:&quot;Wybór sprawdzony. Kopia zachowa tylko widoczne piksele. Wyszukiwanie, tekst dla czytników, łącza, notatki i załączniki znikną.&quot;,&quot;blocked&quot;:&quot;Tylko podgląd. Nie można eksportować złożonych lub częściowo sprawdzonych plików. Zachowaj oryginał.&quot;,&quot;limits&quot;:&quot;Wykrywanie jest przybliżone. Jasne przesłony, skany, stare wersje i inne ukryte dane mogą zostać pominięte. Bez OCR. Sprawdź też widoczną stronę.&quot;,&quot;capacity&quot;:&quot;1 PDF · 100 stron · 64 MiB · 100 masek na stronę&quot;,&quot;aiNote&quot;:&quot;Opcjonalne narzędzia odczytują liczby, kategorie i numery stron, ustawiają strony i rozdzielczość oraz sprawdzają zatwierdzony PDF. Ty decydujesz o treści, akceptacji, kopiowaniu i pobraniu.&quot;,&quot;demoTip&quot;:&quot;Na stronie 1 porównaj czarne pole z odczytanym tekstem. Sprawdź autora i załącznik. Utwórz i sprawdź kopię strony 2.&quot;,&quot;characters&quot;:&quot;Odczytane znaki&quot;,&quot;undoMask&quot;:&quot;Cofnij ostatnią maskę&quot;,&quot;pick&quot;:&quot;Wybierz narzędzie i przeciągnij lub dotknij dwóch rogów. Dotknij narzędzia ponownie, aby przewijać.&quot;,&quot;back&quot;:&quot;Wróć do strony&quot;,&quot;checklist&quot;:&quot;Co sprawdzamy&quot;,&quot;omitted&quot;:&quot;Podgląd pomija notatki i łącza. Sprawdź kopię przed udostępnieniem.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

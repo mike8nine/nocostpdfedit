@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>检查 PDF 遮盖效果 · nocostpdfedit</title>
+<meta name="description" content="检查深色方框下是否仍有可选文字。橙色边框标出可能重叠的位置，请逐一与原文核对。">
+<link rel="canonical" href="https://nocostpdfedit.com/zh/check-pdf-redaction">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/check-pdf-redaction">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/check-pdf-redaction">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/check-pdf-redaction">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/check-pdf-redaction">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/check-pdf-redaction">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/check-pdf-redaction">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/check-pdf-redaction">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/check-pdf-redaction">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/check-pdf-redaction">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/check-pdf-redaction">
+<link rel="help" href="/zh/help/pdf-privacy-checker">
+<link rel="alternate" type="text/markdown" href="/zh/help/pdf-privacy-checker.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=4229628f56cb987d">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=4229628f56cb987d">
+<script type="module" src="/privacy-check/app.js?v=4229628f56cb987d"></script>
+</head>
+<body data-kind="leaks">
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<div class="line between"><h1>检查 PDF 遮盖效果</h1><button id="clear" hidden>全部清除</button></div>
+<p class="lead" id="lead">检查深色方框下是否仍有可选文字。橙色边框标出可能重叠的位置，请逐一与原文核对。</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>取消</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>把PDF文件拖到这里</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>选择 PDF</button>
+      <button id="demo" disabled>试用示例</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 个 PDF · 100 页 · 64 MiB · 每页 100 处遮盖</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>检查项目</h2>
+    <ul><li>深色方框下可能有文字</li><li>元数据</li><li>备注和批注</li><li>链接</li><li>附件</li></ul><p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="页"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">缩放 <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">原件</button><button id="text">可提取文字</button><button id="info">隐藏信息</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">标记区域</button><button id="trim">裁剪图片</button>
+          <button id="undo">↶ 撤销上次遮盖</button><button id="resetCrop">重置裁剪</button></div>
+        <p id="drawTip" class="hint">拖动或点按两个对角以添加不透明遮罩。切换到裁剪图片可裁去边缘。</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="原件"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">我已检查本页的清晰度和隐私信息。</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">原文可能显示被遮盖的信息。遮盖和裁剪不会改变此处文字，复制前请逐字核对。</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="可提取文字"></textarea>
+      <button id="addText">添加选中文字</button>
+      <label class="stack">检查和编辑摘录<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>复制摘录</button><span id="copied" role="status"></span>
+    </section>
+    <section id="properties" hidden><h2>隐藏信息</h2><p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>隐私报告</h2>
+      <p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p>
+      <div id="findings"></div>
+      <p class="hint">深色遮盖检测仅供参考。浅色遮盖、扫描件、历史版本及其他隐藏信息可能被漏检。不进行 OCR，请同时核对可见页面。</p>
+      <button id="rescan" class="link">重新检查</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>私密副本</h2>
+      <p id="blocked" class="alert" hidden>仅供检查。复杂或未完整检查的文件无法在此导出，请保留原件。</p>
+      <button id="back" class="full" hidden>← 返回页面</button>
+      <div id="options">
+        <p class="hint">预览省略备注和链接。分享前请检查重建的副本。</p>
+        <label class="stack">页码范围<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">高清晰度 · 2600 像素</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · 仅当前页</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">我已核对所选内容。副本只保留可见像素，搜索、无障碍文字、链接、备注和附件都将丢失。</label>
+        <button id="prepare" class="primary full" disabled>创建并验证副本 →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>逐页检查</h2><p id="proof" class="notice"></p>
+      <p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← 编辑本页</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>使用 AI 助手</summary>
+  <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p>可选工具可读取数量、类别和页码，设置页面和分辨率并检查经您批准的 PDF。内容、批准、复制和下载由您控制。</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">在此标签页启用助手工具</label>
+  <p role="status" id="aiStatus">助手工具已关闭。</p>
+  <div class="line"><a href="/zh/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">工具定义</a></div>
+</details>
+<section class="learn">
+  <h2>使用方法</h2>
+  <ol><li>检查深色方框下是否仍有可选文字。橙色边框标出可能重叠的位置，请逐一与原文核对。</li><li>只分享必要内容。选择所需的页面、图片或文字，使用 AI 前先在本地核对。</li><li>将所选页面重建为图片。重新打开新 PDF，下载前检查隐藏数据。</li></ol>
+  <p>深色遮盖检测仅供参考。浅色遮盖、扫描件、历史版本及其他隐藏信息可能被漏检。不进行 OCR，请同时核对可见页面。</p>
+  <div class="line"><a href="/zh/pdf-privacy-checker">PDF 隐私检查器</a><a href="/zh/remove-pdf-metadata">删除 PDF 元数据</a><a href="/zh/prepare-pdf-for-ai">为 AI 准备 PDF</a><a href="/zh/what-can-ai-read-in-my-pdf">AI 能读取我的 PDF 中的哪些内容？</a><a href="/zh/extract-pdf-section">截取 PDF 局部内容</a><a href="/zh/sanitize-pdf">清理 PDF</a><a href="/zh/privacy">隐私</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载 PDF&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;mark&quot;:&quot;标记区域&quot;,&quot;remove&quot;:&quot;从本页移除&quot;,&quot;one&quot;:&quot;请一次选择一个 PDF。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;prepare&quot;:&quot;创建并验证副本&quot;,&quot;noMeta&quot;:&quot;未检测到源文件元数据&quot;,&quot;noNotes&quot;:&quot;未检测到批注或附件&quot;,&quot;noText&quot;:&quot;未检测到文本层&quot;,&quot;review&quot;:&quot;逐页检查&quot;,&quot;building&quot;:&quot;正在创建副本&quot;,&quot;adjustPage&quot;:&quot;编辑本页&quot;,&quot;range&quot;:&quot;页码范围&quot;,&quot;rangeError&quot;:&quot;请检查页码。示例 1-3, 5。&quot;,&quot;warning&quot;:&quot;请检查可见内容。自动检查可能无法发现所有遗漏。&quot;,&quot;draw&quot;:&quot;拖动或点按两个对角以添加不透明遮罩。切换到裁剪图片可裁去边缘。&quot;,&quot;cropMode&quot;:&quot;裁剪图片&quot;,&quot;cropReset&quot;:&quot;重置裁剪&quot;,&quot;cropTip&quot;:&quot;拖动或点按两个对角以设置裁剪区域。按 Esc 取消。&quot;,&quot;bounds&quot;:&quot;请在图像范围内完成矩形框选或取消。&quot;,&quot;second&quot;:&quot;请选择对角。按 Esc 取消。&quot;,&quot;checked&quot;:&quot;我已检查本页的清晰度和隐私信息。&quot;,&quot;drop&quot;:&quot;把PDF文件拖到这里&quot;,&quot;title&quot;:&quot;PDF 隐私检查器&quot;,&quot;leaks&quot;:&quot;检查 PDF 遮盖效果&quot;,&quot;strip&quot;:&quot;删除 PDF 元数据&quot;,&quot;prepareAI&quot;:&quot;为 AI 准备 PDF&quot;,&quot;readAI&quot;:&quot;AI 能读取我的 PDF 中的哪些内容？&quot;,&quot;section&quot;:&quot;截取 PDF 局部内容&quot;,&quot;sanitize&quot;:&quot;清理 PDF&quot;,&quot;titleTip&quot;:&quot;分享前先查看 PDF 可能泄露哪些信息。在浏览器中检查隐藏数据并创建私密副本。&quot;,&quot;leaksTip&quot;:&quot;检查深色方框下是否仍有可选文字。橙色边框标出可能重叠的位置，请逐一与原文核对。&quot;,&quot;stripTip&quot;:&quot;查看作者和嵌入的信息。重新生成所选页面，去除原始元数据。&quot;,&quot;prepareAITip&quot;:&quot;只分享必要内容。选择所需的页面、图片或文字，使用 AI 前先在本地核对。&quot;,&quot;readAITip&quot;:&quot;对照提取的文字和可见页面。AI 工具也能读取图片，不同工具对文件的解读可能不同。&quot;,&quot;sectionTip&quot;:&quot;选择页面并画出裁剪区域。保存 PNG 前检查边缘，也可切换到 PDF。&quot;,&quot;sanitizeTip&quot;:&quot;将所选页面重建为图片。重新打开新 PDF，下载前检查隐藏数据。&quot;,&quot;choose&quot;:&quot;选择 PDF&quot;,&quot;report&quot;:&quot;隐私报告&quot;,&quot;info&quot;:&quot;隐藏信息&quot;,&quot;text&quot;:&quot;可提取文字&quot;,&quot;output&quot;:&quot;私密副本&quot;,&quot;again&quot;:&quot;重新检查&quot;,&quot;metadata&quot;:&quot;元数据&quot;,&quot;comments&quot;:&quot;备注和批注&quot;,&quot;links&quot;:&quot;链接&quot;,&quot;attachments&quot;:&quot;附件&quot;,&quot;covers&quot;:&quot;深色方框下可能有文字&quot;,&quot;images&quot;:&quot;含图片的页面&quot;,&quot;emptyText&quot;:&quot;未提取到文字&quot;,&quot;outside&quot;:&quot;裁剪或页面外内容&quot;,&quot;forms&quot;:&quot;表单字段&quot;,&quot;layers&quot;:&quot;图层&quot;,&quot;signed&quot;:&quot;签名迹象&quot;,&quot;overlay&quot;:&quot;复杂批注&quot;,&quot;actions&quot;:&quot;操作&quot;,&quot;partial&quot;:&quot;检查不完整&quot;,&quot;textWarning&quot;:&quot;原文可能显示被遮盖的信息。遮盖和裁剪不会改变此处文字，复制前请逐字核对。&quot;,&quot;excerpt&quot;:&quot;添加选中文字&quot;,&quot;draft&quot;:&quot;检查和编辑摘录&quot;,&quot;copy&quot;:&quot;复制摘录&quot;,&quot;detail&quot;:&quot;高清晰度 · 2600 像素&quot;,&quot;image&quot;:&quot;PNG · 仅当前页&quot;,&quot;approve&quot;:&quot;我已核对所选内容。副本只保留可见像素，搜索、无障碍文字、链接、备注和附件都将丢失。&quot;,&quot;blocked&quot;:&quot;仅供检查。复杂或未完整检查的文件无法在此导出，请保留原件。&quot;,&quot;limits&quot;:&quot;深色遮盖检测仅供参考。浅色遮盖、扫描件、历史版本及其他隐藏信息可能被漏检。不进行 OCR，请同时核对可见页面。&quot;,&quot;capacity&quot;:&quot;1 个 PDF · 100 页 · 64 MiB · 每页 100 处遮盖&quot;,&quot;aiNote&quot;:&quot;可选工具可读取数量、类别和页码，设置页面和分辨率并检查经您批准的 PDF。内容、批准、复制和下载由您控制。&quot;,&quot;demoTip&quot;:&quot;试试第 1 页。对照黑框和提取的文字。检查作者和附件，然后创建并检查第 2 页的副本。&quot;,&quot;characters&quot;:&quot;可提取字符数&quot;,&quot;undoMask&quot;:&quot;撤销上次遮盖&quot;,&quot;pick&quot;:&quot;选择工具后拖动或点按两个对角。再次点按当前工具即可滚动。&quot;,&quot;back&quot;:&quot;返回页面&quot;,&quot;checklist&quot;:&quot;检查项目&quot;,&quot;omitted&quot;:&quot;预览省略备注和链接。分享前请检查重建的副本。&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

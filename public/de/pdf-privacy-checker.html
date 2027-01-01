@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>PDF-Datenschutzprüfung · nocostpdfedit</title>
+<meta name="description" content="Prüfe vor der Weitergabe, was deine PDF verraten könnte. Sieh dir verborgene Daten an und erstelle eine private Kopie im Browser.">
+<link rel="canonical" href="https://nocostpdfedit.com/de/pdf-privacy-checker">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/pdf-privacy-checker">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/pdf-privacy-checker">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/pdf-privacy-checker">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/pdf-privacy-checker">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/pdf-privacy-checker">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/pdf-privacy-checker">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/pdf-privacy-checker">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/pdf-privacy-checker">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/pdf-privacy-checker">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/pdf-privacy-checker">
+<link rel="help" href="/de/help/pdf-privacy-checker">
+<link rel="alternate" type="text/markdown" href="/de/help/pdf-privacy-checker.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=4229628f56cb987d">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=4229628f56cb987d">
+<script type="module" src="/privacy-check/app.js?v=4229628f56cb987d"></script>
+</head>
+<body data-kind="title">
+<header><nav class="wrap"><a class="brand" href="/de/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/de/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">Kurzanleitung ↗</a><a href="/de/#tools">Alle Werkzeuge</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Privater Bereich · Dateien bleiben in diesem Tab</div>
+<div class="line between"><h1>PDF-Datenschutzprüfung</h1><button id="clear" hidden>Alles löschen</button></div>
+<p class="lead" id="lead">Prüfe vor der Weitergabe, was deine PDF verraten könnte. Sieh dir verborgene Daten an und erstelle eine private Kopie im Browser.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>Abbrechen</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>PDF-Datei hier ablegen</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>PDF auswählen</button>
+      <button id="demo" disabled>Beispiel testen</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 PDF · 100 Seiten · 64 MiB · 100 Masken pro Seite</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>Was wir prüfen</h2>
+    <ul><li>Möglicher Text unter dunklen Balken</li><li>Metadaten</li><li>Notizen und Kommentare</li><li>Links</li><li>Anhänge</li></ul><p class="hint">Prüfe die sichtbaren Details. Automatische Prüfungen erkennen nicht jede ausgelassene Stelle.</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="Seite"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">Original</button><button id="text">Auslesbarer Text</button><button id="info">Verborgene Informationen</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">Markieren</button><button id="trim">Zuschneiden</button>
+          <button id="undo">↶ Letzte Maske zurücknehmen</button><button id="resetCrop">Zuschnitt zurücksetzen</button></div>
+        <p id="drawTip" class="hint">Ziehen oder zwei Ecken antippen für eine deckende Maske. Zum Beschneiden auf Zuschneiden wechseln.</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="Original"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">Ich habe Lesbarkeit und private Angaben auf dieser Seite geprüft.</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">Der ursprüngliche Text kann Verdecktes zeigen. Schwärzungen und Zuschnitte ändern diesen Text nicht. Prüfe jedes Wort vor dem Kopieren.</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="Auslesbarer Text"></textarea>
+      <button id="addText">Markierten Text hinzufügen</button>
+      <label class="stack">Auszug prüfen und bearbeiten<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>Auszug kopieren</button><span id="copied" role="status"></span>
+    </section>
+    <section id="properties" hidden><h2>Verborgene Informationen</h2><p class="hint">Prüfe die sichtbaren Details. Automatische Prüfungen erkennen nicht jede ausgelassene Stelle.</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>Datenschutzbericht</h2>
+      <p class="hint">Prüfe die sichtbaren Details. Automatische Prüfungen erkennen nicht jede ausgelassene Stelle.</p>
+      <div id="findings"></div>
+      <p class="hint">Die Erkennung ist eine Schätzung. Helle Abdeckungen, Scans, alte Versionen und andere verborgene Daten können unentdeckt bleiben. Keine OCR. Prüfe auch die sichtbare Seite.</p>
+      <button id="rescan" class="link">Erneut prüfen</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>Private Kopie</h2>
+      <p id="blocked" class="alert" hidden>Nur Prüfung. Komplexe oder teilweise geprüfte Dateien lassen sich hier nicht exportieren. Bewahre das Original auf.</p>
+      <button id="back" class="full" hidden>← Zurück zur Seite</button>
+      <div id="options">
+        <p class="hint">Die Vorschau lässt Notizen und Links aus. Prüfe die Kopie vor der Weitergabe.</p>
+        <label class="stack">Seitenbereich<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">Mehr Details · 2600 px</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · nur aktuelle Seite</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Ich habe die Auswahl geprüft. Nur sichtbare Pixel bleiben erhalten. Suche, barrierefreier Text, Links, Notizen und Anhänge entfallen.</label>
+        <button id="prepare" class="primary full" disabled>Kopie erstellen und prüfen →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>Seiten prüfen</h2><p id="proof" class="notice"></p>
+      <p class="hint">Prüfe die sichtbaren Details. Automatische Prüfungen erkennen nicht jede ausgelassene Stelle.</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← Seite bearbeiten</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>KI-Assistent verwenden</summary>
+  <p>Ein Assistent mit Browser- oder Bildschirmzugriff kann private Inhalte sehen. Übe mit dem Beispiel, beende den Zugriff und öffne eigene Dateien in einem neuen Tab.</p><p>Optionale Werkzeuge können Anzahlen, Kategorien und Seitenzahlen lesen, Seiten und Auflösung einstellen und eine freigegebene PDF prüfen. Du bestimmst Inhalt, Freigabe, Kopieren und Download.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Assistenzwerkzeuge in diesem Tab aktivieren</label>
+  <p role="status" id="aiStatus">Assistenzwerkzeuge aus.</p>
+  <div class="line"><a href="/de/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">Werkzeugdefinitionen</a></div>
+</details>
+<section class="learn">
+  <h2>So geht’s</h2>
+  <ol><li>Suche nach auswählbarem Text unter dunklen Balken. Orange Rahmen markieren mögliche Überdeckungen. Vergleiche sie mit dem Originaltext.</li><li>Teile weniger. Wähle nur die benötigten Seiten, das Bild oder den Text und prüfe alles lokal vor der KI-Nutzung.</li><li>Erstelle ausgewählte Seiten als Bilder neu. Öffne die neue PDF erneut und prüfe vor dem Download auf verborgene Daten.</li></ol>
+  <p>Die Erkennung ist eine Schätzung. Helle Abdeckungen, Scans, alte Versionen und andere verborgene Daten können unentdeckt bleiben. Keine OCR. Prüfe auch die sichtbare Seite.</p>
+  <div class="line"><a href="/de/check-pdf-redaction">PDF-Schwärzungen prüfen</a><a href="/de/remove-pdf-metadata">PDF-Metadaten entfernen</a><a href="/de/prepare-pdf-for-ai">PDF für KI vorbereiten</a><a href="/de/what-can-ai-read-in-my-pdf">Was kann KI in meiner PDF lesen?</a><a href="/de/extract-pdf-section">PDF-Ausschnitt speichern</a><a href="/de/sanitize-pdf">PDF bereinigen</a><a href="/de/privacy">Datenschutz</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Privater Bereich · Dateien bleiben in diesem Tab&quot;,&quot;help&quot;:&quot;Kurzanleitung&quot;,&quot;tools&quot;:&quot;Alle Werkzeuge&quot;,&quot;privacy&quot;:&quot;Datenschutz&quot;,&quot;clear&quot;:&quot;Alles löschen&quot;,&quot;demo&quot;:&quot;Beispiel testen&quot;,&quot;cancel&quot;:&quot;Abbrechen&quot;,&quot;download&quot;:&quot;PDF herunterladen&quot;,&quot;page&quot;:&quot;Seite&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Öffnen…&quot;,&quot;checking&quot;:&quot;PDF prüfen&quot;,&quot;startup&quot;:&quot;Arbeitsbereich nicht geladen. Lade die Seite neu.&quot;,&quot;invalid&quot;:&quot;Datei konnte nicht geöffnet werden.&quot;,&quot;failure&quot;:&quot;PDF konnte nicht geprüft werden. Versuche kleinere Dateien oder ein anderes Dokument.&quot;,&quot;encrypted&quot;:&quot;Passwortgeschützte PDF. Wähle eine entsperrte Kopie.&quot;,&quot;unsupported&quot;:&quot;Datei oder eingebetteter Inhalt nicht unterstützt.&quot;,&quot;assistant&quot;:&quot;KI-Assistent verwenden&quot;,&quot;observe&quot;:&quot;Ein Assistent mit Browser- oder Bildschirmzugriff kann private Inhalte sehen. Übe mit dem Beispiel, beende den Zugriff und öffne eigene Dateien in einem neuen Tab.&quot;,&quot;enable&quot;:&quot;Assistenzwerkzeuge in diesem Tab aktivieren&quot;,&quot;on&quot;:&quot;Assistenz aktiv. Änderungen erscheinen hier.&quot;,&quot;off&quot;:&quot;Assistenzwerkzeuge aus.&quot;,&quot;fallback&quot;:&quot;Dieser Browser unterstützt keine direkten Werkzeuge. Nutze die normalen Bedienelemente.&quot;,&quot;commands&quot;:&quot;Werkzeugdefinitionen&quot;,&quot;exampleNote&quot;:&quot;Nur Beispiele. Keine persönlichen Dokumente.&quot;,&quot;mark&quot;:&quot;Markieren&quot;,&quot;remove&quot;:&quot;Hier entfernen&quot;,&quot;one&quot;:&quot;Wähle eine einzelne PDF aus.&quot;,&quot;how&quot;:&quot;So geht’s&quot;,&quot;prepare&quot;:&quot;Kopie erstellen und prüfen&quot;,&quot;noMeta&quot;:&quot;Keine ursprünglichen Metadaten erkannt&quot;,&quot;noNotes&quot;:&quot;Keine Anmerkungen oder Anhänge erkannt&quot;,&quot;noText&quot;:&quot;Keine Textebene erkannt&quot;,&quot;review&quot;:&quot;Seiten prüfen&quot;,&quot;building&quot;:&quot;Kopie wird erstellt&quot;,&quot;adjustPage&quot;:&quot;Seite bearbeiten&quot;,&quot;range&quot;:&quot;Seitenbereich&quot;,&quot;rangeError&quot;:&quot;Prüfe die Seitenzahlen. Beispiel 1-3, 5.&quot;,&quot;warning&quot;:&quot;Prüfe die sichtbaren Details. Automatische Prüfungen erkennen nicht jede ausgelassene Stelle.&quot;,&quot;draw&quot;:&quot;Ziehen oder zwei Ecken antippen für eine deckende Maske. Zum Beschneiden auf Zuschneiden wechseln.&quot;,&quot;cropMode&quot;:&quot;Zuschneiden&quot;,&quot;cropReset&quot;:&quot;Zuschnitt zurücksetzen&quot;,&quot;cropTip&quot;:&quot;Ziehen oder zwei Ecken antippen, um den Zuschnitt festzulegen. Esc zum Abbrechen.&quot;,&quot;bounds&quot;:&quot;Schließe das Rechteck innerhalb des Bildes ab oder brich ab.&quot;,&quot;second&quot;:&quot;Wähle die gegenüberliegende Ecke. Esc zum Abbrechen.&quot;,&quot;checked&quot;:&quot;Ich habe Lesbarkeit und private Angaben auf dieser Seite geprüft.&quot;,&quot;drop&quot;:&quot;PDF-Datei hier ablegen&quot;,&quot;title&quot;:&quot;PDF-Datenschutzprüfung&quot;,&quot;leaks&quot;:&quot;PDF-Schwärzungen prüfen&quot;,&quot;strip&quot;:&quot;PDF-Metadaten entfernen&quot;,&quot;prepareAI&quot;:&quot;PDF für KI vorbereiten&quot;,&quot;readAI&quot;:&quot;Was kann KI in meiner PDF lesen?&quot;,&quot;section&quot;:&quot;PDF-Ausschnitt speichern&quot;,&quot;sanitize&quot;:&quot;PDF bereinigen&quot;,&quot;titleTip&quot;:&quot;Prüfe vor der Weitergabe, was deine PDF verraten könnte. Sieh dir verborgene Daten an und erstelle eine private Kopie im Browser.&quot;,&quot;leaksTip&quot;:&quot;Suche nach auswählbarem Text unter dunklen Balken. Orange Rahmen markieren mögliche Überdeckungen. Vergleiche sie mit dem Originaltext.&quot;,&quot;stripTip&quot;:&quot;Prüfe Verfasser und eingebettete Daten. Erstelle ausgewählte Seiten ohne die ursprünglichen Metadaten neu.&quot;,&quot;prepareAITip&quot;:&quot;Teile weniger. Wähle nur die benötigten Seiten, das Bild oder den Text und prüfe alles lokal vor der KI-Nutzung.&quot;,&quot;readAITip&quot;:&quot;Vergleiche den ausgelesenen Text mit der sichtbaren Seite. KI-Dienste können auch Bilder lesen und Dateien unterschiedlich auswerten.&quot;,&quot;sectionTip&quot;:&quot;Wähle eine Seite und ziehe einen Rahmen auf. Prüfe die Ränder vor dem Speichern als PNG oder wechsle zu PDF.&quot;,&quot;sanitizeTip&quot;:&quot;Erstelle ausgewählte Seiten als Bilder neu. Öffne die neue PDF erneut und prüfe vor dem Download auf verborgene Daten.&quot;,&quot;choose&quot;:&quot;PDF auswählen&quot;,&quot;report&quot;:&quot;Datenschutzbericht&quot;,&quot;info&quot;:&quot;Verborgene Informationen&quot;,&quot;text&quot;:&quot;Auslesbarer Text&quot;,&quot;output&quot;:&quot;Private Kopie&quot;,&quot;again&quot;:&quot;Erneut prüfen&quot;,&quot;metadata&quot;:&quot;Metadaten&quot;,&quot;comments&quot;:&quot;Notizen und Kommentare&quot;,&quot;links&quot;:&quot;Links&quot;,&quot;attachments&quot;:&quot;Anhänge&quot;,&quot;covers&quot;:&quot;Möglicher Text unter dunklen Balken&quot;,&quot;images&quot;:&quot;Seiten mit Bildern&quot;,&quot;emptyText&quot;:&quot;Kein Text ausgelesen&quot;,&quot;outside&quot;:&quot;Beschnitt oder Inhalt außerhalb der Seite&quot;,&quot;forms&quot;:&quot;Formularfelder&quot;,&quot;layers&quot;:&quot;Ebenen&quot;,&quot;signed&quot;:&quot;Signaturhinweise&quot;,&quot;overlay&quot;:&quot;Komplexe Anmerkungen&quot;,&quot;actions&quot;:&quot;Aktionen&quot;,&quot;partial&quot;:&quot;Unvollständige Prüfung&quot;,&quot;textWarning&quot;:&quot;Der ursprüngliche Text kann Verdecktes zeigen. Schwärzungen und Zuschnitte ändern diesen Text nicht. Prüfe jedes Wort vor dem Kopieren.&quot;,&quot;excerpt&quot;:&quot;Markierten Text hinzufügen&quot;,&quot;draft&quot;:&quot;Auszug prüfen und bearbeiten&quot;,&quot;copy&quot;:&quot;Auszug kopieren&quot;,&quot;detail&quot;:&quot;Mehr Details · 2600 px&quot;,&quot;image&quot;:&quot;PNG · nur aktuelle Seite&quot;,&quot;approve&quot;:&quot;Ich habe die Auswahl geprüft. Nur sichtbare Pixel bleiben erhalten. Suche, barrierefreier Text, Links, Notizen und Anhänge entfallen.&quot;,&quot;blocked&quot;:&quot;Nur Prüfung. Komplexe oder teilweise geprüfte Dateien lassen sich hier nicht exportieren. Bewahre das Original auf.&quot;,&quot;limits&quot;:&quot;Die Erkennung ist eine Schätzung. Helle Abdeckungen, Scans, alte Versionen und andere verborgene Daten können unentdeckt bleiben. Keine OCR. Prüfe auch die sichtbare Seite.&quot;,&quot;capacity&quot;:&quot;1 PDF · 100 Seiten · 64 MiB · 100 Masken pro Seite&quot;,&quot;aiNote&quot;:&quot;Optionale Werkzeuge können Anzahlen, Kategorien und Seitenzahlen lesen, Seiten und Auflösung einstellen und eine freigegebene PDF prüfen. Du bestimmst Inhalt, Freigabe, Kopieren und Download.&quot;,&quot;demoTip&quot;:&quot;Vergleiche auf Seite 1 den schwarzen Balken mit dem ausgelesenen Text. Prüfe Verfasser und Anhang. Erstelle und prüfe eine Kopie von Seite 2.&quot;,&quot;characters&quot;:&quot;Auslesbare Zeichen&quot;,&quot;undoMask&quot;:&quot;Letzte Maske zurücknehmen&quot;,&quot;pick&quot;:&quot;Werkzeug wählen, dann ziehen oder zwei Ecken antippen. Zum Scrollen erneut auf das Werkzeug tippen.&quot;,&quot;back&quot;:&quot;Zurück zur Seite&quot;,&quot;checklist&quot;:&quot;Was wir prüfen&quot;,&quot;omitted&quot;:&quot;Die Vorschau lässt Notizen und Links aus. Prüfe die Kopie vor der Weitergabe.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

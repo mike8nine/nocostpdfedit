@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Remover metadados do PDF · nocostpdfedit</title>
+<meta name="description" content="Confira o autor e os dados incorporados. Recrie as páginas escolhidas sem os metadados originais.">
+<link rel="canonical" href="https://nocostpdfedit.com/pt/remove-pdf-metadata">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/remove-pdf-metadata">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/remove-pdf-metadata">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/remove-pdf-metadata">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/remove-pdf-metadata">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/remove-pdf-metadata">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/remove-pdf-metadata">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/remove-pdf-metadata">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/remove-pdf-metadata">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/remove-pdf-metadata">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/remove-pdf-metadata">
+<link rel="help" href="/pt/help/pdf-privacy-checker">
+<link rel="alternate" type="text/markdown" href="/pt/help/pdf-privacy-checker.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=4229628f56cb987d">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=4229628f56cb987d">
+<script type="module" src="/privacy-check/app.js?v=4229628f56cb987d"></script>
+</head>
+<body data-kind="strip">
+<header><nav class="wrap"><a class="brand" href="/pt/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/pt/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">Guia rápido ↗</a><a href="/pt/#tools">Todas as ferramentas</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Espaço privado · Os arquivos ficam nesta aba</div>
+<div class="line between"><h1>Remover metadados do PDF</h1><button id="clear" hidden>Limpar tudo</button></div>
+<p class="lead" id="lead">Confira o autor e os dados incorporados. Recrie as páginas escolhidas sem os metadados originais.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>Cancelar</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>Solte o arquivo PDF aqui</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>Escolher PDF</button>
+      <button id="demo" disabled>Testar exemplo</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 PDF · 100 páginas · 64 MiB · 100 máscaras por página</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>O que verificamos</h2>
+    <ul><li>Possível texto sob tarjas escuras</li><li>Metadados</li><li>Notas e comentários</li><li>Links</li><li>Anexos</li></ul><p class="hint">Confira os detalhes visíveis. A verificação automática pode deixar passar ocorrências.</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="Página"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">Original</button><button id="text">Texto extraível</button><button id="info">Informações ocultas</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">Marcar áreas</button><button id="trim">Recortar imagem</button>
+          <button id="undo">↶ Desfazer última máscara</button><button id="resetCrop">Redefinir recorte</button></div>
+        <p id="drawTip" class="hint">Arraste ou toque em dois cantos para criar uma máscara opaca. Mude para Recortar imagem para cortar bordas.</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="Original"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">Conferi a legibilidade e os dados privados desta página.</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">O texto original pode revelar dados cobertos. Máscaras e recortes não alteram este texto. Revise cada palavra antes de copiar.</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="Texto extraível"></textarea>
+      <button id="addText">Adicionar texto selecionado</button>
+      <label class="stack">Revisar e editar trecho<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>Copiar trecho</button><span id="copied" role="status"></span>
+    </section>
+    <section id="properties" hidden><h2>Informações ocultas</h2><p class="hint">Confira os detalhes visíveis. A verificação automática pode deixar passar ocorrências.</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>Relatório de privacidade</h2>
+      <p class="hint">Confira os detalhes visíveis. A verificação automática pode deixar passar ocorrências.</p>
+      <div id="findings"></div>
+      <p class="hint">Detecção aproximada. Coberturas claras, digitalizações, versões antigas e outros dados ocultos podem passar despercebidos. Sem OCR. Confira a página visível.</p>
+      <button id="rescan" class="link">Verificar de novo</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>Cópia privada</h2>
+      <p id="blocked" class="alert" hidden>Apenas inspeção. Arquivos complexos ou parcialmente verificados não podem ser exportados aqui. Guarde o original.</p>
+      <button id="back" class="full" hidden>← Voltar à página</button>
+      <div id="options">
+        <p class="hint">A prévia omite notas e links. Confira a cópia antes de compartilhar.</p>
+        <label class="stack">Intervalo de páginas<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">Mais detalhes · 2600 px</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · só a página atual</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Conferi a seleção. A cópia mantém só os pixels visíveis. A busca, o texto acessível, os links, as notas e os anexos serão perdidos.</label>
+        <button id="prepare" class="primary full" disabled>Criar e verificar cópia →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>Revisar páginas</h2><p id="proof" class="notice"></p>
+      <p class="hint">Confira os detalhes visíveis. A verificação automática pode deixar passar ocorrências.</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← Editar página</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Usar um assistente de IA</summary>
+  <p>Um assistente com acesso ao navegador ou à tela pode ver conteúdo privado. Teste o exemplo, encerre o acesso e só depois abra seus arquivos em uma nova aba.</p><p>As ferramentas opcionais leem contagens, categorias e números das páginas, definem páginas e resolução e verificam um PDF aprovado. Você controla o conteúdo, a aprovação, a cópia e o download.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Ativar ferramentas do assistente nesta aba</label>
+  <p role="status" id="aiStatus">Ferramentas do assistente desativadas.</p>
+  <div class="line"><a href="/pt/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">Definições das ferramentas</a></div>
+</details>
+<section class="learn">
+  <h2>Como funciona</h2>
+  <ol><li>Procure texto selecionável sob tarjas escuras. Compare os possíveis casos destacados em laranja com o texto original.</li><li>Compartilhe menos. Escolha só as páginas, a imagem ou o texto necessários e confira tudo localmente antes de usar IA.</li><li>Recrie as páginas como imagens. Reabra o novo PDF e confira os dados ocultos antes de baixar.</li></ol>
+  <p>Detecção aproximada. Coberturas claras, digitalizações, versões antigas e outros dados ocultos podem passar despercebidos. Sem OCR. Confira a página visível.</p>
+  <div class="line"><a href="/pt/pdf-privacy-checker">Verificar a privacidade do PDF</a><a href="/pt/check-pdf-redaction">Conferir tarjas no PDF</a><a href="/pt/prepare-pdf-for-ai">Preparar PDF para IA</a><a href="/pt/what-can-ai-read-in-my-pdf">O que a IA pode ler no meu PDF?</a><a href="/pt/extract-pdf-section">Extrair uma seção do PDF</a><a href="/pt/sanitize-pdf">Limpar um PDF</a><a href="/pt/privacy">Privacidade</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Espaço privado · Os arquivos ficam nesta aba&quot;,&quot;help&quot;:&quot;Guia rápido&quot;,&quot;tools&quot;:&quot;Todas as ferramentas&quot;,&quot;privacy&quot;:&quot;Privacidade&quot;,&quot;clear&quot;:&quot;Limpar tudo&quot;,&quot;demo&quot;:&quot;Testar exemplo&quot;,&quot;cancel&quot;:&quot;Cancelar&quot;,&quot;download&quot;:&quot;Baixar PDF&quot;,&quot;page&quot;:&quot;Página&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Abrindo…&quot;,&quot;checking&quot;:&quot;Verificando PDF&quot;,&quot;startup&quot;:&quot;Erro ao abrir o espaço. Recarregue a página.&quot;,&quot;invalid&quot;:&quot;Não foi possível abrir o arquivo.&quot;,&quot;failure&quot;:&quot;Não foi possível verificar o PDF. Tente arquivos menores ou outro documento.&quot;,&quot;encrypted&quot;:&quot;PDF protegido. Use uma cópia desbloqueada.&quot;,&quot;unsupported&quot;:&quot;Arquivo ou conteúdo incorporado incompatível.&quot;,&quot;assistant&quot;:&quot;Usar um assistente de IA&quot;,&quot;observe&quot;:&quot;Um assistente com acesso ao navegador ou à tela pode ver conteúdo privado. Teste o exemplo, encerre o acesso e só depois abra seus arquivos em uma nova aba.&quot;,&quot;enable&quot;:&quot;Ativar ferramentas do assistente nesta aba&quot;,&quot;on&quot;:&quot;Ferramentas ativas. As mudanças aparecem aqui.&quot;,&quot;off&quot;:&quot;Ferramentas do assistente desativadas.&quot;,&quot;fallback&quot;:&quot;Este navegador não aceita ferramentas diretas. Use os controles normais.&quot;,&quot;commands&quot;:&quot;Definições das ferramentas&quot;,&quot;exampleNote&quot;:&quot;Apenas exemplos. Nenhum documento pessoal.&quot;,&quot;mark&quot;:&quot;Marcar áreas&quot;,&quot;remove&quot;:&quot;Remover aqui&quot;,&quot;one&quot;:&quot;Escolha um PDF de cada vez.&quot;,&quot;how&quot;:&quot;Como funciona&quot;,&quot;prepare&quot;:&quot;Criar e verificar cópia&quot;,&quot;noMeta&quot;:&quot;Nenhum metadado de origem detectado&quot;,&quot;noNotes&quot;:&quot;Nenhuma anotação ou anexo detectado&quot;,&quot;noText&quot;:&quot;Nenhuma camada de texto detectada&quot;,&quot;review&quot;:&quot;Revisar páginas&quot;,&quot;building&quot;:&quot;Criando cópia&quot;,&quot;adjustPage&quot;:&quot;Editar página&quot;,&quot;range&quot;:&quot;Intervalo de páginas&quot;,&quot;rangeError&quot;:&quot;Confira os números de página. Exemplo 1-3, 5.&quot;,&quot;warning&quot;:&quot;Confira os detalhes visíveis. A verificação automática pode deixar passar ocorrências.&quot;,&quot;draw&quot;:&quot;Arraste ou toque em dois cantos para criar uma máscara opaca. Mude para Recortar imagem para cortar bordas.&quot;,&quot;cropMode&quot;:&quot;Recortar imagem&quot;,&quot;cropReset&quot;:&quot;Redefinir recorte&quot;,&quot;cropTip&quot;:&quot;Arraste ou toque em dois cantos para definir o recorte. Esc para cancelar.&quot;,&quot;bounds&quot;:&quot;Termine o retângulo dentro da imagem ou cancele.&quot;,&quot;second&quot;:&quot;Escolha o canto oposto. Esc para cancelar.&quot;,&quot;checked&quot;:&quot;Conferi a legibilidade e os dados privados desta página.&quot;,&quot;drop&quot;:&quot;Solte o arquivo PDF aqui&quot;,&quot;title&quot;:&quot;Verificar a privacidade do PDF&quot;,&quot;leaks&quot;:&quot;Conferir tarjas no PDF&quot;,&quot;strip&quot;:&quot;Remover metadados do PDF&quot;,&quot;prepareAI&quot;:&quot;Preparar PDF para IA&quot;,&quot;readAI&quot;:&quot;O que a IA pode ler no meu PDF?&quot;,&quot;section&quot;:&quot;Extrair uma seção do PDF&quot;,&quot;sanitize&quot;:&quot;Limpar um PDF&quot;,&quot;titleTip&quot;:&quot;Veja o que seu PDF pode revelar antes de compartilhar. Confira os dados ocultos e crie uma cópia privada no navegador.&quot;,&quot;leaksTip&quot;:&quot;Procure texto selecionável sob tarjas escuras. Compare os possíveis casos destacados em laranja com o texto original.&quot;,&quot;stripTip&quot;:&quot;Confira o autor e os dados incorporados. Recrie as páginas escolhidas sem os metadados originais.&quot;,&quot;prepareAITip&quot;:&quot;Compartilhe menos. Escolha só as páginas, a imagem ou o texto necessários e confira tudo localmente antes de usar IA.&quot;,&quot;readAITip&quot;:&quot;Compare o texto extraído com a página visível. Ferramentas de IA também podem ler imagens e interpretar arquivos de formas diferentes.&quot;,&quot;sectionTip&quot;:&quot;Escolha uma página e desenhe o recorte. Confira as bordas antes de salvar em PNG ou mudar para PDF.&quot;,&quot;sanitizeTip&quot;:&quot;Recrie as páginas como imagens. Reabra o novo PDF e confira os dados ocultos antes de baixar.&quot;,&quot;choose&quot;:&quot;Escolher PDF&quot;,&quot;report&quot;:&quot;Relatório de privacidade&quot;,&quot;info&quot;:&quot;Informações ocultas&quot;,&quot;text&quot;:&quot;Texto extraível&quot;,&quot;output&quot;:&quot;Cópia privada&quot;,&quot;again&quot;:&quot;Verificar de novo&quot;,&quot;metadata&quot;:&quot;Metadados&quot;,&quot;comments&quot;:&quot;Notas e comentários&quot;,&quot;links&quot;:&quot;Links&quot;,&quot;attachments&quot;:&quot;Anexos&quot;,&quot;covers&quot;:&quot;Possível texto sob tarjas escuras&quot;,&quot;images&quot;:&quot;Páginas com imagens&quot;,&quot;emptyText&quot;:&quot;Sem texto extraído&quot;,&quot;outside&quot;:&quot;Recorte ou conteúdo fora da página&quot;,&quot;forms&quot;:&quot;Campos de formulário&quot;,&quot;layers&quot;:&quot;Camadas&quot;,&quot;signed&quot;:&quot;Indícios de assinatura&quot;,&quot;overlay&quot;:&quot;Anotações complexas&quot;,&quot;actions&quot;:&quot;Ações&quot;,&quot;partial&quot;:&quot;Verificação incompleta&quot;,&quot;textWarning&quot;:&quot;O texto original pode revelar dados cobertos. Máscaras e recortes não alteram este texto. Revise cada palavra antes de copiar.&quot;,&quot;excerpt&quot;:&quot;Adicionar texto selecionado&quot;,&quot;draft&quot;:&quot;Revisar e editar trecho&quot;,&quot;copy&quot;:&quot;Copiar trecho&quot;,&quot;detail&quot;:&quot;Mais detalhes · 2600 px&quot;,&quot;image&quot;:&quot;PNG · só a página atual&quot;,&quot;approve&quot;:&quot;Conferi a seleção. A cópia mantém só os pixels visíveis. A busca, o texto acessível, os links, as notas e os anexos serão perdidos.&quot;,&quot;blocked&quot;:&quot;Apenas inspeção. Arquivos complexos ou parcialmente verificados não podem ser exportados aqui. Guarde o original.&quot;,&quot;limits&quot;:&quot;Detecção aproximada. Coberturas claras, digitalizações, versões antigas e outros dados ocultos podem passar despercebidos. Sem OCR. Confira a página visível.&quot;,&quot;capacity&quot;:&quot;1 PDF · 100 páginas · 64 MiB · 100 máscaras por página&quot;,&quot;aiNote&quot;:&quot;As ferramentas opcionais leem contagens, categorias e números das páginas, definem páginas e resolução e verificam um PDF aprovado. Você controla o conteúdo, a aprovação, a cópia e o download.&quot;,&quot;demoTip&quot;:&quot;Teste a página 1. Compare a tarja preta com o texto extraído. Confira o autor e o anexo. Crie e revise uma cópia da página 2.&quot;,&quot;characters&quot;:&quot;Caracteres extraíveis&quot;,&quot;undoMask&quot;:&quot;Desfazer última máscara&quot;,&quot;pick&quot;:&quot;Escolha uma ferramenta e arraste ou toque em dois cantos. Toque nela de novo para rolar.&quot;,&quot;back&quot;:&quot;Voltar à página&quot;,&quot;checklist&quot;:&quot;O que verificamos&quot;,&quot;omitted&quot;:&quot;A prévia omite notas e links. Confira a cópia antes de compartilhar.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>

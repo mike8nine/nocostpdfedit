@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Vyjmout část PDF · nocostpdfedit</title>
+<meta name="description" content="Vyberte stránku a vyznačte výřez. Před uložením PNG zkontrolujte okraje nebo přepněte na PDF.">
+<link rel="canonical" href="https://nocostpdfedit.com/cs/extract-pdf-section">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/extract-pdf-section">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/extract-pdf-section">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/extract-pdf-section">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/extract-pdf-section">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/extract-pdf-section">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/extract-pdf-section">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/extract-pdf-section">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/extract-pdf-section">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/extract-pdf-section">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/extract-pdf-section">
+<link rel="help" href="/cs/help/pdf-privacy-checker">
+<link rel="alternate" type="text/markdown" href="/cs/help/pdf-privacy-checker.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=4229628f56cb987d">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=4229628f56cb987d">
+<script type="module" src="/privacy-check/app.js?v=4229628f56cb987d"></script>
+</head>
+<body data-kind="section">
+<header><nav class="wrap"><a class="brand" href="/cs/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/cs/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/#tools">Všechny nástroje</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Soubory zůstávají na této kartě</div>
+<div class="line between"><h1>Vyjmout část PDF</h1><button id="clear" hidden>Vymazat vše</button></div>
+<p class="lead" id="lead">Vyberte stránku a vyznačte výřez. Před uložením PNG zkontrolujte okraje nebo přepněte na PDF.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>Zrušit</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>Přetáhněte soubor PDF sem</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>Vybrat PDF</button>
+      <button id="demo" disabled>Vyzkoušet ukázku</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 PDF · 100 stran · 64 MiB · 100 masek na stranu</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>Co kontrolujeme</h2>
+    <ul><li>Možný text pod tmavými bloky</li><li>Metadata</li><li>Poznámky a komentáře</li><li>Odkazy</li><li>Přílohy</li></ul><p class="hint">Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="Stránka"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">Přiblížení <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">Originál</button><button id="text">Získaný text</button><button id="info">Skryté informace</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">Označit oblasti</button><button id="trim">Oříznout</button>
+          <button id="undo">↶ Vrátit poslední masku</button><button id="resetCrop">Zrušit ořez</button></div>
+        <p id="drawTip" class="hint">Táhněte nebo klepněte na dva rohy pro neprůhlednou masku. Přepněte na Oříznout pro úpravu okrajů.</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="Originál"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">Zkontroloval(a) jsem čitelnost a soukromé údaje na této stránce.</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">Původní text může odhalit zakryté údaje. Masky ani ořez tento text nemění. Před kopírováním zkontrolujte každé slovo.</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="Získaný text"></textarea>
+      <button id="addText">Přidat vybraný text</button>
+      <label class="stack">Zkontrolovat a upravit úryvek<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>Kopírovat úryvek</button><span id="copied" role="status"></span>
+    </section>
+    <section id="properties" hidden><h2>Skryté informace</h2><p class="hint">Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>Zpráva o soukromí</h2>
+      <p class="hint">Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.</p>
+      <div id="findings"></div>
+      <p class="hint">Zjištění jsou přibližná. Světlé překryvy, skeny, staré verze a jiná skrytá data mohou uniknout. Bez OCR. Zkontrolujte také viditelnou stránku.</p>
+      <button id="rescan" class="link">Znovu zkontrolovat</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>Soukromá kopie</h2>
+      <p id="blocked" class="alert" hidden>Pouze kontrola. Složité nebo částečně zkontrolované soubory zde nelze exportovat. Ponechte si originál.</p>
+      <button id="back" class="full" hidden>← Zpět na stránku</button>
+      <div id="options">
+        <p class="hint">Náhled vynechává poznámky a odkazy. Před sdílením kopii zkontrolujte.</p>
+        <label class="stack">Rozsah stran<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">Vyšší detail · 2600 px</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · jen aktuální stránka</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Výběr je zkontrolován. Kopie uchová jen viditelné pixely. Zmizí vyhledávání, text pro čtečky, odkazy, poznámky a přílohy.</label>
+        <button id="prepare" class="primary full" disabled>Vytvořit a ověřit kopii →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>Projít strany</h2><p id="proof" class="notice"></p>
+      <p class="hint">Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← Upravit stranu</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Použít AI asistenta</summary>
+  <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p>Volitelné nástroje čtou počty, kategorie a čísla stran, nastaví strany a rozlišení a zkontrolují schválené PDF. Obsah, schválení, kopírování a stažení řídíte vy.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Povolit nástroje asistenta pro tuto kartu</label>
+  <p role="status" id="aiStatus">Nástroje asistenta jsou vypnuté.</p>
+  <div class="line"><a href="/cs/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">Definice nástrojů</a></div>
+</details>
+<section class="learn">
+  <h2>Jak na to</h2>
+  <ol><li>Hledejte text, který lze vybrat pod tmavými bloky. Porovnejte oranžově označené oblasti s původním textem.</li><li>Sdílejte méně. Vyberte jen potřebné stránky, obrázek nebo text a před použitím AI je místně zkontrolujte.</li><li>Vytvořte vybrané stránky jako obrázky. Znovu otevřete nový PDF a před stažením zkontrolujte skrytá data.</li></ol>
+  <p>Zjištění jsou přibližná. Světlé překryvy, skeny, staré verze a jiná skrytá data mohou uniknout. Bez OCR. Zkontrolujte také viditelnou stránku.</p>
+  <div class="line"><a href="/cs/pdf-privacy-checker">Kontrola soukromí PDF</a><a href="/cs/check-pdf-redaction">Ověřit začernění v PDF</a><a href="/cs/remove-pdf-metadata">Odebrat metadata PDF</a><a href="/cs/prepare-pdf-for-ai">Připravit PDF pro AI</a><a href="/cs/what-can-ai-read-in-my-pdf">Co může AI v mém PDF přečíst?</a><a href="/cs/sanitize-pdf">Vyčistit PDF</a><a href="/cs/privacy">Soukromí</a></div>
+</section>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Soukromý prostor · Soubory zůstávají na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;download&quot;:&quot;Stáhnout PDF&quot;,&quot;page&quot;:&quot;Stránka&quot;,&quot;zoom&quot;:&quot;Přiblížení&quot;,&quot;before&quot;:&quot;Originál&quot;,&quot;loading&quot;:&quot;Otevírání…&quot;,&quot;checking&quot;:&quot;Kontrola PDF&quot;,&quot;startup&quot;:&quot;Prostor se nepodařilo načíst. Obnovte stránku.&quot;,&quot;invalid&quot;:&quot;Soubor se nepodařilo otevřít.&quot;,&quot;failure&quot;:&quot;PDF nelze ověřit. Zkuste menší soubory nebo jiný dokument.&quot;,&quot;encrypted&quot;:&quot;PDF chráněné heslem. Vyberte odemčenou kopii.&quot;,&quot;unsupported&quot;:&quot;Nepodporovaný soubor nebo vložený obsah.&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Pouze ukázkové soubory. Žádné osobní dokumenty.&quot;,&quot;mark&quot;:&quot;Označit oblasti&quot;,&quot;remove&quot;:&quot;Zde odebrat&quot;,&quot;one&quot;:&quot;Vyberte jeden soubor PDF.&quot;,&quot;how&quot;:&quot;Jak na to&quot;,&quot;prepare&quot;:&quot;Vytvořit a ověřit kopii&quot;,&quot;noMeta&quot;:&quot;Původní metadata nenalezena&quot;,&quot;noNotes&quot;:&quot;Anotace ani přílohy nenalezeny&quot;,&quot;noText&quot;:&quot;Textová vrstva nenalezena&quot;,&quot;review&quot;:&quot;Projít strany&quot;,&quot;building&quot;:&quot;Vytváření kopie&quot;,&quot;adjustPage&quot;:&quot;Upravit stranu&quot;,&quot;range&quot;:&quot;Rozsah stran&quot;,&quot;rangeError&quot;:&quot;Zkontrolujte čísla stran. Příklad 1-3, 5.&quot;,&quot;warning&quot;:&quot;Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.&quot;,&quot;draw&quot;:&quot;Táhněte nebo klepněte na dva rohy pro neprůhlednou masku. Přepněte na Oříznout pro úpravu okrajů.&quot;,&quot;cropMode&quot;:&quot;Oříznout&quot;,&quot;cropReset&quot;:&quot;Zrušit ořez&quot;,&quot;cropTip&quot;:&quot;Táhněte nebo klepněte na dva rohy pro nastavení ořezu. Esc akci zruší.&quot;,&quot;bounds&quot;:&quot;Dokončete obdélník uvnitř obrázku nebo akci zrušte.&quot;,&quot;second&quot;:&quot;Zvolte protější roh. Esc akci zruší.&quot;,&quot;checked&quot;:&quot;Zkontroloval(a) jsem čitelnost a soukromé údaje na této stránce.&quot;,&quot;drop&quot;:&quot;Přetáhněte soubor PDF sem&quot;,&quot;title&quot;:&quot;Kontrola soukromí PDF&quot;,&quot;leaks&quot;:&quot;Ověřit začernění v PDF&quot;,&quot;strip&quot;:&quot;Odebrat metadata PDF&quot;,&quot;prepareAI&quot;:&quot;Připravit PDF pro AI&quot;,&quot;readAI&quot;:&quot;Co může AI v mém PDF přečíst?&quot;,&quot;section&quot;:&quot;Vyjmout část PDF&quot;,&quot;sanitize&quot;:&quot;Vyčistit PDF&quot;,&quot;titleTip&quot;:&quot;Před sdílením zjistěte, co může PDF prozradit. Zkontrolujte skryté údaje a vytvořte soukromou kopii v prohlížeči.&quot;,&quot;leaksTip&quot;:&quot;Hledejte text, který lze vybrat pod tmavými bloky. Porovnejte oranžově označené oblasti s původním textem.&quot;,&quot;stripTip&quot;:&quot;Zkontrolujte autora a vložená data. Vytvořte vybrané stránky znovu bez původních metadat.&quot;,&quot;prepareAITip&quot;:&quot;Sdílejte méně. Vyberte jen potřebné stránky, obrázek nebo text a před použitím AI je místně zkontrolujte.&quot;,&quot;readAITip&quot;:&quot;Porovnejte získaný text s viditelnou stránkou. Nástroje AI mohou číst i obrázky a vykládat soubory různě.&quot;,&quot;sectionTip&quot;:&quot;Vyberte stránku a vyznačte výřez. Před uložením PNG zkontrolujte okraje nebo přepněte na PDF.&quot;,&quot;sanitizeTip&quot;:&quot;Vytvořte vybrané stránky jako obrázky. Znovu otevřete nový PDF a před stažením zkontrolujte skrytá data.&quot;,&quot;choose&quot;:&quot;Vybrat PDF&quot;,&quot;report&quot;:&quot;Zpráva o soukromí&quot;,&quot;info&quot;:&quot;Skryté informace&quot;,&quot;text&quot;:&quot;Získaný text&quot;,&quot;output&quot;:&quot;Soukromá kopie&quot;,&quot;again&quot;:&quot;Znovu zkontrolovat&quot;,&quot;metadata&quot;:&quot;Metadata&quot;,&quot;comments&quot;:&quot;Poznámky a komentáře&quot;,&quot;links&quot;:&quot;Odkazy&quot;,&quot;attachments&quot;:&quot;Přílohy&quot;,&quot;covers&quot;:&quot;Možný text pod tmavými bloky&quot;,&quot;images&quot;:&quot;Stránky s obrázky&quot;,&quot;emptyText&quot;:&quot;Žádný získaný text&quot;,&quot;outside&quot;:&quot;Ořez nebo obsah mimo stránku&quot;,&quot;forms&quot;:&quot;Pole formuláře&quot;,&quot;layers&quot;:&quot;Vrstvy&quot;,&quot;signed&quot;:&quot;Známky podpisu&quot;,&quot;overlay&quot;:&quot;Složité anotace&quot;,&quot;actions&quot;:&quot;Akce&quot;,&quot;partial&quot;:&quot;Neúplná kontrola&quot;,&quot;textWarning&quot;:&quot;Původní text může odhalit zakryté údaje. Masky ani ořez tento text nemění. Před kopírováním zkontrolujte každé slovo.&quot;,&quot;excerpt&quot;:&quot;Přidat vybraný text&quot;,&quot;draft&quot;:&quot;Zkontrolovat a upravit úryvek&quot;,&quot;copy&quot;:&quot;Kopírovat úryvek&quot;,&quot;detail&quot;:&quot;Vyšší detail · 2600 px&quot;,&quot;image&quot;:&quot;PNG · jen aktuální stránka&quot;,&quot;approve&quot;:&quot;Výběr je zkontrolován. Kopie uchová jen viditelné pixely. Zmizí vyhledávání, text pro čtečky, odkazy, poznámky a přílohy.&quot;,&quot;blocked&quot;:&quot;Pouze kontrola. Složité nebo částečně zkontrolované soubory zde nelze exportovat. Ponechte si originál.&quot;,&quot;limits&quot;:&quot;Zjištění jsou přibližná. Světlé překryvy, skeny, staré verze a jiná skrytá data mohou uniknout. Bez OCR. Zkontrolujte také viditelnou stránku.&quot;,&quot;capacity&quot;:&quot;1 PDF · 100 stran · 64 MiB · 100 masek na stranu&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje čtou počty, kategorie a čísla stran, nastaví strany a rozlišení a zkontrolují schválené PDF. Obsah, schválení, kopírování a stažení řídíte vy.&quot;,&quot;demoTip&quot;:&quot;Na straně 1 porovnejte černé pole se získaným textem. Zkontrolujte autora a přílohu. Vytvořte a zkontrolujte kopii strany 2.&quot;,&quot;characters&quot;:&quot;Získané znaky&quot;,&quot;undoMask&quot;:&quot;Vrátit poslední masku&quot;,&quot;pick&quot;:&quot;Vyberte nástroj a táhněte nebo klepněte na dva rohy. Dalším klepnutím na nástroj povolíte posouvání.&quot;,&quot;back&quot;:&quot;Zpět na stránku&quot;,&quot;checklist&quot;:&quot;Co kontrolujeme&quot;,&quot;omitted&quot;:&quot;Náhled vynechává poznámky a odkazy. Před sdílením kopii zkontrolujte.&quot;}</template>
+<noscript>JavaScript</noscript>
+</body></html>
