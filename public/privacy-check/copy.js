@@ -1,7 +1,7 @@
 import {PDFDocument} from "/vendor/pdf-lib.esm.min.js";
-import {append,paint,render,release,verifySheets} from "/batch/pdf.js?v=4229628f56cb987d";
-import {pixels} from "/batch/model.js?v=4229628f56cb987d";
-import {selection,cropPixels} from "./model.js?v=4229628f56cb987d";
+import {append,paint,render,release,verifySheets} from "/batch/pdf.js?v=f05664b4fb28e251";
+import {pixels} from "/batch/model.js?v=f05664b4fb28e251";
+import {selection,cropPixels} from "./model.js?v=f05664b4fb28e251";
 
 // Never import PDF objects from the source. Blacken in original display
 // coordinates before cropping. Translate the solid interior for verification.

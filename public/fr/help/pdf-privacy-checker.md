@@ -28,6 +28,7 @@ https://nocostpdfedit.com/fr/pdf-privacy-checker
 
 - Le texte original peut révéler des détails masqués. Les masques et recadrages ne modifient pas ce texte. Relisez chaque mot avant de copier.
 - Ajouter le texte sélectionné → Relire et modifier l’extrait → Copier l’extrait
+- Protéger ce texte pour l’IA — J’ai vérifié l’extrait. Effacer le PDF et ouvrir uniquement l’extrait ici.
 
 ## Utiliser un assistant IA
 

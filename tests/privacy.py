@@ -1,5 +1,6 @@
 """Run node build.mjs, run python tests/privacy.py, then visit the printed
 loopback URL. --preview serves only production JS, with production CSP.
+Use --text for the standalone text suite. The default tests PDF handoff too.
 Requires reportlab, pypdf, pypdfium2 and Pillow. No real documents.
 """
 import argparse
@@ -180,9 +181,16 @@ class Handler(BaseHTTPRequestHandler):
             if not self.server.preview:
                 csp = CSP.replace("connect-src 'none'", "connect-src 'self'")
                 data = data.replace(b"connect-src 'none'", b"connect-src 'self'")
-        elif path.startswith(("/fit/", "/shots/", "/batch/", "/privacy-check/")):
+        elif path.startswith(("/fit/", "/shots/", "/batch/", "/privacy-check/", "/anonymizer/")):
             csp = "default-src 'none'; script-src 'self'; connect-src 'none'"
-        if path == "/privacy-check/app.js" and not self.server.preview:
+        if path == "/anonymizer/app.js" and self.server.text and not self.server.preview:
+            marker = data.split(b'./assistant.js?v=')[1].split(b'"')[0].decode()
+            hook = b'$("Enable").onchange='
+            check(data.count(hook) == 1, "Missing test insertion point")
+            data = data.replace(hook, b'capture(job);'+hook)
+            suite = Path(__file__).with_name("text.browser.js").read_text(encoding="utf-8")
+            data += b"\n"+suite.replace("BUILD_ID",marker).replace("TOKEN_HERE",self.server.token).encode()
+        if path == "/privacy-check/app.js" and not self.server.preview and not self.server.text:
             suite = Path(__file__).with_suffix(".browser.js").read_text(encoding="utf-8")
             marker = data.split(b'./assistant.js?v=')[1].split(b'"')[0].decode()
             suite = (suite
@@ -196,7 +204,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         name = self.path.removeprefix("/test/")
         n = int(self.headers.get("Content-Length", 0))
-        if (self.server.preview or name not in EXPECTED | {"offline", "done", "error"} or
+        if (self.server.preview or name not in self.server.expected | {"offline", "done", "error"} or
                 self.headers.get("X-Test") != self.server.token or not 0 <= n < 30000000):
             return self.send_error(403)
         raw = self.rfile.read(n)
@@ -204,7 +212,7 @@ class Handler(BaseHTTPRequestHandler):
             if name == "offline":
                 self.server.offline = True
             elif name == "done":
-                check(self.server.results == EXPECTED, "Missing exports")
+                check(self.server.results == self.server.expected, "Missing exports")
                 check(self.server.offline and not self.server.unexpected, str(self.server.unexpected))
                 self.server.done = True
             elif name == "error":
@@ -227,21 +235,26 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--preview", action="store_true")
+    p.add_argument("--text", action="store_true")
     p.add_argument("--output", type=Path, help="Save verified synthetic exports for visual inspection")
     args = p.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         server.timeout = 0.5
         server.token = secrets.token_hex(16)
         server.preview = args.preview
+        server.text = args.text
+        server.expected = set() if args.text else EXPECTED
         server.output = args.output
         if args.output:
             args.output.mkdir(parents=True, exist_ok=True)
         server.offline = server.done = server.failed = False
         server.results, server.unexpected = set(), set()
-        print(f"Open http://127.0.0.1:{server.server_port}{SLUG}", flush=True)
+        path = "/anonymize-text" if args.text else SLUG
+        print(f"Open http://127.0.0.1:{server.server_port}{path}", flush=True)
         end = time.monotonic() + (900 if args.preview else 300)
         while time.monotonic() < end and not server.done and not server.failed:
             server.handle_request()
         if not args.preview:
             check(server.done and not server.failed, "Browser tests did not pass")
-            print(f"PASS {len(EXPECTED)} independent export inspections and all browser assertions")
+            print("PASS offline text and assistant tests" if args.text else
+                  f"PASS {len(EXPECTED)} independent export inspections, handoff and all browser assertions")

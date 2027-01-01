@@ -137,6 +137,21 @@ async function tests(){
   clear();
   scan(null,true);clear();await new Promise(r=>setTimeout(r,200));
   assert(!task&&!data&&!file&&noLink(),"Late load after clear");
+  await scan(null,true);await navigate(0,"text");
+  const phrase="Project statement";
+  const pos=$("extracted").value.indexOf(phrase);
+  assert(pos>=0&&$("moveText").disabled,"Excerpt selection unavailable");
+  $("extracted").setSelectionRange(pos,pos+phrase.length);$("addText").click();
+  assert($("draft").value===phrase&&$("moveText").disabled,"No implicit handoff");
+  $("allowMove").click();
+  $("draft").dispatchEvent(new Event("input"));
+  assert($("moveText").disabled,"Stale handoff consent");
+  $("allowMove").click();$("moveText").click();
+  await waitFor(()=>!$("txManual").hidden);
+  assert(!file&&!data&&!$("draft").value&&!$("extracted").value&&$("txSource").value===phrase&&
+    !$("txEnable").checked&&!location.href.includes("Project")&&!$("txApp").hidden,"Excerpt-only handoff");
+  $("txClear").click();assert(!$("txSource").value,"Clear transferred excerpt");
+  log("PASS offline PDF handoff");
   await sendResult("done");log("PASS all browser checks");
 }
 tests().catch(async e=>{log("FAIL "+e.message);await sendResult("error",e.stack+" "+$("status").textContent)});

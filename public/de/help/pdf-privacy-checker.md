@@ -28,6 +28,7 @@ https://nocostpdfedit.com/de/pdf-privacy-checker
 
 - Der ursprüngliche Text kann Verdecktes zeigen. Schwärzungen und Zuschnitte ändern diesen Text nicht. Prüfe jedes Wort vor dem Kopieren.
 - Markierten Text hinzufügen → Auszug prüfen und bearbeiten → Auszug kopieren
+- Text für KI schützen — Ich habe den Auszug geprüft. PDF löschen und nur den Auszug hier öffnen.
 
 ## KI-Assistent verwenden
 

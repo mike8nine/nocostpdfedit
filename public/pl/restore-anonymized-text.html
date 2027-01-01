@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Przywróć oryginalne dane · nocostpdfedit</title>
+<meta name="description" content="Użyj karty, w której zabezpieczono tekst. Nowa karta nie przywróci starych znaczników. Wypróbuj przykład.">
+<link rel="canonical" href="https://nocostpdfedit.com/pl/restore-anonymized-text">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/restore-anonymized-text">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/restore-anonymized-text">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/restore-anonymized-text">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/restore-anonymized-text">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/restore-anonymized-text">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/restore-anonymized-text">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/restore-anonymized-text">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/restore-anonymized-text">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/restore-anonymized-text">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/restore-anonymized-text">
+<link rel="help" href="/pl/help/anonymize-text">
+<link rel="alternate" type="text/markdown" href="/pl/help/anonymize-text.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=835fd133fdf58348">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=835fd133fdf58348">
+<script type="module" src="/anonymizer/app.js?v=835fd133fdf58348"></script>
+</head>
+<body data-text-tool data-kind="restore">
+<header><nav class="wrap"><a class="brand" href="/pl/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/pl/help/anonymize-text" target="_blank" rel="noopener noreferrer">Krótka instrukcja ↗</a><a href="/pl/#tools">Narzędzia</a></div>
+</nav></header>
+<main class="wrap" id="txApp" data-preset="restore" >
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Prywatny obszar · Tekst pozostaje na tej karcie</div>
+ <div class="line"><button id="txHide" aria-pressed="false">Ukryj tekst</button><button id="txClear">Wyczyść wszystko</button></div>
+</div>
+<h1>Przywróć oryginalne dane</h1>
+<p class="lead">Użyj karty, w której zabezpieczono tekst. Nowa karta nie przywróci starych znaczników. Wypróbuj przykład.</p>
+<p class="hint" id="txReminder">Zostaw kartę otwartą. Wyczyszczenie lub odświeżenie usuwa powiązania. Detekcja może pomijać dane. Kontekst może ujawniać tożsamość.</p>
+<div class="line txSteps"><span id="txStep1">1 · Oryginał</span><span id="txStep2">2 · Chroniony tekst</span><span id="txStep3">3 · Odpowiedź AI</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>Anuluj</button></div>
+<div id="txShield" class="panel" hidden><h2>Ukryj tekst</h2><p>Tylko osłona ekranu. Wstrzymaj dostęp do ekranu przed wpisaniem prywatnych danych.</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">Tryb <select id="txMode" autocomplete="off"><option value="tokens">Odwracalne znaczniki</option><option value="erase">Trwałe usunięcie</option><option value="custom">Własne zamienniki</option></select></label>
+   <div class="line"><a href="/pl/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">Anonimizuj tekst z PDF ↗</a><button id="txDemo">Wypróbuj przykład</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">E-mail</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">Telefon</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">Karta płatnicza</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">Adres IP</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">Data</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">Kwota</label></div>
+  <p class="hint">Ręcznie zaznacz nazwiska, firmy i adresy. Przykład zawiera już zaznaczone imiona.</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">Oryginał</label></h2><button class="link" id="txEdit" hidden>Edytuj oryginał i wyzeruj wyniki</button></div>
+   <textarea id="txSource" rows="9" placeholder="Wklej lub wpisz zwykły tekst" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>Sprawdź tekst →</button>
+   <div id="txManual" hidden>
+    <p class="hint">Zaznacz tekst w oryginale, wybierz kategorię i dodaj go. Wielkość liter ma znaczenie.</p>
+    <div class="line"><select id="txType" aria-label="Kategoria"><option value="person">Osoba</option><option value="company">Firma</option><option value="address">Adres</option><option value="term">Inne</option><option value="email">E-mail</option><option value="phone">Telefon</option><option value="iban">IBAN</option><option value="card">Karta płatnicza</option><option value="ip">Adres IP</option><option value="date">Data</option><option value="amount">Kwota</option></select>
+     <select id="txGroup" aria-label="Nowa grupa" hidden></select>
+     <button id="txAdd">Dodaj zaznaczenie</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>Wszystkie dokładne dopasowania</label><label class="check"><input type="checkbox" id="txWhole" checked>Całe słowo</label></div>
+    <div class="line between"><h2>Dopasowania</h2><div class="line"><button id="txUndo" aria-label="Cofnij">↶ Cofnij</button><button id="txRedo" aria-label="Ponów">↷ Ponów</button></div></div>
+    <p class="hint">Odznacz, aby zachować. Kliknij wartość, by ją znaleźć. Grupuj warianty.</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>Chroniony tekst</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>Zaznacz tekst w oryginale, wybierz kategorię i dodaj go. Wielkość liter ma znaczenie.</p><div id="txTokenHints"><p>Kopiuj tylko sprawdzony tekst. Poproś AI o pozostawienie znaczników w nawiasach kwadratowych bez zmian.</p><p>Wklej odpowiedź w tej karcie. Przed przywróceniem sprawdź brakujące, powtórzone i zmienione znaczniki.</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">Treść do udostępnienia jest sprawdzona.</label>
+    <button class="primary full" id="txFinish" disabled>Potwierdź ochronę →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">Kopiuj tylko sprawdzony tekst. Poproś AI o pozostawienie znaczników w nawiasach kwadratowych bez zmian.</p>
+    <button id="txCopy" class="primary full">Kopiuj chroniony tekst</button>
+    <button id="txBack" class="full">← Edytuj oryginał i wyzeruj wyniki</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">Odpowiedź AI</label></h2>
+   <p class="hint">Wklej odpowiedź w tej karcie. Przed przywróceniem sprawdź brakujące, powtórzone i zmienione znaczniki.</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">Przywracane są tylko dokładne znaczniki. Sprawdź nazwiska, położenie znaczników i pozostały tekst.</p>
+   <button class="full" id="txRestore" disabled>Przywróć oryginalne dane →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">Przywrócone dane są sprawdzone.</label>
+    <button class="primary full" id="txCopyFinal" disabled>Kopiuj przywrócony tekst</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>Korzystanie z asystenta AI</summary>
+ <p>Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.</p><p>Opcjonalne narzędzia konfigurują pusty obszar, sprawdzają i odczytują liczby. Tylko Ty zatwierdzasz, kopiujesz i przywracasz. Polecenia nie otrzymują tekstu ani powiązań.</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">Włącz narzędzia asystenta na tej karcie</label>
+ <p role="status" id="txAIStatus">Narzędzia asystenta wyłączone.</p>
+ <div class="line"><a href="/pl/help/anonymize-text" target="_blank" rel="noopener noreferrer">Krótka instrukcja ↗</a><a href="/pl/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Definicje narzędzi ↗</a></div>
+</details>
+<section class="learn"><h2>Jak to działa</h2><ol><li>Ręcznie zaznacz nazwiska, firmy i adresy. Przykład zawiera już zaznaczone imiona.</li><li>Zaznacz tekst w oryginale, wybierz kategorię i dodaj go. Wielkość liter ma znaczenie.</li><li>Kopiuj tylko sprawdzony tekst. Poproś AI o pozostawienie znaczników w nawiasach kwadratowych bez zmian.</li><li>Wklej odpowiedź w tej karcie. Przed przywróceniem sprawdź brakujące, powtórzone i zmienione znaczniki.</li><li>Przywracane są tylko dokładne znaczniki. Sprawdź nazwiska, położenie znaczników i pozostały tekst.</li></ol>
+ <p>Detekcja może pomijać dane. Kontekst może ujawniać tożsamość. Tylko osłona ekranu. Wstrzymaj dostęp do ekranu przed wpisaniem prywatnych danych.</p>
+ <div class="line"><a href="/pl/anonymize-text">Prywatny anonimizator tekstu dla AI</a><a href="/pl/remove-personal-information-from-text">Usuń dane osobowe z tekstu</a><a href="/pl/anonymize-text-for-ai">Anonimizuj tekst dla AI</a><a href="/pl/anonymize-text-for-chatgpt">Anonimizuj tekst dla ChatGPT</a><a href="/pl/replace-names-in-text">Zastąp nazwiska w tekście</a><a href="/pl/redact-text-online">Ukryj tekst online</a><a href="/pl/remove-emails-and-phone-numbers">Usuń e-maile i numery telefonów</a><a href="/pl/anonymize-pdf-text">Anonimizuj tekst z PDF</a><a href="/pl/privacy">Prywatność</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;Prywatny obszar · Tekst pozostaje na tej karcie&quot;,&quot;help&quot;:&quot;Krótka instrukcja&quot;,&quot;tools&quot;:&quot;Narzędzia&quot;,&quot;privacy&quot;:&quot;Prywatność&quot;,&quot;clear&quot;:&quot;Wyczyść wszystko&quot;,&quot;demo&quot;:&quot;Wypróbuj przykład&quot;,&quot;cancel&quot;:&quot;Anuluj&quot;,&quot;before&quot;:&quot;Oryginał&quot;,&quot;assistant&quot;:&quot;Korzystanie z asystenta AI&quot;,&quot;observe&quot;:&quot;Asystent mający dostęp do przeglądarki lub ekranu może zobaczyć prywatne dane. Przećwicz na przykładzie, zakończ dostęp i otwórz pliki na nowej karcie.&quot;,&quot;enable&quot;:&quot;Włącz narzędzia asystenta na tej karcie&quot;,&quot;on&quot;:&quot;Narzędzia włączone. Zmiany zobaczysz tutaj.&quot;,&quot;off&quot;:&quot;Narzędzia asystenta wyłączone.&quot;,&quot;fallback&quot;:&quot;Ta przeglądarka nie obsługuje narzędzi bezpośrednich. Użyj zwykłych przycisków.&quot;,&quot;commands&quot;:&quot;Definicje narzędzi&quot;,&quot;exampleNote&quot;:&quot;Fikcyjny przykład ze wstępnie zaznaczonymi danymi.&quot;,&quot;how&quot;:&quot;Jak to działa&quot;,&quot;searching&quot;:&quot;Wyszukiwanie tekstu&quot;,&quot;wholeWord&quot;:&quot;Całe słowo&quot;,&quot;title&quot;:&quot;Prywatny anonimizator tekstu dla AI&quot;,&quot;personal&quot;:&quot;Usuń dane osobowe z tekstu&quot;,&quot;ai&quot;:&quot;Anonimizuj tekst dla AI&quot;,&quot;chat&quot;:&quot;Anonimizuj tekst dla ChatGPT&quot;,&quot;names&quot;:&quot;Zastąp nazwiska w tekście&quot;,&quot;redact&quot;:&quot;Ukryj tekst online&quot;,&quot;contacts&quot;:&quot;Usuń e-maile i numery telefonów&quot;,&quot;pdf&quot;:&quot;Anonimizuj tekst z PDF&quot;,&quot;restore&quot;:&quot;Przywróć oryginalne dane&quot;,&quot;titleTip&quot;:&quot;Przed udostępnieniem zastąp prywatne dane. Wklej odpowiedź tutaj, aby lokalnie przywrócić dokładne znaczniki.&quot;,&quot;personalTip&quot;:&quot;Znajdź typowe identyfikatory i ręcznie zaznacz dane osobowe. Sprawdź wynik przed kopiowaniem.&quot;,&quot;aiTip&quot;:&quot;Pomiń nazwiska i kontakty w pytaniu. Udostępnij tylko sprawdzony tekst.&quot;,&quot;chatTip&quot;:&quot;Przygotuj pytanie lokalnie. Poproś ChatGPT o zachowanie znaczników i wklej odpowiedź tutaj.&quot;,&quot;namesTip&quot;:&quot;Zaznacz imię i zastąp dokładne dopasowania. Połącz warianty jednej osoby, zachowując osobne znaczniki.&quot;,&quot;redactTip&quot;:&quot;Sprawdź trwałe usunięcia, a potem odrzuć oryginał i historię w tej karcie.&quot;,&quot;contactsTip&quot;:&quot;Sprawdź wykryte e-maile i numery telefonów. Odznacz te do zachowania.&quot;,&quot;pdfTip&quot;:&quot;Otwórz narzędzie do sprawdzania prywatności PDF poniżej. Sprawdź fragment i wybierz ochronę w tej samej karcie.&quot;,&quot;restoreTip&quot;:&quot;Użyj karty, w której zabezpieczono tekst. Nowa karta nie przywróci starych znaczników. Wypróbuj przykład.&quot;,&quot;hide&quot;:&quot;Ukryj tekst&quot;,&quot;show&quot;:&quot;Pokaż tekst&quot;,&quot;screenHint&quot;:&quot;Tylko osłona ekranu. Wstrzymaj dostęp do ekranu przed wpisaniem prywatnych danych.&quot;,&quot;lifetime&quot;:&quot;Zostaw kartę otwartą. Wyczyszczenie lub odświeżenie usuwa powiązania.&quot;,&quot;limits&quot;:&quot;Detekcja może pomijać dane. Kontekst może ujawniać tożsamość.&quot;,&quot;mode&quot;:&quot;Tryb&quot;,&quot;tokens&quot;:&quot;Odwracalne znaczniki&quot;,&quot;erase&quot;:&quot;Trwałe usunięcie&quot;,&quot;custom&quot;:&quot;Własne zamienniki&quot;,&quot;email&quot;:&quot;E-mail&quot;,&quot;phone&quot;:&quot;Telefon&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;Karta płatnicza&quot;,&quot;ip&quot;:&quot;Adres IP&quot;,&quot;date&quot;:&quot;Data&quot;,&quot;amount&quot;:&quot;Kwota&quot;,&quot;person&quot;:&quot;Osoba&quot;,&quot;company&quot;:&quot;Firma&quot;,&quot;address&quot;:&quot;Adres&quot;,&quot;term&quot;:&quot;Inne&quot;,&quot;protected&quot;:&quot;Chroniony tekst&quot;,&quot;reply&quot;:&quot;Odpowiedź AI&quot;,&quot;paste&quot;:&quot;Wklej lub wpisz zwykły tekst&quot;,&quot;scan&quot;:&quot;Sprawdź tekst&quot;,&quot;manual&quot;:&quot;Ręcznie zaznacz nazwiska, firmy i adresy. Przykład zawiera już zaznaczone imiona.&quot;,&quot;edit&quot;:&quot;Edytuj oryginał i wyzeruj wyniki&quot;,&quot;selectTip&quot;:&quot;Zaznacz tekst w oryginale, wybierz kategorię i dodaj go. Wielkość liter ma znaczenie.&quot;,&quot;category&quot;:&quot;Kategoria&quot;,&quot;group&quot;:&quot;Nowa grupa&quot;,&quot;add&quot;:&quot;Dodaj zaznaczenie&quot;,&quot;all&quot;:&quot;Wszystkie dokładne dopasowania&quot;,&quot;matches&quot;:&quot;Dopasowania&quot;,&quot;matchHint&quot;:&quot;Odznacz, aby zachować. Kliknij wartość, by ją znaleźć. Grupuj warianty.&quot;,&quot;undo&quot;:&quot;Cofnij&quot;,&quot;redo&quot;:&quot;Ponów&quot;,&quot;approve&quot;:&quot;Treść do udostępnienia jest sprawdzona.&quot;,&quot;finish&quot;:&quot;Potwierdź ochronę&quot;,&quot;eraseHint&quot;:&quot;Potwierdzenie usuwa oryginał i historię bez możliwości przywrócenia.&quot;,&quot;customHint&quot;:&quot;Wpisz zamiennik dla każdej zaznaczonej wartości. Potwierdzenie trwale usuwa oryginał.&quot;,&quot;step2&quot;:&quot;Kopiuj tylko sprawdzony tekst. Poproś AI o pozostawienie znaczników w nawiasach kwadratowych bez zmian.&quot;,&quot;step3&quot;:&quot;Wklej odpowiedź w tej karcie. Przed przywróceniem sprawdź brakujące, powtórzone i zmienione znaczniki.&quot;,&quot;copy&quot;:&quot;Kopiuj chroniony tekst&quot;,&quot;copied&quot;:&quot;Skopiowano&quot;,&quot;matched&quot;:&quot;Dokładne&quot;,&quot;missing&quot;:&quot;Brakuje&quot;,&quot;extra&quot;:&quot;Dodatkowe kopie&quot;,&quot;unknown&quot;:&quot;Nieznane&quot;,&quot;integrity&quot;:&quot;Przywracane są tylko dokładne znaczniki. Sprawdź nazwiska, położenie znaczników i pozostały tekst.&quot;,&quot;final&quot;:&quot;Przywrócone dane są sprawdzone.&quot;,&quot;copyFinal&quot;:&quot;Kopiuj przywrócony tekst&quot;,&quot;capacity&quot;:&quot;Do 60 000 znaków, 500 dopasowań i 120 000 znaków odpowiedzi. Skróć tekst lub wybierz mniej kategorii.&quot;,&quot;overlap&quot;:&quot;Zaznaczenie nachodzi na inne. Wybierz całe dopasowanie lub najpierw je cofnij.&quot;,&quot;aiNote&quot;:&quot;Opcjonalne narzędzia konfigurują pusty obszar, sprawdzają i odczytują liczby. Tylko Ty zatwierdzasz, kopiujesz i przywracasz. Polecenia nie otrzymują tekstu ani powiązań.&quot;,&quot;transfer&quot;:&quot;Chroń ten tekst dla AI&quot;,&quot;transferNote&quot;:&quot;Fragment sprawdzony. Wyczyść PDF i otwórz tutaj tylko fragment.&quot;}</template>
+</main>
+
+<noscript>JavaScript</noscript></body></html>

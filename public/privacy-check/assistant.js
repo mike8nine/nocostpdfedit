@@ -1,4 +1,4 @@
-import {selection,max} from "./model.js?v=4229628f56cb987d";
+import {selection,max} from "./model.js?v=f05664b4fb28e251";
 const revision={type:"integer",minimum:1};
 function define(name,description,props={}){
   return {name,description,inputSchema:{type:"object",properties:props,additionalProperties:false,required:Object.keys(props)},

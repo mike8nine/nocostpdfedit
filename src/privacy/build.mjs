@@ -10,10 +10,11 @@ const pick=(table,keys)=>Object.fromEntries(keys.split(" ").map(k=>{
   if(!table[k])throw Error("Missing shared text "+k);
   return [k,table[k]];
 }));
-export function buildPrivacy({here,out,esc,baseURL,languages,sitemap,catalog,json,fitText,batchText,shotsText,sheetText}){
+export function buildPrivacy({here,out,esc,baseURL,languages,sitemap,catalog,json,fitText,batchText,shotsText,sheetText,textTool}){
   const read=f=>readFileSync(join(here,"src/privacy",f),"utf8");
   const files=["app.js","model.js","inspect.js","copy.js","assistant.js","example.js","workspace.css"];
   const hash=createHash("sha256");
+  hash.update(textTool.version);
   for(const file of files)hash.update(read(file));
   for(const file of ["fit/workspace.css","batch/pdf.js","batch/model.js"])hash.update(readFileSync(join(here,"public",file)));
   const version=hash.digest("hex").slice(0,16);
@@ -27,14 +28,14 @@ export function buildPrivacy({here,out,esc,baseURL,languages,sitemap,catalog,jso
       ...pick(fitText[code],"private help tools privacy clear demo cancel download page zoom before loading checking startup invalid failure encrypted unsupported assistant observe enable on off fallback commands exampleNote"),
       ...pick(batchText[code],"mark remove one how prepare noMeta noNotes noText review building adjustPage range rangeError warning"),
       ...pick(shotsText[code],"draw cropMode cropReset cropTip bounds second"),
-      ...pick(sheetText[code],"checked"),drop:editor["ui.drop"],...tr
+      ...pick(sheetText[code],"checked"),...pick(textTool.texts[code],"transfer transferNote"),drop:editor["ui.drop"],...tr
     };
     const lang=site.meta.htmlLang,guide=base+"/help/"+slug,route=base+"/"+slug;
     const steps=[s.leaksTip,s.prepareAITip,s.sanitizeTip];
     for(const [path,kind] of Object.entries(routes)){
       const canonical=baseURL+base+"/"+path;
       const fields={...s,title:s[kind],lead:s[kind+"Tip"],lang,guide,base,version,canonical,kind,strings:JSON.stringify(s)};
-      const raw={csp:policy,steps:steps.map(v=>"<li>"+esc(v)+"</li>").join(""),
+      const raw={csp:policy,textPanel:textTool.panels[code],steps:steps.map(v=>"<li>"+esc(v)+"</li>").join(""),
         related:Object.entries(routes).filter(([p])=>p!==path).map(([p,k])=>'<a href="'+base+'/'+p+'">'+esc(s[k])+'</a>').join(""),
         checks:[s.covers,s.metadata,s.comments,s.links,s.attachments].map(x=>"<li>"+esc(x)+"</li>").join(""),
         alternates:languages.map(l=>'<link rel="alternate" hreflang="'+l.site.meta.htmlLang+'" href="'+baseURL+l.base+'/'+path+'">').join("\n")};
@@ -48,7 +49,7 @@ export function buildPrivacy({here,out,esc,baseURL,languages,sitemap,catalog,jso
     const sections=[
       [s.how,[s.titleTip,s.capacity,s.demoTip,...steps,s.pick,s.draw,s.sectionTip,s.omitted,s.approve]],
       [s.report,[s.stripTip,s.readAITip,s.limits,s.blocked,s.warning]],
-      [s.text,[s.textWarning,s.excerpt+" → "+s.draft+" → "+s.copy]],
+      [s.text,[s.textWarning,s.excerpt+" → "+s.draft+" → "+s.copy,s.transfer+" — "+s.transferNote]],
       [s.assistant,[s.observe,s.aiNote,"WebMCP · "+s.assistant+" → "+s.enable,s.fallback]]];
     const names=definitions.map(d=>d.name).join(" · ");
     out(dir+"help/"+slug+".md","# "+s.title+"\n\n"+baseURL+route+"\n\n"+

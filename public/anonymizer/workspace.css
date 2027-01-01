@@ -1,0 +1,43 @@
+#txApp{overflow-wrap:anywhere}
+.txTop{margin-top:24px}
+.txTop .eyebrow{margin:0}
+#txApp .lead{max-width:920px}
+.txSteps{margin:20px 0 12px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;gap:15px}
+.txSteps span{color:var(--muted);padding:10px 0;border-bottom:3px solid transparent}
+.txSteps [aria-current=step]{color:var(--safe);border-color:var(--safe)}
+#txSetup{padding:18px 22px;margin-top:8px}
+#txSetup a{font-size:14px;font-weight:550}
+#txApp select{max-width:100%}
+.txChips{margin:14px 0 4px;gap:6px}
+.txChips .check{margin:0;font-size:13px;font-weight:550;padding:7px 10px;border:1px solid var(--line);background:var(--bg);border-radius:8px;gap:6px}
+.txChips .check:has(:checked){background:color-mix(in srgb,var(--safe) 6%,var(--sheet));border-color:color-mix(in srgb,var(--safe) 30%,var(--sheet));color:var(--safe)}
+.txGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px;margin:16px 0}
+#txApp textarea,.txPaper{width:100%;margin:12px 0 2px;padding:14px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font:16px/1.65 "Geist Variable",system-ui,sans-serif;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+#txApp textarea{resize:vertical;display:block}
+.txPaper{min-height:180px;max-height:56vh;overflow:auto;background:var(--sheet)}
+.txPaper:empty,#txMessage:empty{display:none}
+#txPreview{position:sticky;top:15px}
+#txPreview:only-child,#txPair.single #txPreview{grid-column:1/-1}
+#txHint{margin-top:16px;color:var(--muted);line-height:1.55}
+#txHint p{margin-bottom:14px;padding-left:14px;border-left:3px solid var(--line)}
+#txApp mark{font:600 .9em/1.5 monospace;padding:1px 2px;color:var(--safe);background:color-mix(in srgb,var(--safe) 10%,var(--sheet));border-radius:3px}
+#txApp .check{align-items:flex-start}
+#txApp .check input{margin-top:2px}
+#txManual>.line{margin:10px 0}
+#txManual .check{margin:0}
+#txManual button,#txManual select{font-size:13px;padding:7px 10px}
+#txHits{max-height:440px;overflow:auto}
+.txRow{padding:10px 2px;border-top:1px solid var(--line)}
+.txRow button{max-width:100%;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;justify-content:flex-start}
+.txRow .check{margin:0;gap:6px}
+.txRow input[type=text]{min-width:0;width:100%;padding:9px;font-size:16px;margin-top:6px}
+.txRow small{font-family:monospace}
+#txAudit,#txMessage,.txCaution,#txShield p{padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0;white-space:pre-line}
+#txMessage,#txShield p,#txAudit{background:color-mix(in srgb,var(--safe) 8%,var(--sheet));color:var(--safe)}
+#txMessage.error,#txAudit.warn,.txCaution{background:#fff2df;color:#803917}
+#txAudit:empty{display:none}
+#txShield{margin:20px 0}
+#txApp .hint{line-height:1.55}
+#txApp #txSize{margin-top:4px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:850px){.txGrid{grid-template-columns:minmax(0,1fr)}#txPreview{position:static}#txSetup{padding:15px}.txSteps{gap:10px;font-size:12px}#txApp select,#txManual select{font-size:16px}.txTop{margin-top:16px}}
+@media(max-width:500px){.txSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}#txApp textarea{max-height:44vh}#txApp .panel{padding:14px}.txChips{gap:4px}.txChips .check{padding:8px 7px;font-size:12px}#txApp button{min-height:42px}}

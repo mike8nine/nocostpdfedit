@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Privater Text-Anonymisierer für KI · nocostpdfedit</title>
+<meta name="description" content="Ersetze private Angaben vor der Weitergabe. Füge die Antwort hier ein, um exakte Platzhalter lokal zurückzuverwandeln.">
+<link rel="canonical" href="https://nocostpdfedit.com/de/anonymize-text">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/anonymize-text">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/anonymize-text">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/anonymize-text">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/anonymize-text">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/anonymize-text">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/anonymize-text">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/anonymize-text">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/anonymize-text">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/anonymize-text">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/anonymize-text">
+<link rel="help" href="/de/help/anonymize-text">
+<link rel="alternate" type="text/markdown" href="/de/help/anonymize-text.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=835fd133fdf58348">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=835fd133fdf58348">
+<script type="module" src="/anonymizer/app.js?v=835fd133fdf58348"></script>
+</head>
+<body data-text-tool data-kind="title">
+<header><nav class="wrap"><a class="brand" href="/de/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/de/help/anonymize-text" target="_blank" rel="noopener noreferrer">Kurzanleitung ↗</a><a href="/de/#tools">Alle Werkzeuge</a></div>
+</nav></header>
+<main class="wrap" id="txApp" data-preset="title" >
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Privater Arbeitsbereich · Der Text bleibt in diesem Tab</div>
+ <div class="line"><button id="txHide" aria-pressed="false">Text ausblenden</button><button id="txClear">Alles löschen</button></div>
+</div>
+<h1>Privater Text-Anonymisierer für KI</h1>
+<p class="lead">Ersetze private Angaben vor der Weitergabe. Füge die Antwort hier ein, um exakte Platzhalter lokal zurückzuverwandeln.</p>
+<p class="hint" id="txReminder">Lass diesen Tab offen. Löschen oder Neuladen entfernt die Zuordnung. Vorschläge können lückenhaft sein. Der Kontext kann Personen erkennbar machen.</p>
+<div class="line txSteps"><span id="txStep1">1 · Original</span><span id="txStep2">2 · Geschützter Text</span><span id="txStep3">3 · KI-Antwort</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>Abbrechen</button></div>
+<div id="txShield" class="panel" hidden><h2>Text ausblenden</h2><p>Nur Sichtschutz. Pausiere den Bildschirmzugriff vor der Eingabe privater Daten.</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">Modus <select id="txMode" autocomplete="off"><option value="tokens">Umkehrbare Platzhalter</option><option value="erase">Endgültig entfernen</option><option value="custom">Eigene Ersetzungen</option></select></label>
+   <div class="line"><a href="/de/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">PDF-Text anonymisieren ↗</a><button id="txDemo">Beispiel testen</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">E-Mail</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">Telefon</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">Zahlungskarte</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">IP-Adresse</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">Datum</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">Betrag</label></div>
+  <p class="hint">Namen, Firmen und Adressen per Hand auswählen. Im Beispiel sind Namen vormarkiert.</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">Original</label></h2><button class="link" id="txEdit" hidden>Original bearbeiten und Treffer zurücksetzen</button></div>
+   <textarea id="txSource" rows="9" placeholder="Klartext einfügen oder eingeben" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>Text prüfen →</button>
+   <div id="txManual" hidden>
+    <p class="hint">Markiere Text im Original, wähle eine Kategorie und füge ihn hinzu. Groß- und Kleinschreibung zählt.</p>
+    <div class="line"><select id="txType" aria-label="Kategorie"><option value="person">Person</option><option value="company">Firma</option><option value="address">Adresse</option><option value="term">Sonstiges</option><option value="email">E-Mail</option><option value="phone">Telefon</option><option value="iban">IBAN</option><option value="card">Zahlungskarte</option><option value="ip">IP-Adresse</option><option value="date">Datum</option><option value="amount">Betrag</option></select>
+     <select id="txGroup" aria-label="Neue Gruppe" hidden></select>
+     <button id="txAdd">Auswahl hinzufügen</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>Alle exakten Treffer</label><label class="check"><input type="checkbox" id="txWhole" checked>Ganzes Wort</label></div>
+    <div class="line between"><h2>Treffer</h2><div class="line"><button id="txUndo" aria-label="Zurück">↶ Zurück</button><button id="txRedo" aria-label="Wiederholen">↷ Wiederholen</button></div></div>
+    <p class="hint">Zum Behalten abwählen. Klicke einen Wert an, um ihn zu finden. Gruppiere Varianten.</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>Geschützter Text</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>Markiere Text im Original, wähle eine Kategorie und füge ihn hinzu. Groß- und Kleinschreibung zählt.</p><div id="txTokenHints"><p>Kopiere nur geprüften Text. Bitte die KI, Platzhalter in eckigen Klammern unverändert zu lassen.</p><p>Füge die Antwort hier ein. Prüfe fehlende, wiederholte oder veränderte Platzhalter vor der Wiederherstellung.</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">Ich habe den zu teilenden Text geprüft.</label>
+    <button class="primary full" id="txFinish" disabled>Schutz bestätigen →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">Kopiere nur geprüften Text. Bitte die KI, Platzhalter in eckigen Klammern unverändert zu lassen.</p>
+    <button id="txCopy" class="primary full">Geschützten Text kopieren</button>
+    <button id="txBack" class="full">← Original bearbeiten und Treffer zurücksetzen</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">KI-Antwort</label></h2>
+   <p class="hint">Füge die Antwort hier ein. Prüfe fehlende, wiederholte oder veränderte Platzhalter vor der Wiederherstellung.</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">Nur exakte Platzhalter werden ersetzt. Prüfe Namen, verschobene Platzhalter und übrige Stellen.</p>
+   <button class="full" id="txRestore" disabled>Originalangaben wiederherstellen →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">Ich habe die wiederhergestellten Angaben geprüft.</label>
+    <button class="primary full" id="txCopyFinal" disabled>Wiederhergestellten Text kopieren</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>KI-Assistent verwenden</summary>
+ <p>Ein Assistent mit Browser- oder Bildschirmzugriff kann private Inhalte sehen. Übe mit dem Beispiel, beende den Zugriff und öffne eigene Dateien in einem neuen Tab.</p><p>Optionale Werkzeuge können vor Eingabe Einstellungen ändern, Prüfungen starten und Anzahlen lesen. Du bestätigst, kopierst und stellst wieder her. Kein Text und keine Zuordnungen gehen an die Werkzeuge.</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">Assistenzwerkzeuge in diesem Tab aktivieren</label>
+ <p role="status" id="txAIStatus">Assistenzwerkzeuge aus.</p>
+ <div class="line"><a href="/de/help/anonymize-text" target="_blank" rel="noopener noreferrer">Kurzanleitung ↗</a><a href="/de/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Werkzeugdefinitionen ↗</a></div>
+</details>
+<section class="learn"><h2>So geht’s</h2><ol><li>Namen, Firmen und Adressen per Hand auswählen. Im Beispiel sind Namen vormarkiert.</li><li>Markiere Text im Original, wähle eine Kategorie und füge ihn hinzu. Groß- und Kleinschreibung zählt.</li><li>Kopiere nur geprüften Text. Bitte die KI, Platzhalter in eckigen Klammern unverändert zu lassen.</li><li>Füge die Antwort hier ein. Prüfe fehlende, wiederholte oder veränderte Platzhalter vor der Wiederherstellung.</li><li>Nur exakte Platzhalter werden ersetzt. Prüfe Namen, verschobene Platzhalter und übrige Stellen.</li></ol>
+ <p>Vorschläge können lückenhaft sein. Der Kontext kann Personen erkennbar machen. Nur Sichtschutz. Pausiere den Bildschirmzugriff vor der Eingabe privater Daten.</p>
+ <div class="line"><a href="/de/remove-personal-information-from-text">Personenbezogene Daten aus Text entfernen</a><a href="/de/anonymize-text-for-ai">Text für KI anonymisieren</a><a href="/de/anonymize-text-for-chatgpt">Text für ChatGPT anonymisieren</a><a href="/de/replace-names-in-text">Namen im Text ersetzen</a><a href="/de/redact-text-online">Text online schwärzen</a><a href="/de/remove-emails-and-phone-numbers">E-Mail-Adressen und Telefonnummern entfernen</a><a href="/de/anonymize-pdf-text">PDF-Text anonymisieren</a><a href="/de/restore-anonymized-text">Originalangaben wiederherstellen</a><a href="/de/privacy">Datenschutz</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;Privater Arbeitsbereich · Der Text bleibt in diesem Tab&quot;,&quot;help&quot;:&quot;Kurzanleitung&quot;,&quot;tools&quot;:&quot;Alle Werkzeuge&quot;,&quot;privacy&quot;:&quot;Datenschutz&quot;,&quot;clear&quot;:&quot;Alles löschen&quot;,&quot;demo&quot;:&quot;Beispiel testen&quot;,&quot;cancel&quot;:&quot;Abbrechen&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;assistant&quot;:&quot;KI-Assistent verwenden&quot;,&quot;observe&quot;:&quot;Ein Assistent mit Browser- oder Bildschirmzugriff kann private Inhalte sehen. Übe mit dem Beispiel, beende den Zugriff und öffne eigene Dateien in einem neuen Tab.&quot;,&quot;enable&quot;:&quot;Assistenzwerkzeuge in diesem Tab aktivieren&quot;,&quot;on&quot;:&quot;Assistenz aktiv. Änderungen erscheinen hier.&quot;,&quot;off&quot;:&quot;Assistenzwerkzeuge aus.&quot;,&quot;fallback&quot;:&quot;Dieser Browser unterstützt keine direkten Werkzeuge. Nutze die normalen Bedienelemente.&quot;,&quot;commands&quot;:&quot;Werkzeugdefinitionen&quot;,&quot;exampleNote&quot;:&quot;Fiktives Beispiel mit vorausgewählten Angaben.&quot;,&quot;how&quot;:&quot;So geht’s&quot;,&quot;searching&quot;:&quot;Text wird durchsucht&quot;,&quot;wholeWord&quot;:&quot;Ganzes Wort&quot;,&quot;title&quot;:&quot;Privater Text-Anonymisierer für KI&quot;,&quot;personal&quot;:&quot;Personenbezogene Daten aus Text entfernen&quot;,&quot;ai&quot;:&quot;Text für KI anonymisieren&quot;,&quot;chat&quot;:&quot;Text für ChatGPT anonymisieren&quot;,&quot;names&quot;:&quot;Namen im Text ersetzen&quot;,&quot;redact&quot;:&quot;Text online schwärzen&quot;,&quot;contacts&quot;:&quot;E-Mail-Adressen und Telefonnummern entfernen&quot;,&quot;pdf&quot;:&quot;PDF-Text anonymisieren&quot;,&quot;restore&quot;:&quot;Originalangaben wiederherstellen&quot;,&quot;titleTip&quot;:&quot;Ersetze private Angaben vor der Weitergabe. Füge die Antwort hier ein, um exakte Platzhalter lokal zurückzuverwandeln.&quot;,&quot;personalTip&quot;:&quot;Finde gängige Kennungen und markiere persönliche Angaben von Hand. Prüfe das Ergebnis vor dem Kopieren.&quot;,&quot;aiTip&quot;:&quot;Halte Namen und Kontaktdaten aus der Anfrage heraus. Teile nur den geprüften Text.&quot;,&quot;chatTip&quot;:&quot;Bereite deine Anfrage lokal vor. Bitte ChatGPT, alle Platzhalter unverändert zu lassen. Füge die Antwort hier ein.&quot;,&quot;namesTip&quot;:&quot;Markiere einen Namen und ersetze exakte Treffer. Verbinde Varianten über eine Gruppe mit eigenen Platzhaltern.&quot;,&quot;redactTip&quot;:&quot;Prüfe die endgültigen Schwärzungen. Verwirf dann in diesem Tab Original und Verlauf.&quot;,&quot;contactsTip&quot;:&quot;Prüfe erkannte E-Mails und Telefonnummern. Entferne das Häkchen, um einen Treffer zu behalten.&quot;,&quot;pdfTip&quot;:&quot;Öffne unten die PDF-Datenschutzprüfung. Prüfe dort einen Textauszug und schütze ihn im selben Tab.&quot;,&quot;restoreTip&quot;:&quot;Nutze den Tab, in dem du den Text geschützt hast. Ein neuer Tab kennt alte Platzhalter nicht. Teste das Beispiel.&quot;,&quot;hide&quot;:&quot;Text ausblenden&quot;,&quot;show&quot;:&quot;Text einblenden&quot;,&quot;screenHint&quot;:&quot;Nur Sichtschutz. Pausiere den Bildschirmzugriff vor der Eingabe privater Daten.&quot;,&quot;lifetime&quot;:&quot;Lass diesen Tab offen. Löschen oder Neuladen entfernt die Zuordnung.&quot;,&quot;limits&quot;:&quot;Vorschläge können lückenhaft sein. Der Kontext kann Personen erkennbar machen.&quot;,&quot;mode&quot;:&quot;Modus&quot;,&quot;tokens&quot;:&quot;Umkehrbare Platzhalter&quot;,&quot;erase&quot;:&quot;Endgültig entfernen&quot;,&quot;custom&quot;:&quot;Eigene Ersetzungen&quot;,&quot;email&quot;:&quot;E-Mail&quot;,&quot;phone&quot;:&quot;Telefon&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;Zahlungskarte&quot;,&quot;ip&quot;:&quot;IP-Adresse&quot;,&quot;date&quot;:&quot;Datum&quot;,&quot;amount&quot;:&quot;Betrag&quot;,&quot;person&quot;:&quot;Person&quot;,&quot;company&quot;:&quot;Firma&quot;,&quot;address&quot;:&quot;Adresse&quot;,&quot;term&quot;:&quot;Sonstiges&quot;,&quot;protected&quot;:&quot;Geschützter Text&quot;,&quot;reply&quot;:&quot;KI-Antwort&quot;,&quot;paste&quot;:&quot;Klartext einfügen oder eingeben&quot;,&quot;scan&quot;:&quot;Text prüfen&quot;,&quot;manual&quot;:&quot;Namen, Firmen und Adressen per Hand auswählen. Im Beispiel sind Namen vormarkiert.&quot;,&quot;edit&quot;:&quot;Original bearbeiten und Treffer zurücksetzen&quot;,&quot;selectTip&quot;:&quot;Markiere Text im Original, wähle eine Kategorie und füge ihn hinzu. Groß- und Kleinschreibung zählt.&quot;,&quot;category&quot;:&quot;Kategorie&quot;,&quot;group&quot;:&quot;Neue Gruppe&quot;,&quot;add&quot;:&quot;Auswahl hinzufügen&quot;,&quot;all&quot;:&quot;Alle exakten Treffer&quot;,&quot;matches&quot;:&quot;Treffer&quot;,&quot;matchHint&quot;:&quot;Zum Behalten abwählen. Klicke einen Wert an, um ihn zu finden. Gruppiere Varianten.&quot;,&quot;undo&quot;:&quot;Zurück&quot;,&quot;redo&quot;:&quot;Wiederholen&quot;,&quot;approve&quot;:&quot;Ich habe den zu teilenden Text geprüft.&quot;,&quot;finish&quot;:&quot;Schutz bestätigen&quot;,&quot;eraseHint&quot;:&quot;Die Bestätigung löscht Original und Verlauf. Keine Wiederherstellung möglich.&quot;,&quot;customHint&quot;:&quot;Gib für jeden markierten Wert einen Ersatz ein. Die Bestätigung löscht das Original endgültig.&quot;,&quot;step2&quot;:&quot;Kopiere nur geprüften Text. Bitte die KI, Platzhalter in eckigen Klammern unverändert zu lassen.&quot;,&quot;step3&quot;:&quot;Füge die Antwort hier ein. Prüfe fehlende, wiederholte oder veränderte Platzhalter vor der Wiederherstellung.&quot;,&quot;copy&quot;:&quot;Geschützten Text kopieren&quot;,&quot;copied&quot;:&quot;Kopiert&quot;,&quot;matched&quot;:&quot;Exakte Treffer&quot;,&quot;missing&quot;:&quot;Fehlend&quot;,&quot;extra&quot;:&quot;Zusätzliche Kopien&quot;,&quot;unknown&quot;:&quot;Unbekannt&quot;,&quot;integrity&quot;:&quot;Nur exakte Platzhalter werden ersetzt. Prüfe Namen, verschobene Platzhalter und übrige Stellen.&quot;,&quot;final&quot;:&quot;Ich habe die wiederhergestellten Angaben geprüft.&quot;,&quot;copyFinal&quot;:&quot;Wiederhergestellten Text kopieren&quot;,&quot;capacity&quot;:&quot;Bis zu 60.000 Zeichen, 500 Treffer und 120.000 Zeichen Antwort. Kürze den Text oder wähle weniger Kategorien.&quot;,&quot;overlap&quot;:&quot;Überlappende Auswahl. Wähle den gesamten Treffer aus oder mache ihn zuerst rückgängig.&quot;,&quot;aiNote&quot;:&quot;Optionale Werkzeuge können vor Eingabe Einstellungen ändern, Prüfungen starten und Anzahlen lesen. Du bestätigst, kopierst und stellst wieder her. Kein Text und keine Zuordnungen gehen an die Werkzeuge.&quot;,&quot;transfer&quot;:&quot;Text für KI schützen&quot;,&quot;transferNote&quot;:&quot;Ich habe den Auszug geprüft. PDF löschen und nur den Auszug hier öffnen.&quot;}</template>
+</main>
+
+<noscript>JavaScript</noscript></body></html>

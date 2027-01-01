@@ -28,6 +28,7 @@ https://nocostpdfedit.com/it/pdf-privacy-checker
 
 - Il testo originale può rivelare dati coperti. Maschere e ritagli non cambiano questo testo. Controlla ogni parola prima di copiare.
 - Aggiungi testo selezionato → Rivedi e modifica l’estratto → Copia estratto
+- Proteggi il testo per l’IA — Ho verificato l’estratto. Cancella il PDF e apri qui solo l’estratto.
 
 ## Usare un assistente IA
 

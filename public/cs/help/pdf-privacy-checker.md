@@ -28,6 +28,7 @@ https://nocostpdfedit.com/cs/pdf-privacy-checker
 
 - Původní text může odhalit zakryté údaje. Masky ani ořez tento text nemění. Před kopírováním zkontrolujte každé slovo.
 - Přidat vybraný text → Zkontrolovat a upravit úryvek → Kopírovat úryvek
+- Chránit text pro AI — Úryvek je zkontrolován. Vymazat PDF a otevřít zde pouze úryvek.
 
 ## Použít AI asistenta
 

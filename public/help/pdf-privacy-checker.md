@@ -28,6 +28,7 @@ https://nocostpdfedit.com/pdf-privacy-checker
 
 - Original text can reveal covered details. Masks and crops do not change this text. Review every word before copying.
 - Add highlighted text → Review and edit your excerpt → Copy excerpt
+- Protect this text for AI — I reviewed the excerpt. Clear this PDF and open only the excerpt here.
 
 ## Using an AI assistant
 

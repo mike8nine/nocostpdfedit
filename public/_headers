@@ -273,3 +273,98 @@
 /privacy-check/*
   Cache-Control: public, max-age=0, must-revalidate
   Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'
+
+# Private text workspace
+/anonymize-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/anonymize-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/remove-personal-information-from-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/remove-personal-information-from-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/anonymize-text-for-ai
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/anonymize-text-for-ai
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/anonymize-text-for-chatgpt
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/anonymize-text-for-chatgpt
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/replace-names-in-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/replace-names-in-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/redact-text-online
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/redact-text-online
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/remove-emails-and-phone-numbers
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/remove-emails-and-phone-numbers
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/anonymize-pdf-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/anonymize-pdf-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/restore-anonymized-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/:locale/restore-anonymized-text
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+/anonymizer/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'

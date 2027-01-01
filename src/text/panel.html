@@ -1,0 +1,79 @@
+<main class="wrap" id="txApp" data-preset="{{kind}}" {{hidden}}>
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>{{private}}</div>
+ <div class="line"><button id="txHide" aria-pressed="false">{{hide}}</button><button id="txClear">{{clear}}</button></div>
+</div>
+<h1>{{title}}</h1>
+<p class="lead">{{lead}}</p>
+<p class="hint" id="txReminder">{{lifetime}} {{limits}}</p>
+<div class="line txSteps"><span id="txStep1">1 · {{before}}</span><span id="txStep2">2 · {{protected}}</span><span id="txStep3">3 · {{reply}}</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>{{cancel}}</button></div>
+<div id="txShield" class="panel" hidden><h2>{{hide}}</h2><p>{{screenHint}}</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">{{mode}} <select id="txMode" autocomplete="off">{{modes}}</select></label>
+   <div class="line"><a href="{{base}}/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">{{pdf}} ↗</a><button id="txDemo">{{demo}}</button></div>
+  </div>
+  <div class="line txChips" id="txCategories">{{checks}}</div>
+  <p class="hint">{{manual}}</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">{{before}}</label></h2><button class="link" id="txEdit" hidden>{{edit}}</button></div>
+   <textarea id="txSource" rows="9" placeholder="{{paste}}" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>{{scan}} →</button>
+   <div id="txManual" hidden>
+    <p class="hint">{{selectTip}}</p>
+    <div class="line"><select id="txType" aria-label="{{category}}">{{categories}}</select>
+     <select id="txGroup" aria-label="{{group}}" hidden></select>
+     <button id="txAdd">{{add}}</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>{{all}}</label><label class="check"><input type="checkbox" id="txWhole" checked>{{wholeWord}}</label></div>
+    <div class="line between"><h2>{{matches}}</h2><div class="line"><button id="txUndo" aria-label="{{undo}}">↶ {{undo}}</button><button id="txRedo" aria-label="{{redo}}">↷ {{redo}}</button></div></div>
+    <p class="hint">{{matchHint}}</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>{{protected}}</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>{{selectTip}}</p><div id="txTokenHints"><p>{{step2}}</p><p>{{step3}}</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">{{approve}}</label>
+    <button class="primary full" id="txFinish" disabled>{{finish}} →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">{{step2}}</p>
+    <button id="txCopy" class="primary full">{{copy}}</button>
+    <button id="txBack" class="full">← {{edit}}</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">{{reply}}</label></h2>
+   <p class="hint">{{step3}}</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">{{integrity}}</p>
+   <button class="full" id="txRestore" disabled>{{restore}} →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">{{final}}</label>
+    <button class="primary full" id="txCopyFinal" disabled>{{copyFinal}}</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>{{assistant}}</summary>
+ <p>{{observe}}</p><p>{{aiNote}}</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">{{enable}}</label>
+ <p role="status" id="txAIStatus">{{off}}</p>
+ <div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{guide}}.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">{{commands}} ↗</a></div>
+</details>
+<section class="learn"><h2>{{how}}</h2><ol>{{steps}}</ol>
+ <p>{{limits}} {{screenHint}}</p>
+ <div class="line">{{related}}<a href="{{base}}/privacy">{{privacy}}</a></div>
+</section>
+<template id="txStrings">{{strings}}</template>
+</main>

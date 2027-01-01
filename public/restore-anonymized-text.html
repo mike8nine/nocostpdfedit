@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Restore original details · nocostpdfedit</title>
+<meta name="description" content="Use the tab where you protected the text. A new tab cannot restore old tokens. Try the example to practise.">
+<link rel="canonical" href="https://nocostpdfedit.com/restore-anonymized-text">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/restore-anonymized-text">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/restore-anonymized-text">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/restore-anonymized-text">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/restore-anonymized-text">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/restore-anonymized-text">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/restore-anonymized-text">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/restore-anonymized-text">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/restore-anonymized-text">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/restore-anonymized-text">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/restore-anonymized-text">
+<link rel="help" href="/help/anonymize-text">
+<link rel="alternate" type="text/markdown" href="/help/anonymize-text.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=835fd133fdf58348">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=835fd133fdf58348">
+<script type="module" src="/anonymizer/app.js?v=835fd133fdf58348"></script>
+</head>
+<body data-text-tool data-kind="restore">
+<header><nav class="wrap"><a class="brand" href="/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/help/anonymize-text" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/#tools">All tools</a></div>
+</nav></header>
+<main class="wrap" id="txApp" data-preset="restore" >
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Private workspace · Text stays in this tab</div>
+ <div class="line"><button id="txHide" aria-pressed="false">Hide text</button><button id="txClear">Clear all</button></div>
+</div>
+<h1>Restore original details</h1>
+<p class="lead">Use the tab where you protected the text. A new tab cannot restore old tokens. Try the example to practise.</p>
+<p class="hint" id="txReminder">Keep this tab open. Clearing or reloading loses the mapping. Suggestions can miss details. Context may still identify people.</p>
+<div class="line txSteps"><span id="txStep1">1 · Original</span><span id="txStep2">2 · Protected text</span><span id="txStep3">3 · AI reply</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>Cancel</button></div>
+<div id="txShield" class="panel" hidden><h2>Hide text</h2><p>Screen cover only. Pause screen access before entering private text.</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">Mode <select id="txMode" autocomplete="off"><option value="tokens">Reversible placeholders</option><option value="erase">Permanent removal</option><option value="custom">Custom replacements</option></select></label>
+   <div class="line"><a href="/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">Anonymize PDF text ↗</a><button id="txDemo">Try an example</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">Email</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">Phone</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">Payment card</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">IP address</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">Date</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">Amount</label></div>
+  <p class="hint">Select names, companies and addresses manually. The example includes preselected names.</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">Original</label></h2><button class="link" id="txEdit" hidden>Edit original and reset matches</button></div>
+   <textarea id="txSource" rows="9" placeholder="Paste or type plain text here" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>Check text →</button>
+   <div id="txManual" hidden>
+    <p class="hint">Select text in the original, choose a category and add it. Matching is case-sensitive.</p>
+    <div class="line"><select id="txType" aria-label="Category"><option value="person">Person</option><option value="company">Company</option><option value="address">Address</option><option value="term">Other</option><option value="email">Email</option><option value="phone">Phone</option><option value="iban">IBAN</option><option value="card">Payment card</option><option value="ip">IP address</option><option value="date">Date</option><option value="amount">Amount</option></select>
+     <select id="txGroup" aria-label="New group" hidden></select>
+     <button id="txAdd">Add selection</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>All exact matches</label><label class="check"><input type="checkbox" id="txWhole" checked>Whole word</label></div>
+    <div class="line between"><h2>Matches</h2><div class="line"><button id="txUndo" aria-label="Undo">↶ Undo</button><button id="txRedo" aria-label="Redo">↷ Redo</button></div></div>
+    <p class="hint">Uncheck to keep a match. Click a value to locate it. Use a group to link variants.</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>Protected text</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>Select text in the original, choose a category and add it. Matching is case-sensitive.</p><div id="txTokenHints"><p>Copy only reviewed text. Ask AI to keep the bracketed tokens unchanged.</p><p>Paste the reply in this tab. Review missing, repeated or changed tokens before restoring.</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">I reviewed what will be shared.</label>
+    <button class="primary full" id="txFinish" disabled>Confirm protection →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">Copy only reviewed text. Ask AI to keep the bracketed tokens unchanged.</p>
+    <button id="txCopy" class="primary full">Copy protected text</button>
+    <button id="txBack" class="full">← Edit original and reset matches</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">AI reply</label></h2>
+   <p class="hint">Paste the reply in this tab. Review missing, repeated or changed tokens before restoring.</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">Only exact tokens are restored. Check for changed names, moved tokens and unresolved text.</p>
+   <button class="full" id="txRestore" disabled>Restore original details →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">I checked the restored details.</label>
+    <button class="primary full" id="txCopyFinal" disabled>Copy restored text</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>Using an AI assistant</summary>
+ <p>An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.</p><p>Optional tools can configure empty workspaces, run checks and read counts. Only you can approve, copy or restore. No text or mappings go through these commands.</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">Enable assistant tools for this tab</label>
+ <p role="status" id="txAIStatus">Assistant tools are off.</p>
+ <div class="line"><a href="/help/anonymize-text" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Tool definitions ↗</a></div>
+</details>
+<section class="learn"><h2>How it works</h2><ol><li>Select names, companies and addresses manually. The example includes preselected names.</li><li>Select text in the original, choose a category and add it. Matching is case-sensitive.</li><li>Copy only reviewed text. Ask AI to keep the bracketed tokens unchanged.</li><li>Paste the reply in this tab. Review missing, repeated or changed tokens before restoring.</li><li>Only exact tokens are restored. Check for changed names, moved tokens and unresolved text.</li></ol>
+ <p>Suggestions can miss details. Context may still identify people. Screen cover only. Pause screen access before entering private text.</p>
+ <div class="line"><a href="/anonymize-text">Private AI Text Anonymizer</a><a href="/remove-personal-information-from-text">Remove personal information from text</a><a href="/anonymize-text-for-ai">Anonymize text for AI</a><a href="/anonymize-text-for-chatgpt">Anonymize text for ChatGPT</a><a href="/replace-names-in-text">Replace names in text</a><a href="/redact-text-online">Redact text online</a><a href="/remove-emails-and-phone-numbers">Remove emails and phone numbers</a><a href="/anonymize-pdf-text">Anonymize PDF text</a><a href="/privacy">Privacy</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;Private workspace · Text stays in this tab&quot;,&quot;help&quot;:&quot;Quick guide&quot;,&quot;tools&quot;:&quot;All tools&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;clear&quot;:&quot;Clear all&quot;,&quot;demo&quot;:&quot;Try an example&quot;,&quot;cancel&quot;:&quot;Cancel&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;assistant&quot;:&quot;Using an AI assistant&quot;,&quot;observe&quot;:&quot;An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.&quot;,&quot;enable&quot;:&quot;Enable assistant tools for this tab&quot;,&quot;on&quot;:&quot;Assistant tools enabled. Changes appear here.&quot;,&quot;off&quot;:&quot;Assistant tools are off.&quot;,&quot;fallback&quot;:&quot;This browser does not support direct tools. Use the regular controls.&quot;,&quot;commands&quot;:&quot;Tool definitions&quot;,&quot;exampleNote&quot;:&quot;Fictional example with preselected details.&quot;,&quot;how&quot;:&quot;How it works&quot;,&quot;searching&quot;:&quot;Searching text&quot;,&quot;wholeWord&quot;:&quot;Whole word&quot;,&quot;title&quot;:&quot;Private AI Text Anonymizer&quot;,&quot;personal&quot;:&quot;Remove personal information from text&quot;,&quot;ai&quot;:&quot;Anonymize text for AI&quot;,&quot;chat&quot;:&quot;Anonymize text for ChatGPT&quot;,&quot;names&quot;:&quot;Replace names in text&quot;,&quot;redact&quot;:&quot;Redact text online&quot;,&quot;contacts&quot;:&quot;Remove emails and phone numbers&quot;,&quot;pdf&quot;:&quot;Anonymize PDF text&quot;,&quot;restore&quot;:&quot;Restore original details&quot;,&quot;titleTip&quot;:&quot;Replace private details before sharing. Paste a reply here to restore exact placeholders locally.&quot;,&quot;personalTip&quot;:&quot;Find common identifiers and mark personal details by hand. Review the removal before copying.&quot;,&quot;aiTip&quot;:&quot;Keep names and contact details out of your prompt. Share only the text you review.&quot;,&quot;chatTip&quot;:&quot;Prepare your prompt locally. Ask ChatGPT to keep every placeholder unchanged, then paste its reply here.&quot;,&quot;namesTip&quot;:&quot;Select a name and replace exact matches. Link spelling variants to one person while keeping distinct tokens.&quot;,&quot;redactTip&quot;:&quot;Review permanent redactions, then discard the source and undo history in this tab.&quot;,&quot;contactsTip&quot;:&quot;Check suggested email and phone matches. Uncheck any you want to keep.&quot;,&quot;pdfTip&quot;:&quot;Open the PDF Privacy Checker below. Review a text excerpt there and choose to protect it in the same tab.&quot;,&quot;restoreTip&quot;:&quot;Use the tab where you protected the text. A new tab cannot restore old tokens. Try the example to practise.&quot;,&quot;hide&quot;:&quot;Hide text&quot;,&quot;show&quot;:&quot;Show text&quot;,&quot;screenHint&quot;:&quot;Screen cover only. Pause screen access before entering private text.&quot;,&quot;lifetime&quot;:&quot;Keep this tab open. Clearing or reloading loses the mapping.&quot;,&quot;limits&quot;:&quot;Suggestions can miss details. Context may still identify people.&quot;,&quot;mode&quot;:&quot;Mode&quot;,&quot;tokens&quot;:&quot;Reversible placeholders&quot;,&quot;erase&quot;:&quot;Permanent removal&quot;,&quot;custom&quot;:&quot;Custom replacements&quot;,&quot;email&quot;:&quot;Email&quot;,&quot;phone&quot;:&quot;Phone&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;Payment card&quot;,&quot;ip&quot;:&quot;IP address&quot;,&quot;date&quot;:&quot;Date&quot;,&quot;amount&quot;:&quot;Amount&quot;,&quot;person&quot;:&quot;Person&quot;,&quot;company&quot;:&quot;Company&quot;,&quot;address&quot;:&quot;Address&quot;,&quot;term&quot;:&quot;Other&quot;,&quot;protected&quot;:&quot;Protected text&quot;,&quot;reply&quot;:&quot;AI reply&quot;,&quot;paste&quot;:&quot;Paste or type plain text here&quot;,&quot;scan&quot;:&quot;Check text&quot;,&quot;manual&quot;:&quot;Select names, companies and addresses manually. The example includes preselected names.&quot;,&quot;edit&quot;:&quot;Edit original and reset matches&quot;,&quot;selectTip&quot;:&quot;Select text in the original, choose a category and add it. Matching is case-sensitive.&quot;,&quot;category&quot;:&quot;Category&quot;,&quot;group&quot;:&quot;New group&quot;,&quot;add&quot;:&quot;Add selection&quot;,&quot;all&quot;:&quot;All exact matches&quot;,&quot;matches&quot;:&quot;Matches&quot;,&quot;matchHint&quot;:&quot;Uncheck to keep a match. Click a value to locate it. Use a group to link variants.&quot;,&quot;undo&quot;:&quot;Undo&quot;,&quot;redo&quot;:&quot;Redo&quot;,&quot;approve&quot;:&quot;I reviewed what will be shared.&quot;,&quot;finish&quot;:&quot;Confirm protection&quot;,&quot;eraseHint&quot;:&quot;Confirming discards this original and its history. No restoration.&quot;,&quot;customHint&quot;:&quot;Enter a replacement for each checked value. Confirmation discards the original. No restoration.&quot;,&quot;step2&quot;:&quot;Copy only reviewed text. Ask AI to keep the bracketed tokens unchanged.&quot;,&quot;step3&quot;:&quot;Paste the reply in this tab. Review missing, repeated or changed tokens before restoring.&quot;,&quot;copy&quot;:&quot;Copy protected text&quot;,&quot;copied&quot;:&quot;Copied&quot;,&quot;matched&quot;:&quot;Exact matches&quot;,&quot;missing&quot;:&quot;Missing&quot;,&quot;extra&quot;:&quot;Extra copies&quot;,&quot;unknown&quot;:&quot;Unrecognized&quot;,&quot;integrity&quot;:&quot;Only exact tokens are restored. Check for changed names, moved tokens and unresolved text.&quot;,&quot;final&quot;:&quot;I checked the restored details.&quot;,&quot;copyFinal&quot;:&quot;Copy restored text&quot;,&quot;capacity&quot;:&quot;Use up to 60,000 characters, 500 matches and 120,000 reply characters. Try a shorter passage or fewer categories.&quot;,&quot;overlap&quot;:&quot;Overlapping selection. Select the entire match or undo it first.&quot;,&quot;aiNote&quot;:&quot;Optional tools can configure empty workspaces, run checks and read counts. Only you can approve, copy or restore. No text or mappings go through these commands.&quot;,&quot;transfer&quot;:&quot;Protect this text for AI&quot;,&quot;transferNote&quot;:&quot;I reviewed the excerpt. Clear this PDF and open only the excerpt here.&quot;}</template>
+</main>
+
+<noscript>JavaScript</noscript></body></html>

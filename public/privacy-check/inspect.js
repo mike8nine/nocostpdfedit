@@ -1,7 +1,7 @@
 import {PDFDocument,PDFName,PDFDict,PDFStream,PDFArray} from "/vendor/pdf-lib.esm.min.js";
 import {AnnotationMode,Util,OPS} from "/vendor/pdf.min.mjs";
-import {read,release} from "/batch/pdf.js?v=4229628f56cb987d";
-import {darkBand,max,summary} from "./model.js?v=4229628f56cb987d";
+import {read,release} from "/batch/pdf.js?v=f05664b4fb28e251";
+import {darkBand,max,summary} from "./model.js?v=f05664b4fb28e251";
 
 const key=PDFName.of;
 const get=(d,k)=>d?.lookup?.(key(k));

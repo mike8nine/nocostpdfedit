@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Обезличить текст из PDF · nocostpdfedit</title>
+<meta name="description" content="Откройте проверку конфиденциальности PDF ниже. Проверьте фрагмент и выберите защиту в этой же вкладке.">
+<link rel="canonical" href="https://nocostpdfedit.com/ru/anonymize-pdf-text">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/anonymize-pdf-text">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/anonymize-pdf-text">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/anonymize-pdf-text">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/anonymize-pdf-text">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/anonymize-pdf-text">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/anonymize-pdf-text">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/anonymize-pdf-text">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/anonymize-pdf-text">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/anonymize-pdf-text">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/anonymize-pdf-text">
+<link rel="help" href="/ru/help/anonymize-text">
+<link rel="alternate" type="text/markdown" href="/ru/help/anonymize-text.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=835fd133fdf58348">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=835fd133fdf58348">
+<script type="module" src="/anonymizer/app.js?v=835fd133fdf58348"></script>
+</head>
+<body data-text-tool data-kind="pdf">
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/anonymize-text" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main class="wrap" id="txApp" data-preset="pdf" >
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Приватная область · Текст остаётся в этой вкладке</div>
+ <div class="line"><button id="txHide" aria-pressed="false">Скрыть текст</button><button id="txClear">Очистить всё</button></div>
+</div>
+<h1>Обезличить текст из PDF</h1>
+<p class="lead">Откройте проверку конфиденциальности PDF ниже. Проверьте фрагмент и выберите защиту в этой же вкладке.</p>
+<p class="hint" id="txReminder">Оставьте вкладку открытой. Очистка или перезагрузка удалит соответствия. Проверка может пропустить детали. Контекст может раскрыть личность.</p>
+<div class="line txSteps"><span id="txStep1">1 · Оригинал</span><span id="txStep2">2 · Защищённый текст</span><span id="txStep3">3 · Ответ ИИ</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>Отменить</button></div>
+<div id="txShield" class="panel" hidden><h2>Скрыть текст</h2><p>Только визуальная защита. Перед вводом личных данных приостановите доступ к экрану.</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">Режим <select id="txMode" autocomplete="off"><option value="tokens">Обратимые метки</option><option value="erase">Безвозвратное удаление</option><option value="custom">Свои замены</option></select></label>
+   <div class="line"><a href="/ru/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">Обезличить текст из PDF ↗</a><button id="txDemo">Открыть пример</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">Эл. почта</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">Телефон</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">Платёжная карта</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">IP-адрес</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">Дата</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">Сумма</label></div>
+  <p class="hint">Отметьте имена, компании и адреса вручную. В примере имена уже выбраны.</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">Оригинал</label></h2><button class="link" id="txEdit" hidden>Изменить оригинал и сбросить совпадения</button></div>
+   <textarea id="txSource" rows="9" placeholder="Вставьте или введите обычный текст" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>Проверить текст →</button>
+   <div id="txManual" hidden>
+    <p class="hint">Выделите текст в оригинале, выберите категорию и добавьте его. Регистр важен.</p>
+    <div class="line"><select id="txType" aria-label="Категория"><option value="person">Человек</option><option value="company">Компания</option><option value="address">Адрес</option><option value="term">Другое</option><option value="email">Эл. почта</option><option value="phone">Телефон</option><option value="iban">IBAN</option><option value="card">Платёжная карта</option><option value="ip">IP-адрес</option><option value="date">Дата</option><option value="amount">Сумма</option></select>
+     <select id="txGroup" aria-label="Новая группа" hidden></select>
+     <button id="txAdd">Добавить выделение</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>Все точные совпадения</label><label class="check"><input type="checkbox" id="txWhole" checked>Слово целиком</label></div>
+    <div class="line between"><h2>Совпадения</h2><div class="line"><button id="txUndo" aria-label="Отменить">↶ Отменить</button><button id="txRedo" aria-label="Повторить">↷ Повторить</button></div></div>
+    <p class="hint">Снимите отметку, чтобы оставить значение. Нажмите, чтобы найти его. Объедините варианты в группу.</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>Защищённый текст</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>Выделите текст в оригинале, выберите категорию и добавьте его. Регистр важен.</p><div id="txTokenHints"><p>Копируйте только проверенный текст. Попросите ИИ сохранить метки в квадратных скобках без изменений.</p><p>Вставьте ответ в этой вкладке. До восстановления проверьте пропущенные, повторённые или изменённые метки.</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">Я проверил текст для отправки.</label>
+    <button class="primary full" id="txFinish" disabled>Подтвердить защиту →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">Копируйте только проверенный текст. Попросите ИИ сохранить метки в квадратных скобках без изменений.</p>
+    <button id="txCopy" class="primary full">Копировать защищённый текст</button>
+    <button id="txBack" class="full">← Изменить оригинал и сбросить совпадения</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">Ответ ИИ</label></h2>
+   <p class="hint">Вставьте ответ в этой вкладке. До восстановления проверьте пропущенные, повторённые или изменённые метки.</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">Восстановятся только точные метки. Проверьте имена, перемещённые метки и оставшийся текст.</p>
+   <button class="full" id="txRestore" disabled>Восстановить исходные данные →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">Я проверил восстановленные данные.</label>
+    <button class="primary full" id="txCopyFinal" disabled>Копировать восстановленный текст</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>Работа с ИИ-помощником</summary>
+ <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p>Дополнительные инструменты настраивают пустую область, запускают проверки и видят счётчики. Только вы подтверждаете, копируете и восстанавливаете. Команды не получают текст и соответствия.</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">Разрешить инструменты помощника в этой вкладке</label>
+ <p role="status" id="txAIStatus">Инструменты помощника выключены.</p>
+ <div class="line"><a href="/ru/help/anonymize-text" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Описание инструментов ↗</a></div>
+</details>
+<section class="learn"><h2>Как это работает</h2><ol><li>Отметьте имена, компании и адреса вручную. В примере имена уже выбраны.</li><li>Выделите текст в оригинале, выберите категорию и добавьте его. Регистр важен.</li><li>Копируйте только проверенный текст. Попросите ИИ сохранить метки в квадратных скобках без изменений.</li><li>Вставьте ответ в этой вкладке. До восстановления проверьте пропущенные, повторённые или изменённые метки.</li><li>Восстановятся только точные метки. Проверьте имена, перемещённые метки и оставшийся текст.</li></ol>
+ <p>Проверка может пропустить детали. Контекст может раскрыть личность. Только визуальная защита. Перед вводом личных данных приостановите доступ к экрану.</p>
+ <div class="line"><a href="/ru/anonymize-text">Приватное обезличивание текста для ИИ</a><a href="/ru/remove-personal-information-from-text">Удалить личные данные из текста</a><a href="/ru/anonymize-text-for-ai">Обезличить текст для ИИ</a><a href="/ru/anonymize-text-for-chatgpt">Обезличить текст для ChatGPT</a><a href="/ru/replace-names-in-text">Заменить имена в тексте</a><a href="/ru/redact-text-online">Скрыть данные в тексте онлайн</a><a href="/ru/remove-emails-and-phone-numbers">Удалить адреса почты и телефоны</a><a href="/ru/restore-anonymized-text">Восстановить исходные данные</a><a href="/ru/privacy">Конфиденциальность</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;Приватная область · Текст остаётся в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;before&quot;:&quot;Оригинал&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Вымышленный пример с заранее выбранными данными.&quot;,&quot;how&quot;:&quot;Как это работает&quot;,&quot;searching&quot;:&quot;Поиск текста&quot;,&quot;wholeWord&quot;:&quot;Слово целиком&quot;,&quot;title&quot;:&quot;Приватное обезличивание текста для ИИ&quot;,&quot;personal&quot;:&quot;Удалить личные данные из текста&quot;,&quot;ai&quot;:&quot;Обезличить текст для ИИ&quot;,&quot;chat&quot;:&quot;Обезличить текст для ChatGPT&quot;,&quot;names&quot;:&quot;Заменить имена в тексте&quot;,&quot;redact&quot;:&quot;Скрыть данные в тексте онлайн&quot;,&quot;contacts&quot;:&quot;Удалить адреса почты и телефоны&quot;,&quot;pdf&quot;:&quot;Обезличить текст из PDF&quot;,&quot;restore&quot;:&quot;Восстановить исходные данные&quot;,&quot;titleTip&quot;:&quot;Замените личные данные перед отправкой. Вставьте ответ сюда для локального восстановления точных меток.&quot;,&quot;personalTip&quot;:&quot;Найдите типовые идентификаторы и выделите личные данные вручную. Проверьте результат перед копированием.&quot;,&quot;aiTip&quot;:&quot;Уберите имена и контакты из запроса. Делитесь только проверенным текстом.&quot;,&quot;chatTip&quot;:&quot;Подготовьте запрос локально. Попросите ChatGPT сохранить метки без изменений и вставьте ответ сюда.&quot;,&quot;namesTip&quot;:&quot;Выделите имя и замените точные совпадения. Объедините варианты имени в группу с разными метками.&quot;,&quot;redactTip&quot;:&quot;Проверьте окончательное удаление и очистите исходник и историю в этой вкладке.&quot;,&quot;contactsTip&quot;:&quot;Проверьте найденные адреса почты и телефоны. Снимите отметки с тех, которые хотите оставить.&quot;,&quot;pdfTip&quot;:&quot;Откройте проверку конфиденциальности PDF ниже. Проверьте фрагмент и выберите защиту в этой же вкладке.&quot;,&quot;restoreTip&quot;:&quot;Используйте вкладку, где защитили текст. Новая вкладка не восстановит старые метки. Попробуйте пример.&quot;,&quot;hide&quot;:&quot;Скрыть текст&quot;,&quot;show&quot;:&quot;Показать текст&quot;,&quot;screenHint&quot;:&quot;Только визуальная защита. Перед вводом личных данных приостановите доступ к экрану.&quot;,&quot;lifetime&quot;:&quot;Оставьте вкладку открытой. Очистка или перезагрузка удалит соответствия.&quot;,&quot;limits&quot;:&quot;Проверка может пропустить детали. Контекст может раскрыть личность.&quot;,&quot;mode&quot;:&quot;Режим&quot;,&quot;tokens&quot;:&quot;Обратимые метки&quot;,&quot;erase&quot;:&quot;Безвозвратное удаление&quot;,&quot;custom&quot;:&quot;Свои замены&quot;,&quot;email&quot;:&quot;Эл. почта&quot;,&quot;phone&quot;:&quot;Телефон&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;Платёжная карта&quot;,&quot;ip&quot;:&quot;IP-адрес&quot;,&quot;date&quot;:&quot;Дата&quot;,&quot;amount&quot;:&quot;Сумма&quot;,&quot;person&quot;:&quot;Человек&quot;,&quot;company&quot;:&quot;Компания&quot;,&quot;address&quot;:&quot;Адрес&quot;,&quot;term&quot;:&quot;Другое&quot;,&quot;protected&quot;:&quot;Защищённый текст&quot;,&quot;reply&quot;:&quot;Ответ ИИ&quot;,&quot;paste&quot;:&quot;Вставьте или введите обычный текст&quot;,&quot;scan&quot;:&quot;Проверить текст&quot;,&quot;manual&quot;:&quot;Отметьте имена, компании и адреса вручную. В примере имена уже выбраны.&quot;,&quot;edit&quot;:&quot;Изменить оригинал и сбросить совпадения&quot;,&quot;selectTip&quot;:&quot;Выделите текст в оригинале, выберите категорию и добавьте его. Регистр важен.&quot;,&quot;category&quot;:&quot;Категория&quot;,&quot;group&quot;:&quot;Новая группа&quot;,&quot;add&quot;:&quot;Добавить выделение&quot;,&quot;all&quot;:&quot;Все точные совпадения&quot;,&quot;matches&quot;:&quot;Совпадения&quot;,&quot;matchHint&quot;:&quot;Снимите отметку, чтобы оставить значение. Нажмите, чтобы найти его. Объедините варианты в группу.&quot;,&quot;undo&quot;:&quot;Отменить&quot;,&quot;redo&quot;:&quot;Повторить&quot;,&quot;approve&quot;:&quot;Я проверил текст для отправки.&quot;,&quot;finish&quot;:&quot;Подтвердить защиту&quot;,&quot;eraseHint&quot;:&quot;Подтверждение удалит оригинал и историю без возможности восстановления.&quot;,&quot;customHint&quot;:&quot;Введите замену для каждого отмеченного значения. Подтверждение навсегда удалит оригинал.&quot;,&quot;step2&quot;:&quot;Копируйте только проверенный текст. Попросите ИИ сохранить метки в квадратных скобках без изменений.&quot;,&quot;step3&quot;:&quot;Вставьте ответ в этой вкладке. До восстановления проверьте пропущенные, повторённые или изменённые метки.&quot;,&quot;copy&quot;:&quot;Копировать защищённый текст&quot;,&quot;copied&quot;:&quot;Скопировано&quot;,&quot;matched&quot;:&quot;Точные совпадения&quot;,&quot;missing&quot;:&quot;Пропущено&quot;,&quot;extra&quot;:&quot;Лишние копии&quot;,&quot;unknown&quot;:&quot;Не опознано&quot;,&quot;integrity&quot;:&quot;Восстановятся только точные метки. Проверьте имена, перемещённые метки и оставшийся текст.&quot;,&quot;final&quot;:&quot;Я проверил восстановленные данные.&quot;,&quot;copyFinal&quot;:&quot;Копировать восстановленный текст&quot;,&quot;capacity&quot;:&quot;До 60 000 символов, 500 совпадений и 120 000 символов ответа. Сократите текст или число категорий.&quot;,&quot;overlap&quot;:&quot;Выделение пересекается с другим. Выберите всё совпадение или сначала отмените его.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты настраивают пустую область, запускают проверки и видят счётчики. Только вы подтверждаете, копируете и восстанавливаете. Команды не получают текст и соответствия.&quot;,&quot;transfer&quot;:&quot;Защитить текст для ИИ&quot;,&quot;transferNote&quot;:&quot;Фрагмент проверен. Очистить PDF и открыть здесь только фрагмент.&quot;}</template>
+</main>
+
+<noscript>JavaScript</noscript></body></html>

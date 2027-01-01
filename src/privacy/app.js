@@ -5,6 +5,7 @@ import {inspect,picture} from "./inspect.js?v=BUILD_ID";
 import {build,verifyCopy} from "./copy.js?v=BUILD_ID";
 import {example} from "./example.js?v=BUILD_ID";
 import {hostAPI,enable} from "./assistant.js?v=BUILD_ID";
+import {mountText} from "/anonymizer/app.js?v=BUILD_ID";
 const $=id=>document.getElementById(id);
 const s=JSON.parse($("strings").content.textContent),kind=document.body.dataset.kind;
 const canvas=$("canvas"),ctx=canvas.getContext("2d",{alpha:false});
@@ -103,6 +104,7 @@ function clear(){
   for(const id of ["agree","reviewed","image","detail"])$(id).checked=false;
   for(const id of ["details","findings","page","proof","pageAlert","copied","included","reviews"])$(id).replaceChildren();
   $("copyText").disabled=true;
+  $("allowMove").checked=false;$("allowMove").disabled=$("moveText").disabled=true;
   $("zoom").value=$("paper").dataset.zoom="1";
   revision++;say();controls();
 }
@@ -307,8 +309,20 @@ $("reviewed").onchange=()=>{
 };
 function draftChanged(){
   $("copied").textContent="";
-  $("copyText").disabled=!$("draft").value.trim();
+  $("copyText").disabled=!$("draft").value.trim()||data?.blocked;
+  $("allowMove").checked=false;$("moveText").disabled=true;
+  $("allowMove").disabled=$("copyText").disabled;
 }
+$("allowMove").onchange=()=>{$("moveText").disabled=!$("allowMove").checked};
+$("moveText").onclick=()=>{
+  if(!data||data.blocked||task||tab!=="text"||!$("allowMove").checked||!$("draft").value.trim())return;
+  const excerpt=$("draft").value,demo=sample;
+  clear();
+  document.querySelector("main").hidden=true;
+  document.ondrop=e=>e.preventDefault();document.ondragover=e=>e.preventDefault();
+  mountText(excerpt,demo);
+  window.scrollTo(0,0);
+};
 $("draft").oninput=draftChanged;
 $("addText").onclick=()=>{
   if(!data||data.blocked||task||tab!=="text")return;

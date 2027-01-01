@@ -28,6 +28,7 @@ https://nocostpdfedit.com/pl/pdf-privacy-checker
 
 - Oryginalny tekst może ujawnić zakryte dane. Maski i kadrowanie nie zmieniają tego tekstu. Sprawdź każde słowo przed skopiowaniem.
 - Dodaj zaznaczony tekst → Sprawdź i popraw fragment → Kopiuj fragment
+- Chroń ten tekst dla AI — Fragment sprawdzony. Wyczyść PDF i otwórz tutaj tylko fragment.
 
 ## Korzystanie z asystenta AI
 

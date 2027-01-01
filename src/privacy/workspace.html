@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/fit/workspace.css?v={{version}}">
 <link rel="stylesheet" href="/privacy-check/workspace.css?v={{version}}">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v={{version}}">
 <script type="module" src="/privacy-check/app.js?v={{version}}"></script>
 </head>
 <body data-kind="{{kind}}">
@@ -78,6 +79,8 @@
       <button id="addText">{{excerpt}}</button>
       <label class="stack">{{draft}}<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
       <button id="copyText" disabled>{{copy}}</button><span id="copied" role="status"></span>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off" disabled>{{transferNote}}</label>
+      <button id="moveText" disabled>{{transfer}} →</button>
     </section>
     <section id="properties" hidden><h2>{{info}}</h2><p class="hint">{{warning}}</p><div id="details"></div></section>
   </section>
@@ -125,6 +128,7 @@
   <div class="line">{{related}}<a href="{{base}}/privacy">{{privacy}}</a></div>
 </section>
 </main>
+{{textPanel}}
 <template id="strings">{{strings}}</template>
 <noscript>JavaScript</noscript>
 </body></html>

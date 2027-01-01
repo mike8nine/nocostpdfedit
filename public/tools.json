@@ -932,6 +932,231 @@
       ]
     },
     {
+      "id": "anonymize-text",
+      "url": "https://nocostpdfedit.com/anonymize-text",
+      "example": "https://nocostpdfedit.com/anonymize-text?demo=1",
+      "guide": "https://nocostpdfedit.com/help/anonymize-text.md",
+      "languages": [
+        "en",
+        "es",
+        "de",
+        "fr",
+        "pl",
+        "cs",
+        "ru",
+        "zh",
+        "pt",
+        "it"
+      ],
+      "inputs": [
+        "plain text",
+        "reviewed PDF excerpt"
+      ],
+      "maxCharacters": 60000,
+      "maxMatches": 500,
+      "maxReplyCharacters": 120000,
+      "presets": [
+        {
+          "title": "Private AI Text Anonymizer",
+          "url": "https://nocostpdfedit.com/anonymize-text"
+        },
+        {
+          "title": "Remove personal information from text",
+          "url": "https://nocostpdfedit.com/remove-personal-information-from-text"
+        },
+        {
+          "title": "Anonymize text for AI",
+          "url": "https://nocostpdfedit.com/anonymize-text-for-ai"
+        },
+        {
+          "title": "Anonymize text for ChatGPT",
+          "url": "https://nocostpdfedit.com/anonymize-text-for-chatgpt"
+        },
+        {
+          "title": "Replace names in text",
+          "url": "https://nocostpdfedit.com/replace-names-in-text"
+        },
+        {
+          "title": "Redact text online",
+          "url": "https://nocostpdfedit.com/redact-text-online"
+        },
+        {
+          "title": "Remove emails and phone numbers",
+          "url": "https://nocostpdfedit.com/remove-emails-and-phone-numbers"
+        },
+        {
+          "title": "Anonymize PDF text",
+          "url": "https://nocostpdfedit.com/anonymize-pdf-text"
+        },
+        {
+          "title": "Restore original details",
+          "url": "https://nocostpdfedit.com/restore-anonymized-text"
+        }
+      ],
+      "output": "Local reversible placeholders, permanent redactions, or custom replacements. Plain text only.",
+      "instructions": [
+        "Use the fictional example with screen access. Pause screen access for private text. A visual cover does not restrict browser access. Never ask for text, user values, clipboard data or mappings.",
+        "After explicit opt-in, call get_text_privacy_job. Use its current revision. Set categories and mode only in empty state. A person enters text and marks names manually.",
+        "Only run_sensitive_text_checks in input state. Wait for review, then read get_detection_summary. Suggestions can miss details. Never infer that a text is anonymous. Stop on errors or stale revisions.",
+        "The person reviews, approves and copies text. Preserve every bracketed token verbatim when drafting. Never open external AI sites or transmit content for the person.",
+        "In reply state, check_placeholder_integrity or get_restoration_report returns counts only. Stop for human review, especially for missing, repeated or unknown tokens. Do not approve, restore, reveal or copy text."
+      ],
+      "tools": [
+        {
+          "name": "get_text_privacy_job",
+          "description": "Read current revision, phase, settings and screen cover status. Never returns user content.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "required": []
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "set_protection_categories",
+          "description": "Set automatic categories before the person enters private text. Names, organisations and addresses require manual selection.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "categories": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "email",
+                    "phone",
+                    "iban",
+                    "card",
+                    "ip",
+                    "date",
+                    "amount"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 7,
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision",
+              "categories"
+            ]
+          }
+        },
+        {
+          "name": "set_replacement_mode",
+          "description": "Configure mode before text entry. Only tokens can be reversed. The person must confirm all changes.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "tokens",
+                  "erase",
+                  "custom"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision",
+              "mode"
+            ]
+          }
+        },
+        {
+          "name": "run_sensitive_text_checks",
+          "description": "Start local suggestions once in input phase. The person reviews suggestions.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "name": "get_detection_summary",
+          "description": "Read only category counts and number of enabled matches. A count of zero does not establish privacy.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "required": []
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "check_placeholder_integrity",
+          "description": "Recount exact tokens and warnings in a locally entered reply. No restoration or access to text.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "name": "get_restoration_report",
+          "description": "Get only exact, missing, repeated and unrecognized placeholder counts. No mappings or words.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "required": []
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "cancel_text_privacy_job",
+          "description": "Stop a detector run. Does not clear the text.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "pdf-privacy-checker",
       "url": "https://nocostpdfedit.com/pdf-privacy-checker",
       "example": "https://nocostpdfedit.com/pdf-privacy-checker?demo=1",

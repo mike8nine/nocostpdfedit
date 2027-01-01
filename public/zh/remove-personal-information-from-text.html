@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>移除文本中的个人信息 · nocostpdfedit</title>
+<meta name="description" content="查找常见标识符并手动标记个人信息。复制前请核对删除结果。">
+<link rel="canonical" href="https://nocostpdfedit.com/zh/remove-personal-information-from-text">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/remove-personal-information-from-text">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/remove-personal-information-from-text">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/remove-personal-information-from-text">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/remove-personal-information-from-text">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/remove-personal-information-from-text">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/remove-personal-information-from-text">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/remove-personal-information-from-text">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/remove-personal-information-from-text">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/remove-personal-information-from-text">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/remove-personal-information-from-text">
+<link rel="help" href="/zh/help/anonymize-text">
+<link rel="alternate" type="text/markdown" href="/zh/help/anonymize-text.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=835fd133fdf58348">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=835fd133fdf58348">
+<script type="module" src="/anonymizer/app.js?v=835fd133fdf58348"></script>
+</head>
+<body data-text-tool data-kind="personal">
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/anonymize-text" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap" id="txApp" data-preset="personal" >
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>私密工作区 · 文本仅保留在此标签页中</div>
+ <div class="line"><button id="txHide" aria-pressed="false">隐藏文字</button><button id="txClear">全部清除</button></div>
+</div>
+<h1>移除文本中的个人信息</h1>
+<p class="lead">查找常见标识符并手动标记个人信息。复制前请核对删除结果。</p>
+<p class="hint" id="txReminder">请保持此标签页打开。清空或刷新会丢失映射。 建议可能遗漏细节。上下文仍可能透露身份。</p>
+<div class="line txSteps"><span id="txStep1">1 · 原件</span><span id="txStep2">2 · 受保护的文本</span><span id="txStep3">3 · AI 回复</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>取消</button></div>
+<div id="txShield" class="panel" hidden><h2>隐藏文字</h2><p>仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">模式 <select id="txMode" autocomplete="off"><option value="tokens">可还原占位符</option><option value="erase">永久删除</option><option value="custom">自定义替换</option></select></label>
+   <div class="line"><a href="/zh/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">匿名化 PDF 文字 ↗</a><button id="txDemo">试用示例</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">邮箱</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">电话</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">支付卡</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">IP 地址</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">日期</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">金额</label></div>
+  <p class="hint">请手动选择姓名、公司和地址。示例已预选姓名。</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">原件</label></h2><button class="link" id="txEdit" hidden>编辑原文并重置匹配项</button></div>
+   <textarea id="txSource" rows="9" placeholder="粘贴或输入纯文本" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>检查文字 →</button>
+   <div id="txManual" hidden>
+    <p class="hint">在原文中选中文字，选择类别并添加。匹配区分大小写。</p>
+    <div class="line"><select id="txType" aria-label="类别"><option value="person">人员</option><option value="company">公司</option><option value="address">地址</option><option value="term">其他</option><option value="email">邮箱</option><option value="phone">电话</option><option value="iban">IBAN</option><option value="card">支付卡</option><option value="ip">IP 地址</option><option value="date">日期</option><option value="amount">金额</option></select>
+     <select id="txGroup" aria-label="新建分组" hidden></select>
+     <button id="txAdd">添加选区</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>所有完全匹配项</label><label class="check"><input type="checkbox" id="txWhole" checked>全词匹配</label></div>
+    <div class="line between"><h2>匹配项</h2><div class="line"><button id="txUndo" aria-label="撤销">↶ 撤销</button><button id="txRedo" aria-label="重做">↷ 重做</button></div></div>
+    <p class="hint">取消勾选可保留原文。点击值可定位。使用分组关联不同写法。</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>受保护的文本</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>在原文中选中文字，选择类别并添加。匹配区分大小写。</p><div id="txTokenHints"><p>仅复制已核对的文字。请 AI 不要更改方括号中的占位符。</p><p>将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">我已核对要分享的内容。</label>
+    <button class="primary full" id="txFinish" disabled>确认保护 →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">仅复制已核对的文字。请 AI 不要更改方括号中的占位符。</p>
+    <button id="txCopy" class="primary full">复制受保护文本</button>
+    <button id="txBack" class="full">← 编辑原文并重置匹配项</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">AI 回复</label></h2>
+   <p class="hint">将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">只还原完全匹配的占位符。请核对姓名、被移动的占位符和未处理的文字。</p>
+   <button class="full" id="txRestore" disabled>还原原始信息 →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">我已核对还原的信息。</label>
+    <button class="primary full" id="txCopyFinal" disabled>复制已还原文本</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>使用 AI 助手</summary>
+ <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p>可选工具可在输入前设置选项、运行检查并读取数量。只有您能确认、复制或还原。命令无法读取文本或映射。</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">在此标签页启用助手工具</label>
+ <p role="status" id="txAIStatus">助手工具已关闭。</p>
+ <div class="line"><a href="/zh/help/anonymize-text" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a></div>
+</details>
+<section class="learn"><h2>使用方法</h2><ol><li>请手动选择姓名、公司和地址。示例已预选姓名。</li><li>在原文中选中文字，选择类别并添加。匹配区分大小写。</li><li>仅复制已核对的文字。请 AI 不要更改方括号中的占位符。</li><li>将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。</li><li>只还原完全匹配的占位符。请核对姓名、被移动的占位符和未处理的文字。</li></ol>
+ <p>建议可能遗漏细节。上下文仍可能透露身份。 仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。</p>
+ <div class="line"><a href="/zh/anonymize-text">AI 隐私文本匿名化工具</a><a href="/zh/anonymize-text-for-ai">为 AI 匿名化文本</a><a href="/zh/anonymize-text-for-chatgpt">为 ChatGPT 匿名化文本</a><a href="/zh/replace-names-in-text">替换文本中的姓名</a><a href="/zh/redact-text-online">在线遮盖文字</a><a href="/zh/remove-emails-and-phone-numbers">移除邮箱和电话号码</a><a href="/zh/anonymize-pdf-text">匿名化 PDF 文字</a><a href="/zh/restore-anonymized-text">还原原始信息</a><a href="/zh/privacy">隐私</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;私密工作区 · 文本仅保留在此标签页中&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;虚构示例，已预选部分信息。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;searching&quot;:&quot;正在搜索文字&quot;,&quot;wholeWord&quot;:&quot;全词匹配&quot;,&quot;title&quot;:&quot;AI 隐私文本匿名化工具&quot;,&quot;personal&quot;:&quot;移除文本中的个人信息&quot;,&quot;ai&quot;:&quot;为 AI 匿名化文本&quot;,&quot;chat&quot;:&quot;为 ChatGPT 匿名化文本&quot;,&quot;names&quot;:&quot;替换文本中的姓名&quot;,&quot;redact&quot;:&quot;在线遮盖文字&quot;,&quot;contacts&quot;:&quot;移除邮箱和电话号码&quot;,&quot;pdf&quot;:&quot;匿名化 PDF 文字&quot;,&quot;restore&quot;:&quot;还原原始信息&quot;,&quot;titleTip&quot;:&quot;分享前请替换私人信息。将回复粘贴到此处，即可在本地还原完全匹配的占位符。&quot;,&quot;personalTip&quot;:&quot;查找常见标识符并手动标记个人信息。复制前请核对删除结果。&quot;,&quot;aiTip&quot;:&quot;避免在提示词中包含姓名和联系方式。只分享已核对的文字。&quot;,&quot;chatTip&quot;:&quot;在本地准备提示词。要求 ChatGPT 原样保留每个占位符，然后将回复粘贴到这里。&quot;,&quot;namesTip&quot;:&quot;选择姓名并替换所有完全匹配项。同一人的不同称呼可分为一组，各自使用独立占位符。&quot;,&quot;redactTip&quot;:&quot;核对永久遮盖的内容，然后清除此标签页中的原文和操作记录。&quot;,&quot;contactsTip&quot;:&quot;核对建议的邮箱和电话。取消勾选想保留的项目。&quot;,&quot;pdfTip&quot;:&quot;打开下方的 PDF 隐私检查器。在其中核对摘录，选择在同一标签页中保护文字。&quot;,&quot;restoreTip&quot;:&quot;请使用保护原文时的标签页。新标签页无法还原之前的占位符。可先试用示例。&quot;,&quot;hide&quot;:&quot;隐藏文字&quot;,&quot;show&quot;:&quot;显示文字&quot;,&quot;screenHint&quot;:&quot;仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。&quot;,&quot;lifetime&quot;:&quot;请保持此标签页打开。清空或刷新会丢失映射。&quot;,&quot;limits&quot;:&quot;建议可能遗漏细节。上下文仍可能透露身份。&quot;,&quot;mode&quot;:&quot;模式&quot;,&quot;tokens&quot;:&quot;可还原占位符&quot;,&quot;erase&quot;:&quot;永久删除&quot;,&quot;custom&quot;:&quot;自定义替换&quot;,&quot;email&quot;:&quot;邮箱&quot;,&quot;phone&quot;:&quot;电话&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;支付卡&quot;,&quot;ip&quot;:&quot;IP 地址&quot;,&quot;date&quot;:&quot;日期&quot;,&quot;amount&quot;:&quot;金额&quot;,&quot;person&quot;:&quot;人员&quot;,&quot;company&quot;:&quot;公司&quot;,&quot;address&quot;:&quot;地址&quot;,&quot;term&quot;:&quot;其他&quot;,&quot;protected&quot;:&quot;受保护的文本&quot;,&quot;reply&quot;:&quot;AI 回复&quot;,&quot;paste&quot;:&quot;粘贴或输入纯文本&quot;,&quot;scan&quot;:&quot;检查文字&quot;,&quot;manual&quot;:&quot;请手动选择姓名、公司和地址。示例已预选姓名。&quot;,&quot;edit&quot;:&quot;编辑原文并重置匹配项&quot;,&quot;selectTip&quot;:&quot;在原文中选中文字，选择类别并添加。匹配区分大小写。&quot;,&quot;category&quot;:&quot;类别&quot;,&quot;group&quot;:&quot;新建分组&quot;,&quot;add&quot;:&quot;添加选区&quot;,&quot;all&quot;:&quot;所有完全匹配项&quot;,&quot;matches&quot;:&quot;匹配项&quot;,&quot;matchHint&quot;:&quot;取消勾选可保留原文。点击值可定位。使用分组关联不同写法。&quot;,&quot;undo&quot;:&quot;撤销&quot;,&quot;redo&quot;:&quot;重做&quot;,&quot;approve&quot;:&quot;我已核对要分享的内容。&quot;,&quot;finish&quot;:&quot;确认保护&quot;,&quot;eraseHint&quot;:&quot;确认后将清除原文及历史记录，无法还原。&quot;,&quot;customHint&quot;:&quot;为每个勾选的值输入替换内容。确认后将永久清除原文。&quot;,&quot;step2&quot;:&quot;仅复制已核对的文字。请 AI 不要更改方括号中的占位符。&quot;,&quot;step3&quot;:&quot;将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。&quot;,&quot;copy&quot;:&quot;复制受保护文本&quot;,&quot;copied&quot;:&quot;已复制&quot;,&quot;matched&quot;:&quot;完全匹配&quot;,&quot;missing&quot;:&quot;缺失&quot;,&quot;extra&quot;:&quot;额外重复&quot;,&quot;unknown&quot;:&quot;无法识别&quot;,&quot;integrity&quot;:&quot;只还原完全匹配的占位符。请核对姓名、被移动的占位符和未处理的文字。&quot;,&quot;final&quot;:&quot;我已核对还原的信息。&quot;,&quot;copyFinal&quot;:&quot;复制已还原文本&quot;,&quot;capacity&quot;:&quot;上限为 60,000 个字符、500 个匹配项和 120,000 个回复字符。请缩短文字或减少类别。&quot;,&quot;overlap&quot;:&quot;选区重叠。请选中完整匹配项或先撤销该匹配项。&quot;,&quot;aiNote&quot;:&quot;可选工具可在输入前设置选项、运行检查并读取数量。只有您能确认、复制或还原。命令无法读取文本或映射。&quot;,&quot;transfer&quot;:&quot;为 AI 保护此文本&quot;,&quot;transferNote&quot;:&quot;我已核对摘录。请清除 PDF 并在此处仅打开摘录。&quot;}</template>
+</main>
+
+<noscript>JavaScript</noscript></body></html>

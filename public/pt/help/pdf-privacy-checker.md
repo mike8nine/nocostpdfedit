@@ -28,6 +28,7 @@ https://nocostpdfedit.com/pt/pdf-privacy-checker
 
 - O texto original pode revelar dados cobertos. Máscaras e recortes não alteram este texto. Revise cada palavra antes de copiar.
 - Adicionar texto selecionado → Revisar e editar trecho → Copiar trecho
+- Proteger este texto para IA — Revisei o trecho. Limpe o PDF e abra somente o trecho aqui.
 
 ## Usar um assistente de IA
 
