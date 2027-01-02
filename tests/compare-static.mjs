@@ -16,7 +16,7 @@ const headers=read("_headers"),map=read("sitemap.xml");
 assert.ok(headers.split("\n").filter(l=>l.startsWith("/")).length<=100);
 assert.ok(!headers.includes("\n/:locale\n"));
 for(const path of Object.keys(routes))for(const pre of ["/","/:locale/"])
-  assert.ok(headers.includes(pre+path+"\n  Content-Security-Policy: "+policy+"; frame-ancestors 'none'\n  Cache-Control: no-store\n  Cross-Origin-Opener-Policy: same-origin\n  X-Frame-Options: DENY"));
+  assert.ok(headers.includes(pre+(path.startsWith("compare-")?"compare-*":path)+"\n  Content-Security-Policy: "+policy+"; frame-ancestors 'none'\n  Cache-Control: no-store\n  Cross-Origin-Opener-Policy: same-origin\n  X-Frame-Options: DENY"));
 for(const code of manifest.languages){
   const prefix=code==="en"?"":code+"/";
   const guide=read(prefix+"help/"+slug+".html"),md=read(prefix+"help/"+slug+".md");

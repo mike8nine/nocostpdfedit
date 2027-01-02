@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Girar páginas alternas de un PDF · nocostpdfedit</title>
+<meta name="description" content="Empareja anversos y reversos, corrige el orden y guarda un PDF. Todo se procesa en esta pestaña.">
+<link rel="canonical" href="https://nocostpdfedit.com/es/rotate-every-other-page">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/rotate-every-other-page">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/rotate-every-other-page">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/rotate-every-other-page">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/rotate-every-other-page">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/rotate-every-other-page">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/rotate-every-other-page">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/rotate-every-other-page">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/rotate-every-other-page">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/rotate-every-other-page">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/rotate-every-other-page">
+<link rel="help" href="/es/help/merge-double-sided-scans">
+<link rel="alternate" type="text/markdown" href="/es/help/merge-double-sided-scans.md">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=175e7273c3747205">
+<link rel="stylesheet" href="/scan-tools/workspace.css?v=175e7273c3747205" id="scanCSS">
+<link rel="stylesheet" href="/batch/workspace.css?v=175e7273c3747205" media="not all" id="batchCSS">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=175e7273c3747205" media="not all" id="privacyCSS">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=175e7273c3747205" media="not all" id="textCSS">
+<script type="module" src="/scan-tools/app.js?v=175e7273c3747205"></script>
+</head>
+<body data-kind="turnEven">
+<header><nav class="wrap"><a class="brand" href="/es/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/es/help/merge-double-sided-scans" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/#tools">Herramientas</a></div>
+</nav></header>
+<main id="scans" class="wrap">
+<div class="line between top"><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Espacio privado · Los archivos se quedan en esta pestaña</div>
+<div class="line"><button id="cover" aria-pressed="false">Ocultar archivos</button><button id="clear">Borrar todo</button></div></div>
+<h1>Girar páginas alternas de un PDF</h1>
+<p class="lead">Empareja anversos y reversos, corrige el orden y guarda un PDF. Todo se procesa en esta pestaña.</p>
+<div class="line between" id="progress"><p id="status" role="status" aria-live="polite"></p><button id="cancel" hidden>Cancelar</button></div>
+<p class="notice" id="shield" hidden>Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.</p>
+<div id="inside">
+<section class="panel setup" id="setup">
+ <div class="line between"><label class="line">Modo <select id="mode" autocomplete="off"><option value="two">Dos PDF</option><option value="one">Un PDF, anversos y luego reversos</option><option value="images">Dos grupos de imágenes</option><option value="mixed">Un PDF con caras alternas</option></select></label><button id="demo" disabled>Probar un ejemplo</button></div>
+ <div id="slots">
+  <input type="file" id="input0" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong id="name0">Anversos</strong><span id="file0">Elegir PDF</span></button><input type="file" id="input1" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong id="name1">Reversos</strong><span id="file1">Elegir PDF</span></button>
+ </div>
+ <div class="line" id="splitRow" hidden><label>Número de anversos <input id="split" type="number" min="1" max="99" inputmode="numeric" placeholder="Auto" autocomplete="off"></label><small>Indica cuántos anversos hay antes del primer reverso. El valor automático es la mitad redondeada hacia arriba.</small></div>
+ <div class="stacks"><div class="stack"><strong>Anversos</strong><label class="check"><input id="reverse0" type="checkbox" autocomplete="off">Invertir orden</label><label>Girar <select id="rot0" autocomplete="off"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></div><div class="stack"><strong>Reversos</strong><label class="check"><input id="reverse1" type="checkbox" autocomplete="off">Invertir orden</label><label>Girar <select id="rot1" autocomplete="off"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></div></div>
+ <div id="illustration" aria-hidden="true"></div>
+ <p class="hint">Si escaneaste primero el último reverso, invierte los reversos. El esquema muestra tres hojas de ejemplo.</p>
+ <div class="line between footer"><span class="hint">Hasta 100 páginas y 64 MiB en total. PDF o JPG / PNG.</span><button class="primary" id="start" disabled>Vista previa →</button></div>
+</section>
+<section id="review" hidden>
+ <div id="summary" class="panel">
+  <div class="line between"><h2 id="totals"></h2><button id="reset">Ajustes de los grupos</button></div>
+  <div class="line" id="warnings"></div>
+  <p class="hint">Revisa la primera y la última hoja y todos los pares intermedios. Arrastra para intercambiar, usa las flechas para mover o pulsa para ampliar.</p>
+  <p class="warning" id="missing" hidden>Si falta una cara, inserta una página en blanco o elige «Omitir cara» en esa hoja. Los escaneos posteriores bajarán una posición. Cada hoja necesita un escaneo real.</p>
+  <p class="hint" id="omitted"></p>
+ </div>
+ <div class="work">
+  <section class="panel sheets">
+   <div class="line between"><h2>Orden de las páginas</h2><div class="line"><button id="undo">Deshacer</button><button id="redo">Rehacer</button></div></div>
+   <div class="columns"><span>Anversos</span><span>Reversos</span></div>
+   <div id="pairs"></div>
+  </section>
+  <section class="panel focus">
+   <div class="line between"><label>Hoja <select id="sheet" autocomplete="off"></select></label>
+    <div class="line"><button id="prev" aria-label="Subir">←</button><button id="next" aria-label="Bajar">→</button></div>
+   </div>
+   <div id="large" class="stacks"><div><h2>Anversos</h2><div class="sideView" id="view0"></div></div><div><h2>Reversos</h2><div class="sideView" id="view1"></div></div></div>
+   <div class="line between editing"><button id="swap">⇄ Intercambiar caras</button><label class="check"><input type="checkbox" id="looked" autocomplete="off">Revisado</label></div>
+   <details class="editing"><summary>Ajustes de los grupos</summary><div class="stacks"><div class="line"><strong>Anversos</strong><button id="reverseBulk0">Invertir orden</button><button id="rotateStackBulk0">Girar 90°</button></div><div class="line"><strong>Reversos</strong><button id="reverseBulk1">Invertir orden</button><button id="rotateStackBulk1">Girar 90°</button></div></div></details>
+   <div class="complete">
+    <p id="checks" class="hint"></p>
+    <label class="check"><input type="checkbox" id="approve" autocomplete="off">He comprobado el orden, los giros, las páginas en blanco y las omisiones.</label>
+    <button id="verify" class="primary full" disabled>Crear y verificar PDF →</button>
+    <div id="output" hidden>
+     <p class="notice" id="passed"></p>
+     <button id="checkCopy">Vista previa · PDF</button>
+     <a id="download" class="primary button" download="double-sided.pdf" hidden>Descargar PDF</a>
+     <details>
+      <summary>Continuar en otra herramienta privada</summary>
+      <p>Solo se transfiere el PDF combinado en esta pestaña. Se cierra esta herramienta y se desactiva el asistente. Guarda una copia antes.</p>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off">He revisado el contenido del archivo.</label>
+      <div class="line" id="targets"><button data-next="privacy">Verificar la privacidad de un PDF →</button><button data-next="batch">Censurar varias páginas de un PDF →</button><button data-next="fit">Crea un PDF por debajo del límite de tamaño →</button></div>
+     </details>
+    </div>
+   </div>
+  </section>
+ </div>
+</section>
+<dialog id="zoomBox">
+ <div class="line between"><strong id="zoomTitle"></strong><button id="close">Cerrar</button></div>
+ <div class="line" id="zoomControls"><button id="zprev" aria-label="Subir">←</button><select id="zpage" aria-label="Página"></select><button id="znext" aria-label="Bajar">→</button>
+ <label>Zoom <select id="scale"><option>100%</option><option>150%</option><option>200%</option><option>300%</option></select></label></div>
+ <div id="scroll"><canvas id="zoomCanvas"></canvas></div>
+</dialog>
+</div>
+<details class="panel" id="assistant">
+ <summary>Usar un asistente de IA</summary>
+ <p>Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.</p><p>Las herramientas opcionales devuelven ajustes, recuentos y progreso. No pueden leer páginas, elegir archivos, aprobar, descargar ni transferir.</p>
+ <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Activar el asistente en esta pestaña</label>
+ <p role="status" id="aiStatus">Herramientas del asistente desactivadas.</p>
+ <div class="line"><a href="/es/help/merge-double-sided-scans" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/help/merge-double-sided-scans.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Definiciones de herramientas ↗</a></div>
+</details>
+<section class="learn"><h2>Cómo funciona</h2><ol><li>Anversos + Reversos · Si escaneaste primero el último reverso, invierte los reversos. El esquema muestra tres hojas de ejemplo.</li><li>Vista previa → Revisa la primera y la última hoja y todos los pares intermedios. Arrastra para intercambiar, usa las flechas para mover o pulsa para ampliar.</li><li>Si falta una cara, inserta una página en blanco o elige «Omitir cara» en esa hoja. Los escaneos posteriores bajarán una posición. Cada hoja necesita un escaneo real.</li><li>He comprobado el orden, los giros, las páginas en blanco y las omisiones. → Crear y verificar PDF → Descargar PDF</li></ol>
+<p>Se excluyen PDF firmados, cifrados o con formularios. Los marcadores y metadatos pueden cambiar. La herramienta no elimina datos confidenciales. No se admiten PDF con anotaciones ni enlaces. Los avisos son estimaciones. Sin OCR. Se comparan las páginas guardadas con la vista previa. Solo tú puedes confirmar el orden de lectura.</p><div class="line"><a href="/es/merge-double-sided-scans">Unir escaneos a doble cara</a><a href="/es/merge-odd-even-pdf">Unir páginas pares e impares de PDF</a><a href="/es/interleave-pdf">Intercalar páginas PDF</a><a href="/es/alternate-mix-pdf">Alternar páginas de dos PDF</a><a href="/es/merge-front-back-scans">Unir anversos y reversos escaneados</a><a href="/es/reverse-even-pages-pdf">Invertir el orden de las páginas pares</a><a href="/es/single-sided-scanner-to-double-sided-pdf">PDF a doble cara con escáner de una cara</a><a href="/es/privacy">Privacidad</a></div></section>
+<template id="strings">{&quot;private&quot;:&quot;Espacio privado · Los archivos se quedan en esta pestaña&quot;,&quot;help&quot;:&quot;Guía rápida&quot;,&quot;tools&quot;:&quot;Herramientas&quot;,&quot;privacy&quot;:&quot;Privacidad&quot;,&quot;clear&quot;:&quot;Borrar todo&quot;,&quot;demo&quot;:&quot;Probar un ejemplo&quot;,&quot;cancel&quot;:&quot;Cancelar&quot;,&quot;download&quot;:&quot;Descargar PDF&quot;,&quot;page&quot;:&quot;Página&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;rotate&quot;:&quot;Girar&quot;,&quot;close&quot;:&quot;Cerrar&quot;,&quot;up&quot;:&quot;Subir&quot;,&quot;down&quot;:&quot;Bajar&quot;,&quot;order&quot;:&quot;Orden de las páginas&quot;,&quot;loading&quot;:&quot;Abriendo…&quot;,&quot;building&quot;:&quot;Combinando páginas…&quot;,&quot;checking&quot;:&quot;Comprobando PDF&quot;,&quot;cancelled&quot;:&quot;Cancelado. Tus archivos siguen aquí.&quot;,&quot;failure&quot;:&quot;No se pudo verificar el PDF. Prueba con archivos más pequeños u otro documento.&quot;,&quot;startup&quot;:&quot;No se pudo abrir el espacio. Recarga la página.&quot;,&quot;invalid&quot;:&quot;No se pudo abrir el archivo.&quot;,&quot;encrypted&quot;:&quot;PDF protegido. Usa una copia desbloqueada.&quot;,&quot;signed&quot;:&quot;PDF firmado. Guarda el original firmado por separado.&quot;,&quot;form&quot;:&quot;Formulario interactivo. Elige una copia no interactiva.&quot;,&quot;unsupported&quot;:&quot;Archivo o contenido incrustado incompatible.&quot;,&quot;large&quot;:&quot;Imagen demasiado grande para este dispositivo.&quot;,&quot;assistant&quot;:&quot;Usar un asistente de IA&quot;,&quot;observe&quot;:&quot;Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.&quot;,&quot;enable&quot;:&quot;Activar el asistente en esta pestaña&quot;,&quot;on&quot;:&quot;Herramientas activas. Verás los cambios aquí.&quot;,&quot;off&quot;:&quot;Herramientas del asistente desactivadas.&quot;,&quot;fallback&quot;:&quot;Este navegador no admite herramientas directas. Usa los controles normales.&quot;,&quot;commands&quot;:&quot;Definiciones de herramientas&quot;,&quot;exampleNote&quot;:&quot;Solo archivos de ejemplo. Sin documentos personales.&quot;,&quot;limits&quot;:&quot;Se excluyen PDF firmados, cifrados o con formularios. Los marcadores y metadatos pueden cambiar. La herramienta no elimina datos confidenciales.&quot;,&quot;mode&quot;:&quot;Modo&quot;,&quot;undo&quot;:&quot;Deshacer&quot;,&quot;redo&quot;:&quot;Rehacer&quot;,&quot;hide&quot;:&quot;Ocultar archivos&quot;,&quot;show&quot;:&quot;Mostrar archivos&quot;,&quot;pages&quot;:&quot;Páginas&quot;,&quot;consent&quot;:&quot;He revisado el contenido del archivo.&quot;,&quot;reviewed&quot;:&quot;Revisado&quot;,&quot;title&quot;:&quot;Unir escaneos a doble cara&quot;,&quot;odd&quot;:&quot;Unir páginas pares e impares de PDF&quot;,&quot;interleave&quot;:&quot;Intercalar páginas PDF&quot;,&quot;alternate&quot;:&quot;Alternar páginas de dos PDF&quot;,&quot;frontBack&quot;:&quot;Unir anversos y reversos escaneados&quot;,&quot;reverseEven&quot;:&quot;Invertir el orden de las páginas pares&quot;,&quot;turnEven&quot;:&quot;Girar páginas alternas de un PDF&quot;,&quot;simplex&quot;:&quot;PDF a doble cara con escáner de una cara&quot;,&quot;lead&quot;:&quot;Empareja anversos y reversos, corrige el orden y guarda un PDF. Todo se procesa en esta pestaña.&quot;,&quot;two&quot;:&quot;Dos PDF&quot;,&quot;one&quot;:&quot;Un PDF, anversos y luego reversos&quot;,&quot;images&quot;:&quot;Dos grupos de imágenes&quot;,&quot;mixed&quot;:&quot;Un PDF con caras alternas&quot;,&quot;front&quot;:&quot;Anversos&quot;,&quot;back&quot;:&quot;Reversos&quot;,&quot;split&quot;:&quot;Número de anversos&quot;,&quot;splitHint&quot;:&quot;Indica cuántos anversos hay antes del primer reverso. El valor automático es la mitad redondeada hacia arriba.&quot;,&quot;auto&quot;:&quot;Auto&quot;,&quot;reverse&quot;:&quot;Invertir orden&quot;,&quot;orderHint&quot;:&quot;Si escaneaste primero el último reverso, invierte los reversos. El esquema muestra tres hojas de ejemplo.&quot;,&quot;capacity&quot;:&quot;Hasta 100 páginas y 64 MiB en total. PDF o JPG / PNG.&quot;,&quot;reviewHint&quot;:&quot;Revisa la primera y la última hoja y todos los pares intermedios. Arrastra para intercambiar, usa las flechas para mover o pulsa para ampliar.&quot;,&quot;mismatch&quot;:&quot;Si falta una cara, inserta una página en blanco o elige «Omitir cara» en esa hoja. Los escaneos posteriores bajarán una posición. Cada hoja necesita un escaneo real.&quot;,&quot;settings&quot;:&quot;Ajustes de los grupos&quot;,&quot;sheet&quot;:&quot;Hoja&quot;,&quot;swap&quot;:&quot;Intercambiar caras&quot;,&quot;blank&quot;:&quot;Página en blanco&quot;,&quot;gap&quot;:&quot;Omitir cara&quot;,&quot;exclude&quot;:&quot;Excluir&quot;,&quot;blankFlag&quot;:&quot;Posible página en blanco&quot;,&quot;duplicate&quot;:&quot;Posible duplicado&quot;,&quot;mixedSize&quot;:&quot;Tamaño distinto&quot;,&quot;turned&quot;:&quot;Revisar giro&quot;,&quot;annotation&quot;:&quot;No se admiten PDF con anotaciones ni enlaces.&quot;,&quot;safety&quot;:&quot;Los avisos son estimaciones. Sin OCR. Se comparan las páginas guardadas con la vista previa. Solo tú puedes confirmar el orden de lectura.&quot;,&quot;imagesOnly&quot;:&quot;Elige solo imágenes JPG o PNG.&quot;,&quot;approve&quot;:&quot;He comprobado el orden, los giros, las páginas en blanco y las omisiones.&quot;,&quot;verify&quot;:&quot;Crear y verificar PDF&quot;,&quot;passed&quot;:&quot;Se han comprobado el número de páginas, las dimensiones, el giro y las vistas previas.&quot;,&quot;continue&quot;:&quot;Continuar en otra herramienta privada&quot;,&quot;moveNote&quot;:&quot;Solo se transfiere el PDF combinado en esta pestaña. Se cierra esta herramienta y se desactiva el asistente. Guarda una copia antes.&quot;,&quot;aiNote&quot;:&quot;Las herramientas opcionales devuelven ajustes, recuentos y progreso. No pueden leer páginas, elegir archivos, aprobar, descargar ni transferir.&quot;,&quot;how&quot;:&quot;Cómo funciona&quot;,&quot;oneFile&quot;:&quot;Elige un solo PDF.&quot;,&quot;choose&quot;:&quot;Elegir PDF&quot;,&quot;preview&quot;:&quot;Vista previa&quot;,&quot;batchTool&quot;:&quot;Censurar varias páginas de un PDF&quot;,&quot;fitTool&quot;:&quot;Crea un PDF por debajo del límite de tamaño&quot;,&quot;privacyTool&quot;:&quot;Verificar la privacidad de un PDF&quot;}</template>
+</main>
+<template id="view-fit">
+<header><nav class="wrap"><a class="brand" href="/es/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/es/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/#tools">Herramientas</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>Espacio privado · Los archivos se quedan en esta pestaña</div>
+<h1>Crea un PDF por debajo del límite de tamaño</h1>
+<p class="lead">Combina PDF y fotos en cualquier orden. Elige el límite, conserva la nitidez de páginas importantes y revisa el resultado antes de descargarlo.</p>
+<div class="layout">
+<section class="panel source" id="drop" aria-labelledby="orderTitle">
+  <div class="line between"><h2 id="orderTitle">Orden de las páginas</h2><button class="link" id="reset" hidden>Borrar todo</button></div>
+  <input type="file" id="picker" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+  <div id="empty">
+    <svg class="art" viewBox="0 0 156 87" aria-hidden="true">
+     <g transform="rotate(-16 50 58)"><rect x="17" y="13" width="56" height="63" rx="5"/><path d="M26 27h36v33H26z M26 55l13-14 8 8 6-5 9 12"/><circle cx="53" cy="35" r="3"/></g>
+     <g transform="rotate(13 108 56)"><rect x="82" y="13" width="56" height="63" rx="5"/><path d="M93 28h33 M93 36h26 M93 44h33 M93 52h15"/></g>
+     <rect x="50" y="5" width="58" height="76" rx="6"/><path d="M62 19h34 M62 26h20"/><rect class="stamp" x="61" y="37" width="36" height="25" rx="4"/><text x="79" y="54" text-anchor="middle">PDF</text>
+    </svg>
+    <p>Suelta aquí PDF y fotos</p><small>PDF · JPG · PNG · WebP</small>
+  </div>
+  <p id="demoLabel" class="notice" hidden>Solo archivos de ejemplo. Sin documentos personales.</p>
+  <ol id="pages"></ol>
+  <div id="issues" role="alert"></div>
+  <div class="line buttons"><button class="primary" id="add" disabled>＋ Añadir PDF o fotos</button><button id="demo" disabled>Probar un ejemplo</button></div>
+  <p id="info" class="hint" role="status">Abriendo…</p>
+  <label class="check" id="scanLabel" hidden><input type="checkbox" id="scans">Permitir comprimir páginas PDF que solo contienen imágenes</label>
+</section>
+<aside class="panel side" aria-labelledby="limitTitle">
+  <h2 id="limitTitle">Límite de tamaño</h2>
+  <div class="target"><input id="amount" type="text" inputmode="decimal" value="2" autocomplete="off" aria-labelledby="limitTitle"><select id="unit" aria-label="Unidad"><option>KB</option><option selected>MB</option></select></div>
+  <div id="presets" class="line"><button>500 KB</button><button>1 MB</button><button>2 MB</button><button>5 MB</button></div>
+  <div id="cap" class="hint"></div>
+  <button class="primary full" id="fit" disabled>Ajustar al límite →</button>
+  <button class="full" id="cancel" hidden>Cancelar</button>
+  <div role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="result" hidden>
+    <div id="size"></div><meter id="meter" min="0" max="1" value="0" aria-label="Límite de tamaño"></meter>
+    <p id="balance"></p><p id="change" class="hint"></p>
+    <button id="review" class="full">Comparar letra pequeña</button>
+    <a class="primary full button" id="download" download="combined.pdf" hidden>Descargar PDF</a>
+  </div>
+  <div class="footnote"><a id="presetLink" target="_blank" rel="noopener noreferrer">Reutilizar el límite en otra pestaña ↗</a></div>
+</aside>
+</div>
+<details id="assistant" class="panel">
+  <summary>Usar un asistente de IA</summary>
+  <p>Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.</p><p class="hint">Las herramientas opcionales comparten identificadores y tipos de página, ajustes y tamaños con un asistente compatible. Puede reordenar y previsualizar. Tú eliges los archivos y descargas el resultado.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Activar el asistente en esta pestaña</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definiciones de herramientas ↗</a>
+</details>
+<section class="learn">
+  <h2>Cómo combinar archivos con un límite</h2>
+  <ol><li>Elige el límite. 2 MB son 2.000.000 bytes. El PDF debe ocupar menos.</li><li>Añade archivos, revisa cada página y gira las fotos. Conservar nitidez evita reducir la calidad de esa página.</li><li>Se prueba primero la calidad original y después se reducen las fotos permitidas. El texto se puede seguir buscando. Comprimir escaneos es opcional.</li><li>Compara el resultado, descarga una copia y vuelve a abrirla antes de enviarla. El tamaño no garantiza la aceptación.</li></ol>
+  <p>Se excluyen PDF firmados, cifrados o con formularios. Los marcadores y metadatos pueden cambiar. La herramienta no elimina datos confidenciales.</p>
+  <div class="line"><a href="/es/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/privacy" target="_blank" rel="noopener noreferrer">Privacidad ↗</a></div>
+</section>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="line between"><h2 id="compareTitle">Comparar letra pequeña</h2><button id="close">Cerrar ×</button></div>
+  <div class="line toolbar"><select id="which" aria-label="Página"></select><label class="line">Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div>
+  <div class="line sliders"><label>Horizontal <input id="x" type="range" min="0" max="100" value="50"></label><label>Vertical <input id="y" type="range" min="0" max="100" value="50"></label></div>
+  <div class="pair"><figure><figcaption>Original</figcaption><canvas id="before"></canvas></figure><figure><figcaption>PDF combinado</figcaption><canvas id="after"></canvas></figure></div>
+  <p id="reviewStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;title&quot;:&quot;Crea un PDF por debajo del límite de tamaño&quot;,&quot;lead&quot;:&quot;Combina PDF y fotos en cualquier orden. Elige el límite, conserva la nitidez de páginas importantes y revisa el resultado antes de descargarlo.&quot;,&quot;private&quot;:&quot;Espacio privado · Los archivos se quedan en esta pestaña&quot;,&quot;help&quot;:&quot;Guía rápida&quot;,&quot;tools&quot;:&quot;Herramientas&quot;,&quot;privacy&quot;:&quot;Privacidad&quot;,&quot;order&quot;:&quot;Orden de las páginas&quot;,&quot;clear&quot;:&quot;Borrar todo&quot;,&quot;drop&quot;:&quot;Suelta aquí PDF y fotos&quot;,&quot;add&quot;:&quot;Añadir PDF o fotos&quot;,&quot;demo&quot;:&quot;Probar un ejemplo&quot;,&quot;limit&quot;:&quot;Límite de tamaño&quot;,&quot;unit&quot;:&quot;Unidad&quot;,&quot;fit&quot;:&quot;Ajustar al límite&quot;,&quot;cancel&quot;:&quot;Cancelar&quot;,&quot;download&quot;:&quot;Descargar PDF&quot;,&quot;compare&quot;:&quot;Comparar letra pequeña&quot;,&quot;reuse&quot;:&quot;Reutilizar el límite en otra pestaña&quot;,&quot;close&quot;:&quot;Cerrar&quot;,&quot;page&quot;:&quot;Página&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;after&quot;:&quot;PDF combinado&quot;,&quot;horizontal&quot;:&quot;Horizontal&quot;,&quot;vertical&quot;:&quot;Vertical&quot;,&quot;up&quot;:&quot;Subir&quot;,&quot;down&quot;:&quot;Bajar&quot;,&quot;rotate&quot;:&quot;Girar&quot;,&quot;remove&quot;:&quot;Quitar archivo&quot;,&quot;lock&quot;:&quot;Conservar nitidez&quot;,&quot;photo&quot;:&quot;Foto&quot;,&quot;searchable&quot;:&quot;PDF con texto&quot;,&quot;scan&quot;:&quot;Página escaneada&quot;,&quot;scans&quot;:&quot;Permitir comprimir páginas PDF que solo contienen imágenes&quot;,&quot;pages&quot;:&quot;{0} páginas · Arrastra o usa las flechas. × elimina el archivo completo.&quot;,&quot;hint&quot;:&quot;Una página por foto. Sin subidas, cuentas ni anuncios en este espacio.&quot;,&quot;loading&quot;:&quot;Abriendo…&quot;,&quot;building&quot;:&quot;Combinando páginas…&quot;,&quot;shrinking&quot;:&quot;Reduciendo imágenes&quot;,&quot;checking&quot;:&quot;Comprobando PDF&quot;,&quot;fits&quot;:&quot;Cumple el límite. Revisa el orden y la legibilidad.&quot;,&quot;over&quot;:&quot;Aún es demasiado grande. Revisa las protecciones, permite comprimir escaneos si es posible o sube el límite.&quot;,&quot;spare&quot;:&quot;Quedan {0}&quot;,&quot;excess&quot;:&quot;Reduce al menos {0}&quot;,&quot;base&quot;:&quot;Calidad original · {0}.&quot;,&quot;reduced&quot;:&quot;Páginas reducidas · {0}&quot;,&quot;unchanged&quot;:&quot;Se conserva la calidad original.&quot;,&quot;reviewHint&quot;:&quot;Amplía y usa los controles para comparar fechas, importes y letra pequeña.&quot;,&quot;badLimit&quot;:&quot;Introduce un tamaño positivo en bytes enteros.&quot;,&quot;cancelled&quot;:&quot;Cancelado. Tus archivos siguen aquí.&quot;,&quot;edited&quot;:&quot;La edición detuvo la vista previa. Vuelve a intentarlo.&quot;,&quot;failure&quot;:&quot;No se pudo verificar el PDF. Prueba con archivos más pequeños u otro documento.&quot;,&quot;startup&quot;:&quot;No se pudo abrir el espacio. Recarga la página.&quot;,&quot;invalid&quot;:&quot;No se pudo abrir el archivo.&quot;,&quot;encrypted&quot;:&quot;PDF protegido. Usa una copia desbloqueada.&quot;,&quot;signed&quot;:&quot;PDF firmado. Guarda el original firmado por separado.&quot;,&quot;form&quot;:&quot;Formulario interactivo. Elige una copia no interactiva.&quot;,&quot;unsupported&quot;:&quot;Archivo o contenido incrustado incompatible.&quot;,&quot;large&quot;:&quot;Imagen demasiado grande para este dispositivo.&quot;,&quot;exclude&quot;:&quot;Excluir archivo&quot;,&quot;whole&quot;:&quot;¿Quitar el PDF completo ({0} páginas)?&quot;,&quot;assistant&quot;:&quot;Usar un asistente de IA&quot;,&quot;observe&quot;:&quot;Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.&quot;,&quot;aiNote&quot;:&quot;Las herramientas opcionales comparten identificadores y tipos de página, ajustes y tamaños con un asistente compatible. Puede reordenar y previsualizar. Tú eliges los archivos y descargas el resultado.&quot;,&quot;enable&quot;:&quot;Activar el asistente en esta pestaña&quot;,&quot;on&quot;:&quot;Herramientas activas. Verás los cambios aquí.&quot;,&quot;off&quot;:&quot;Herramientas del asistente desactivadas.&quot;,&quot;fallback&quot;:&quot;Este navegador no admite herramientas directas. Usa los controles normales.&quot;,&quot;commands&quot;:&quot;Definiciones de herramientas&quot;,&quot;exampleNote&quot;:&quot;Solo archivos de ejemplo. Sin documentos personales.&quot;,&quot;demoTip&quot;:&quot;Pon A primero, conserva la nitidez de B y ajusta a 2 MB. Luego prueba con 1 MB.&quot;,&quot;how&quot;:&quot;Cómo combinar archivos con un límite&quot;,&quot;step1&quot;:&quot;Elige el límite. 2 MB son 2.000.000 bytes. El PDF debe ocupar menos.&quot;,&quot;step2&quot;:&quot;Añade archivos, revisa cada página y gira las fotos. Conservar nitidez evita reducir la calidad de esa página.&quot;,&quot;step3&quot;:&quot;Se prueba primero la calidad original y después se reducen las fotos permitidas. El texto se puede seguir buscando. Comprimir escaneos es opcional.&quot;,&quot;step4&quot;:&quot;Compara el resultado, descarga una copia y vuelve a abrirla antes de enviarla. El tamaño no garantiza la aceptación.&quot;,&quot;limits&quot;:&quot;Se excluyen PDF firmados, cifrados o con formularios. Los marcadores y metadatos pueden cambiar. La herramienta no elimina datos confidenciales.&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</template>
+<template id="view-batch">
+<header><nav class="wrap"><a class="brand" href="/es/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/es/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/#tools">Herramientas</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Espacio privado · Los archivos se quedan en esta pestaña</div>
+<div class="line between"><h1>Censurar varias páginas de un PDF</h1><button id="clear" hidden>Borrar todo</button></div>
+<p class="lead" id="lead">Marca una vez un dato repetido o busca texto localmente. Compara cada página y comprueba la copia en tu navegador.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".pdf,application/pdf" hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="29" y="24" width="75" height="94" rx="6" transform="rotate(-17 62 70)"/>
+        <rect x="106" y="24" width="75" height="94" rx="6" transform="rotate(17 148 70)"/>
+        <rect x="64" y="8" width="82" height="105" rx="6" stroke="#837469"/>
+      </g>
+      <path d="M78 26h31M78 41h54M78 53h34M78 77h54M78 89h43" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <rect x="94" y="36" width="42" height="10" rx="2" fill="#171716"/>
+      <rect x="76" y="72" width="43" height="10" rx="2" fill="#171716"/>
+      <circle cx="148" cy="90" r="20" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M139 90l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Suelta aquí el archivo PDF</h2>
+    <div class="line buttons"><button class="primary" id="open" disabled>Abrir un PDF</button><button id="demo" disabled>Probar un ejemplo</button></div>
+    <small>Un PDF · Hasta 100 páginas, 64 MiB de entrada y 32 zonas. Los documentos grandes pueden agotar la memoria.</small>
+  </div>
+  <div class="panel intro"><h2>Cómo funciona</h2><ol><li>Dibuja un recuadro, toca dos esquinas o busca texto localmente. Repite marcas fijas o revisa y acepta coincidencias.</li><li>Compara cada recorte con el original. Ajusta los recuadros desplazados y revisa las páginas sin marcas.</li><li>Crea una copia de solo imágenes. Antes de descargarla, la abrimos de nuevo y comprobamos los píxeles y los datos ocultos.</li></ol></div>
+</section>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Solo archivos de ejemplo. Sin documentos personales. Repite M1 en las cuatro páginas (la cuenta se desplaza en la página 3) o usa Buscar texto con «Alex Example» para probar coincidencias repetidas y desplazadas.</p>
+  <ol class="steps"><li id="s1">Marcar zonas</li><li id="s2">Revisar páginas</li><li id="s3">Comprobar copia</li></ol>
+</div>
+<p id="status" role="status" tabindex="-1">Abriendo…</p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Página −">←</button><select id="page" aria-label="Página"></select><button id="next" aria-label="Página +">→</button></div>
+      <label class="line">Zoom <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Página"></canvas></div>
+    <p class="hint" id="tip">Arrastra o toca dos esquinas. Para cambiar una marca, selecciónala a la derecha o debajo.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2>Marcar zonas</h2><button id="undo" class="link">Deshacer (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw">Redibujar aquí</button><button id="remove">Quitar aquí</button></div>
+    <details id="numbers">
+      <summary>Posición y tamaño (%)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="x"></label><label>Y<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="h"></label></div>
+      <div class="line"><button id="apply">Actualizar aquí</button><button id="create">＋ Censura</button></div>
+    </details>
+    <fieldset id="findTools">
+      <legend>Buscar texto</legend>
+      <div class="line find-row">
+        <input id="query" type="text" placeholder="Escribe una frase para buscar localmente" aria-label="Buscar texto" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+        <button id="findBtn" type="button">Buscar</button>
+        <button id="findCancel" type="button" hidden>Cancelar</button>
+      </div>
+      <div class="line find-opts">
+        <label class="check"><input type="checkbox" id="matchCase" autocomplete="off">Distinguir mayúsculas</label>
+        <label class="check"><input type="checkbox" id="wholeWord" autocomplete="off">Palabra completa</label>
+      </div>
+      <p class="hint">La búsqueda se ejecuta localmente en esta pestaña. Las consultas no salen a la red ni a las herramientas de asistente.</p>
+      <p id="findSummary" class="hint" role="status"></p>
+      <div id="findAlerts"></div>
+      <div id="findActions" class="line find-actions" hidden>
+        <button id="findAll" type="button" class="link">Seleccionar todo</button>
+        <button id="findNoneBtn" type="button" class="link">Limpiar selección</button>
+        <button id="findClear" type="button" class="link">Borrar búsqueda</button>
+      </div>
+      <div id="matches"></div>
+      <p id="findPending" class="find-note" tabindex="-1" hidden>Añade las coincidencias seleccionadas o borra la selección antes de revisar. Solo se exportarán las marcas añadidas.</p>
+      <button id="addMatches" type="button" class="full" hidden></button>
+    </fieldset>
+    <fieldset id="repeatTools">
+      <legend>Repetir zona</legend>
+      <select id="mode" aria-label="Repetir zona"><option value="all">Todas las páginas</option><option value="odd">Impares</option><option value="even">Pares</option><option value="range">Intervalo de páginas</option></select>
+      <input id="range" placeholder="2-5, 8" aria-label="Intervalo de páginas" hidden autocomplete="off">
+      <label class="line">Omitir<input id="except" placeholder="3, 5-7" autocomplete="off"></label>
+      <p class="hint">Solo se añaden marcas nuevas. Se conservan las que ya hay en las páginas omitidas.</p>
+      <button id="repeat" class="full">Repetir zona</button>
+    </fieldset>
+    <button id="review" class="primary full">Revisar páginas →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Comprobar copia</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Revisa los detalles visibles. La comprobación automática puede pasar por alto datos.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">He revisado la copia y quiero descargarla.</label>
+    <a class="button full primary" id="download" download="redacted-copy.pdf" hidden>Descargar PDF</a>
+    <button class="full" id="revise">Marcar zonas</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Revisar páginas</h2><button id="back">← Marcar zonas</button></div>
+  <p class="hint">Revisa todos los recuadros. Abre cada página completa para buscar otras apariciones. El contenido puede cambiar de posición.</p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier">← Página</button><b id="progress"></b><button class="primary" id="approve">He revisado estas páginas →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">Acepto convertir todas las páginas en imágenes. Se perderán la búsqueda, el texto para lectores de pantalla, los enlaces, las notas y los adjuntos. El archivo puede aumentar de tamaño.</label>
+    <button class="primary full" id="prepare" disabled>Crear y comprobar copia →</button>
+  </div>
+</section>
+<button id="cancel" hidden>Cancelar</button>
+<p class="footnote">No se admiten PDF firmados, cifrados, con capas ni formularios interactivos. Conserva el original.</p>
+<details id="assistant" class="panel">
+  <summary>Usar un asistente de IA</summary>
+  <p>Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.</p><p class="hint">Las herramientas opcionales comparten números de página, identificadores de marcas y resultados. El asistente puede repetir una marca. La búsqueda local, la revisión, la aprobación y la descarga quedan en tus manos.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Activar el asistente en esta pestaña</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definiciones de herramientas ↗</a>
+</details>
+<footer class="line between"><a href="/es/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/privacy" target="_blank" rel="noopener noreferrer">Privacidad ↗</a></footer>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Espacio privado · Los archivos se quedan en esta pestaña&quot;,&quot;help&quot;:&quot;Guía rápida&quot;,&quot;tools&quot;:&quot;Herramientas&quot;,&quot;privacy&quot;:&quot;Privacidad&quot;,&quot;clear&quot;:&quot;Borrar todo&quot;,&quot;demo&quot;:&quot;Probar un ejemplo&quot;,&quot;cancel&quot;:&quot;Cancelar&quot;,&quot;download&quot;:&quot;Descargar PDF&quot;,&quot;page&quot;:&quot;Página&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Abriendo…&quot;,&quot;checking&quot;:&quot;Comprobando PDF&quot;,&quot;cancelled&quot;:&quot;Cancelado. Tus archivos siguen aquí.&quot;,&quot;failure&quot;:&quot;No se pudo verificar el PDF. Prueba con archivos más pequeños u otro documento.&quot;,&quot;startup&quot;:&quot;No se pudo abrir el espacio. Recarga la página.&quot;,&quot;invalid&quot;:&quot;No se pudo abrir el archivo.&quot;,&quot;encrypted&quot;:&quot;PDF protegido. Usa una copia desbloqueada.&quot;,&quot;signed&quot;:&quot;PDF firmado. Guarda el original firmado por separado.&quot;,&quot;form&quot;:&quot;Formulario interactivo. Elige una copia no interactiva.&quot;,&quot;unsupported&quot;:&quot;Archivo o contenido incrustado incompatible.&quot;,&quot;assistant&quot;:&quot;Usar un asistente de IA&quot;,&quot;observe&quot;:&quot;Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.&quot;,&quot;enable&quot;:&quot;Activar el asistente en esta pestaña&quot;,&quot;on&quot;:&quot;Herramientas activas. Verás los cambios aquí.&quot;,&quot;off&quot;:&quot;Herramientas del asistente desactivadas.&quot;,&quot;fallback&quot;:&quot;Este navegador no admite herramientas directas. Usa los controles normales.&quot;,&quot;commands&quot;:&quot;Definiciones de herramientas&quot;,&quot;exampleNote&quot;:&quot;Solo archivos de ejemplo. Sin documentos personales.&quot;,&quot;findPending&quot;:&quot;Añade las coincidencias seleccionadas o borra la selección antes de revisar. Solo se exportarán las marcas añadidas.&quot;,&quot;findGrouped&quot;:&quot;Este cuadro abarca {0} coincidencias. Para ocultarlas por separado, desmárcalo y dibuja cuadros individuales.&quot;,&quot;findLimit&quot;:&quot;Más de {0} zonas encontradas. No se añadió ninguna. Busca una frase más larga o marca a mano.&quot;,&quot;overlay&quot;:&quot;Este PDF tiene anotaciones que pueden cubrir datos. Usa una copia sin superposiciones para evitar revelar detalles ocultos.&quot;,&quot;title&quot;:&quot;Censurar varias páginas de un PDF&quot;,&quot;lead&quot;:&quot;Marca una vez un dato repetido o busca texto localmente. Compara cada página y comprueba la copia en tu navegador.&quot;,&quot;capacity&quot;:&quot;Un PDF · Hasta 100 páginas, 64 MiB de entrada y 32 zonas. Los documentos grandes pueden agotar la memoria.&quot;,&quot;one&quot;:&quot;Elige un solo PDF.&quot;,&quot;how&quot;:&quot;Cómo funciona&quot;,&quot;step1&quot;:&quot;Dibuja un recuadro, toca dos esquinas o busca texto localmente. Repite marcas fijas o revisa y acepta coincidencias.&quot;,&quot;step2&quot;:&quot;Compara cada recorte con el original. Ajusta los recuadros desplazados y revisa las páginas sin marcas.&quot;,&quot;step3&quot;:&quot;Crea una copia de solo imágenes. Antes de descargarla, la abrimos de nuevo y comprobamos los píxeles y los datos ocultos.&quot;,&quot;mark&quot;:&quot;Marcar zonas&quot;,&quot;review&quot;:&quot;Revisar páginas&quot;,&quot;check&quot;:&quot;Comprobar copia&quot;,&quot;draw&quot;:&quot;Arrastra o toca dos esquinas. Para cambiar una marca, selecciónala a la derecha o debajo.&quot;,&quot;second&quot;:&quot;Elige la esquina opuesta. Esc para cancelar.&quot;,&quot;adjust&quot;:&quot;Vuelve a dibujar la zona en esta página. Esc para cancelar.&quot;,&quot;mismatch&quot;:&quot;Diseño distinto. Vuelve a dibujar la marca o quítala.&quot;,&quot;edge&quot;:&quot;Hay trazos cerca del borde. Busca caracteres visibles.&quot;,&quot;bounds&quot;:&quot;Termina el recuadro dentro de la página o cancélalo.&quot;,&quot;count&quot;:&quot;Marcas · {0}   /   Páginas · {1}&quot;,&quot;redraw&quot;:&quot;Redibujar aquí&quot;,&quot;remove&quot;:&quot;Quitar aquí&quot;,&quot;position&quot;:&quot;Posición y tamaño&quot;,&quot;apply&quot;:&quot;Actualizar aquí&quot;,&quot;repeat&quot;:&quot;Repetir zona&quot;,&quot;all&quot;:&quot;Todas las páginas&quot;,&quot;odd&quot;:&quot;Impares&quot;,&quot;even&quot;:&quot;Pares&quot;,&quot;range&quot;:&quot;Intervalo de páginas&quot;,&quot;except&quot;:&quot;Omitir&quot;,&quot;keep&quot;:&quot;Solo se añaden marcas nuevas. Se conservan las que ya hay en las páginas omitidas.&quot;,&quot;rangeError&quot;:&quot;Revisa los números de página. Usa un intervalo como 1-3, 5.&quot;,&quot;noChange&quot;:&quot;No has elegido páginas nuevas.&quot;,&quot;find&quot;:&quot;Buscar texto&quot;,&quot;findPlaceholder&quot;:&quot;Escribe una frase para buscar localmente&quot;,&quot;findAction&quot;:&quot;Buscar&quot;,&quot;matchCase&quot;:&quot;Distinguir mayúsculas&quot;,&quot;wholeWord&quot;:&quot;Palabra completa&quot;,&quot;searching&quot;:&quot;Buscando texto&quot;,&quot;findEmpty&quot;:&quot;Escribe una palabra o frase para buscar.&quot;,&quot;findSummary&quot;:&quot;Buscado · {0} / {1} páginas. Coincidencias · {2}.&quot;,&quot;findNone&quot;:&quot;Sin coincidencias buscables en {0} / {1} páginas. Cero resultados no garantiza ausencia.&quot;,&quot;findUnsearchable&quot;:&quot;Sin capa de texto en las páginas: {0}. Márcalas manualmente.&quot;,&quot;findImageNote&quot;:&quot;Las páginas con imágenes o OCR pueden tener texto que la búsqueda no detecta.&quot;,&quot;findUnresolved&quot;:&quot;Posible coincidencia sin ubicar en la página {0} (salto de línea, columna o diseño especial). Revísala manualmente.&quot;,&quot;findBroad&quot;:&quot;Cubre todo el bloque de texto: revisa el ancho y ajústalo si hace falta.&quot;,&quot;findCovered&quot;:&quot;Ya cubierto por {0}. La marca existente se conserva.&quot;,&quot;findOverlap&quot;:&quot;Se superpone con {0}. La marca existente se conserva.&quot;,&quot;findCapacity&quot;:&quot;Necesita {0} espacio(s) nuevo(s) y solo quedan {1} (máximo 32). Desmarca resultados o marca manualmente.&quot;,&quot;findShow&quot;:&quot;Ver&quot;,&quot;findAddOne&quot;:&quot;Añadir&quot;,&quot;findAddSelected&quot;:&quot;Añadir seleccionados ({0})&quot;,&quot;findSelectAll&quot;:&quot;Seleccionar todo&quot;,&quot;findSelectNone&quot;:&quot;Limpiar selección&quot;,&quot;findClear&quot;:&quot;Borrar búsqueda&quot;,&quot;findAdded&quot;:&quot;Se añadieron {0} marca(s). Puedes deshacer o ajustar cualquier recuadro.&quot;,&quot;findPrivacy&quot;:&quot;La búsqueda se ejecuta localmente en esta pestaña. Las consultas no salen a la red ni a las herramientas de asistente.&quot;,&quot;inspect&quot;:&quot;Revisa todos los recuadros. Abre cada página completa para buscar otras apariciones. El contenido puede cambiar de posición.&quot;,&quot;adjustPage&quot;:&quot;Editar página&quot;,&quot;unmarked&quot;:&quot;Sin marcas. El contenido de esta página quedará visible.&quot;,&quot;after&quot;:&quot;Con marcas&quot;,&quot;approve&quot;:&quot;He revisado estas páginas&quot;,&quot;loss&quot;:&quot;Acepto convertir todas las páginas en imágenes. Se perderán la búsqueda, el texto para lectores de pantalla, los enlaces, las notas y los adjuntos. El archivo puede aumentar de tamaño.&quot;,&quot;prepare&quot;:&quot;Crear y comprobar copia&quot;,&quot;building&quot;:&quot;Creando copia&quot;,&quot;passed&quot;:&quot;Páginas reabiertas · {0}. Zonas negras comprobadas · {1}.&quot;,&quot;noText&quot;:&quot;No se detectó capa de texto&quot;,&quot;noNotes&quot;:&quot;No se detectaron anotaciones ni adjuntos&quot;,&quot;noMeta&quot;:&quot;No se detectaron metadatos de origen&quot;,&quot;warning&quot;:&quot;Revisa los detalles visibles. La comprobación automática puede pasar por alto datos.&quot;,&quot;final&quot;:&quot;He revisado la copia y quiero descargarla.&quot;,&quot;limits&quot;:&quot;No se admiten PDF firmados, cifrados, con capas ni formularios interactivos. Conserva el original.&quot;,&quot;demoTip&quot;:&quot;Repite M1 en las cuatro páginas (la cuenta se desplaza en la página 3) o usa Buscar texto con «Alex Example» para probar coincidencias repetidas y desplazadas.&quot;,&quot;aiNote&quot;:&quot;Las herramientas opcionales comparten números de página, identificadores de marcas y resultados. El asistente puede repetir una marca. La búsqueda local, la revisión, la aprobación y la descarga quedan en tus manos.&quot;,&quot;drop&quot;:&quot;Suelta aquí el archivo PDF&quot;,&quot;open&quot;:&quot;Abrir un PDF&quot;,&quot;undo&quot;:&quot;Deshacer (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Censura&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</template>
+<template id="view-privacy">
+<header><nav class="wrap"><a class="brand" href="/es/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/es/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/#tools">Herramientas</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Espacio privado · Los archivos se quedan en esta pestaña</div>
+<div class="line between"><h1>Verificar la privacidad de un PDF</h1><button id="clear" hidden>Borrar todo</button></div>
+<p class="lead" id="lead">Comprueba qué podría revelar tu PDF antes de compartirlo. Revisa los datos ocultos y crea una copia privada en tu navegador.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>Cancelar</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>Suelta aquí el archivo PDF</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>Elegir PDF</button>
+      <button id="demo" disabled>Probar un ejemplo</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 PDF · 100 páginas · 64 MiB · 100 máscaras por página</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>Qué comprobamos</h2>
+    <ul><li>Posible texto bajo recuadros oscuros</li><li>Metadatos</li><li>Notas y comentarios</li><li>Enlaces</li><li>Adjuntos</li></ul><p class="hint">Revisa los detalles visibles. La comprobación automática puede pasar por alto datos.</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="Página"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">Zoom <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">Original</button><button id="text">Texto extraíble</button><button id="info">Información oculta</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">Marcar zonas</button><button id="trim">Recortar imagen</button>
+          <button id="undo">↶ Deshacer última máscara</button><button id="resetCrop">Quitar recorte</button></div>
+        <p id="drawTip" class="hint">Arrastra o toca dos esquinas para añadir una máscara opaca. Cambia a Recortar imagen para ajustar los bordes.</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="Original"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">He comprobado la legibilidad y los datos privados de esta página.</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">El texto original puede revelar datos cubiertos. Las máscaras y los recortes no cambian este texto. Revisa cada palabra antes de copiar.</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="Texto extraíble"></textarea>
+      <button id="addText">Añadir texto seleccionado</button>
+      <label class="stack">Revisa y edita el fragmento<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>Copiar fragmento</button><span id="copied" role="status"></span>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off" disabled>He revisado el fragmento. Borra el PDF y abre aquí solo el fragmento.</label>
+      <button id="moveText" disabled>Proteger este texto para IA →</button>
+    </section>
+    <section id="properties" hidden><h2>Información oculta</h2><p class="hint">Revisa los detalles visibles. La comprobación automática puede pasar por alto datos.</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>Informe de privacidad</h2>
+      <p class="hint">Revisa los detalles visibles. La comprobación automática puede pasar por alto datos.</p>
+      <div id="findings"></div>
+      <p class="hint">La detección es aproximada. Pueden pasar inadvertidos fondos claros, escaneos, revisiones antiguas y otros datos ocultos. Sin OCR. Revisa también la página visible.</p>
+      <button id="rescan" class="link">Volver a comprobar</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>Copia privada</h2>
+      <p id="blocked" class="alert" hidden>Solo inspección. No se pueden exportar archivos complejos o parcialmente revisados. Conserva el original.</p>
+      <button id="back" class="full" hidden>← Volver a la página</button>
+      <div id="options">
+        <p class="hint">La vista previa omite notas y enlaces. Revisa la copia antes de compartirla.</p>
+        <label class="stack">Intervalo de páginas<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">Mayor detalle · 2600 px</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · solo página actual</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">He revisado la selección. La copia solo conserva píxeles visibles. Se perderán búsqueda, texto accesible, enlaces, notas y adjuntos.</label>
+        <button id="prepare" class="primary full" disabled>Crear y comprobar copia →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>Revisar páginas</h2><p id="proof" class="notice"></p>
+      <p class="hint">Revisa los detalles visibles. La comprobación automática puede pasar por alto datos.</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← Editar página</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Usar un asistente de IA</summary>
+  <p>Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.</p><p>Las herramientas opcionales leen recuentos, categorías y números de página, ajustan páginas y resolución y comprueban un PDF aprobado. Tú controlas el contenido, la aprobación, la copia y la descarga.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Activar el asistente en esta pestaña</label>
+  <p role="status" id="aiStatus">Herramientas del asistente desactivadas.</p>
+  <div class="line"><a href="/es/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">Definiciones de herramientas</a></div>
+</details>
+<section class="learn">
+  <h2>Cómo funciona</h2>
+  <ol><li>Busca texto seleccionable bajo recuadros oscuros. El contorno naranja indica posibles coincidencias. Compáralas con el texto original.</li><li>Comparte menos. Elige solo las páginas, la imagen o el texto que necesites y revísalos localmente antes de usar la IA.</li><li>Reconstruye las páginas como imágenes. Vuelve a abrir el nuevo PDF y comprueba los datos ocultos antes de descargarlo.</li></ol>
+  <p>La detección es aproximada. Pueden pasar inadvertidos fondos claros, escaneos, revisiones antiguas y otros datos ocultos. Sin OCR. Revisa también la página visible.</p>
+  <div class="line"><a href="/es/check-pdf-redaction">Comprobar tachaduras de un PDF</a><a href="/es/remove-pdf-metadata">Eliminar metadatos de un PDF</a><a href="/es/prepare-pdf-for-ai">Preparar un PDF para la IA</a><a href="/es/what-can-ai-read-in-my-pdf">¿Qué puede leer la IA en mi PDF?</a><a href="/es/extract-pdf-section">Extraer una sección del PDF</a><a href="/es/sanitize-pdf">Sanear un PDF</a><a href="/es/privacy">Privacidad</a></div>
+</section>
+</main>
+<main class="wrap" id="txApp" data-preset="title" hidden>
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Espacio privado · El texto se queda en esta pestaña</div>
+ <div class="line"><button id="txHide" aria-pressed="false">Ocultar texto</button><button id="txClear">Borrar todo</button></div>
+</div>
+<h1>Anonimizador privado de texto para IA</h1>
+<p class="lead">Sustituye los datos privados antes de compartir. Pega aquí la respuesta para restaurar los marcadores exactos en tu navegador.</p>
+<p class="hint" id="txReminder">Mantén la pestaña abierta. Al borrar o recargar se pierden las equivalencias. Pueden faltar datos en las sugerencias. El contexto puede identificar a las personas.</p>
+<div class="line txSteps"><span id="txStep1">1 · Original</span><span id="txStep2">2 · Texto protegido</span><span id="txStep3">3 · Respuesta de la IA</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>Cancelar</button></div>
+<div id="txShield" class="panel" hidden><h2>Ocultar texto</h2><p>Solo oculta la pantalla. Pausa el acceso a ella antes de introducir datos privados.</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">Modo <select id="txMode" autocomplete="off"><option value="tokens">Marcadores reversibles</option><option value="erase">Eliminación permanente</option><option value="custom">Sustituciones personalizadas</option></select></label>
+   <div class="line"><a href="/es/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">Anonimizar texto de un PDF ↗</a><button id="txDemo">Probar un ejemplo</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">Correo</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">Teléfono</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">Tarjeta de pago</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">Dirección IP</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">Fecha</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">Importe</label></div>
+  <p class="hint">Selecciona nombres, empresas y direcciones a mano. El ejemplo lleva nombres ya marcados.</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">Original</label></h2><button class="link" id="txEdit" hidden>Editar original y restablecer coincidencias</button></div>
+   <textarea id="txSource" rows="9" placeholder="Pega o escribe texto sin formato" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>Revisar texto →</button>
+   <div id="txManual" hidden>
+    <p class="hint">Selecciona texto en el original, elige una categoría y añádelo. Se distinguen mayúsculas y minúsculas.</p>
+    <div class="line"><select id="txType" aria-label="Categoría"><option value="person">Persona</option><option value="company">Empresa</option><option value="address">Dirección</option><option value="term">Otro</option><option value="email">Correo</option><option value="phone">Teléfono</option><option value="iban">IBAN</option><option value="card">Tarjeta de pago</option><option value="ip">Dirección IP</option><option value="date">Fecha</option><option value="amount">Importe</option></select>
+     <select id="txGroup" aria-label="Nuevo grupo" hidden></select>
+     <button id="txAdd">Añadir selección</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>Todas las coincidencias exactas</label><label class="check"><input type="checkbox" id="txWhole" checked>Palabra completa</label></div>
+    <div class="line between"><h2>Coincidencias</h2><div class="line"><button id="txUndo" aria-label="Deshacer">↶ Deshacer</button><button id="txRedo" aria-label="Rehacer">↷ Rehacer</button></div></div>
+    <p class="hint">Desmarca para conservar. Pulsa un valor para localizarlo. Agrupa las variantes.</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>Texto protegido</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>Selecciona texto en el original, elige una categoría y añádelo. Se distinguen mayúsculas y minúsculas.</p><div id="txTokenHints"><p>Copia solo texto revisado. Pide a la IA que mantenga los marcadores entre corchetes.</p><p>Pega la respuesta en esta pestaña. Revisa los marcadores ausentes, repetidos o modificados antes de restaurar.</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">He revisado lo que voy a compartir.</label>
+    <button class="primary full" id="txFinish" disabled>Confirmar protección →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">Copia solo texto revisado. Pide a la IA que mantenga los marcadores entre corchetes.</p>
+    <button id="txCopy" class="primary full">Copiar texto protegido</button>
+    <button id="txBack" class="full">← Editar original y restablecer coincidencias</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">Respuesta de la IA</label></h2>
+   <p class="hint">Pega la respuesta en esta pestaña. Revisa los marcadores ausentes, repetidos o modificados antes de restaurar.</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">Solo se restauran los marcadores exactos. Comprueba los nombres, la posición de los marcadores y el texto sin resolver.</p>
+   <button class="full" id="txRestore" disabled>Restaurar datos originales →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">He comprobado los datos restaurados.</label>
+    <button class="primary full" id="txCopyFinal" disabled>Copiar texto restaurado</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>Usar un asistente de IA</summary>
+ <p>Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.</p><p>Las herramientas opcionales configuran el espacio vacío, ejecutan controles y leen recuentos. Solo tú apruebas, copias o restauras. Los comandos no reciben texto ni equivalencias.</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">Activar el asistente en esta pestaña</label>
+ <p role="status" id="txAIStatus">Herramientas del asistente desactivadas.</p>
+ <div class="line"><a href="/es/help/anonymize-text" target="_blank" rel="noopener noreferrer">Guía rápida ↗</a><a href="/es/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Definiciones de herramientas ↗</a></div>
+</details>
+<section class="learn"><h2>Cómo funciona</h2><ol><li>Selecciona nombres, empresas y direcciones a mano. El ejemplo lleva nombres ya marcados.</li><li>Selecciona texto en el original, elige una categoría y añádelo. Se distinguen mayúsculas y minúsculas.</li><li>Copia solo texto revisado. Pide a la IA que mantenga los marcadores entre corchetes.</li><li>Pega la respuesta en esta pestaña. Revisa los marcadores ausentes, repetidos o modificados antes de restaurar.</li><li>Solo se restauran los marcadores exactos. Comprueba los nombres, la posición de los marcadores y el texto sin resolver.</li></ol>
+ <p>Pueden faltar datos en las sugerencias. El contexto puede identificar a las personas. Solo oculta la pantalla. Pausa el acceso a ella antes de introducir datos privados.</p>
+ <div class="line"><a href="/es/remove-personal-information-from-text">Quitar datos personales del texto</a><a href="/es/anonymize-text-for-ai">Anonimizar texto para IA</a><a href="/es/anonymize-text-for-chatgpt">Anonimizar texto para ChatGPT</a><a href="/es/replace-names-in-text">Reemplazar nombres en un texto</a><a href="/es/redact-text-online">Tachar texto en línea</a><a href="/es/remove-emails-and-phone-numbers">Eliminar correos y teléfonos</a><a href="/es/anonymize-pdf-text">Anonimizar texto de un PDF</a><a href="/es/restore-anonymized-text">Restaurar datos originales</a><a href="/es/privacy">Privacidad</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;Espacio privado · El texto se queda en esta pestaña&quot;,&quot;help&quot;:&quot;Guía rápida&quot;,&quot;tools&quot;:&quot;Herramientas&quot;,&quot;privacy&quot;:&quot;Privacidad&quot;,&quot;clear&quot;:&quot;Borrar todo&quot;,&quot;demo&quot;:&quot;Probar un ejemplo&quot;,&quot;cancel&quot;:&quot;Cancelar&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;assistant&quot;:&quot;Usar un asistente de IA&quot;,&quot;observe&quot;:&quot;Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.&quot;,&quot;enable&quot;:&quot;Activar el asistente en esta pestaña&quot;,&quot;on&quot;:&quot;Herramientas activas. Verás los cambios aquí.&quot;,&quot;off&quot;:&quot;Herramientas del asistente desactivadas.&quot;,&quot;fallback&quot;:&quot;Este navegador no admite herramientas directas. Usa los controles normales.&quot;,&quot;commands&quot;:&quot;Definiciones de herramientas&quot;,&quot;exampleNote&quot;:&quot;Ejemplo ficticio con datos preseleccionados.&quot;,&quot;how&quot;:&quot;Cómo funciona&quot;,&quot;searching&quot;:&quot;Buscando texto&quot;,&quot;wholeWord&quot;:&quot;Palabra completa&quot;,&quot;title&quot;:&quot;Anonimizador privado de texto para IA&quot;,&quot;personal&quot;:&quot;Quitar datos personales del texto&quot;,&quot;ai&quot;:&quot;Anonimizar texto para IA&quot;,&quot;chat&quot;:&quot;Anonimizar texto para ChatGPT&quot;,&quot;names&quot;:&quot;Reemplazar nombres en un texto&quot;,&quot;redact&quot;:&quot;Tachar texto en línea&quot;,&quot;contacts&quot;:&quot;Eliminar correos y teléfonos&quot;,&quot;pdf&quot;:&quot;Anonimizar texto de un PDF&quot;,&quot;restore&quot;:&quot;Restaurar datos originales&quot;,&quot;titleTip&quot;:&quot;Sustituye los datos privados antes de compartir. Pega aquí la respuesta para restaurar los marcadores exactos en tu navegador.&quot;,&quot;personalTip&quot;:&quot;Busca identificadores habituales y marca los datos personales a mano. Revisa lo eliminado antes de copiar.&quot;,&quot;aiTip&quot;:&quot;Evita incluir nombres y contactos en tu consulta. Comparte solo el texto revisado.&quot;,&quot;chatTip&quot;:&quot;Prepara tu consulta localmente. Pide a ChatGPT que conserve los marcadores y pega aquí la respuesta.&quot;,&quot;namesTip&quot;:&quot;Selecciona un nombre y sustituye coincidencias exactas. Agrupa variantes de la misma persona con marcadores distintos.&quot;,&quot;redactTip&quot;:&quot;Revisa las tachaduras permanentes y descarta el original y su historial en esta pestaña.&quot;,&quot;contactsTip&quot;:&quot;Revisa los correos y teléfonos sugeridos. Desmarca los que quieras conservar.&quot;,&quot;pdfTip&quot;:&quot;Abre el verificador de privacidad de PDF. Revisa un fragmento allí y elige protegerlo en la misma pestaña.&quot;,&quot;restoreTip&quot;:&quot;Usa la pestaña donde protegiste el texto. Una nueva no puede restaurar marcadores anteriores. Prueba el ejemplo.&quot;,&quot;hide&quot;:&quot;Ocultar texto&quot;,&quot;show&quot;:&quot;Mostrar texto&quot;,&quot;screenHint&quot;:&quot;Solo oculta la pantalla. Pausa el acceso a ella antes de introducir datos privados.&quot;,&quot;lifetime&quot;:&quot;Mantén la pestaña abierta. Al borrar o recargar se pierden las equivalencias.&quot;,&quot;limits&quot;:&quot;Pueden faltar datos en las sugerencias. El contexto puede identificar a las personas.&quot;,&quot;mode&quot;:&quot;Modo&quot;,&quot;tokens&quot;:&quot;Marcadores reversibles&quot;,&quot;erase&quot;:&quot;Eliminación permanente&quot;,&quot;custom&quot;:&quot;Sustituciones personalizadas&quot;,&quot;email&quot;:&quot;Correo&quot;,&quot;phone&quot;:&quot;Teléfono&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;Tarjeta de pago&quot;,&quot;ip&quot;:&quot;Dirección IP&quot;,&quot;date&quot;:&quot;Fecha&quot;,&quot;amount&quot;:&quot;Importe&quot;,&quot;person&quot;:&quot;Persona&quot;,&quot;company&quot;:&quot;Empresa&quot;,&quot;address&quot;:&quot;Dirección&quot;,&quot;term&quot;:&quot;Otro&quot;,&quot;protected&quot;:&quot;Texto protegido&quot;,&quot;reply&quot;:&quot;Respuesta de la IA&quot;,&quot;paste&quot;:&quot;Pega o escribe texto sin formato&quot;,&quot;scan&quot;:&quot;Revisar texto&quot;,&quot;manual&quot;:&quot;Selecciona nombres, empresas y direcciones a mano. El ejemplo lleva nombres ya marcados.&quot;,&quot;edit&quot;:&quot;Editar original y restablecer coincidencias&quot;,&quot;selectTip&quot;:&quot;Selecciona texto en el original, elige una categoría y añádelo. Se distinguen mayúsculas y minúsculas.&quot;,&quot;category&quot;:&quot;Categoría&quot;,&quot;group&quot;:&quot;Nuevo grupo&quot;,&quot;add&quot;:&quot;Añadir selección&quot;,&quot;all&quot;:&quot;Todas las coincidencias exactas&quot;,&quot;matches&quot;:&quot;Coincidencias&quot;,&quot;matchHint&quot;:&quot;Desmarca para conservar. Pulsa un valor para localizarlo. Agrupa las variantes.&quot;,&quot;undo&quot;:&quot;Deshacer&quot;,&quot;redo&quot;:&quot;Rehacer&quot;,&quot;approve&quot;:&quot;He revisado lo que voy a compartir.&quot;,&quot;finish&quot;:&quot;Confirmar protección&quot;,&quot;eraseHint&quot;:&quot;Al confirmar se descartan el original y el historial. No se puede restaurar.&quot;,&quot;customHint&quot;:&quot;Escribe una sustitución para cada valor marcado. Al confirmar se descarta el original sin posibilidad de restaurarlo.&quot;,&quot;step2&quot;:&quot;Copia solo texto revisado. Pide a la IA que mantenga los marcadores entre corchetes.&quot;,&quot;step3&quot;:&quot;Pega la respuesta en esta pestaña. Revisa los marcadores ausentes, repetidos o modificados antes de restaurar.&quot;,&quot;copy&quot;:&quot;Copiar texto protegido&quot;,&quot;copied&quot;:&quot;Copiado&quot;,&quot;matched&quot;:&quot;Exactos&quot;,&quot;missing&quot;:&quot;Ausentes&quot;,&quot;extra&quot;:&quot;Copias extra&quot;,&quot;unknown&quot;:&quot;Desconocidos&quot;,&quot;integrity&quot;:&quot;Solo se restauran los marcadores exactos. Comprueba los nombres, la posición de los marcadores y el texto sin resolver.&quot;,&quot;final&quot;:&quot;He comprobado los datos restaurados.&quot;,&quot;copyFinal&quot;:&quot;Copiar texto restaurado&quot;,&quot;capacity&quot;:&quot;Máximo de 60 000 caracteres, 500 coincidencias y 120 000 caracteres de respuesta. Prueba con menos texto o categorías.&quot;,&quot;overlap&quot;:&quot;Selección superpuesta. Selecciona la coincidencia completa o deshazla antes.&quot;,&quot;aiNote&quot;:&quot;Las herramientas opcionales configuran el espacio vacío, ejecutan controles y leen recuentos. Solo tú apruebas, copias o restauras. Los comandos no reciben texto ni equivalencias.&quot;,&quot;transfer&quot;:&quot;Proteger este texto para IA&quot;,&quot;transferNote&quot;:&quot;He revisado el fragmento. Borra el PDF y abre aquí solo el fragmento.&quot;}</template>
+</main>
+
+<template id="strings">{&quot;private&quot;:&quot;Espacio privado · Los archivos se quedan en esta pestaña&quot;,&quot;help&quot;:&quot;Guía rápida&quot;,&quot;tools&quot;:&quot;Herramientas&quot;,&quot;privacy&quot;:&quot;Privacidad&quot;,&quot;clear&quot;:&quot;Borrar todo&quot;,&quot;demo&quot;:&quot;Probar un ejemplo&quot;,&quot;cancel&quot;:&quot;Cancelar&quot;,&quot;download&quot;:&quot;Descargar PDF&quot;,&quot;page&quot;:&quot;Página&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;loading&quot;:&quot;Abriendo…&quot;,&quot;checking&quot;:&quot;Comprobando PDF&quot;,&quot;startup&quot;:&quot;No se pudo abrir el espacio. Recarga la página.&quot;,&quot;invalid&quot;:&quot;No se pudo abrir el archivo.&quot;,&quot;failure&quot;:&quot;No se pudo verificar el PDF. Prueba con archivos más pequeños u otro documento.&quot;,&quot;encrypted&quot;:&quot;PDF protegido. Usa una copia desbloqueada.&quot;,&quot;unsupported&quot;:&quot;Archivo o contenido incrustado incompatible.&quot;,&quot;assistant&quot;:&quot;Usar un asistente de IA&quot;,&quot;observe&quot;:&quot;Un asistente con acceso al navegador o a la pantalla puede ver datos privados. Practica con el ejemplo, corta el acceso y abre tus archivos en una pestaña nueva.&quot;,&quot;enable&quot;:&quot;Activar el asistente en esta pestaña&quot;,&quot;on&quot;:&quot;Herramientas activas. Verás los cambios aquí.&quot;,&quot;off&quot;:&quot;Herramientas del asistente desactivadas.&quot;,&quot;fallback&quot;:&quot;Este navegador no admite herramientas directas. Usa los controles normales.&quot;,&quot;commands&quot;:&quot;Definiciones de herramientas&quot;,&quot;exampleNote&quot;:&quot;Solo archivos de ejemplo. Sin documentos personales.&quot;,&quot;mark&quot;:&quot;Marcar zonas&quot;,&quot;remove&quot;:&quot;Quitar aquí&quot;,&quot;one&quot;:&quot;Elige un solo PDF.&quot;,&quot;how&quot;:&quot;Cómo funciona&quot;,&quot;prepare&quot;:&quot;Crear y comprobar copia&quot;,&quot;noMeta&quot;:&quot;No se detectaron metadatos de origen&quot;,&quot;noNotes&quot;:&quot;No se detectaron anotaciones ni adjuntos&quot;,&quot;noText&quot;:&quot;No se detectó capa de texto&quot;,&quot;review&quot;:&quot;Revisar páginas&quot;,&quot;building&quot;:&quot;Creando copia&quot;,&quot;adjustPage&quot;:&quot;Editar página&quot;,&quot;range&quot;:&quot;Intervalo de páginas&quot;,&quot;rangeError&quot;:&quot;Revisa los números de página. Usa un intervalo como 1-3, 5.&quot;,&quot;warning&quot;:&quot;Revisa los detalles visibles. La comprobación automática puede pasar por alto datos.&quot;,&quot;draw&quot;:&quot;Arrastra o toca dos esquinas para añadir una máscara opaca. Cambia a Recortar imagen para ajustar los bordes.&quot;,&quot;cropMode&quot;:&quot;Recortar imagen&quot;,&quot;cropReset&quot;:&quot;Quitar recorte&quot;,&quot;cropTip&quot;:&quot;Arrastra o toca dos esquinas para fijar el recorte. Esc para cancelar.&quot;,&quot;bounds&quot;:&quot;Termina el rectángulo dentro de la imagen o cancélalo.&quot;,&quot;second&quot;:&quot;Elige la esquina opuesta. Esc para cancelar.&quot;,&quot;checked&quot;:&quot;He comprobado la legibilidad y los datos privados de esta página.&quot;,&quot;transfer&quot;:&quot;Proteger este texto para IA&quot;,&quot;transferNote&quot;:&quot;He revisado el fragmento. Borra el PDF y abre aquí solo el fragmento.&quot;,&quot;drop&quot;:&quot;Suelta aquí el archivo PDF&quot;,&quot;title&quot;:&quot;Verificar la privacidad de un PDF&quot;,&quot;leaks&quot;:&quot;Comprobar tachaduras de un PDF&quot;,&quot;strip&quot;:&quot;Eliminar metadatos de un PDF&quot;,&quot;prepareAI&quot;:&quot;Preparar un PDF para la IA&quot;,&quot;readAI&quot;:&quot;¿Qué puede leer la IA en mi PDF?&quot;,&quot;section&quot;:&quot;Extraer una sección del PDF&quot;,&quot;sanitize&quot;:&quot;Sanear un PDF&quot;,&quot;titleTip&quot;:&quot;Comprueba qué podría revelar tu PDF antes de compartirlo. Revisa los datos ocultos y crea una copia privada en tu navegador.&quot;,&quot;leaksTip&quot;:&quot;Busca texto seleccionable bajo recuadros oscuros. El contorno naranja indica posibles coincidencias. Compáralas con el texto original.&quot;,&quot;stripTip&quot;:&quot;Revisa el autor y los datos incrustados. Reconstruye las páginas elegidas sin los metadatos originales.&quot;,&quot;prepareAITip&quot;:&quot;Comparte menos. Elige solo las páginas, la imagen o el texto que necesites y revísalos localmente antes de usar la IA.&quot;,&quot;readAITip&quot;:&quot;Compara el texto extraído con la página visible. Las herramientas de IA también pueden leer imágenes e interpretar el archivo de distintas maneras.&quot;,&quot;sectionTip&quot;:&quot;Elige una página y dibuja un recorte. Revisa los bordes antes de guardar el PNG o cambia a PDF.&quot;,&quot;sanitizeTip&quot;:&quot;Reconstruye las páginas como imágenes. Vuelve a abrir el nuevo PDF y comprueba los datos ocultos antes de descargarlo.&quot;,&quot;choose&quot;:&quot;Elegir PDF&quot;,&quot;report&quot;:&quot;Informe de privacidad&quot;,&quot;info&quot;:&quot;Información oculta&quot;,&quot;text&quot;:&quot;Texto extraíble&quot;,&quot;output&quot;:&quot;Copia privada&quot;,&quot;again&quot;:&quot;Volver a comprobar&quot;,&quot;metadata&quot;:&quot;Metadatos&quot;,&quot;comments&quot;:&quot;Notas y comentarios&quot;,&quot;links&quot;:&quot;Enlaces&quot;,&quot;attachments&quot;:&quot;Adjuntos&quot;,&quot;covers&quot;:&quot;Posible texto bajo recuadros oscuros&quot;,&quot;images&quot;:&quot;Páginas con imágenes&quot;,&quot;emptyText&quot;:&quot;Sin texto extraído&quot;,&quot;outside&quot;:&quot;Recorte o contenido fuera de página&quot;,&quot;forms&quot;:&quot;Campos de formulario&quot;,&quot;layers&quot;:&quot;Capas&quot;,&quot;signed&quot;:&quot;Indicios de firma&quot;,&quot;overlay&quot;:&quot;Anotaciones complejas&quot;,&quot;actions&quot;:&quot;Acciones&quot;,&quot;partial&quot;:&quot;Revisión incompleta&quot;,&quot;textWarning&quot;:&quot;El texto original puede revelar datos cubiertos. Las máscaras y los recortes no cambian este texto. Revisa cada palabra antes de copiar.&quot;,&quot;excerpt&quot;:&quot;Añadir texto seleccionado&quot;,&quot;draft&quot;:&quot;Revisa y edita el fragmento&quot;,&quot;copy&quot;:&quot;Copiar fragmento&quot;,&quot;detail&quot;:&quot;Mayor detalle · 2600 px&quot;,&quot;image&quot;:&quot;PNG · solo página actual&quot;,&quot;approve&quot;:&quot;He revisado la selección. La copia solo conserva píxeles visibles. Se perderán búsqueda, texto accesible, enlaces, notas y adjuntos.&quot;,&quot;blocked&quot;:&quot;Solo inspección. No se pueden exportar archivos complejos o parcialmente revisados. Conserva el original.&quot;,&quot;limits&quot;:&quot;La detección es aproximada. Pueden pasar inadvertidos fondos claros, escaneos, revisiones antiguas y otros datos ocultos. Sin OCR. Revisa también la página visible.&quot;,&quot;capacity&quot;:&quot;1 PDF · 100 páginas · 64 MiB · 100 máscaras por página&quot;,&quot;aiNote&quot;:&quot;Las herramientas opcionales leen recuentos, categorías y números de página, ajustan páginas y resolución y comprueban un PDF aprobado. Tú controlas el contenido, la aprobación, la copia y la descarga.&quot;,&quot;demoTip&quot;:&quot;Prueba la página 1. Compara el recuadro negro con el texto extraído. Revisa el autor y el adjunto. Crea y revisa una copia de la página 2.&quot;,&quot;characters&quot;:&quot;Caracteres extraíbles&quot;,&quot;undoMask&quot;:&quot;Deshacer última máscara&quot;,&quot;pick&quot;:&quot;Elige una herramienta y arrastra o toca dos esquinas. Vuelve a tocar la herramienta para desplazarte.&quot;,&quot;back&quot;:&quot;Volver a la página&quot;,&quot;checklist&quot;:&quot;Qué comprobamos&quot;,&quot;omitted&quot;:&quot;La vista previa omite notas y enlaces. Revisa la copia antes de compartirla.&quot;}</template>
+<noscript>JavaScript</noscript>
+</template>
+<noscript>JavaScript</noscript></body></html>

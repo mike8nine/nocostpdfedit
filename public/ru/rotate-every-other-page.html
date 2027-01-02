@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Повернуть каждую вторую страницу PDF · nocostpdfedit</title>
+<meta name="description" content="Соедините стороны листов, исправьте порядок и сохраните один PDF. Вся обработка идёт в этой вкладке.">
+<link rel="canonical" href="https://nocostpdfedit.com/ru/rotate-every-other-page">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/rotate-every-other-page">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/rotate-every-other-page">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/rotate-every-other-page">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/rotate-every-other-page">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/rotate-every-other-page">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/rotate-every-other-page">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/rotate-every-other-page">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/rotate-every-other-page">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/rotate-every-other-page">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/rotate-every-other-page">
+<link rel="help" href="/ru/help/merge-double-sided-scans">
+<link rel="alternate" type="text/markdown" href="/ru/help/merge-double-sided-scans.md">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=175e7273c3747205">
+<link rel="stylesheet" href="/scan-tools/workspace.css?v=175e7273c3747205" id="scanCSS">
+<link rel="stylesheet" href="/batch/workspace.css?v=175e7273c3747205" media="not all" id="batchCSS">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=175e7273c3747205" media="not all" id="privacyCSS">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=175e7273c3747205" media="not all" id="textCSS">
+<script type="module" src="/scan-tools/app.js?v=175e7273c3747205"></script>
+</head>
+<body data-kind="turnEven">
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/merge-double-sided-scans" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main id="scans" class="wrap">
+<div class="line between top"><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Приватный режим · Файлы остаются в этой вкладке</div>
+<div class="line"><button id="cover" aria-pressed="false">Скрыть файлы</button><button id="clear">Очистить всё</button></div></div>
+<h1>Повернуть каждую вторую страницу PDF</h1>
+<p class="lead">Соедините стороны листов, исправьте порядок и сохраните один PDF. Вся обработка идёт в этой вкладке.</p>
+<div class="line between" id="progress"><p id="status" role="status" aria-live="polite"></p><button id="cancel" hidden>Отменить</button></div>
+<p class="notice" id="shield" hidden>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p>
+<div id="inside">
+<section class="panel setup" id="setup">
+ <div class="line between"><label class="line">Режим <select id="mode" autocomplete="off"><option value="two">Два PDF</option><option value="one">Один PDF, сначала лицевые, затем оборотные</option><option value="images">Две группы изображений</option><option value="mixed">Один PDF с чередованием сторон</option></select></label><button id="demo" disabled>Открыть пример</button></div>
+ <div id="slots">
+  <input type="file" id="input0" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong id="name0">Лицевые</strong><span id="file0">Выбрать PDF</span></button><input type="file" id="input1" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong id="name1">Оборотные</strong><span id="file1">Выбрать PDF</span></button>
+ </div>
+ <div class="line" id="splitRow" hidden><label>Число лицевых сторон <input id="split" type="number" min="1" max="99" inputmode="numeric" placeholder="Авто" autocomplete="off"></label><small>Укажите число лицевых сторон до первой оборотной. Автоматически берётся половина с округлением вверх.</small></div>
+ <div class="stacks"><div class="stack"><strong>Лицевые</strong><label class="check"><input id="reverse0" type="checkbox" autocomplete="off">Обратный порядок</label><label>Повернуть <select id="rot0" autocomplete="off"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></div><div class="stack"><strong>Оборотные</strong><label class="check"><input id="reverse1" type="checkbox" autocomplete="off">Обратный порядок</label><label>Повернуть <select id="rot1" autocomplete="off"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></div></div>
+ <div id="illustration" aria-hidden="true"></div>
+ <p class="hint">Если первым отсканирован оборот последнего листа, измените порядок оборотных сторон на обратный. На схеме три листа для примера.</p>
+ <div class="line between footer"><span class="hint">Всего до 100 страниц и 64 МиБ. PDF или JPG / PNG.</span><button class="primary" id="start" disabled>Просмотр →</button></div>
+</section>
+<section id="review" hidden>
+ <div id="summary" class="panel">
+  <div class="line between"><h2 id="totals"></h2><button id="reset">Настройки стопок</button></div>
+  <div class="line" id="warnings"></div>
+  <p class="hint">Проверьте первый и последний лист и все пары между ними. Перетащите для обмена, перемещайте стрелками или нажмите для увеличения.</p>
+  <p class="warning" id="missing" hidden>Если стороны нет, вставьте пустую страницу или выберите «Пропустить сторону» на нужном листе. Следующие сканы сдвинутся вниз. На каждом листе нужен реальный скан.</p>
+  <p class="hint" id="omitted"></p>
+ </div>
+ <div class="work">
+  <section class="panel sheets">
+   <div class="line between"><h2>Порядок страниц</h2><div class="line"><button id="undo">Отменить</button><button id="redo">Повторить</button></div></div>
+   <div class="columns"><span>Лицевые</span><span>Оборотные</span></div>
+   <div id="pairs"></div>
+  </section>
+  <section class="panel focus">
+   <div class="line between"><label>Лист <select id="sheet" autocomplete="off"></select></label>
+    <div class="line"><button id="prev" aria-label="Вверх">←</button><button id="next" aria-label="Вниз">→</button></div>
+   </div>
+   <div id="large" class="stacks"><div><h2>Лицевые</h2><div class="sideView" id="view0"></div></div><div><h2>Оборотные</h2><div class="sideView" id="view1"></div></div></div>
+   <div class="line between editing"><button id="swap">⇄ Поменять стороны</button><label class="check"><input type="checkbox" id="looked" autocomplete="off">Проверено</label></div>
+   <details class="editing"><summary>Настройки стопок</summary><div class="stacks"><div class="line"><strong>Лицевые</strong><button id="reverseBulk0">Обратный порядок</button><button id="rotateStackBulk0">Повернуть 90°</button></div><div class="line"><strong>Оборотные</strong><button id="reverseBulk1">Обратный порядок</button><button id="rotateStackBulk1">Повернуть 90°</button></div></div></details>
+   <div class="complete">
+    <p id="checks" class="hint"></p>
+    <label class="check"><input type="checkbox" id="approve" autocomplete="off">Я проверил(а) порядок, повороты, пустые страницы и пропуски.</label>
+    <button id="verify" class="primary full" disabled>Создать и проверить PDF →</button>
+    <div id="output" hidden>
+     <p class="notice" id="passed"></p>
+     <button id="checkCopy">Просмотр · PDF</button>
+     <a id="download" class="primary button" download="double-sided.pdf" hidden>Скачать PDF</a>
+     <details>
+      <summary>Продолжить в другом приватном инструменте</summary>
+      <p>В этой вкладке передаётся только итоговый PDF. Инструмент закроется, доступ ассистента отключится. Сначала сохраните копию.</p>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off">Содержимое файла проверено.</label>
+      <div class="line" id="targets"><button data-next="privacy">Проверка конфиденциальности PDF →</button><button data-next="batch">Скрыть данные на нескольких страницах PDF →</button><button data-next="fit">Соберите один PDF с ограничением размера →</button></div>
+     </details>
+    </div>
+   </div>
+  </section>
+ </div>
+</section>
+<dialog id="zoomBox">
+ <div class="line between"><strong id="zoomTitle"></strong><button id="close">Закрыть</button></div>
+ <div class="line" id="zoomControls"><button id="zprev" aria-label="Вверх">←</button><select id="zpage" aria-label="Страница"></select><button id="znext" aria-label="Вниз">→</button>
+ <label>Масштаб <select id="scale"><option>100%</option><option>150%</option><option>200%</option><option>300%</option></select></label></div>
+ <div id="scroll"><canvas id="zoomCanvas"></canvas></div>
+</dialog>
+</div>
+<details class="panel" id="assistant">
+ <summary>Работа с ИИ-помощником</summary>
+ <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p>Дополнительные инструменты возвращают настройки, счётчики и ход работы. Они не могут читать страницы, выбирать файлы, подтверждать, скачивать или передавать их.</p>
+ <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Разрешить инструменты помощника в этой вкладке</label>
+ <p role="status" id="aiStatus">Инструменты помощника выключены.</p>
+ <div class="line"><a href="/ru/help/merge-double-sided-scans" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/help/merge-double-sided-scans.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Описание инструментов ↗</a></div>
+</details>
+<section class="learn"><h2>Как это работает</h2><ol><li>Лицевые + Оборотные · Если первым отсканирован оборот последнего листа, измените порядок оборотных сторон на обратный. На схеме три листа для примера.</li><li>Просмотр → Проверьте первый и последний лист и все пары между ними. Перетащите для обмена, перемещайте стрелками или нажмите для увеличения.</li><li>Если стороны нет, вставьте пустую страницу или выберите «Пропустить сторону» на нужном листе. Следующие сканы сдвинутся вниз. На каждом листе нужен реальный скан.</li><li>Я проверил(а) порядок, повороты, пустые страницы и пропуски. → Создать и проверить PDF → Скачать PDF</li></ol>
+<p>Подписанные, зашифрованные PDF и формы для заполнения не поддерживаются. Закладки и метаданные могут измениться. Инструмент не удаляет конфиденциальные данные. PDF с аннотациями или ссылками не поддерживаются. Предупреждения приблизительны. Без OCR. Сохранённые страницы сравниваются с предпросмотром. Только вы можете подтвердить порядок чтения.</p><div class="line"><a href="/ru/merge-double-sided-scans">Объединить двусторонние сканы</a><a href="/ru/merge-odd-even-pdf">Объединить чётные и нечётные страницы PDF</a><a href="/ru/interleave-pdf">Чередовать страницы PDF</a><a href="/ru/alternate-mix-pdf">Чередовать страницы из двух PDF</a><a href="/ru/merge-front-back-scans">Объединить сканы лицевых и оборотных сторон</a><a href="/ru/reverse-even-pages-pdf">Изменить порядок чётных страниц на обратный</a><a href="/ru/single-sided-scanner-to-double-sided-pdf">Двусторонний PDF с одностороннего сканера</a><a href="/ru/privacy">Конфиденциальность</a></div></section>
+<template id="strings">{&quot;private&quot;:&quot;Приватный режим · Файлы остаются в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;download&quot;:&quot;Скачать PDF&quot;,&quot;page&quot;:&quot;Страница&quot;,&quot;zoom&quot;:&quot;Масштаб&quot;,&quot;rotate&quot;:&quot;Повернуть&quot;,&quot;close&quot;:&quot;Закрыть&quot;,&quot;up&quot;:&quot;Вверх&quot;,&quot;down&quot;:&quot;Вниз&quot;,&quot;order&quot;:&quot;Порядок страниц&quot;,&quot;loading&quot;:&quot;Открытие…&quot;,&quot;building&quot;:&quot;Объединение страниц…&quot;,&quot;checking&quot;:&quot;Проверка PDF&quot;,&quot;cancelled&quot;:&quot;Отменено. Файлы остались на месте.&quot;,&quot;failure&quot;:&quot;Не удалось проверить PDF. Попробуйте файлы поменьше или другой документ.&quot;,&quot;startup&quot;:&quot;Не удалось загрузить инструмент. Обновите страницу.&quot;,&quot;invalid&quot;:&quot;Не удалось открыть файл.&quot;,&quot;encrypted&quot;:&quot;PDF защищён паролем. Выберите разблокированную копию.&quot;,&quot;signed&quot;:&quot;Подписанный PDF. Храните подписанный оригинал отдельно.&quot;,&quot;form&quot;:&quot;Интерактивная форма. Выберите неинтерактивную копию.&quot;,&quot;unsupported&quot;:&quot;Файл или вложенные данные не поддерживаются.&quot;,&quot;large&quot;:&quot;Изображение слишком велико для устройства.&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Только примеры. Без личных документов.&quot;,&quot;limits&quot;:&quot;Подписанные, зашифрованные PDF и формы для заполнения не поддерживаются. Закладки и метаданные могут измениться. Инструмент не удаляет конфиденциальные данные.&quot;,&quot;mode&quot;:&quot;Режим&quot;,&quot;undo&quot;:&quot;Отменить&quot;,&quot;redo&quot;:&quot;Повторить&quot;,&quot;hide&quot;:&quot;Скрыть файлы&quot;,&quot;show&quot;:&quot;Показать файлы&quot;,&quot;pages&quot;:&quot;Страницы&quot;,&quot;consent&quot;:&quot;Содержимое файла проверено.&quot;,&quot;reviewed&quot;:&quot;Проверено&quot;,&quot;title&quot;:&quot;Объединить двусторонние сканы&quot;,&quot;odd&quot;:&quot;Объединить чётные и нечётные страницы PDF&quot;,&quot;interleave&quot;:&quot;Чередовать страницы PDF&quot;,&quot;alternate&quot;:&quot;Чередовать страницы из двух PDF&quot;,&quot;frontBack&quot;:&quot;Объединить сканы лицевых и оборотных сторон&quot;,&quot;reverseEven&quot;:&quot;Изменить порядок чётных страниц на обратный&quot;,&quot;turnEven&quot;:&quot;Повернуть каждую вторую страницу PDF&quot;,&quot;simplex&quot;:&quot;Двусторонний PDF с одностороннего сканера&quot;,&quot;lead&quot;:&quot;Соедините стороны листов, исправьте порядок и сохраните один PDF. Вся обработка идёт в этой вкладке.&quot;,&quot;two&quot;:&quot;Два PDF&quot;,&quot;one&quot;:&quot;Один PDF, сначала лицевые, затем оборотные&quot;,&quot;images&quot;:&quot;Две группы изображений&quot;,&quot;mixed&quot;:&quot;Один PDF с чередованием сторон&quot;,&quot;front&quot;:&quot;Лицевые&quot;,&quot;back&quot;:&quot;Оборотные&quot;,&quot;split&quot;:&quot;Число лицевых сторон&quot;,&quot;splitHint&quot;:&quot;Укажите число лицевых сторон до первой оборотной. Автоматически берётся половина с округлением вверх.&quot;,&quot;auto&quot;:&quot;Авто&quot;,&quot;reverse&quot;:&quot;Обратный порядок&quot;,&quot;orderHint&quot;:&quot;Если первым отсканирован оборот последнего листа, измените порядок оборотных сторон на обратный. На схеме три листа для примера.&quot;,&quot;capacity&quot;:&quot;Всего до 100 страниц и 64 МиБ. PDF или JPG / PNG.&quot;,&quot;reviewHint&quot;:&quot;Проверьте первый и последний лист и все пары между ними. Перетащите для обмена, перемещайте стрелками или нажмите для увеличения.&quot;,&quot;mismatch&quot;:&quot;Если стороны нет, вставьте пустую страницу или выберите «Пропустить сторону» на нужном листе. Следующие сканы сдвинутся вниз. На каждом листе нужен реальный скан.&quot;,&quot;settings&quot;:&quot;Настройки стопок&quot;,&quot;sheet&quot;:&quot;Лист&quot;,&quot;swap&quot;:&quot;Поменять стороны&quot;,&quot;blank&quot;:&quot;Пустая страница&quot;,&quot;gap&quot;:&quot;Пропустить сторону&quot;,&quot;exclude&quot;:&quot;Исключить&quot;,&quot;blankFlag&quot;:&quot;Возможно, пустая&quot;,&quot;duplicate&quot;:&quot;Возможный повтор&quot;,&quot;mixedSize&quot;:&quot;Другой размер&quot;,&quot;turned&quot;:&quot;Проверить поворот&quot;,&quot;annotation&quot;:&quot;PDF с аннотациями или ссылками не поддерживаются.&quot;,&quot;safety&quot;:&quot;Предупреждения приблизительны. Без OCR. Сохранённые страницы сравниваются с предпросмотром. Только вы можете подтвердить порядок чтения.&quot;,&quot;imagesOnly&quot;:&quot;Выбирайте только изображения JPG или PNG.&quot;,&quot;approve&quot;:&quot;Я проверил(а) порядок, повороты, пустые страницы и пропуски.&quot;,&quot;verify&quot;:&quot;Создать и проверить PDF&quot;,&quot;passed&quot;:&quot;Число страниц, размеры, поворот и изображения страниц проверены.&quot;,&quot;continue&quot;:&quot;Продолжить в другом приватном инструменте&quot;,&quot;moveNote&quot;:&quot;В этой вкладке передаётся только итоговый PDF. Инструмент закроется, доступ ассистента отключится. Сначала сохраните копию.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты возвращают настройки, счётчики и ход работы. Они не могут читать страницы, выбирать файлы, подтверждать, скачивать или передавать их.&quot;,&quot;how&quot;:&quot;Как это работает&quot;,&quot;oneFile&quot;:&quot;Выберите один PDF.&quot;,&quot;choose&quot;:&quot;Выбрать PDF&quot;,&quot;preview&quot;:&quot;Просмотр&quot;,&quot;batchTool&quot;:&quot;Скрыть данные на нескольких страницах PDF&quot;,&quot;fitTool&quot;:&quot;Соберите один PDF с ограничением размера&quot;,&quot;privacyTool&quot;:&quot;Проверка конфиденциальности PDF&quot;}</template>
+</main>
+<template id="view-fit">
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>Приватный режим · Файлы остаются в этой вкладке</div>
+<h1>Соберите один PDF с ограничением размера</h1>
+<p class="lead">Объедините PDF и фотографии в любом порядке. Задайте лимит, сохраните чёткость важных страниц и проверьте результат перед скачиванием.</p>
+<div class="layout">
+<section class="panel source" id="drop" aria-labelledby="orderTitle">
+  <div class="line between"><h2 id="orderTitle">Порядок страниц</h2><button class="link" id="reset" hidden>Очистить всё</button></div>
+  <input type="file" id="picker" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+  <div id="empty">
+    <svg class="art" viewBox="0 0 156 87" aria-hidden="true">
+     <g transform="rotate(-16 50 58)"><rect x="17" y="13" width="56" height="63" rx="5"/><path d="M26 27h36v33H26z M26 55l13-14 8 8 6-5 9 12"/><circle cx="53" cy="35" r="3"/></g>
+     <g transform="rotate(13 108 56)"><rect x="82" y="13" width="56" height="63" rx="5"/><path d="M93 28h33 M93 36h26 M93 44h33 M93 52h15"/></g>
+     <rect x="50" y="5" width="58" height="76" rx="6"/><path d="M62 19h34 M62 26h20"/><rect class="stamp" x="61" y="37" width="36" height="25" rx="4"/><text x="79" y="54" text-anchor="middle">PDF</text>
+    </svg>
+    <p>Перетащите сюда PDF и фото</p><small>PDF · JPG · PNG · WebP</small>
+  </div>
+  <p id="demoLabel" class="notice" hidden>Только примеры. Без личных документов.</p>
+  <ol id="pages"></ol>
+  <div id="issues" role="alert"></div>
+  <div class="line buttons"><button class="primary" id="add" disabled>＋ Добавить PDF или фото</button><button id="demo" disabled>Открыть пример</button></div>
+  <p id="info" class="hint" role="status">Открытие…</p>
+  <label class="check" id="scanLabel" hidden><input type="checkbox" id="scans">Разрешить сжатие страниц PDF, содержащих только изображения</label>
+</section>
+<aside class="panel side" aria-labelledby="limitTitle">
+  <h2 id="limitTitle">Лимит размера</h2>
+  <div class="target"><input id="amount" type="text" inputmode="decimal" value="2" autocomplete="off" aria-labelledby="limitTitle"><select id="unit" aria-label="Единица"><option>KB</option><option selected>MB</option></select></div>
+  <div id="presets" class="line"><button>500 KB</button><button>1 MB</button><button>2 MB</button><button>5 MB</button></div>
+  <div id="cap" class="hint"></div>
+  <button class="primary full" id="fit" disabled>Подогнать под лимит →</button>
+  <button class="full" id="cancel" hidden>Отменить</button>
+  <div role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="result" hidden>
+    <div id="size"></div><meter id="meter" min="0" max="1" value="0" aria-label="Лимит размера"></meter>
+    <p id="balance"></p><p id="change" class="hint"></p>
+    <button id="review" class="full">Сравнить мелкий текст</button>
+    <a class="primary full button" id="download" download="combined.pdf" hidden>Скачать PDF</a>
+  </div>
+  <div class="footnote"><a id="presetLink" target="_blank" rel="noopener noreferrer">Открыть новую вкладку с этим лимитом ↗</a></div>
+</aside>
+</div>
+<details id="assistant" class="panel">
+  <summary>Работа с ИИ-помощником</summary>
+  <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p class="hint">Дополнительные инструменты передают совместимому помощнику идентификаторы и типы страниц, настройки и размеры. Он может менять порядок и создавать предварительную версию. Файлы выбираете и скачиваете вы.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Разрешить инструменты помощника в этой вкладке</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Описание инструментов ↗</a>
+</details>
+<section class="learn">
+  <h2>Как объединить файлы с учётом лимита</h2>
+  <ol><li>Задайте лимит. 2 МБ — это 2 000 000 байт. PDF должен быть меньше.</li><li>Добавьте файлы, проверьте страницы и поверните фото. Функция «Сохранить чёткость» защищает страницу от потери качества.</li><li>Сначала проверяется исходное качество. Затем сжимаются разрешённые фото. Поиск по тексту сохраняется. Сжатие сканов по желанию.</li><li>Сравните результат и скачайте копию. Снова откройте её перед отправкой. Соблюдение лимита не гарантирует приём файла.</li></ol>
+  <p>Подписанные, зашифрованные PDF и формы для заполнения не поддерживаются. Закладки и метаданные могут измениться. Инструмент не удаляет конфиденциальные данные.</p>
+  <div class="line"><a href="/ru/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/privacy" target="_blank" rel="noopener noreferrer">Конфиденциальность ↗</a></div>
+</section>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="line between"><h2 id="compareTitle">Сравнить мелкий текст</h2><button id="close">Закрыть ×</button></div>
+  <div class="line toolbar"><select id="which" aria-label="Страница"></select><label class="line">Масштаб <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div>
+  <div class="line sliders"><label>По горизонтали <input id="x" type="range" min="0" max="100" value="50"></label><label>По вертикали <input id="y" type="range" min="0" max="100" value="50"></label></div>
+  <div class="pair"><figure><figcaption>Оригинал</figcaption><canvas id="before"></canvas></figure><figure><figcaption>Готовый PDF</figcaption><canvas id="after"></canvas></figure></div>
+  <p id="reviewStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;title&quot;:&quot;Соберите один PDF с ограничением размера&quot;,&quot;lead&quot;:&quot;Объедините PDF и фотографии в любом порядке. Задайте лимит, сохраните чёткость важных страниц и проверьте результат перед скачиванием.&quot;,&quot;private&quot;:&quot;Приватный режим · Файлы остаются в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;order&quot;:&quot;Порядок страниц&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;drop&quot;:&quot;Перетащите сюда PDF и фото&quot;,&quot;add&quot;:&quot;Добавить PDF или фото&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;limit&quot;:&quot;Лимит размера&quot;,&quot;unit&quot;:&quot;Единица&quot;,&quot;fit&quot;:&quot;Подогнать под лимит&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;download&quot;:&quot;Скачать PDF&quot;,&quot;compare&quot;:&quot;Сравнить мелкий текст&quot;,&quot;reuse&quot;:&quot;Открыть новую вкладку с этим лимитом&quot;,&quot;close&quot;:&quot;Закрыть&quot;,&quot;page&quot;:&quot;Страница&quot;,&quot;zoom&quot;:&quot;Масштаб&quot;,&quot;before&quot;:&quot;Оригинал&quot;,&quot;after&quot;:&quot;Готовый PDF&quot;,&quot;horizontal&quot;:&quot;По горизонтали&quot;,&quot;vertical&quot;:&quot;По вертикали&quot;,&quot;up&quot;:&quot;Вверх&quot;,&quot;down&quot;:&quot;Вниз&quot;,&quot;rotate&quot;:&quot;Повернуть&quot;,&quot;remove&quot;:&quot;Убрать файл&quot;,&quot;lock&quot;:&quot;Сохранить чёткость&quot;,&quot;photo&quot;:&quot;Фото&quot;,&quot;searchable&quot;:&quot;PDF с поиском&quot;,&quot;scan&quot;:&quot;Скан&quot;,&quot;scans&quot;:&quot;Разрешить сжатие страниц PDF, содержащих только изображения&quot;,&quot;pages&quot;:&quot;Всего страниц · {0}. Перетаскивайте или используйте стрелки. × убирает весь файл.&quot;,&quot;hint&quot;:&quot;По странице на фото. Без отправки на сервер, регистрации и рекламы.&quot;,&quot;loading&quot;:&quot;Открытие…&quot;,&quot;building&quot;:&quot;Объединение страниц…&quot;,&quot;shrinking&quot;:&quot;Сжатие изображений&quot;,&quot;checking&quot;:&quot;Проверка PDF&quot;,&quot;fits&quot;:&quot;Размер подходит. Проверьте порядок и чёткость.&quot;,&quot;over&quot;:&quot;Размер превышен. Проверьте защиту страниц, разрешите сжатие сканов, если доступно, или увеличьте лимит.&quot;,&quot;spare&quot;:&quot;Запас · {0}&quot;,&quot;excess&quot;:&quot;Уменьшите хотя бы на {0}&quot;,&quot;base&quot;:&quot;Исходное качество · {0}.&quot;,&quot;reduced&quot;:&quot;Сжатые страницы · {0}&quot;,&quot;unchanged&quot;:&quot;Исходное качество сохранено.&quot;,&quot;reviewHint&quot;:&quot;Увеличьте масштаб и перемещайте ползунки, чтобы сравнить даты, суммы и мелкий шрифт.&quot;,&quot;badLimit&quot;:&quot;Укажите положительный размер в целых байтах.&quot;,&quot;cancelled&quot;:&quot;Отменено. Файлы остались на месте.&quot;,&quot;edited&quot;:&quot;Изменение остановило просмотр. Запустите снова.&quot;,&quot;failure&quot;:&quot;Не удалось проверить PDF. Попробуйте файлы поменьше или другой документ.&quot;,&quot;startup&quot;:&quot;Не удалось загрузить инструмент. Обновите страницу.&quot;,&quot;invalid&quot;:&quot;Не удалось открыть файл.&quot;,&quot;encrypted&quot;:&quot;PDF защищён паролем. Выберите разблокированную копию.&quot;,&quot;signed&quot;:&quot;Подписанный PDF. Храните подписанный оригинал отдельно.&quot;,&quot;form&quot;:&quot;Интерактивная форма. Выберите неинтерактивную копию.&quot;,&quot;unsupported&quot;:&quot;Файл или вложенные данные не поддерживаются.&quot;,&quot;large&quot;:&quot;Изображение слишком велико для устройства.&quot;,&quot;exclude&quot;:&quot;Исключить файл&quot;,&quot;whole&quot;:&quot;Убрать весь PDF (страниц · {0})?&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты передают совместимому помощнику идентификаторы и типы страниц, настройки и размеры. Он может менять порядок и создавать предварительную версию. Файлы выбираете и скачиваете вы.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Только примеры. Без личных документов.&quot;,&quot;demoTip&quot;:&quot;Поместите A в начало, сохраните чёткость B и задайте 2 МБ. Затем попробуйте 1 МБ.&quot;,&quot;how&quot;:&quot;Как объединить файлы с учётом лимита&quot;,&quot;step1&quot;:&quot;Задайте лимит. 2 МБ — это 2 000 000 байт. PDF должен быть меньше.&quot;,&quot;step2&quot;:&quot;Добавьте файлы, проверьте страницы и поверните фото. Функция «Сохранить чёткость» защищает страницу от потери качества.&quot;,&quot;step3&quot;:&quot;Сначала проверяется исходное качество. Затем сжимаются разрешённые фото. Поиск по тексту сохраняется. Сжатие сканов по желанию.&quot;,&quot;step4&quot;:&quot;Сравните результат и скачайте копию. Снова откройте её перед отправкой. Соблюдение лимита не гарантирует приём файла.&quot;,&quot;limits&quot;:&quot;Подписанные, зашифрованные PDF и формы для заполнения не поддерживаются. Закладки и метаданные могут измениться. Инструмент не удаляет конфиденциальные данные.&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</template>
+<template id="view-batch">
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Приватный режим · Файлы остаются в этой вкладке</div>
+<div class="line between"><h1>Скрыть данные на нескольких страницах PDF</h1><button id="clear" hidden>Очистить всё</button></div>
+<p class="lead" id="lead">Выделите повторяющийся элемент один раз или найдите текст локально. Сравните страницы и проверьте копию в браузере.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".pdf,application/pdf" hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="29" y="24" width="75" height="94" rx="6" transform="rotate(-17 62 70)"/>
+        <rect x="106" y="24" width="75" height="94" rx="6" transform="rotate(17 148 70)"/>
+        <rect x="64" y="8" width="82" height="105" rx="6" stroke="#837469"/>
+      </g>
+      <path d="M78 26h31M78 41h54M78 53h34M78 77h54M78 89h43" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <rect x="94" y="36" width="42" height="10" rx="2" fill="#171716"/>
+      <rect x="76" y="72" width="43" height="10" rx="2" fill="#171716"/>
+      <circle cx="148" cy="90" r="20" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M139 90l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Перетащите PDF-файл сюда</h2>
+    <div class="line buttons"><button class="primary" id="open" disabled>Открыть PDF</button><button id="demo" disabled>Открыть пример</button></div>
+    <small>Один PDF · До 100 страниц, 64 МиБ на входе и 32 областей. Большие файлы могут превысить объём памяти.</small>
+  </div>
+  <div class="panel intro"><h2>Как это работает</h2><ol><li>Нарисуйте рамку, коснитесь двух углов или найдите текст локально. Повторите фиксированные отметки или подтвердите найденные совпадения.</li><li>Сравните каждый фрагмент с оригиналом. Исправьте смещения и проверьте страницы без отметок.</li><li>Создайте копию из изображений. Перед скачиванием мы заново откроем её и проверим пиксели и скрытые данные.</li></ol></div>
+</section>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Только примеры. Без личных документов. Повторите M1 на всех четырёх страницах (на странице 3 счёт сдвинут) или найдите «Alex Example» через Найти текст для проверки повторяющихся и смещённых совпадений.</p>
+  <ol class="steps"><li id="s1">Выделить</li><li id="s2">Просмотреть</li><li id="s3">Проверить копию</li></ol>
+</div>
+<p id="status" role="status" tabindex="-1">Открытие…</p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Страница −">←</button><select id="page" aria-label="Страница"></select><button id="next" aria-label="Страница +">→</button></div>
+      <label class="line">Масштаб <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Страница"></canvas></div>
+    <p class="hint" id="tip">Проведите по странице или коснитесь двух углов. Выберите отметку справа или снизу для изменения.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2>Выделить</h2><button id="undo" class="link">Отменить (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw">Перерисовать здесь</button><button id="remove">Убрать здесь</button></div>
+    <details id="numbers">
+      <summary>Положение и размер (%)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="x"></label><label>Y<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="h"></label></div>
+      <div class="line"><button id="apply">Обновить здесь</button><button id="create">＋ Закрашенная область</button></div>
+    </details>
+    <fieldset id="findTools">
+      <legend>Найти текст</legend>
+      <div class="line find-row">
+        <input id="query" type="text" placeholder="Введите фразу для локального поиска" aria-label="Найти текст" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+        <button id="findBtn" type="button">Найти</button>
+        <button id="findCancel" type="button" hidden>Отменить</button>
+      </div>
+      <div class="line find-opts">
+        <label class="check"><input type="checkbox" id="matchCase" autocomplete="off">С учётом регистра</label>
+        <label class="check"><input type="checkbox" id="wholeWord" autocomplete="off">Слово целиком</label>
+      </div>
+      <p class="hint">Поиск выполняется локально в этой вкладке. Запросы не уходят в сеть и не передаются помощникам.</p>
+      <p id="findSummary" class="hint" role="status"></p>
+      <div id="findAlerts"></div>
+      <div id="findActions" class="line find-actions" hidden>
+        <button id="findAll" type="button" class="link">Выбрать все</button>
+        <button id="findNoneBtn" type="button" class="link">Снять выбор</button>
+        <button id="findClear" type="button" class="link">Очистить поиск</button>
+      </div>
+      <div id="matches"></div>
+      <p id="findPending" class="find-note" tabindex="-1" hidden>Перед проверкой добавьте выбранные совпадения или снимите выделение. В копию попадут только добавленные отметки.</p>
+      <button id="addMatches" type="button" class="full" hidden></button>
+    </fieldset>
+    <fieldset id="repeatTools">
+      <legend>Повторить область</legend>
+      <select id="mode" aria-label="Повторить область"><option value="all">Все страницы</option><option value="odd">Нечётные страницы</option><option value="even">Чётные страницы</option><option value="range">Диапазон страниц</option></select>
+      <input id="range" placeholder="2-5, 8" aria-label="Диапазон страниц" hidden autocomplete="off">
+      <label class="line">Пропустить<input id="except" placeholder="3, 5-7" autocomplete="off"></label>
+      <p class="hint">Добавляются только недостающие отметки. На пропущенных страницах сохраняются прежние отметки.</p>
+      <button id="repeat" class="full">Повторить область</button>
+    </fieldset>
+    <button id="review" class="primary full">Просмотреть →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Проверить копию</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Проверьте видимые данные. Автоматическая проверка может пропустить отдельные вхождения.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">Я проверил копию и хочу её скачать.</label>
+    <a class="button full primary" id="download" download="redacted-copy.pdf" hidden>Скачать PDF</a>
+    <button class="full" id="revise">Выделить</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Просмотреть</h2><button id="back">← Выделить</button></div>
+  <p class="hint">Проверьте рамки. Откройте каждую страницу целиком и поищите другие вхождения. Содержимое может сместиться.</p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier">← Страница</button><b id="progress"></b><button class="primary" id="approve">Эти страницы проверены →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">Я согласен на копию всех страниц в виде изображений. Исчезнут поиск, текст для экранных дикторов, ссылки, заметки и вложения. Размер файла может увеличиться.</label>
+    <button class="primary full" id="prepare" disabled>Создать и проверить копию →</button>
+  </div>
+</section>
+<button id="cancel" hidden>Отменить</button>
+<p class="footnote">PDF с подписями, шифрованием, слоями и интерактивными формами не поддерживаются. Сохраните оригинал.</p>
+<details id="assistant" class="panel">
+  <summary>Работа с ИИ-помощником</summary>
+  <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p class="hint">Дополнительные инструменты передают номера страниц, идентификаторы отметок и результаты проверки. Помощник может повторить отметку. Локальный поиск, проверка совпадений, подтверждение и скачивание остаются за вами.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Разрешить инструменты помощника в этой вкладке</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Описание инструментов ↗</a>
+</details>
+<footer class="line between"><a href="/ru/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/privacy" target="_blank" rel="noopener noreferrer">Конфиденциальность ↗</a></footer>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Приватный режим · Файлы остаются в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;download&quot;:&quot;Скачать PDF&quot;,&quot;page&quot;:&quot;Страница&quot;,&quot;zoom&quot;:&quot;Масштаб&quot;,&quot;before&quot;:&quot;Оригинал&quot;,&quot;loading&quot;:&quot;Открытие…&quot;,&quot;checking&quot;:&quot;Проверка PDF&quot;,&quot;cancelled&quot;:&quot;Отменено. Файлы остались на месте.&quot;,&quot;failure&quot;:&quot;Не удалось проверить PDF. Попробуйте файлы поменьше или другой документ.&quot;,&quot;startup&quot;:&quot;Не удалось загрузить инструмент. Обновите страницу.&quot;,&quot;invalid&quot;:&quot;Не удалось открыть файл.&quot;,&quot;encrypted&quot;:&quot;PDF защищён паролем. Выберите разблокированную копию.&quot;,&quot;signed&quot;:&quot;Подписанный PDF. Храните подписанный оригинал отдельно.&quot;,&quot;form&quot;:&quot;Интерактивная форма. Выберите неинтерактивную копию.&quot;,&quot;unsupported&quot;:&quot;Файл или вложенные данные не поддерживаются.&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Только примеры. Без личных документов.&quot;,&quot;findPending&quot;:&quot;Перед проверкой добавьте выбранные совпадения или снимите выделение. В копию попадут только добавленные отметки.&quot;,&quot;findGrouped&quot;:&quot;Эта рамка закрывает сразу несколько совпадений ({0}). Чтобы скрыть их по отдельности, снимите флажок и нарисуйте отдельные рамки.&quot;,&quot;findLimit&quot;:&quot;Найдено более {0} областей. Ничего не добавлено. Введите более длинную фразу или отметьте области вручную.&quot;,&quot;overlay&quot;:&quot;Аннотации могут закрывать данные. Используйте копию без наложений, чтобы не раскрыть скрытые сведения.&quot;,&quot;title&quot;:&quot;Скрыть данные на нескольких страницах PDF&quot;,&quot;lead&quot;:&quot;Выделите повторяющийся элемент один раз или найдите текст локально. Сравните страницы и проверьте копию в браузере.&quot;,&quot;capacity&quot;:&quot;Один PDF · До 100 страниц, 64 МиБ на входе и 32 областей. Большие файлы могут превысить объём памяти.&quot;,&quot;one&quot;:&quot;Выберите один PDF.&quot;,&quot;how&quot;:&quot;Как это работает&quot;,&quot;step1&quot;:&quot;Нарисуйте рамку, коснитесь двух углов или найдите текст локально. Повторите фиксированные отметки или подтвердите найденные совпадения.&quot;,&quot;step2&quot;:&quot;Сравните каждый фрагмент с оригиналом. Исправьте смещения и проверьте страницы без отметок.&quot;,&quot;step3&quot;:&quot;Создайте копию из изображений. Перед скачиванием мы заново откроем её и проверим пиксели и скрытые данные.&quot;,&quot;mark&quot;:&quot;Выделить&quot;,&quot;review&quot;:&quot;Просмотреть&quot;,&quot;check&quot;:&quot;Проверить копию&quot;,&quot;draw&quot;:&quot;Проведите по странице или коснитесь двух углов. Выберите отметку справа или снизу для изменения.&quot;,&quot;second&quot;:&quot;Выберите противоположный угол. Esc для отмены.&quot;,&quot;adjust&quot;:&quot;Заново выделите область на этой странице. Esc для отмены.&quot;,&quot;mismatch&quot;:&quot;Другая разметка. Заново выделите область или удалите отметку.&quot;,&quot;edge&quot;:&quot;Следы у края. Проверьте, остались ли видимые символы.&quot;,&quot;bounds&quot;:&quot;Завершите рамку внутри страницы или отмените действие.&quot;,&quot;count&quot;:&quot;Отметки · {0}   /   Страницы · {1}&quot;,&quot;redraw&quot;:&quot;Перерисовать здесь&quot;,&quot;remove&quot;:&quot;Убрать здесь&quot;,&quot;position&quot;:&quot;Положение и размер&quot;,&quot;apply&quot;:&quot;Обновить здесь&quot;,&quot;repeat&quot;:&quot;Повторить область&quot;,&quot;all&quot;:&quot;Все страницы&quot;,&quot;odd&quot;:&quot;Нечётные страницы&quot;,&quot;even&quot;:&quot;Чётные страницы&quot;,&quot;range&quot;:&quot;Диапазон страниц&quot;,&quot;except&quot;:&quot;Пропустить&quot;,&quot;keep&quot;:&quot;Добавляются только недостающие отметки. На пропущенных страницах сохраняются прежние отметки.&quot;,&quot;rangeError&quot;:&quot;Проверьте номера страниц. Пример 1-3, 5.&quot;,&quot;noChange&quot;:&quot;Новые страницы не выбраны.&quot;,&quot;find&quot;:&quot;Найти текст&quot;,&quot;findPlaceholder&quot;:&quot;Введите фразу для локального поиска&quot;,&quot;findAction&quot;:&quot;Найти&quot;,&quot;matchCase&quot;:&quot;С учётом регистра&quot;,&quot;wholeWord&quot;:&quot;Слово целиком&quot;,&quot;searching&quot;:&quot;Поиск текста&quot;,&quot;findEmpty&quot;:&quot;Введите слово или фразу для поиска.&quot;,&quot;findSummary&quot;:&quot;Проверено · {0} / {1} стр. Совпадений · {2}.&quot;,&quot;findNone&quot;:&quot;Совпадения в текстовом слое на {0} / {1} стр. не найдены. Отсутствие результатов не доказывает отсутствие данных.&quot;,&quot;findUnsearchable&quot;:&quot;Нет текстового слоя на страницах: {0}. Отметьте их вручную.&quot;,&quot;findImageNote&quot;:&quot;Страницы с изображениями или OCR-слоем могут содержать текст, недоступный для поиска.&quot;,&quot;findUnresolved&quot;:&quot;Возможное неразмещённое совпадение на странице {0} (перенос строки, колонки или особая разметка). Проверьте вручную.&quot;,&quot;findBroad&quot;:&quot;Закрывает весь текстовый фрагмент — проверьте ширину и при необходимости скорректируйте.&quot;,&quot;findCovered&quot;:&quot;Уже закрыто отметкой {0}. Прежняя отметка сохранится.&quot;,&quot;findOverlap&quot;:&quot;Пересекается с {0}. Прежняя отметка сохранится.&quot;,&quot;findCapacity&quot;:&quot;Требуется {0} новых областей, свободно {1} (макс. 32). Снимите часть отметок или выделите вручную.&quot;,&quot;findShow&quot;:&quot;Показать&quot;,&quot;findAddOne&quot;:&quot;Добавить&quot;,&quot;findAddSelected&quot;:&quot;Добавить выбранные ({0})&quot;,&quot;findSelectAll&quot;:&quot;Выбрать все&quot;,&quot;findSelectNone&quot;:&quot;Снять выбор&quot;,&quot;findClear&quot;:&quot;Очистить поиск&quot;,&quot;findAdded&quot;:&quot;Добавлено отметок: {0}. Вы можете отменить действие или скорректировать рамки.&quot;,&quot;findPrivacy&quot;:&quot;Поиск выполняется локально в этой вкладке. Запросы не уходят в сеть и не передаются помощникам.&quot;,&quot;inspect&quot;:&quot;Проверьте рамки. Откройте каждую страницу целиком и поищите другие вхождения. Содержимое может сместиться.&quot;,&quot;adjustPage&quot;:&quot;Изменить страницу&quot;,&quot;unmarked&quot;:&quot;Нет отметок. Эта страница останется видимой.&quot;,&quot;after&quot;:&quot;С отметками&quot;,&quot;approve&quot;:&quot;Эти страницы проверены&quot;,&quot;loss&quot;:&quot;Я согласен на копию всех страниц в виде изображений. Исчезнут поиск, текст для экранных дикторов, ссылки, заметки и вложения. Размер файла может увеличиться.&quot;,&quot;prepare&quot;:&quot;Создать и проверить копию&quot;,&quot;building&quot;:&quot;Создание копии&quot;,&quot;passed&quot;:&quot;Заново открыто страниц · {0}. Проверено чёрных областей · {1}.&quot;,&quot;noText&quot;:&quot;Текстовый слой не обнаружен&quot;,&quot;noNotes&quot;:&quot;Аннотации и вложения не обнаружены&quot;,&quot;noMeta&quot;:&quot;Исходные метаданные не обнаружены&quot;,&quot;warning&quot;:&quot;Проверьте видимые данные. Автоматическая проверка может пропустить отдельные вхождения.&quot;,&quot;final&quot;:&quot;Я проверил копию и хочу её скачать.&quot;,&quot;limits&quot;:&quot;PDF с подписями, шифрованием, слоями и интерактивными формами не поддерживаются. Сохраните оригинал.&quot;,&quot;demoTip&quot;:&quot;Повторите M1 на всех четырёх страницах (на странице 3 счёт сдвинут) или найдите «Alex Example» через Найти текст для проверки повторяющихся и смещённых совпадений.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты передают номера страниц, идентификаторы отметок и результаты проверки. Помощник может повторить отметку. Локальный поиск, проверка совпадений, подтверждение и скачивание остаются за вами.&quot;,&quot;drop&quot;:&quot;Перетащите PDF-файл сюда&quot;,&quot;open&quot;:&quot;Открыть PDF&quot;,&quot;undo&quot;:&quot;Отменить (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Закрашенная область&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</template>
+<template id="view-privacy">
+<header><nav class="wrap"><a class="brand" href="/ru/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/ru/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/#tools">Все инструменты</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Приватный режим · Файлы остаются в этой вкладке</div>
+<div class="line between"><h1>Проверка конфиденциальности PDF</h1><button id="clear" hidden>Очистить всё</button></div>
+<p class="lead" id="lead">Узнайте, что может раскрыть PDF при отправке. Проверьте скрытые данные и создайте приватную копию в браузере.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>Отменить</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>Перетащите PDF-файл сюда</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>Выбрать PDF</button>
+      <button id="demo" disabled>Открыть пример</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 PDF · 100 страниц · 64 МиБ · 100 масок на страницу</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>Что мы проверяем</h2>
+    <ul><li>Возможный текст под тёмными блоками</li><li>Метаданные</li><li>Заметки и комментарии</li><li>Ссылки</li><li>Вложения</li></ul><p class="hint">Проверьте видимые данные. Автоматическая проверка может пропустить отдельные вхождения.</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="Страница"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">Масштаб <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">Оригинал</button><button id="text">Извлекаемый текст</button><button id="info">Скрытые сведения</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">Выделить</button><button id="trim">Обрезать</button>
+          <button id="undo">↶ Отменить последнюю маску</button><button id="resetCrop">Сбросить обрезку</button></div>
+        <p id="drawTip" class="hint">Проведите или коснитесь двух углов для непрозрачной маски. Переключитесь на Обрезать, чтобы убрать края.</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="Оригинал"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">Я проверил читаемость и личные данные на этой странице.</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">Исходный текст может раскрыть скрытые данные. Маски и обрезка не меняют этот текст. Проверьте каждое слово перед копированием.</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="Извлекаемый текст"></textarea>
+      <button id="addText">Добавить выделенный текст</button>
+      <label class="stack">Проверить и изменить фрагмент<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>Копировать фрагмент</button><span id="copied" role="status"></span>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off" disabled>Фрагмент проверен. Очистить PDF и открыть здесь только фрагмент.</label>
+      <button id="moveText" disabled>Защитить текст для ИИ →</button>
+    </section>
+    <section id="properties" hidden><h2>Скрытые сведения</h2><p class="hint">Проверьте видимые данные. Автоматическая проверка может пропустить отдельные вхождения.</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>Отчёт о конфиденциальности</h2>
+      <p class="hint">Проверьте видимые данные. Автоматическая проверка может пропустить отдельные вхождения.</p>
+      <div id="findings"></div>
+      <p class="hint">Проверка приблизительная. Светлые блоки, сканы, старые версии и другие скрытые данные могут остаться незамеченными. Без OCR. Проверьте видимую страницу.</p>
+      <button id="rescan" class="link">Проверить снова</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>Приватная копия</h2>
+      <p id="blocked" class="alert" hidden>Только проверка. Сложные или частично проверенные файлы нельзя экспортировать. Сохраните оригинал.</p>
+      <button id="back" class="full" hidden>← Вернуться к странице</button>
+      <div id="options">
+        <p class="hint">В просмотре нет заметок и ссылок. Проверьте копию перед отправкой.</p>
+        <label class="stack">Диапазон страниц<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">Больше деталей · 2600 пикс.</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · только текущая страница</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Выбор проверен. Копия сохранит только видимые пиксели. Поиск, текст для экранных дикторов, ссылки, заметки и вложения будут потеряны.</label>
+        <button id="prepare" class="primary full" disabled>Создать и проверить копию →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>Просмотреть</h2><p id="proof" class="notice"></p>
+      <p class="hint">Проверьте видимые данные. Автоматическая проверка может пропустить отдельные вхождения.</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← Изменить страницу</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Работа с ИИ-помощником</summary>
+  <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p>Дополнительные инструменты видят количество, категории и номера страниц, задают страницы и разрешение и проверяют одобренный PDF. Вы контролируете содержимое, подтверждение, копирование и скачивание.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Разрешить инструменты помощника в этой вкладке</label>
+  <p role="status" id="aiStatus">Инструменты помощника выключены.</p>
+  <div class="line"><a href="/ru/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">Описание инструментов</a></div>
+</details>
+<section class="learn">
+  <h2>Как это работает</h2>
+  <ol><li>Найдите выделяемый текст под тёмными блоками. Сравните области в оранжевых рамках с исходным текстом.</li><li>Передавайте меньше данных. Выберите нужные страницы, изображение или текст и проверьте их локально перед работой с ИИ.</li><li>Создайте выбранные страницы как изображения. Снова откройте новый PDF и проверьте скрытые данные перед скачиванием.</li></ol>
+  <p>Проверка приблизительная. Светлые блоки, сканы, старые версии и другие скрытые данные могут остаться незамеченными. Без OCR. Проверьте видимую страницу.</p>
+  <div class="line"><a href="/ru/check-pdf-redaction">Проверить закрашенные места в PDF</a><a href="/ru/remove-pdf-metadata">Удалить метаданные PDF</a><a href="/ru/prepare-pdf-for-ai">Подготовить PDF для ИИ</a><a href="/ru/what-can-ai-read-in-my-pdf">Что ИИ может прочитать в моём PDF?</a><a href="/ru/extract-pdf-section">Извлечь фрагмент PDF</a><a href="/ru/sanitize-pdf">Очистить PDF</a><a href="/ru/privacy">Конфиденциальность</a></div>
+</section>
+</main>
+<main class="wrap" id="txApp" data-preset="title" hidden>
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Приватная область · Текст остаётся в этой вкладке</div>
+ <div class="line"><button id="txHide" aria-pressed="false">Скрыть текст</button><button id="txClear">Очистить всё</button></div>
+</div>
+<h1>Приватное обезличивание текста для ИИ</h1>
+<p class="lead">Замените личные данные перед отправкой. Вставьте ответ сюда для локального восстановления точных меток.</p>
+<p class="hint" id="txReminder">Оставьте вкладку открытой. Очистка или перезагрузка удалит соответствия. Проверка может пропустить детали. Контекст может раскрыть личность.</p>
+<div class="line txSteps"><span id="txStep1">1 · Оригинал</span><span id="txStep2">2 · Защищённый текст</span><span id="txStep3">3 · Ответ ИИ</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>Отменить</button></div>
+<div id="txShield" class="panel" hidden><h2>Скрыть текст</h2><p>Только визуальная защита. Перед вводом личных данных приостановите доступ к экрану.</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">Режим <select id="txMode" autocomplete="off"><option value="tokens">Обратимые метки</option><option value="erase">Безвозвратное удаление</option><option value="custom">Свои замены</option></select></label>
+   <div class="line"><a href="/ru/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">Обезличить текст из PDF ↗</a><button id="txDemo">Открыть пример</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">Эл. почта</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">Телефон</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">Платёжная карта</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">IP-адрес</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">Дата</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">Сумма</label></div>
+  <p class="hint">Отметьте имена, компании и адреса вручную. В примере имена уже выбраны.</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">Оригинал</label></h2><button class="link" id="txEdit" hidden>Изменить оригинал и сбросить совпадения</button></div>
+   <textarea id="txSource" rows="9" placeholder="Вставьте или введите обычный текст" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>Проверить текст →</button>
+   <div id="txManual" hidden>
+    <p class="hint">Выделите текст в оригинале, выберите категорию и добавьте его. Регистр важен.</p>
+    <div class="line"><select id="txType" aria-label="Категория"><option value="person">Человек</option><option value="company">Компания</option><option value="address">Адрес</option><option value="term">Другое</option><option value="email">Эл. почта</option><option value="phone">Телефон</option><option value="iban">IBAN</option><option value="card">Платёжная карта</option><option value="ip">IP-адрес</option><option value="date">Дата</option><option value="amount">Сумма</option></select>
+     <select id="txGroup" aria-label="Новая группа" hidden></select>
+     <button id="txAdd">Добавить выделение</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>Все точные совпадения</label><label class="check"><input type="checkbox" id="txWhole" checked>Слово целиком</label></div>
+    <div class="line between"><h2>Совпадения</h2><div class="line"><button id="txUndo" aria-label="Отменить">↶ Отменить</button><button id="txRedo" aria-label="Повторить">↷ Повторить</button></div></div>
+    <p class="hint">Снимите отметку, чтобы оставить значение. Нажмите, чтобы найти его. Объедините варианты в группу.</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>Защищённый текст</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>Выделите текст в оригинале, выберите категорию и добавьте его. Регистр важен.</p><div id="txTokenHints"><p>Копируйте только проверенный текст. Попросите ИИ сохранить метки в квадратных скобках без изменений.</p><p>Вставьте ответ в этой вкладке. До восстановления проверьте пропущенные, повторённые или изменённые метки.</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">Я проверил текст для отправки.</label>
+    <button class="primary full" id="txFinish" disabled>Подтвердить защиту →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">Копируйте только проверенный текст. Попросите ИИ сохранить метки в квадратных скобках без изменений.</p>
+    <button id="txCopy" class="primary full">Копировать защищённый текст</button>
+    <button id="txBack" class="full">← Изменить оригинал и сбросить совпадения</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">Ответ ИИ</label></h2>
+   <p class="hint">Вставьте ответ в этой вкладке. До восстановления проверьте пропущенные, повторённые или изменённые метки.</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">Восстановятся только точные метки. Проверьте имена, перемещённые метки и оставшийся текст.</p>
+   <button class="full" id="txRestore" disabled>Восстановить исходные данные →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">Я проверил восстановленные данные.</label>
+    <button class="primary full" id="txCopyFinal" disabled>Копировать восстановленный текст</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>Работа с ИИ-помощником</summary>
+ <p>Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.</p><p>Дополнительные инструменты настраивают пустую область, запускают проверки и видят счётчики. Только вы подтверждаете, копируете и восстанавливаете. Команды не получают текст и соответствия.</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">Разрешить инструменты помощника в этой вкладке</label>
+ <p role="status" id="txAIStatus">Инструменты помощника выключены.</p>
+ <div class="line"><a href="/ru/help/anonymize-text" target="_blank" rel="noopener noreferrer">Инструкция ↗</a><a href="/ru/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Описание инструментов ↗</a></div>
+</details>
+<section class="learn"><h2>Как это работает</h2><ol><li>Отметьте имена, компании и адреса вручную. В примере имена уже выбраны.</li><li>Выделите текст в оригинале, выберите категорию и добавьте его. Регистр важен.</li><li>Копируйте только проверенный текст. Попросите ИИ сохранить метки в квадратных скобках без изменений.</li><li>Вставьте ответ в этой вкладке. До восстановления проверьте пропущенные, повторённые или изменённые метки.</li><li>Восстановятся только точные метки. Проверьте имена, перемещённые метки и оставшийся текст.</li></ol>
+ <p>Проверка может пропустить детали. Контекст может раскрыть личность. Только визуальная защита. Перед вводом личных данных приостановите доступ к экрану.</p>
+ <div class="line"><a href="/ru/remove-personal-information-from-text">Удалить личные данные из текста</a><a href="/ru/anonymize-text-for-ai">Обезличить текст для ИИ</a><a href="/ru/anonymize-text-for-chatgpt">Обезличить текст для ChatGPT</a><a href="/ru/replace-names-in-text">Заменить имена в тексте</a><a href="/ru/redact-text-online">Скрыть данные в тексте онлайн</a><a href="/ru/remove-emails-and-phone-numbers">Удалить адреса почты и телефоны</a><a href="/ru/anonymize-pdf-text">Обезличить текст из PDF</a><a href="/ru/restore-anonymized-text">Восстановить исходные данные</a><a href="/ru/privacy">Конфиденциальность</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;Приватная область · Текст остаётся в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;before&quot;:&quot;Оригинал&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Вымышленный пример с заранее выбранными данными.&quot;,&quot;how&quot;:&quot;Как это работает&quot;,&quot;searching&quot;:&quot;Поиск текста&quot;,&quot;wholeWord&quot;:&quot;Слово целиком&quot;,&quot;title&quot;:&quot;Приватное обезличивание текста для ИИ&quot;,&quot;personal&quot;:&quot;Удалить личные данные из текста&quot;,&quot;ai&quot;:&quot;Обезличить текст для ИИ&quot;,&quot;chat&quot;:&quot;Обезличить текст для ChatGPT&quot;,&quot;names&quot;:&quot;Заменить имена в тексте&quot;,&quot;redact&quot;:&quot;Скрыть данные в тексте онлайн&quot;,&quot;contacts&quot;:&quot;Удалить адреса почты и телефоны&quot;,&quot;pdf&quot;:&quot;Обезличить текст из PDF&quot;,&quot;restore&quot;:&quot;Восстановить исходные данные&quot;,&quot;titleTip&quot;:&quot;Замените личные данные перед отправкой. Вставьте ответ сюда для локального восстановления точных меток.&quot;,&quot;personalTip&quot;:&quot;Найдите типовые идентификаторы и выделите личные данные вручную. Проверьте результат перед копированием.&quot;,&quot;aiTip&quot;:&quot;Уберите имена и контакты из запроса. Делитесь только проверенным текстом.&quot;,&quot;chatTip&quot;:&quot;Подготовьте запрос локально. Попросите ChatGPT сохранить метки без изменений и вставьте ответ сюда.&quot;,&quot;namesTip&quot;:&quot;Выделите имя и замените точные совпадения. Объедините варианты имени в группу с разными метками.&quot;,&quot;redactTip&quot;:&quot;Проверьте окончательное удаление и очистите исходник и историю в этой вкладке.&quot;,&quot;contactsTip&quot;:&quot;Проверьте найденные адреса почты и телефоны. Снимите отметки с тех, которые хотите оставить.&quot;,&quot;pdfTip&quot;:&quot;Откройте проверку конфиденциальности PDF ниже. Проверьте фрагмент и выберите защиту в этой же вкладке.&quot;,&quot;restoreTip&quot;:&quot;Используйте вкладку, где защитили текст. Новая вкладка не восстановит старые метки. Попробуйте пример.&quot;,&quot;hide&quot;:&quot;Скрыть текст&quot;,&quot;show&quot;:&quot;Показать текст&quot;,&quot;screenHint&quot;:&quot;Только визуальная защита. Перед вводом личных данных приостановите доступ к экрану.&quot;,&quot;lifetime&quot;:&quot;Оставьте вкладку открытой. Очистка или перезагрузка удалит соответствия.&quot;,&quot;limits&quot;:&quot;Проверка может пропустить детали. Контекст может раскрыть личность.&quot;,&quot;mode&quot;:&quot;Режим&quot;,&quot;tokens&quot;:&quot;Обратимые метки&quot;,&quot;erase&quot;:&quot;Безвозвратное удаление&quot;,&quot;custom&quot;:&quot;Свои замены&quot;,&quot;email&quot;:&quot;Эл. почта&quot;,&quot;phone&quot;:&quot;Телефон&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;Платёжная карта&quot;,&quot;ip&quot;:&quot;IP-адрес&quot;,&quot;date&quot;:&quot;Дата&quot;,&quot;amount&quot;:&quot;Сумма&quot;,&quot;person&quot;:&quot;Человек&quot;,&quot;company&quot;:&quot;Компания&quot;,&quot;address&quot;:&quot;Адрес&quot;,&quot;term&quot;:&quot;Другое&quot;,&quot;protected&quot;:&quot;Защищённый текст&quot;,&quot;reply&quot;:&quot;Ответ ИИ&quot;,&quot;paste&quot;:&quot;Вставьте или введите обычный текст&quot;,&quot;scan&quot;:&quot;Проверить текст&quot;,&quot;manual&quot;:&quot;Отметьте имена, компании и адреса вручную. В примере имена уже выбраны.&quot;,&quot;edit&quot;:&quot;Изменить оригинал и сбросить совпадения&quot;,&quot;selectTip&quot;:&quot;Выделите текст в оригинале, выберите категорию и добавьте его. Регистр важен.&quot;,&quot;category&quot;:&quot;Категория&quot;,&quot;group&quot;:&quot;Новая группа&quot;,&quot;add&quot;:&quot;Добавить выделение&quot;,&quot;all&quot;:&quot;Все точные совпадения&quot;,&quot;matches&quot;:&quot;Совпадения&quot;,&quot;matchHint&quot;:&quot;Снимите отметку, чтобы оставить значение. Нажмите, чтобы найти его. Объедините варианты в группу.&quot;,&quot;undo&quot;:&quot;Отменить&quot;,&quot;redo&quot;:&quot;Повторить&quot;,&quot;approve&quot;:&quot;Я проверил текст для отправки.&quot;,&quot;finish&quot;:&quot;Подтвердить защиту&quot;,&quot;eraseHint&quot;:&quot;Подтверждение удалит оригинал и историю без возможности восстановления.&quot;,&quot;customHint&quot;:&quot;Введите замену для каждого отмеченного значения. Подтверждение навсегда удалит оригинал.&quot;,&quot;step2&quot;:&quot;Копируйте только проверенный текст. Попросите ИИ сохранить метки в квадратных скобках без изменений.&quot;,&quot;step3&quot;:&quot;Вставьте ответ в этой вкладке. До восстановления проверьте пропущенные, повторённые или изменённые метки.&quot;,&quot;copy&quot;:&quot;Копировать защищённый текст&quot;,&quot;copied&quot;:&quot;Скопировано&quot;,&quot;matched&quot;:&quot;Точные совпадения&quot;,&quot;missing&quot;:&quot;Пропущено&quot;,&quot;extra&quot;:&quot;Лишние копии&quot;,&quot;unknown&quot;:&quot;Не опознано&quot;,&quot;integrity&quot;:&quot;Восстановятся только точные метки. Проверьте имена, перемещённые метки и оставшийся текст.&quot;,&quot;final&quot;:&quot;Я проверил восстановленные данные.&quot;,&quot;copyFinal&quot;:&quot;Копировать восстановленный текст&quot;,&quot;capacity&quot;:&quot;До 60 000 символов, 500 совпадений и 120 000 символов ответа. Сократите текст или число категорий.&quot;,&quot;overlap&quot;:&quot;Выделение пересекается с другим. Выберите всё совпадение или сначала отмените его.&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты настраивают пустую область, запускают проверки и видят счётчики. Только вы подтверждаете, копируете и восстанавливаете. Команды не получают текст и соответствия.&quot;,&quot;transfer&quot;:&quot;Защитить текст для ИИ&quot;,&quot;transferNote&quot;:&quot;Фрагмент проверен. Очистить PDF и открыть здесь только фрагмент.&quot;}</template>
+</main>
+
+<template id="strings">{&quot;private&quot;:&quot;Приватный режим · Файлы остаются в этой вкладке&quot;,&quot;help&quot;:&quot;Инструкция&quot;,&quot;tools&quot;:&quot;Все инструменты&quot;,&quot;privacy&quot;:&quot;Конфиденциальность&quot;,&quot;clear&quot;:&quot;Очистить всё&quot;,&quot;demo&quot;:&quot;Открыть пример&quot;,&quot;cancel&quot;:&quot;Отменить&quot;,&quot;download&quot;:&quot;Скачать PDF&quot;,&quot;page&quot;:&quot;Страница&quot;,&quot;zoom&quot;:&quot;Масштаб&quot;,&quot;before&quot;:&quot;Оригинал&quot;,&quot;loading&quot;:&quot;Открытие…&quot;,&quot;checking&quot;:&quot;Проверка PDF&quot;,&quot;startup&quot;:&quot;Не удалось загрузить инструмент. Обновите страницу.&quot;,&quot;invalid&quot;:&quot;Не удалось открыть файл.&quot;,&quot;failure&quot;:&quot;Не удалось проверить PDF. Попробуйте файлы поменьше или другой документ.&quot;,&quot;encrypted&quot;:&quot;PDF защищён паролем. Выберите разблокированную копию.&quot;,&quot;unsupported&quot;:&quot;Файл или вложенные данные не поддерживаются.&quot;,&quot;assistant&quot;:&quot;Работа с ИИ-помощником&quot;,&quot;observe&quot;:&quot;Помощник с доступом к браузеру или экрану может увидеть личные данные. Изучите пример, отключите доступ и откройте свои файлы в новой вкладке.&quot;,&quot;enable&quot;:&quot;Разрешить инструменты помощника в этой вкладке&quot;,&quot;on&quot;:&quot;Инструменты включены. Изменения будут видны здесь.&quot;,&quot;off&quot;:&quot;Инструменты помощника выключены.&quot;,&quot;fallback&quot;:&quot;Браузер не поддерживает прямой доступ к инструментам. Используйте обычные кнопки.&quot;,&quot;commands&quot;:&quot;Описание инструментов&quot;,&quot;exampleNote&quot;:&quot;Только примеры. Без личных документов.&quot;,&quot;mark&quot;:&quot;Выделить&quot;,&quot;remove&quot;:&quot;Убрать здесь&quot;,&quot;one&quot;:&quot;Выберите один PDF.&quot;,&quot;how&quot;:&quot;Как это работает&quot;,&quot;prepare&quot;:&quot;Создать и проверить копию&quot;,&quot;noMeta&quot;:&quot;Исходные метаданные не обнаружены&quot;,&quot;noNotes&quot;:&quot;Аннотации и вложения не обнаружены&quot;,&quot;noText&quot;:&quot;Текстовый слой не обнаружен&quot;,&quot;review&quot;:&quot;Просмотреть&quot;,&quot;building&quot;:&quot;Создание копии&quot;,&quot;adjustPage&quot;:&quot;Изменить страницу&quot;,&quot;range&quot;:&quot;Диапазон страниц&quot;,&quot;rangeError&quot;:&quot;Проверьте номера страниц. Пример 1-3, 5.&quot;,&quot;warning&quot;:&quot;Проверьте видимые данные. Автоматическая проверка может пропустить отдельные вхождения.&quot;,&quot;draw&quot;:&quot;Проведите или коснитесь двух углов для непрозрачной маски. Переключитесь на Обрезать, чтобы убрать края.&quot;,&quot;cropMode&quot;:&quot;Обрезать&quot;,&quot;cropReset&quot;:&quot;Сбросить обрезку&quot;,&quot;cropTip&quot;:&quot;Проведите или коснитесь двух углов для рамки обрезки. Esc для отмены.&quot;,&quot;bounds&quot;:&quot;Завершите прямоугольник внутри изображения или отмените действие.&quot;,&quot;second&quot;:&quot;Выберите противоположный угол. Esc для отмены.&quot;,&quot;checked&quot;:&quot;Я проверил читаемость и личные данные на этой странице.&quot;,&quot;transfer&quot;:&quot;Защитить текст для ИИ&quot;,&quot;transferNote&quot;:&quot;Фрагмент проверен. Очистить PDF и открыть здесь только фрагмент.&quot;,&quot;drop&quot;:&quot;Перетащите PDF-файл сюда&quot;,&quot;title&quot;:&quot;Проверка конфиденциальности PDF&quot;,&quot;leaks&quot;:&quot;Проверить закрашенные места в PDF&quot;,&quot;strip&quot;:&quot;Удалить метаданные PDF&quot;,&quot;prepareAI&quot;:&quot;Подготовить PDF для ИИ&quot;,&quot;readAI&quot;:&quot;Что ИИ может прочитать в моём PDF?&quot;,&quot;section&quot;:&quot;Извлечь фрагмент PDF&quot;,&quot;sanitize&quot;:&quot;Очистить PDF&quot;,&quot;titleTip&quot;:&quot;Узнайте, что может раскрыть PDF при отправке. Проверьте скрытые данные и создайте приватную копию в браузере.&quot;,&quot;leaksTip&quot;:&quot;Найдите выделяемый текст под тёмными блоками. Сравните области в оранжевых рамках с исходным текстом.&quot;,&quot;stripTip&quot;:&quot;Проверьте автора и встроенные данные. Создайте выбранные страницы заново без исходных метаданных.&quot;,&quot;prepareAITip&quot;:&quot;Передавайте меньше данных. Выберите нужные страницы, изображение или текст и проверьте их локально перед работой с ИИ.&quot;,&quot;readAITip&quot;:&quot;Сравните извлечённый текст с видимой страницей. ИИ может читать и изображения, а разные сервисы по-разному обрабатывают файлы.&quot;,&quot;sectionTip&quot;:&quot;Выберите страницу и область обрезки. Проверьте края перед сохранением PNG или переключитесь на PDF.&quot;,&quot;sanitizeTip&quot;:&quot;Создайте выбранные страницы как изображения. Снова откройте новый PDF и проверьте скрытые данные перед скачиванием.&quot;,&quot;choose&quot;:&quot;Выбрать PDF&quot;,&quot;report&quot;:&quot;Отчёт о конфиденциальности&quot;,&quot;info&quot;:&quot;Скрытые сведения&quot;,&quot;text&quot;:&quot;Извлекаемый текст&quot;,&quot;output&quot;:&quot;Приватная копия&quot;,&quot;again&quot;:&quot;Проверить снова&quot;,&quot;metadata&quot;:&quot;Метаданные&quot;,&quot;comments&quot;:&quot;Заметки и комментарии&quot;,&quot;links&quot;:&quot;Ссылки&quot;,&quot;attachments&quot;:&quot;Вложения&quot;,&quot;covers&quot;:&quot;Возможный текст под тёмными блоками&quot;,&quot;images&quot;:&quot;Страницы с изображениями&quot;,&quot;emptyText&quot;:&quot;Текст не извлечён&quot;,&quot;outside&quot;:&quot;Обрезка или данные за краями&quot;,&quot;forms&quot;:&quot;Поля формы&quot;,&quot;layers&quot;:&quot;Слои&quot;,&quot;signed&quot;:&quot;Признаки подписи&quot;,&quot;overlay&quot;:&quot;Сложные аннотации&quot;,&quot;actions&quot;:&quot;Действия&quot;,&quot;partial&quot;:&quot;Неполная проверка&quot;,&quot;textWarning&quot;:&quot;Исходный текст может раскрыть скрытые данные. Маски и обрезка не меняют этот текст. Проверьте каждое слово перед копированием.&quot;,&quot;excerpt&quot;:&quot;Добавить выделенный текст&quot;,&quot;draft&quot;:&quot;Проверить и изменить фрагмент&quot;,&quot;copy&quot;:&quot;Копировать фрагмент&quot;,&quot;detail&quot;:&quot;Больше деталей · 2600 пикс.&quot;,&quot;image&quot;:&quot;PNG · только текущая страница&quot;,&quot;approve&quot;:&quot;Выбор проверен. Копия сохранит только видимые пиксели. Поиск, текст для экранных дикторов, ссылки, заметки и вложения будут потеряны.&quot;,&quot;blocked&quot;:&quot;Только проверка. Сложные или частично проверенные файлы нельзя экспортировать. Сохраните оригинал.&quot;,&quot;limits&quot;:&quot;Проверка приблизительная. Светлые блоки, сканы, старые версии и другие скрытые данные могут остаться незамеченными. Без OCR. Проверьте видимую страницу.&quot;,&quot;capacity&quot;:&quot;1 PDF · 100 страниц · 64 МиБ · 100 масок на страницу&quot;,&quot;aiNote&quot;:&quot;Дополнительные инструменты видят количество, категории и номера страниц, задают страницы и разрешение и проверяют одобренный PDF. Вы контролируете содержимое, подтверждение, копирование и скачивание.&quot;,&quot;demoTip&quot;:&quot;На странице 1 сравните чёрный блок с извлечённым текстом. Проверьте автора и вложение. Создайте и проверьте копию страницы 2.&quot;,&quot;characters&quot;:&quot;Извлечённые символы&quot;,&quot;undoMask&quot;:&quot;Отменить последнюю маску&quot;,&quot;pick&quot;:&quot;Выберите инструмент и проведите по экрану или коснитесь двух углов. Для прокрутки нажмите инструмент снова.&quot;,&quot;back&quot;:&quot;Вернуться к странице&quot;,&quot;checklist&quot;:&quot;Что мы проверяем&quot;,&quot;omitted&quot;:&quot;В просмотре нет заметок и ссылок. Проверьте копию перед отправкой.&quot;}</template>
+<noscript>JavaScript</noscript>
+</template>
+<noscript>JavaScript</noscript></body></html>

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Otočit každou druhou stránku PDF · nocostpdfedit</title>
+<meta name="description" content="Spárujte přední a zadní strany listů, opravte pořadí a uložte jedno PDF. Vše probíhá v této kartě.">
+<link rel="canonical" href="https://nocostpdfedit.com/cs/rotate-every-other-page">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/rotate-every-other-page">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/rotate-every-other-page">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/rotate-every-other-page">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/rotate-every-other-page">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/rotate-every-other-page">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/rotate-every-other-page">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/rotate-every-other-page">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/rotate-every-other-page">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/rotate-every-other-page">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/rotate-every-other-page">
+<link rel="help" href="/cs/help/merge-double-sided-scans">
+<link rel="alternate" type="text/markdown" href="/cs/help/merge-double-sided-scans.md">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=175e7273c3747205">
+<link rel="stylesheet" href="/scan-tools/workspace.css?v=175e7273c3747205" id="scanCSS">
+<link rel="stylesheet" href="/batch/workspace.css?v=175e7273c3747205" media="not all" id="batchCSS">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=175e7273c3747205" media="not all" id="privacyCSS">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=175e7273c3747205" media="not all" id="textCSS">
+<script type="module" src="/scan-tools/app.js?v=175e7273c3747205"></script>
+</head>
+<body data-kind="turnEven">
+<header><nav class="wrap"><a class="brand" href="/cs/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/cs/help/merge-double-sided-scans" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/#tools">Všechny nástroje</a></div>
+</nav></header>
+<main id="scans" class="wrap">
+<div class="line between top"><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Soubory zůstávají na této kartě</div>
+<div class="line"><button id="cover" aria-pressed="false">Skrýt soubory</button><button id="clear">Vymazat vše</button></div></div>
+<h1>Otočit každou druhou stránku PDF</h1>
+<p class="lead">Spárujte přední a zadní strany listů, opravte pořadí a uložte jedno PDF. Vše probíhá v této kartě.</p>
+<div class="line between" id="progress"><p id="status" role="status" aria-live="polite"></p><button id="cancel" hidden>Zrušit</button></div>
+<p class="notice" id="shield" hidden>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p>
+<div id="inside">
+<section class="panel setup" id="setup">
+ <div class="line between"><label class="line">Režim <select id="mode" autocomplete="off"><option value="two">Dvě PDF</option><option value="one">Jedno PDF, nejprve přední a pak zadní strany</option><option value="images">Dvě skupiny obrázků</option><option value="mixed">Jedno PDF se střídáním stran</option></select></label><button id="demo" disabled>Vyzkoušet ukázku</button></div>
+ <div id="slots">
+  <input type="file" id="input0" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong id="name0">Přední strany</strong><span id="file0">Vybrat PDF</span></button><input type="file" id="input1" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong id="name1">Zadní strany</strong><span id="file1">Vybrat PDF</span></button>
+ </div>
+ <div class="line" id="splitRow" hidden><label>Počet předních stran <input id="split" type="number" min="1" max="99" inputmode="numeric" placeholder="Auto" autocomplete="off"></label><small>Zadejte počet předních stran před první zadní stranou. Automaticky se použije polovina zaokrouhlená nahoru.</small></div>
+ <div class="stacks"><div class="stack"><strong>Přední strany</strong><label class="check"><input id="reverse0" type="checkbox" autocomplete="off">Obrátit pořadí</label><label>Otočit <select id="rot0" autocomplete="off"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></div><div class="stack"><strong>Zadní strany</strong><label class="check"><input id="reverse1" type="checkbox" autocomplete="off">Obrátit pořadí</label><label>Otočit <select id="rot1" autocomplete="off"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></div></div>
+ <div id="illustration" aria-hidden="true"></div>
+ <p class="hint">Pokud jste jako první skenovali poslední zadní stranu, obraťte pořadí zadních stran. Schéma ukazuje tři ukázkové listy.</p>
+ <div class="line between footer"><span class="hint">Celkem až 100 stránek a 64 MiB. PDF nebo JPG / PNG.</span><button class="primary" id="start" disabled>Náhled →</button></div>
+</section>
+<section id="review" hidden>
+ <div id="summary" class="panel">
+  <div class="line between"><h2 id="totals"></h2><button id="reset">Nastavení skupin</button></div>
+  <div class="line" id="warnings"></div>
+  <p class="hint">Zkontrolujte první a poslední list i všechny páry mezi nimi. Přetažením prohodíte, šipkami přesunete a kliknutím zvětšíte.</p>
+  <p class="warning" id="missing" hidden>Pokud strana chybí, vložte prázdnou stránku nebo na příslušném listu vyberte „Vynechat stranu“. Další skeny se posunou dolů. Každý list vyžaduje skutečný sken.</p>
+  <p class="hint" id="omitted"></p>
+ </div>
+ <div class="work">
+  <section class="panel sheets">
+   <div class="line between"><h2>Pořadí stránek</h2><div class="line"><button id="undo">Zpět</button><button id="redo">Znovu</button></div></div>
+   <div class="columns"><span>Přední strany</span><span>Zadní strany</span></div>
+   <div id="pairs"></div>
+  </section>
+  <section class="panel focus">
+   <div class="line between"><label>List <select id="sheet" autocomplete="off"></select></label>
+    <div class="line"><button id="prev" aria-label="Posunout nahoru">←</button><button id="next" aria-label="Posunout dolů">→</button></div>
+   </div>
+   <div id="large" class="stacks"><div><h2>Přední strany</h2><div class="sideView" id="view0"></div></div><div><h2>Zadní strany</h2><div class="sideView" id="view1"></div></div></div>
+   <div class="line between editing"><button id="swap">⇄ Prohodit strany</button><label class="check"><input type="checkbox" id="looked" autocomplete="off">Ověřeno</label></div>
+   <details class="editing"><summary>Nastavení skupin</summary><div class="stacks"><div class="line"><strong>Přední strany</strong><button id="reverseBulk0">Obrátit pořadí</button><button id="rotateStackBulk0">Otočit 90°</button></div><div class="line"><strong>Zadní strany</strong><button id="reverseBulk1">Obrátit pořadí</button><button id="rotateStackBulk1">Otočit 90°</button></div></div></details>
+   <div class="complete">
+    <p id="checks" class="hint"></p>
+    <label class="check"><input type="checkbox" id="approve" autocomplete="off">Zkontroloval(a) jsem pořadí, otočení, prázdné a vynechané stránky.</label>
+    <button id="verify" class="primary full" disabled>Vytvořit a ověřit PDF →</button>
+    <div id="output" hidden>
+     <p class="notice" id="passed"></p>
+     <button id="checkCopy">Náhled · PDF</button>
+     <a id="download" class="primary button" download="double-sided.pdf" hidden>Stáhnout PDF</a>
+     <details>
+      <summary>Pokračovat v jiném soukromém nástroji</summary>
+      <p>V této kartě se přenese jen sloučené PDF. Nástroj se zavře a asistent se vypne. Nejprve uložte kopii.</p>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off">Obsah souboru je zkontrolován.</label>
+      <div class="line" id="targets"><button data-next="privacy">Kontrola soukromí PDF →</button><button data-next="batch">Začernit více stránek PDF →</button><button data-next="fit">Vytvořte jedno PDF pod limitem velikosti →</button></div>
+     </details>
+    </div>
+   </div>
+  </section>
+ </div>
+</section>
+<dialog id="zoomBox">
+ <div class="line between"><strong id="zoomTitle"></strong><button id="close">Zavřít</button></div>
+ <div class="line" id="zoomControls"><button id="zprev" aria-label="Posunout nahoru">←</button><select id="zpage" aria-label="Stránka"></select><button id="znext" aria-label="Posunout dolů">→</button>
+ <label>Přiblížení <select id="scale"><option>100%</option><option>150%</option><option>200%</option><option>300%</option></select></label></div>
+ <div id="scroll"><canvas id="zoomCanvas"></canvas></div>
+</dialog>
+</div>
+<details class="panel" id="assistant">
+ <summary>Použít AI asistenta</summary>
+ <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p>Volitelné nástroje vracejí nastavení, počty a postup. Nemohou číst stránky, vybírat soubory, schvalovat, stahovat ani přenášet.</p>
+ <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Povolit nástroje asistenta pro tuto kartu</label>
+ <p role="status" id="aiStatus">Nástroje asistenta jsou vypnuté.</p>
+ <div class="line"><a href="/cs/help/merge-double-sided-scans" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/help/merge-double-sided-scans.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Definice nástrojů ↗</a></div>
+</details>
+<section class="learn"><h2>Jak na to</h2><ol><li>Přední strany + Zadní strany · Pokud jste jako první skenovali poslední zadní stranu, obraťte pořadí zadních stran. Schéma ukazuje tři ukázkové listy.</li><li>Náhled → Zkontrolujte první a poslední list i všechny páry mezi nimi. Přetažením prohodíte, šipkami přesunete a kliknutím zvětšíte.</li><li>Pokud strana chybí, vložte prázdnou stránku nebo na příslušném listu vyberte „Vynechat stranu“. Další skeny se posunou dolů. Každý list vyžaduje skutečný sken.</li><li>Zkontroloval(a) jsem pořadí, otočení, prázdné a vynechané stránky. → Vytvořit a ověřit PDF → Stáhnout PDF</li></ol>
+<p>Podepsaná, šifrovaná a vyplnitelná PDF nelze použít. Záložky a metadata se mohou změnit. Nástroj neodstraňuje citlivé údaje. PDF s poznámkami nebo odkazy nejsou podporována. Upozornění jsou orientační. Bez OCR. Kontrola porovná uložené stránky s náhledem. Pořadí čtení můžete potvrdit jen vy.</p><div class="line"><a href="/cs/merge-double-sided-scans">Sloučit oboustranné skeny</a><a href="/cs/merge-odd-even-pdf">Sloučit liché a sudé stránky PDF</a><a href="/cs/interleave-pdf">Proložit stránky PDF</a><a href="/cs/alternate-mix-pdf">Střídat stránky ze dvou PDF</a><a href="/cs/merge-front-back-scans">Sloučit přední a zadní strany skenů</a><a href="/cs/reverse-even-pages-pdf">Obrátit pořadí sudých stránek</a><a href="/cs/single-sided-scanner-to-double-sided-pdf">Oboustranné PDF z jednostranného skeneru</a><a href="/cs/privacy">Soukromí</a></div></section>
+<template id="strings">{&quot;private&quot;:&quot;Soukromý prostor · Soubory zůstávají na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;download&quot;:&quot;Stáhnout PDF&quot;,&quot;page&quot;:&quot;Stránka&quot;,&quot;zoom&quot;:&quot;Přiblížení&quot;,&quot;rotate&quot;:&quot;Otočit&quot;,&quot;close&quot;:&quot;Zavřít&quot;,&quot;up&quot;:&quot;Posunout nahoru&quot;,&quot;down&quot;:&quot;Posunout dolů&quot;,&quot;order&quot;:&quot;Pořadí stránek&quot;,&quot;loading&quot;:&quot;Otevírání…&quot;,&quot;building&quot;:&quot;Spojování stránek…&quot;,&quot;checking&quot;:&quot;Kontrola PDF&quot;,&quot;cancelled&quot;:&quot;Zrušeno. Soubory zůstávají zde.&quot;,&quot;failure&quot;:&quot;PDF nelze ověřit. Zkuste menší soubory nebo jiný dokument.&quot;,&quot;startup&quot;:&quot;Prostor se nepodařilo načíst. Obnovte stránku.&quot;,&quot;invalid&quot;:&quot;Soubor se nepodařilo otevřít.&quot;,&quot;encrypted&quot;:&quot;PDF chráněné heslem. Vyberte odemčenou kopii.&quot;,&quot;signed&quot;:&quot;Podepsané PDF. Podepsaný originál uchovejte zvlášť.&quot;,&quot;form&quot;:&quot;Interaktivní formulář. Vyberte neinteraktivní kopii.&quot;,&quot;unsupported&quot;:&quot;Nepodporovaný soubor nebo vložený obsah.&quot;,&quot;large&quot;:&quot;Obrázek je pro toto zařízení příliš velký.&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Pouze ukázkové soubory. Žádné osobní dokumenty.&quot;,&quot;limits&quot;:&quot;Podepsaná, šifrovaná a vyplnitelná PDF nelze použít. Záložky a metadata se mohou změnit. Nástroj neodstraňuje citlivé údaje.&quot;,&quot;mode&quot;:&quot;Režim&quot;,&quot;undo&quot;:&quot;Zpět&quot;,&quot;redo&quot;:&quot;Znovu&quot;,&quot;hide&quot;:&quot;Skrýt soubory&quot;,&quot;show&quot;:&quot;Ukázat soubory&quot;,&quot;pages&quot;:&quot;Strany&quot;,&quot;consent&quot;:&quot;Obsah souboru je zkontrolován.&quot;,&quot;reviewed&quot;:&quot;Ověřeno&quot;,&quot;title&quot;:&quot;Sloučit oboustranné skeny&quot;,&quot;odd&quot;:&quot;Sloučit liché a sudé stránky PDF&quot;,&quot;interleave&quot;:&quot;Proložit stránky PDF&quot;,&quot;alternate&quot;:&quot;Střídat stránky ze dvou PDF&quot;,&quot;frontBack&quot;:&quot;Sloučit přední a zadní strany skenů&quot;,&quot;reverseEven&quot;:&quot;Obrátit pořadí sudých stránek&quot;,&quot;turnEven&quot;:&quot;Otočit každou druhou stránku PDF&quot;,&quot;simplex&quot;:&quot;Oboustranné PDF z jednostranného skeneru&quot;,&quot;lead&quot;:&quot;Spárujte přední a zadní strany listů, opravte pořadí a uložte jedno PDF. Vše probíhá v této kartě.&quot;,&quot;two&quot;:&quot;Dvě PDF&quot;,&quot;one&quot;:&quot;Jedno PDF, nejprve přední a pak zadní strany&quot;,&quot;images&quot;:&quot;Dvě skupiny obrázků&quot;,&quot;mixed&quot;:&quot;Jedno PDF se střídáním stran&quot;,&quot;front&quot;:&quot;Přední strany&quot;,&quot;back&quot;:&quot;Zadní strany&quot;,&quot;split&quot;:&quot;Počet předních stran&quot;,&quot;splitHint&quot;:&quot;Zadejte počet předních stran před první zadní stranou. Automaticky se použije polovina zaokrouhlená nahoru.&quot;,&quot;auto&quot;:&quot;Auto&quot;,&quot;reverse&quot;:&quot;Obrátit pořadí&quot;,&quot;orderHint&quot;:&quot;Pokud jste jako první skenovali poslední zadní stranu, obraťte pořadí zadních stran. Schéma ukazuje tři ukázkové listy.&quot;,&quot;capacity&quot;:&quot;Celkem až 100 stránek a 64 MiB. PDF nebo JPG / PNG.&quot;,&quot;reviewHint&quot;:&quot;Zkontrolujte první a poslední list i všechny páry mezi nimi. Přetažením prohodíte, šipkami přesunete a kliknutím zvětšíte.&quot;,&quot;mismatch&quot;:&quot;Pokud strana chybí, vložte prázdnou stránku nebo na příslušném listu vyberte „Vynechat stranu“. Další skeny se posunou dolů. Každý list vyžaduje skutečný sken.&quot;,&quot;settings&quot;:&quot;Nastavení skupin&quot;,&quot;sheet&quot;:&quot;List&quot;,&quot;swap&quot;:&quot;Prohodit strany&quot;,&quot;blank&quot;:&quot;Prázdná stránka&quot;,&quot;gap&quot;:&quot;Vynechat stranu&quot;,&quot;exclude&quot;:&quot;Vyloučit&quot;,&quot;blankFlag&quot;:&quot;Možná prázdná&quot;,&quot;duplicate&quot;:&quot;Možná kopie&quot;,&quot;mixedSize&quot;:&quot;Jiná velikost&quot;,&quot;turned&quot;:&quot;Ověřit otočení&quot;,&quot;annotation&quot;:&quot;PDF s poznámkami nebo odkazy nejsou podporována.&quot;,&quot;safety&quot;:&quot;Upozornění jsou orientační. Bez OCR. Kontrola porovná uložené stránky s náhledem. Pořadí čtení můžete potvrdit jen vy.&quot;,&quot;imagesOnly&quot;:&quot;Vyberte pouze obrázky JPG nebo PNG.&quot;,&quot;approve&quot;:&quot;Zkontroloval(a) jsem pořadí, otočení, prázdné a vynechané stránky.&quot;,&quot;verify&quot;:&quot;Vytvořit a ověřit PDF&quot;,&quot;passed&quot;:&quot;Počet stránek, rozměry, otočení a náhledy ověřeny.&quot;,&quot;continue&quot;:&quot;Pokračovat v jiném soukromém nástroji&quot;,&quot;moveNote&quot;:&quot;V této kartě se přenese jen sloučené PDF. Nástroj se zavře a asistent se vypne. Nejprve uložte kopii.&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje vracejí nastavení, počty a postup. Nemohou číst stránky, vybírat soubory, schvalovat, stahovat ani přenášet.&quot;,&quot;how&quot;:&quot;Jak na to&quot;,&quot;oneFile&quot;:&quot;Vyberte jeden soubor PDF.&quot;,&quot;choose&quot;:&quot;Vybrat PDF&quot;,&quot;preview&quot;:&quot;Náhled&quot;,&quot;batchTool&quot;:&quot;Začernit více stránek PDF&quot;,&quot;fitTool&quot;:&quot;Vytvořte jedno PDF pod limitem velikosti&quot;,&quot;privacyTool&quot;:&quot;Kontrola soukromí PDF&quot;}</template>
+</main>
+<template id="view-fit">
+<header><nav class="wrap"><a class="brand" href="/cs/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/cs/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/#tools">Všechny nástroje</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Soubory zůstávají na této kartě</div>
+<h1>Vytvořte jedno PDF pod limitem velikosti</h1>
+<p class="lead">Spojte PDF a fotky v libovolném pořadí. Nastavte limit, zachovejte ostrost důležitých stránek a před stažením zkontrolujte výsledek.</p>
+<div class="layout">
+<section class="panel source" id="drop" aria-labelledby="orderTitle">
+  <div class="line between"><h2 id="orderTitle">Pořadí stránek</h2><button class="link" id="reset" hidden>Vymazat vše</button></div>
+  <input type="file" id="picker" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+  <div id="empty">
+    <svg class="art" viewBox="0 0 156 87" aria-hidden="true">
+     <g transform="rotate(-16 50 58)"><rect x="17" y="13" width="56" height="63" rx="5"/><path d="M26 27h36v33H26z M26 55l13-14 8 8 6-5 9 12"/><circle cx="53" cy="35" r="3"/></g>
+     <g transform="rotate(13 108 56)"><rect x="82" y="13" width="56" height="63" rx="5"/><path d="M93 28h33 M93 36h26 M93 44h33 M93 52h15"/></g>
+     <rect x="50" y="5" width="58" height="76" rx="6"/><path d="M62 19h34 M62 26h20"/><rect class="stamp" x="61" y="37" width="36" height="25" rx="4"/><text x="79" y="54" text-anchor="middle">PDF</text>
+    </svg>
+    <p>Přetáhněte sem PDF a fotky</p><small>PDF · JPG · PNG · WebP</small>
+  </div>
+  <p id="demoLabel" class="notice" hidden>Pouze ukázkové soubory. Žádné osobní dokumenty.</p>
+  <ol id="pages"></ol>
+  <div id="issues" role="alert"></div>
+  <div class="line buttons"><button class="primary" id="add" disabled>＋ Přidat PDF nebo fotky</button><button id="demo" disabled>Vyzkoušet ukázku</button></div>
+  <p id="info" class="hint" role="status">Otevírání…</p>
+  <label class="check" id="scanLabel" hidden><input type="checkbox" id="scans">Povolit kompresi stránek PDF obsahujících jen obrázky</label>
+</section>
+<aside class="panel side" aria-labelledby="limitTitle">
+  <h2 id="limitTitle">Limit velikosti</h2>
+  <div class="target"><input id="amount" type="text" inputmode="decimal" value="2" autocomplete="off" aria-labelledby="limitTitle"><select id="unit" aria-label="Jednotka"><option>KB</option><option selected>MB</option></select></div>
+  <div id="presets" class="line"><button>500 KB</button><button>1 MB</button><button>2 MB</button><button>5 MB</button></div>
+  <div id="cap" class="hint"></div>
+  <button class="primary full" id="fit" disabled>Přizpůsobit limitu →</button>
+  <button class="full" id="cancel" hidden>Zrušit</button>
+  <div role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="result" hidden>
+    <div id="size"></div><meter id="meter" min="0" max="1" value="0" aria-label="Limit velikosti"></meter>
+    <p id="balance"></p><p id="change" class="hint"></p>
+    <button id="review" class="full">Porovnat drobné písmo</button>
+    <a class="primary full button" id="download" download="combined.pdf" hidden>Stáhnout PDF</a>
+  </div>
+  <div class="footnote"><a id="presetLink" target="_blank" rel="noopener noreferrer">Použít limit na nové kartě ↗</a></div>
+</aside>
+</div>
+<details id="assistant" class="panel">
+  <summary>Použít AI asistenta</summary>
+  <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p class="hint">Volitelné nástroje sdílejí s kompatibilním asistentem ID a typy stránek, nastavení a velikosti. Asistent může měnit pořadí a vytvářet náhledy. Soubory vybíráte a výsledek stahujete vy.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Povolit nástroje asistenta pro tuto kartu</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definice nástrojů ↗</a>
+</details>
+<section class="learn">
+  <h2>Jak spojit soubory pod limitem</h2>
+  <ol><li>Nastavte limit. 2 MB jsou 2 000 000 bajtů. PDF musí být menší.</li><li>Přidejte soubory, zkontrolujte stránky a otočte fotky. Volba Zachovat ostrost zabrání snížení kvality stránky.</li><li>Nejdřív se vyzkouší původní kvalita. Pak se zmenší vhodné fotky. Text zůstane prohledávatelný. Komprese skenů je volitelná.</li><li>Porovnejte výsledek a stáhněte kopii. Před sdílením ji znovu otevřete. Splnění limitu nezaručuje přijetí.</li></ol>
+  <p>Podepsaná, šifrovaná a vyplnitelná PDF nelze použít. Záložky a metadata se mohou změnit. Nástroj neodstraňuje citlivé údaje.</p>
+  <div class="line"><a href="/cs/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/privacy" target="_blank" rel="noopener noreferrer">Soukromí ↗</a></div>
+</section>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="line between"><h2 id="compareTitle">Porovnat drobné písmo</h2><button id="close">Zavřít ×</button></div>
+  <div class="line toolbar"><select id="which" aria-label="Stránka"></select><label class="line">Přiblížení <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div>
+  <div class="line sliders"><label>Vodorovně <input id="x" type="range" min="0" max="100" value="50"></label><label>Svisle <input id="y" type="range" min="0" max="100" value="50"></label></div>
+  <div class="pair"><figure><figcaption>Originál</figcaption><canvas id="before"></canvas></figure><figure><figcaption>Sloučené PDF</figcaption><canvas id="after"></canvas></figure></div>
+  <p id="reviewStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;title&quot;:&quot;Vytvořte jedno PDF pod limitem velikosti&quot;,&quot;lead&quot;:&quot;Spojte PDF a fotky v libovolném pořadí. Nastavte limit, zachovejte ostrost důležitých stránek a před stažením zkontrolujte výsledek.&quot;,&quot;private&quot;:&quot;Soukromý prostor · Soubory zůstávají na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;order&quot;:&quot;Pořadí stránek&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;drop&quot;:&quot;Přetáhněte sem PDF a fotky&quot;,&quot;add&quot;:&quot;Přidat PDF nebo fotky&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;limit&quot;:&quot;Limit velikosti&quot;,&quot;unit&quot;:&quot;Jednotka&quot;,&quot;fit&quot;:&quot;Přizpůsobit limitu&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;download&quot;:&quot;Stáhnout PDF&quot;,&quot;compare&quot;:&quot;Porovnat drobné písmo&quot;,&quot;reuse&quot;:&quot;Použít limit na nové kartě&quot;,&quot;close&quot;:&quot;Zavřít&quot;,&quot;page&quot;:&quot;Stránka&quot;,&quot;zoom&quot;:&quot;Přiblížení&quot;,&quot;before&quot;:&quot;Originál&quot;,&quot;after&quot;:&quot;Sloučené PDF&quot;,&quot;horizontal&quot;:&quot;Vodorovně&quot;,&quot;vertical&quot;:&quot;Svisle&quot;,&quot;up&quot;:&quot;Posunout nahoru&quot;,&quot;down&quot;:&quot;Posunout dolů&quot;,&quot;rotate&quot;:&quot;Otočit&quot;,&quot;remove&quot;:&quot;Odebrat soubor&quot;,&quot;lock&quot;:&quot;Zachovat ostrost&quot;,&quot;photo&quot;:&quot;Fotka&quot;,&quot;searchable&quot;:&quot;PDF s textem&quot;,&quot;scan&quot;:&quot;Sken&quot;,&quot;scans&quot;:&quot;Povolit kompresi stránek PDF obsahujících jen obrázky&quot;,&quot;pages&quot;:&quot;Stránek celkem · {0} · Přetahujte nebo použijte šipky. × odebere celý soubor.&quot;,&quot;hint&quot;:&quot;Jedna stránka na fotku. Bez nahrávání na server, účtu a reklam.&quot;,&quot;loading&quot;:&quot;Otevírání…&quot;,&quot;building&quot;:&quot;Spojování stránek…&quot;,&quot;shrinking&quot;:&quot;Zmenšování obrázků&quot;,&quot;checking&quot;:&quot;Kontrola PDF&quot;,&quot;fits&quot;:&quot;Limit splněn. Zkontrolujte pořadí a čitelnost.&quot;,&quot;over&quot;:&quot;Soubor je stále příliš velký. Zkontrolujte ochranu, povolte kompresi skenů, pokud je k dispozici, nebo zvyšte limit.&quot;,&quot;spare&quot;:&quot;Zbývá {0}&quot;,&quot;excess&quot;:&quot;Zmenšete alespoň o {0}&quot;,&quot;base&quot;:&quot;Původní kvalita · {0}.&quot;,&quot;reduced&quot;:&quot;Zmenšené stránky · {0}&quot;,&quot;unchanged&quot;:&quot;Původní kvalita zachována.&quot;,&quot;reviewHint&quot;:&quot;Přibližte a pomocí posuvníků porovnejte data, částky a malé písmo.&quot;,&quot;badLimit&quot;:&quot;Zadejte kladnou velikost v celých bajtech.&quot;,&quot;cancelled&quot;:&quot;Zrušeno. Soubory zůstávají zde.&quot;,&quot;edited&quot;:&quot;Změna zastavila náhled. Spusťte jej znovu.&quot;,&quot;failure&quot;:&quot;PDF nelze ověřit. Zkuste menší soubory nebo jiný dokument.&quot;,&quot;startup&quot;:&quot;Prostor se nepodařilo načíst. Obnovte stránku.&quot;,&quot;invalid&quot;:&quot;Soubor se nepodařilo otevřít.&quot;,&quot;encrypted&quot;:&quot;PDF chráněné heslem. Vyberte odemčenou kopii.&quot;,&quot;signed&quot;:&quot;Podepsané PDF. Podepsaný originál uchovejte zvlášť.&quot;,&quot;form&quot;:&quot;Interaktivní formulář. Vyberte neinteraktivní kopii.&quot;,&quot;unsupported&quot;:&quot;Nepodporovaný soubor nebo vložený obsah.&quot;,&quot;large&quot;:&quot;Obrázek je pro toto zařízení příliš velký.&quot;,&quot;exclude&quot;:&quot;Vynechat soubor&quot;,&quot;whole&quot;:&quot;Odebrat celé PDF (stránek celkem {0})?&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje sdílejí s kompatibilním asistentem ID a typy stránek, nastavení a velikosti. Asistent může měnit pořadí a vytvářet náhledy. Soubory vybíráte a výsledek stahujete vy.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Pouze ukázkové soubory. Žádné osobní dokumenty.&quot;,&quot;demoTip&quot;:&quot;Přesuňte A na začátek, zachovejte ostrost B a zkuste se vejít do 2 MB. Pak zkuste 1 MB.&quot;,&quot;how&quot;:&quot;Jak spojit soubory pod limitem&quot;,&quot;step1&quot;:&quot;Nastavte limit. 2 MB jsou 2 000 000 bajtů. PDF musí být menší.&quot;,&quot;step2&quot;:&quot;Přidejte soubory, zkontrolujte stránky a otočte fotky. Volba Zachovat ostrost zabrání snížení kvality stránky.&quot;,&quot;step3&quot;:&quot;Nejdřív se vyzkouší původní kvalita. Pak se zmenší vhodné fotky. Text zůstane prohledávatelný. Komprese skenů je volitelná.&quot;,&quot;step4&quot;:&quot;Porovnejte výsledek a stáhněte kopii. Před sdílením ji znovu otevřete. Splnění limitu nezaručuje přijetí.&quot;,&quot;limits&quot;:&quot;Podepsaná, šifrovaná a vyplnitelná PDF nelze použít. Záložky a metadata se mohou změnit. Nástroj neodstraňuje citlivé údaje.&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</template>
+<template id="view-batch">
+<header><nav class="wrap"><a class="brand" href="/cs/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/cs/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/#tools">Všechny nástroje</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Soubory zůstávají na této kartě</div>
+<div class="line between"><h1>Začernit více stránek PDF</h1><button id="clear" hidden>Vymazat vše</button></div>
+<p class="lead" id="lead">Skryjte opakované údaje jedním rámečkem nebo vyhledejte text lokálně. Porovnejte každou stránku a zkontrolujte kopii v prohlížeči.</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".pdf,application/pdf" hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="29" y="24" width="75" height="94" rx="6" transform="rotate(-17 62 70)"/>
+        <rect x="106" y="24" width="75" height="94" rx="6" transform="rotate(17 148 70)"/>
+        <rect x="64" y="8" width="82" height="105" rx="6" stroke="#837469"/>
+      </g>
+      <path d="M78 26h31M78 41h54M78 53h34M78 77h54M78 89h43" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <rect x="94" y="36" width="42" height="10" rx="2" fill="#171716"/>
+      <rect x="76" y="72" width="43" height="10" rx="2" fill="#171716"/>
+      <circle cx="148" cy="90" r="20" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M139 90l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>Přetáhněte soubor PDF sem</h2>
+    <div class="line buttons"><button class="primary" id="open" disabled>Otevřít PDF</button><button id="demo" disabled>Vyzkoušet ukázku</button></div>
+    <small>Jeden PDF soubor · Nejvýše 100 stran, 64 MiB na vstupu a 32 oblastí. Velké soubory mohou vyčerpat paměť.</small>
+  </div>
+  <div class="panel intro"><h2>Jak na to</h2><ol><li>Nakreslete rámeček, klepněte na dva rohy nebo lokálně vyhledejte text. Opakujte pevné značky nebo potvrďte nalezené shody.</li><li>Porovnejte výřezy s originálem. Opravte posunuté rámečky a zkontrolujte strany bez značek.</li><li>Vytvořte obrázkovou kopii. Před stažením ji znovu otevřeme a zkontrolujeme pixely a skrytá data.</li></ol></div>
+</section>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>Pouze ukázkové soubory. Žádné osobní dokumenty. Opakujte M1 na všech čtyřech stranách (na straně 3 je účet posunutý) nebo zkuste Najít text pro „Alex Example“ pro vícenásobné a posunuté shody.</p>
+  <ol class="steps"><li id="s1">Označit oblasti</li><li id="s2">Projít strany</li><li id="s3">Ověřit kopii</li></ol>
+</div>
+<p id="status" role="status" tabindex="-1">Otevírání…</p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="Stránka −">←</button><select id="page" aria-label="Stránka"></select><button id="next" aria-label="Stránka +">→</button></div>
+      <label class="line">Přiblížení <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="Stránka"></canvas></div>
+    <p class="hint" id="tip">Táhněte nebo klepněte na dva rohy. Značku upravíte výběrem vpravo nebo dole.</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2>Označit oblasti</h2><button id="undo" class="link">Zpět (Ctrl+Z)</button></div>
+    <p id="count" class="hint"></p>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw">Zde překreslit</button><button id="remove">Zde odebrat</button></div>
+    <details id="numbers">
+      <summary>Poloha a velikost (%)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="x"></label><label>Y<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="h"></label></div>
+      <div class="line"><button id="apply">Zde upravit</button><button id="create">＋ Začernění</button></div>
+    </details>
+    <fieldset id="findTools">
+      <legend>Najít text</legend>
+      <div class="line find-row">
+        <input id="query" type="text" placeholder="Zadejte výraz pro lokální vyhledání" aria-label="Najít text" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+        <button id="findBtn" type="button">Najít</button>
+        <button id="findCancel" type="button" hidden>Zrušit</button>
+      </div>
+      <div class="line find-opts">
+        <label class="check"><input type="checkbox" id="matchCase" autocomplete="off">Rozlišovat velikost</label>
+        <label class="check"><input type="checkbox" id="wholeWord" autocomplete="off">Celé slovo</label>
+      </div>
+      <p class="hint">Hledání probíhá lokálně v této kartě. Dotazy neodcházejí na síť ani do nástrojů asistenta.</p>
+      <p id="findSummary" class="hint" role="status"></p>
+      <div id="findAlerts"></div>
+      <div id="findActions" class="line find-actions" hidden>
+        <button id="findAll" type="button" class="link">Vybrat vše</button>
+        <button id="findNoneBtn" type="button" class="link">Zrušit výběr</button>
+        <button id="findClear" type="button" class="link">Vymazat hledání</button>
+      </div>
+      <div id="matches"></div>
+      <p id="findPending" class="find-note" tabindex="-1" hidden>Před kontrolou přidejte vybrané shody nebo zrušte výběr. Exportují se jen přidané značky.</p>
+      <button id="addMatches" type="button" class="full" hidden></button>
+    </fieldset>
+    <fieldset id="repeatTools">
+      <legend>Opakovat oblast</legend>
+      <select id="mode" aria-label="Opakovat oblast"><option value="all">Všechny strany</option><option value="odd">Liché strany</option><option value="even">Sudé strany</option><option value="range">Rozsah stran</option></select>
+      <input id="range" placeholder="2-5, 8" aria-label="Rozsah stran" hidden autocomplete="off">
+      <label class="line">Vynechat<input id="except" placeholder="3, 5-7" autocomplete="off"></label>
+      <p class="hint">Přidají se jen chybějící značky. Na vynechaných stranách zůstanou původní značky.</p>
+      <button id="repeat" class="full">Opakovat oblast</button>
+    </fieldset>
+    <button id="review" class="primary full">Projít strany →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>Ověřit kopii</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">Po kontrole chci kopii stáhnout.</label>
+    <a class="button full primary" id="download" download="redacted-copy.pdf" hidden>Stáhnout PDF</a>
+    <button class="full" id="revise">Označit oblasti</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>Projít strany</h2><button id="back">← Označit oblasti</button></div>
+  <p class="hint">Zkontrolujte rámečky a otevřete celé stránky, abyste našli další výskyty. Obsah se může posunout.</p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier">← Stránka</button><b id="progress"></b><button class="primary" id="approve">Potvrzuji kontrolu těchto stran →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">Souhlasím s obrázkovou kopií všech stran. Zmizí vyhledávání, text pro čtečky obrazovky, odkazy, poznámky a přílohy. Soubor může být větší.</label>
+    <button class="primary full" id="prepare" disabled>Vytvořit a ověřit kopii →</button>
+  </div>
+</section>
+<button id="cancel" hidden>Zrušit</button>
+<p class="footnote">Podepsané, šifrované a vrstvené PDF ani interaktivní formuláře nejsou podporovány. Originál si ponechte.</p>
+<details id="assistant" class="panel">
+  <summary>Použít AI asistenta</summary>
+  <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p class="hint">Volitelné nástroje sdílejí čísla stran, ID značek a výsledky. Asistent může značku zopakovat. Lokální hledání, kontrola shod, schválení a stažení zůstávají na vás.</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>Povolit nástroje asistenta pro tuto kartu</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">Definice nástrojů ↗</a>
+</details>
+<footer class="line between"><a href="/cs/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/privacy" target="_blank" rel="noopener noreferrer">Soukromí ↗</a></footer>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;Soukromý prostor · Soubory zůstávají na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;download&quot;:&quot;Stáhnout PDF&quot;,&quot;page&quot;:&quot;Stránka&quot;,&quot;zoom&quot;:&quot;Přiblížení&quot;,&quot;before&quot;:&quot;Originál&quot;,&quot;loading&quot;:&quot;Otevírání…&quot;,&quot;checking&quot;:&quot;Kontrola PDF&quot;,&quot;cancelled&quot;:&quot;Zrušeno. Soubory zůstávají zde.&quot;,&quot;failure&quot;:&quot;PDF nelze ověřit. Zkuste menší soubory nebo jiný dokument.&quot;,&quot;startup&quot;:&quot;Prostor se nepodařilo načíst. Obnovte stránku.&quot;,&quot;invalid&quot;:&quot;Soubor se nepodařilo otevřít.&quot;,&quot;encrypted&quot;:&quot;PDF chráněné heslem. Vyberte odemčenou kopii.&quot;,&quot;signed&quot;:&quot;Podepsané PDF. Podepsaný originál uchovejte zvlášť.&quot;,&quot;form&quot;:&quot;Interaktivní formulář. Vyberte neinteraktivní kopii.&quot;,&quot;unsupported&quot;:&quot;Nepodporovaný soubor nebo vložený obsah.&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Pouze ukázkové soubory. Žádné osobní dokumenty.&quot;,&quot;findPending&quot;:&quot;Před kontrolou přidejte vybrané shody nebo zrušte výběr. Exportují se jen přidané značky.&quot;,&quot;findGrouped&quot;:&quot;Tento rámeček pokrývá více shod ({0}). Chcete-li je skrýt zvlášť, zrušte jeho výběr a nakreslete samostatné rámečky.&quot;,&quot;findLimit&quot;:&quot;Nalezeno více než {0} oblastí. Nic se nepřidalo. Hledejte delší frázi nebo označte oblasti ručně.&quot;,&quot;overlay&quot;:&quot;Anotace mohou zakrývat obsah. Použijte kopii bez překryvů, aby se neodhalily skryté údaje.&quot;,&quot;title&quot;:&quot;Začernit více stránek PDF&quot;,&quot;lead&quot;:&quot;Skryjte opakované údaje jedním rámečkem nebo vyhledejte text lokálně. Porovnejte každou stránku a zkontrolujte kopii v prohlížeči.&quot;,&quot;capacity&quot;:&quot;Jeden PDF soubor · Nejvýše 100 stran, 64 MiB na vstupu a 32 oblastí. Velké soubory mohou vyčerpat paměť.&quot;,&quot;one&quot;:&quot;Vyberte jeden soubor PDF.&quot;,&quot;how&quot;:&quot;Jak na to&quot;,&quot;step1&quot;:&quot;Nakreslete rámeček, klepněte na dva rohy nebo lokálně vyhledejte text. Opakujte pevné značky nebo potvrďte nalezené shody.&quot;,&quot;step2&quot;:&quot;Porovnejte výřezy s originálem. Opravte posunuté rámečky a zkontrolujte strany bez značek.&quot;,&quot;step3&quot;:&quot;Vytvořte obrázkovou kopii. Před stažením ji znovu otevřeme a zkontrolujeme pixely a skrytá data.&quot;,&quot;mark&quot;:&quot;Označit oblasti&quot;,&quot;review&quot;:&quot;Projít strany&quot;,&quot;check&quot;:&quot;Ověřit kopii&quot;,&quot;draw&quot;:&quot;Táhněte nebo klepněte na dva rohy. Značku upravíte výběrem vpravo nebo dole.&quot;,&quot;second&quot;:&quot;Zvolte protější roh. Esc akci zruší.&quot;,&quot;adjust&quot;:&quot;Překreslete oblast na této straně. Esc akci zruší.&quot;,&quot;mismatch&quot;:&quot;Jiné rozložení. Překreslete značku nebo ji odeberte.&quot;,&quot;edge&quot;:&quot;Stopy u okraje. Zkontrolujte, zda nezůstaly viditelné znaky.&quot;,&quot;bounds&quot;:&quot;Dokončete rámeček uvnitř stránky nebo akci zrušte.&quot;,&quot;count&quot;:&quot;Značky · {0}   /   Strany · {1}&quot;,&quot;redraw&quot;:&quot;Zde překreslit&quot;,&quot;remove&quot;:&quot;Zde odebrat&quot;,&quot;position&quot;:&quot;Poloha a velikost&quot;,&quot;apply&quot;:&quot;Zde upravit&quot;,&quot;repeat&quot;:&quot;Opakovat oblast&quot;,&quot;all&quot;:&quot;Všechny strany&quot;,&quot;odd&quot;:&quot;Liché strany&quot;,&quot;even&quot;:&quot;Sudé strany&quot;,&quot;range&quot;:&quot;Rozsah stran&quot;,&quot;except&quot;:&quot;Vynechat&quot;,&quot;keep&quot;:&quot;Přidají se jen chybějící značky. Na vynechaných stranách zůstanou původní značky.&quot;,&quot;rangeError&quot;:&quot;Zkontrolujte čísla stran. Příklad 1-3, 5.&quot;,&quot;noChange&quot;:&quot;Nejsou vybrány žádné nové strany.&quot;,&quot;find&quot;:&quot;Najít text&quot;,&quot;findPlaceholder&quot;:&quot;Zadejte výraz pro lokální vyhledání&quot;,&quot;findAction&quot;:&quot;Najít&quot;,&quot;matchCase&quot;:&quot;Rozlišovat velikost&quot;,&quot;wholeWord&quot;:&quot;Celé slovo&quot;,&quot;searching&quot;:&quot;Vyhledávání textu&quot;,&quot;findEmpty&quot;:&quot;Zadejte slovo nebo výraz k vyhledání.&quot;,&quot;findSummary&quot;:&quot;Prohledáno · {0} / {1} stran. Shody · {2}.&quot;,&quot;findNone&quot;:&quot;Na {0} / {1} stranách nebyly nalezeny žádné vyhledatelné shody. Nula výsledků nepotvrzuje nepřítomnost.&quot;,&quot;findUnsearchable&quot;:&quot;Bez textové vrstvy na stranách: {0}. Označte je ručně.&quot;,&quot;findImageNote&quot;:&quot;Strany s obrázky nebo vrstvou OCR mohou obsahovat text, který vyhledávání nenajde.&quot;,&quot;findUnresolved&quot;:&quot;Možná neumístěná shoda na straně {0} (zalomení řádku, sloupec nebo nepodporované rozložení). Zkontrolujte ručně.&quot;,&quot;findBroad&quot;:&quot;Zakrývá celý textový úsek — zkontrolujte šířku a případně ji upravte.&quot;,&quot;findCovered&quot;:&quot;Již zakryto značkou {0}. Původní značka zůstane zachována.&quot;,&quot;findOverlap&quot;:&quot;Překrývá značku {0}. Původní značka zůstane zachována.&quot;,&quot;findCapacity&quot;:&quot;Potřebuje {0} nových oblastí, zbývá jen {1} (max. 32). Zrušte výběr části shod nebo označte ručně.&quot;,&quot;findShow&quot;:&quot;Zobrazit&quot;,&quot;findAddOne&quot;:&quot;Přidat&quot;,&quot;findAddSelected&quot;:&quot;Přidat vybrané ({0})&quot;,&quot;findSelectAll&quot;:&quot;Vybrat vše&quot;,&quot;findSelectNone&quot;:&quot;Zrušit výběr&quot;,&quot;findClear&quot;:&quot;Vymazat hledání&quot;,&quot;findAdded&quot;:&quot;Přidáno značek: {0}. Můžete vrátit zpět nebo upravit libovolný rámeček.&quot;,&quot;findPrivacy&quot;:&quot;Hledání probíhá lokálně v této kartě. Dotazy neodcházejí na síť ani do nástrojů asistenta.&quot;,&quot;inspect&quot;:&quot;Zkontrolujte rámečky a otevřete celé stránky, abyste našli další výskyty. Obsah se může posunout.&quot;,&quot;adjustPage&quot;:&quot;Upravit stranu&quot;,&quot;unmarked&quot;:&quot;Bez značek. Tato strana zůstane viditelná.&quot;,&quot;after&quot;:&quot;Se značkami&quot;,&quot;approve&quot;:&quot;Potvrzuji kontrolu těchto stran&quot;,&quot;loss&quot;:&quot;Souhlasím s obrázkovou kopií všech stran. Zmizí vyhledávání, text pro čtečky obrazovky, odkazy, poznámky a přílohy. Soubor může být větší.&quot;,&quot;prepare&quot;:&quot;Vytvořit a ověřit kopii&quot;,&quot;building&quot;:&quot;Vytváření kopie&quot;,&quot;passed&quot;:&quot;Znovu otevřené strany · {0}. Ověřené černé oblasti · {1}.&quot;,&quot;noText&quot;:&quot;Textová vrstva nenalezena&quot;,&quot;noNotes&quot;:&quot;Anotace ani přílohy nenalezeny&quot;,&quot;noMeta&quot;:&quot;Původní metadata nenalezena&quot;,&quot;warning&quot;:&quot;Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.&quot;,&quot;final&quot;:&quot;Po kontrole chci kopii stáhnout.&quot;,&quot;limits&quot;:&quot;Podepsané, šifrované a vrstvené PDF ani interaktivní formuláře nejsou podporovány. Originál si ponechte.&quot;,&quot;demoTip&quot;:&quot;Opakujte M1 na všech čtyřech stranách (na straně 3 je účet posunutý) nebo zkuste Najít text pro „Alex Example“ pro vícenásobné a posunuté shody.&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje sdílejí čísla stran, ID značek a výsledky. Asistent může značku zopakovat. Lokální hledání, kontrola shod, schválení a stažení zůstávají na vás.&quot;,&quot;drop&quot;:&quot;Přetáhněte soubor PDF sem&quot;,&quot;open&quot;:&quot;Otevřít PDF&quot;,&quot;undo&quot;:&quot;Zpět (Ctrl+Z)&quot;,&quot;area&quot;:&quot;Začernění&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</template>
+<template id="view-privacy">
+<header><nav class="wrap"><a class="brand" href="/cs/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/cs/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/#tools">Všechny nástroje</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Soubory zůstávají na této kartě</div>
+<div class="line between"><h1>Kontrola soukromí PDF</h1><button id="clear" hidden>Vymazat vše</button></div>
+<p class="lead" id="lead">Před sdílením zjistěte, co může PDF prozradit. Zkontrolujte skryté údaje a vytvořte soukromou kopii v prohlížeči.</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>Zrušit</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>Přetáhněte soubor PDF sem</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>Vybrat PDF</button>
+      <button id="demo" disabled>Vyzkoušet ukázku</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 PDF · 100 stran · 64 MiB · 100 masek na stranu</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>Co kontrolujeme</h2>
+    <ul><li>Možný text pod tmavými bloky</li><li>Metadata</li><li>Poznámky a komentáře</li><li>Odkazy</li><li>Přílohy</li></ul><p class="hint">Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="Stránka"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">Přiblížení <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">Originál</button><button id="text">Získaný text</button><button id="info">Skryté informace</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">Označit oblasti</button><button id="trim">Oříznout</button>
+          <button id="undo">↶ Vrátit poslední masku</button><button id="resetCrop">Zrušit ořez</button></div>
+        <p id="drawTip" class="hint">Táhněte nebo klepněte na dva rohy pro neprůhlednou masku. Přepněte na Oříznout pro úpravu okrajů.</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="Originál"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">Zkontroloval(a) jsem čitelnost a soukromé údaje na této stránce.</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">Původní text může odhalit zakryté údaje. Masky ani ořez tento text nemění. Před kopírováním zkontrolujte každé slovo.</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="Získaný text"></textarea>
+      <button id="addText">Přidat vybraný text</button>
+      <label class="stack">Zkontrolovat a upravit úryvek<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>Kopírovat úryvek</button><span id="copied" role="status"></span>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off" disabled>Úryvek je zkontrolován. Vymazat PDF a otevřít zde pouze úryvek.</label>
+      <button id="moveText" disabled>Chránit text pro AI →</button>
+    </section>
+    <section id="properties" hidden><h2>Skryté informace</h2><p class="hint">Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>Zpráva o soukromí</h2>
+      <p class="hint">Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.</p>
+      <div id="findings"></div>
+      <p class="hint">Zjištění jsou přibližná. Světlé překryvy, skeny, staré verze a jiná skrytá data mohou uniknout. Bez OCR. Zkontrolujte také viditelnou stránku.</p>
+      <button id="rescan" class="link">Znovu zkontrolovat</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>Soukromá kopie</h2>
+      <p id="blocked" class="alert" hidden>Pouze kontrola. Složité nebo částečně zkontrolované soubory zde nelze exportovat. Ponechte si originál.</p>
+      <button id="back" class="full" hidden>← Zpět na stránku</button>
+      <div id="options">
+        <p class="hint">Náhled vynechává poznámky a odkazy. Před sdílením kopii zkontrolujte.</p>
+        <label class="stack">Rozsah stran<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">Vyšší detail · 2600 px</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · jen aktuální stránka</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">Výběr je zkontrolován. Kopie uchová jen viditelné pixely. Zmizí vyhledávání, text pro čtečky, odkazy, poznámky a přílohy.</label>
+        <button id="prepare" class="primary full" disabled>Vytvořit a ověřit kopii →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>Projít strany</h2><p id="proof" class="notice"></p>
+      <p class="hint">Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← Upravit stranu</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>Použít AI asistenta</summary>
+  <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p>Volitelné nástroje čtou počty, kategorie a čísla stran, nastaví strany a rozlišení a zkontrolují schválené PDF. Obsah, schválení, kopírování a stažení řídíte vy.</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Povolit nástroje asistenta pro tuto kartu</label>
+  <p role="status" id="aiStatus">Nástroje asistenta jsou vypnuté.</p>
+  <div class="line"><a href="/cs/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">Definice nástrojů</a></div>
+</details>
+<section class="learn">
+  <h2>Jak na to</h2>
+  <ol><li>Hledejte text, který lze vybrat pod tmavými bloky. Porovnejte oranžově označené oblasti s původním textem.</li><li>Sdílejte méně. Vyberte jen potřebné stránky, obrázek nebo text a před použitím AI je místně zkontrolujte.</li><li>Vytvořte vybrané stránky jako obrázky. Znovu otevřete nový PDF a před stažením zkontrolujte skrytá data.</li></ol>
+  <p>Zjištění jsou přibližná. Světlé překryvy, skeny, staré verze a jiná skrytá data mohou uniknout. Bez OCR. Zkontrolujte také viditelnou stránku.</p>
+  <div class="line"><a href="/cs/check-pdf-redaction">Ověřit začernění v PDF</a><a href="/cs/remove-pdf-metadata">Odebrat metadata PDF</a><a href="/cs/prepare-pdf-for-ai">Připravit PDF pro AI</a><a href="/cs/what-can-ai-read-in-my-pdf">Co může AI v mém PDF přečíst?</a><a href="/cs/extract-pdf-section">Vyjmout část PDF</a><a href="/cs/sanitize-pdf">Vyčistit PDF</a><a href="/cs/privacy">Soukromí</a></div>
+</section>
+</main>
+<main class="wrap" id="txApp" data-preset="title" hidden>
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Soukromý prostor · Text zůstává na této kartě</div>
+ <div class="line"><button id="txHide" aria-pressed="false">Skrýt text</button><button id="txClear">Vymazat vše</button></div>
+</div>
+<h1>Soukromá anonymizace textu pro AI</h1>
+<p class="lead">Před sdílením nahraďte soukromé údaje. Vložte sem odpověď a místně obnovte přesné značky.</p>
+<p class="hint" id="txReminder">Nechte kartu otevřenou. Vymazáním nebo obnovením ztratíte přiřazení. Kontrola může údaje přehlédnout. Kontext může prozradit totožnost.</p>
+<div class="line txSteps"><span id="txStep1">1 · Originál</span><span id="txStep2">2 · Chráněný text</span><span id="txStep3">3 · Odpověď AI</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>Zrušit</button></div>
+<div id="txShield" class="panel" hidden><h2>Skrýt text</h2><p>Pouze zakrytí obrazovky. Před zadáním soukromých údajů pozastavte přístup k obrazovce.</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">Režim <select id="txMode" autocomplete="off"><option value="tokens">Vratné značky</option><option value="erase">Trvalé odstranění</option><option value="custom">Vlastní náhrady</option></select></label>
+   <div class="line"><a href="/cs/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">Anonymizovat text z PDF ↗</a><button id="txDemo">Vyzkoušet ukázku</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">E-mail</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">Telefon</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">Platební karta</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">IP adresa</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">Datum</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">Částka</label></div>
+  <p class="hint">Jména, firmy a adresy označte ručně. V příkladu jsou jména předem vybraná.</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">Originál</label></h2><button class="link" id="txEdit" hidden>Upravit originál a zrušit shody</button></div>
+   <textarea id="txSource" rows="9" placeholder="Vložte nebo napište prostý text" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>Zkontrolovat text →</button>
+   <div id="txManual" hidden>
+    <p class="hint">Vyberte text v originálu, zvolte kategorii a přidejte ho. Záleží na velikosti písmen.</p>
+    <div class="line"><select id="txType" aria-label="Kategorie"><option value="person">Osoba</option><option value="company">Firma</option><option value="address">Adresa</option><option value="term">Jiné</option><option value="email">E-mail</option><option value="phone">Telefon</option><option value="iban">IBAN</option><option value="card">Platební karta</option><option value="ip">IP adresa</option><option value="date">Datum</option><option value="amount">Částka</option></select>
+     <select id="txGroup" aria-label="Nová skupina" hidden></select>
+     <button id="txAdd">Přidat výběr</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>Všechny přesné shody</label><label class="check"><input type="checkbox" id="txWhole" checked>Celé slovo</label></div>
+    <div class="line between"><h2>Shody</h2><div class="line"><button id="txUndo" aria-label="Zpět">↶ Zpět</button><button id="txRedo" aria-label="Znovu">↷ Znovu</button></div></div>
+    <p class="hint">Zrušením výběru ponecháte hodnotu. Kliknutím ji najdete. Varianty spojte do skupiny.</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>Chráněný text</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>Vyberte text v originálu, zvolte kategorii a přidejte ho. Záleží na velikosti písmen.</p><div id="txTokenHints"><p>Kopírujte pouze zkontrolovaný text. Požádejte AI o zachování značek v hranatých závorkách.</p><p>Vložte odpověď do této karty. Před obnovením zkontrolujte chybějící, opakované či změněné značky.</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">Obsah ke sdílení je zkontrolován.</label>
+    <button class="primary full" id="txFinish" disabled>Potvrdit ochranu →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">Kopírujte pouze zkontrolovaný text. Požádejte AI o zachování značek v hranatých závorkách.</p>
+    <button id="txCopy" class="primary full">Kopírovat chráněný text</button>
+    <button id="txBack" class="full">← Upravit originál a zrušit shody</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">Odpověď AI</label></h2>
+   <p class="hint">Vložte odpověď do této karty. Před obnovením zkontrolujte chybějící, opakované či změněné značky.</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">Obnoví se pouze přesné značky. Zkontrolujte jména, přesunuté značky a nevyřešený text.</p>
+   <button class="full" id="txRestore" disabled>Obnovit původní údaje →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">Obnovené údaje jsou zkontrolovány.</label>
+    <button class="primary full" id="txCopyFinal" disabled>Kopírovat obnovený text</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>Použít AI asistenta</summary>
+ <p>Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.</p><p>Volitelné nástroje nastaví prázdný prostor, spustí kontroly a přečtou počty. Jen vy potvrzujete, kopírujete a obnovujete. Příkazy nedostávají text ani přiřazení.</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">Povolit nástroje asistenta pro tuto kartu</label>
+ <p role="status" id="txAIStatus">Nástroje asistenta jsou vypnuté.</p>
+ <div class="line"><a href="/cs/help/anonymize-text" target="_blank" rel="noopener noreferrer">Rychlý návod ↗</a><a href="/cs/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Definice nástrojů ↗</a></div>
+</details>
+<section class="learn"><h2>Jak na to</h2><ol><li>Jména, firmy a adresy označte ručně. V příkladu jsou jména předem vybraná.</li><li>Vyberte text v originálu, zvolte kategorii a přidejte ho. Záleží na velikosti písmen.</li><li>Kopírujte pouze zkontrolovaný text. Požádejte AI o zachování značek v hranatých závorkách.</li><li>Vložte odpověď do této karty. Před obnovením zkontrolujte chybějící, opakované či změněné značky.</li><li>Obnoví se pouze přesné značky. Zkontrolujte jména, přesunuté značky a nevyřešený text.</li></ol>
+ <p>Kontrola může údaje přehlédnout. Kontext může prozradit totožnost. Pouze zakrytí obrazovky. Před zadáním soukromých údajů pozastavte přístup k obrazovce.</p>
+ <div class="line"><a href="/cs/remove-personal-information-from-text">Odstranit osobní údaje z textu</a><a href="/cs/anonymize-text-for-ai">Anonymizovat text pro AI</a><a href="/cs/anonymize-text-for-chatgpt">Anonymizovat text pro ChatGPT</a><a href="/cs/replace-names-in-text">Nahradit jména v textu</a><a href="/cs/redact-text-online">Začernit text online</a><a href="/cs/remove-emails-and-phone-numbers">Odstranit e-maily a telefony</a><a href="/cs/anonymize-pdf-text">Anonymizovat text z PDF</a><a href="/cs/restore-anonymized-text">Obnovit původní údaje</a><a href="/cs/privacy">Soukromí</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;Soukromý prostor · Text zůstává na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;before&quot;:&quot;Originál&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Smyšlený příklad s předem vybranými údaji.&quot;,&quot;how&quot;:&quot;Jak na to&quot;,&quot;searching&quot;:&quot;Vyhledávání textu&quot;,&quot;wholeWord&quot;:&quot;Celé slovo&quot;,&quot;title&quot;:&quot;Soukromá anonymizace textu pro AI&quot;,&quot;personal&quot;:&quot;Odstranit osobní údaje z textu&quot;,&quot;ai&quot;:&quot;Anonymizovat text pro AI&quot;,&quot;chat&quot;:&quot;Anonymizovat text pro ChatGPT&quot;,&quot;names&quot;:&quot;Nahradit jména v textu&quot;,&quot;redact&quot;:&quot;Začernit text online&quot;,&quot;contacts&quot;:&quot;Odstranit e-maily a telefony&quot;,&quot;pdf&quot;:&quot;Anonymizovat text z PDF&quot;,&quot;restore&quot;:&quot;Obnovit původní údaje&quot;,&quot;titleTip&quot;:&quot;Před sdílením nahraďte soukromé údaje. Vložte sem odpověď a místně obnovte přesné značky.&quot;,&quot;personalTip&quot;:&quot;Najděte běžné identifikátory a osobní údaje označte ručně. Před kopírováním výsledek zkontrolujte.&quot;,&quot;aiTip&quot;:&quot;Vynechte z dotazu jména a kontakty. Sdílejte jen zkontrolovaný text.&quot;,&quot;chatTip&quot;:&quot;Připravte dotaz místně. Požádejte ChatGPT o zachování značek a odpověď vložte sem.&quot;,&quot;namesTip&quot;:&quot;Vyberte jméno a nahraďte přesné shody. Spojte varianty jedné osoby s různými značkami.&quot;,&quot;redactTip&quot;:&quot;Zkontrolujte trvalé odstranění a zahoďte originál i historii v této kartě.&quot;,&quot;contactsTip&quot;:&quot;Zkontrolujte navržené e-maily a čísla. Zrušte výběr těch, která chcete ponechat.&quot;,&quot;pdfTip&quot;:&quot;Otevřete kontrolu soukromí PDF níže. Zkontrolujte úryvek a zvolte ochranu ve stejné kartě.&quot;,&quot;restoreTip&quot;:&quot;Použijte kartu, kde jste text ochránili. Nová karta staré značky neobnoví. Zkuste příklad.&quot;,&quot;hide&quot;:&quot;Skrýt text&quot;,&quot;show&quot;:&quot;Zobrazit text&quot;,&quot;screenHint&quot;:&quot;Pouze zakrytí obrazovky. Před zadáním soukromých údajů pozastavte přístup k obrazovce.&quot;,&quot;lifetime&quot;:&quot;Nechte kartu otevřenou. Vymazáním nebo obnovením ztratíte přiřazení.&quot;,&quot;limits&quot;:&quot;Kontrola může údaje přehlédnout. Kontext může prozradit totožnost.&quot;,&quot;mode&quot;:&quot;Režim&quot;,&quot;tokens&quot;:&quot;Vratné značky&quot;,&quot;erase&quot;:&quot;Trvalé odstranění&quot;,&quot;custom&quot;:&quot;Vlastní náhrady&quot;,&quot;email&quot;:&quot;E-mail&quot;,&quot;phone&quot;:&quot;Telefon&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;Platební karta&quot;,&quot;ip&quot;:&quot;IP adresa&quot;,&quot;date&quot;:&quot;Datum&quot;,&quot;amount&quot;:&quot;Částka&quot;,&quot;person&quot;:&quot;Osoba&quot;,&quot;company&quot;:&quot;Firma&quot;,&quot;address&quot;:&quot;Adresa&quot;,&quot;term&quot;:&quot;Jiné&quot;,&quot;protected&quot;:&quot;Chráněný text&quot;,&quot;reply&quot;:&quot;Odpověď AI&quot;,&quot;paste&quot;:&quot;Vložte nebo napište prostý text&quot;,&quot;scan&quot;:&quot;Zkontrolovat text&quot;,&quot;manual&quot;:&quot;Jména, firmy a adresy označte ručně. V příkladu jsou jména předem vybraná.&quot;,&quot;edit&quot;:&quot;Upravit originál a zrušit shody&quot;,&quot;selectTip&quot;:&quot;Vyberte text v originálu, zvolte kategorii a přidejte ho. Záleží na velikosti písmen.&quot;,&quot;category&quot;:&quot;Kategorie&quot;,&quot;group&quot;:&quot;Nová skupina&quot;,&quot;add&quot;:&quot;Přidat výběr&quot;,&quot;all&quot;:&quot;Všechny přesné shody&quot;,&quot;matches&quot;:&quot;Shody&quot;,&quot;matchHint&quot;:&quot;Zrušením výběru ponecháte hodnotu. Kliknutím ji najdete. Varianty spojte do skupiny.&quot;,&quot;undo&quot;:&quot;Zpět&quot;,&quot;redo&quot;:&quot;Znovu&quot;,&quot;approve&quot;:&quot;Obsah ke sdílení je zkontrolován.&quot;,&quot;finish&quot;:&quot;Potvrdit ochranu&quot;,&quot;eraseHint&quot;:&quot;Potvrzení odstraní originál i historii. Obnova není možná.&quot;,&quot;customHint&quot;:&quot;Zadejte náhradu pro každou vybranou hodnotu. Potvrzení trvale odstraní originál.&quot;,&quot;step2&quot;:&quot;Kopírujte pouze zkontrolovaný text. Požádejte AI o zachování značek v hranatých závorkách.&quot;,&quot;step3&quot;:&quot;Vložte odpověď do této karty. Před obnovením zkontrolujte chybějící, opakované či změněné značky.&quot;,&quot;copy&quot;:&quot;Kopírovat chráněný text&quot;,&quot;copied&quot;:&quot;Zkopírováno&quot;,&quot;matched&quot;:&quot;Přesné&quot;,&quot;missing&quot;:&quot;Chybí&quot;,&quot;extra&quot;:&quot;Další kopie&quot;,&quot;unknown&quot;:&quot;Neznámé&quot;,&quot;integrity&quot;:&quot;Obnoví se pouze přesné značky. Zkontrolujte jména, přesunuté značky a nevyřešený text.&quot;,&quot;final&quot;:&quot;Obnovené údaje jsou zkontrolovány.&quot;,&quot;copyFinal&quot;:&quot;Kopírovat obnovený text&quot;,&quot;capacity&quot;:&quot;Maximálně 60 000 znaků, 500 shod a 120 000 znaků odpovědi. Zkraťte text nebo uberte kategorie.&quot;,&quot;overlap&quot;:&quot;Výběr se překrývá. Vyberte celou shodu nebo ji nejprve zrušte.&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje nastaví prázdný prostor, spustí kontroly a přečtou počty. Jen vy potvrzujete, kopírujete a obnovujete. Příkazy nedostávají text ani přiřazení.&quot;,&quot;transfer&quot;:&quot;Chránit text pro AI&quot;,&quot;transferNote&quot;:&quot;Úryvek je zkontrolován. Vymazat PDF a otevřít zde pouze úryvek.&quot;}</template>
+</main>
+
+<template id="strings">{&quot;private&quot;:&quot;Soukromý prostor · Soubory zůstávají na této kartě&quot;,&quot;help&quot;:&quot;Rychlý návod&quot;,&quot;tools&quot;:&quot;Všechny nástroje&quot;,&quot;privacy&quot;:&quot;Soukromí&quot;,&quot;clear&quot;:&quot;Vymazat vše&quot;,&quot;demo&quot;:&quot;Vyzkoušet ukázku&quot;,&quot;cancel&quot;:&quot;Zrušit&quot;,&quot;download&quot;:&quot;Stáhnout PDF&quot;,&quot;page&quot;:&quot;Stránka&quot;,&quot;zoom&quot;:&quot;Přiblížení&quot;,&quot;before&quot;:&quot;Originál&quot;,&quot;loading&quot;:&quot;Otevírání…&quot;,&quot;checking&quot;:&quot;Kontrola PDF&quot;,&quot;startup&quot;:&quot;Prostor se nepodařilo načíst. Obnovte stránku.&quot;,&quot;invalid&quot;:&quot;Soubor se nepodařilo otevřít.&quot;,&quot;failure&quot;:&quot;PDF nelze ověřit. Zkuste menší soubory nebo jiný dokument.&quot;,&quot;encrypted&quot;:&quot;PDF chráněné heslem. Vyberte odemčenou kopii.&quot;,&quot;unsupported&quot;:&quot;Nepodporovaný soubor nebo vložený obsah.&quot;,&quot;assistant&quot;:&quot;Použít AI asistenta&quot;,&quot;observe&quot;:&quot;Asistent s přístupem k prohlížeči či obrazovce může vidět soukromé údaje. Vyzkoušejte ukázku, ukončete přístup a vlastní soubory otevřete na nové kartě.&quot;,&quot;enable&quot;:&quot;Povolit nástroje asistenta pro tuto kartu&quot;,&quot;on&quot;:&quot;Nástroje jsou aktivní. Změny uvidíte zde.&quot;,&quot;off&quot;:&quot;Nástroje asistenta jsou vypnuté.&quot;,&quot;fallback&quot;:&quot;Prohlížeč nepodporuje přímé nástroje. Použijte běžné ovládání.&quot;,&quot;commands&quot;:&quot;Definice nástrojů&quot;,&quot;exampleNote&quot;:&quot;Pouze ukázkové soubory. Žádné osobní dokumenty.&quot;,&quot;mark&quot;:&quot;Označit oblasti&quot;,&quot;remove&quot;:&quot;Zde odebrat&quot;,&quot;one&quot;:&quot;Vyberte jeden soubor PDF.&quot;,&quot;how&quot;:&quot;Jak na to&quot;,&quot;prepare&quot;:&quot;Vytvořit a ověřit kopii&quot;,&quot;noMeta&quot;:&quot;Původní metadata nenalezena&quot;,&quot;noNotes&quot;:&quot;Anotace ani přílohy nenalezeny&quot;,&quot;noText&quot;:&quot;Textová vrstva nenalezena&quot;,&quot;review&quot;:&quot;Projít strany&quot;,&quot;building&quot;:&quot;Vytváření kopie&quot;,&quot;adjustPage&quot;:&quot;Upravit stranu&quot;,&quot;range&quot;:&quot;Rozsah stran&quot;,&quot;rangeError&quot;:&quot;Zkontrolujte čísla stran. Příklad 1-3, 5.&quot;,&quot;warning&quot;:&quot;Zkontrolujte viditelné údaje. Automatická kontrola může některé výskyty přehlédnout.&quot;,&quot;draw&quot;:&quot;Táhněte nebo klepněte na dva rohy pro neprůhlednou masku. Přepněte na Oříznout pro úpravu okrajů.&quot;,&quot;cropMode&quot;:&quot;Oříznout&quot;,&quot;cropReset&quot;:&quot;Zrušit ořez&quot;,&quot;cropTip&quot;:&quot;Táhněte nebo klepněte na dva rohy pro nastavení ořezu. Esc akci zruší.&quot;,&quot;bounds&quot;:&quot;Dokončete obdélník uvnitř obrázku nebo akci zrušte.&quot;,&quot;second&quot;:&quot;Zvolte protější roh. Esc akci zruší.&quot;,&quot;checked&quot;:&quot;Zkontroloval(a) jsem čitelnost a soukromé údaje na této stránce.&quot;,&quot;transfer&quot;:&quot;Chránit text pro AI&quot;,&quot;transferNote&quot;:&quot;Úryvek je zkontrolován. Vymazat PDF a otevřít zde pouze úryvek.&quot;,&quot;drop&quot;:&quot;Přetáhněte soubor PDF sem&quot;,&quot;title&quot;:&quot;Kontrola soukromí PDF&quot;,&quot;leaks&quot;:&quot;Ověřit začernění v PDF&quot;,&quot;strip&quot;:&quot;Odebrat metadata PDF&quot;,&quot;prepareAI&quot;:&quot;Připravit PDF pro AI&quot;,&quot;readAI&quot;:&quot;Co může AI v mém PDF přečíst?&quot;,&quot;section&quot;:&quot;Vyjmout část PDF&quot;,&quot;sanitize&quot;:&quot;Vyčistit PDF&quot;,&quot;titleTip&quot;:&quot;Před sdílením zjistěte, co může PDF prozradit. Zkontrolujte skryté údaje a vytvořte soukromou kopii v prohlížeči.&quot;,&quot;leaksTip&quot;:&quot;Hledejte text, který lze vybrat pod tmavými bloky. Porovnejte oranžově označené oblasti s původním textem.&quot;,&quot;stripTip&quot;:&quot;Zkontrolujte autora a vložená data. Vytvořte vybrané stránky znovu bez původních metadat.&quot;,&quot;prepareAITip&quot;:&quot;Sdílejte méně. Vyberte jen potřebné stránky, obrázek nebo text a před použitím AI je místně zkontrolujte.&quot;,&quot;readAITip&quot;:&quot;Porovnejte získaný text s viditelnou stránkou. Nástroje AI mohou číst i obrázky a vykládat soubory různě.&quot;,&quot;sectionTip&quot;:&quot;Vyberte stránku a vyznačte výřez. Před uložením PNG zkontrolujte okraje nebo přepněte na PDF.&quot;,&quot;sanitizeTip&quot;:&quot;Vytvořte vybrané stránky jako obrázky. Znovu otevřete nový PDF a před stažením zkontrolujte skrytá data.&quot;,&quot;choose&quot;:&quot;Vybrat PDF&quot;,&quot;report&quot;:&quot;Zpráva o soukromí&quot;,&quot;info&quot;:&quot;Skryté informace&quot;,&quot;text&quot;:&quot;Získaný text&quot;,&quot;output&quot;:&quot;Soukromá kopie&quot;,&quot;again&quot;:&quot;Znovu zkontrolovat&quot;,&quot;metadata&quot;:&quot;Metadata&quot;,&quot;comments&quot;:&quot;Poznámky a komentáře&quot;,&quot;links&quot;:&quot;Odkazy&quot;,&quot;attachments&quot;:&quot;Přílohy&quot;,&quot;covers&quot;:&quot;Možný text pod tmavými bloky&quot;,&quot;images&quot;:&quot;Stránky s obrázky&quot;,&quot;emptyText&quot;:&quot;Žádný získaný text&quot;,&quot;outside&quot;:&quot;Ořez nebo obsah mimo stránku&quot;,&quot;forms&quot;:&quot;Pole formuláře&quot;,&quot;layers&quot;:&quot;Vrstvy&quot;,&quot;signed&quot;:&quot;Známky podpisu&quot;,&quot;overlay&quot;:&quot;Složité anotace&quot;,&quot;actions&quot;:&quot;Akce&quot;,&quot;partial&quot;:&quot;Neúplná kontrola&quot;,&quot;textWarning&quot;:&quot;Původní text může odhalit zakryté údaje. Masky ani ořez tento text nemění. Před kopírováním zkontrolujte každé slovo.&quot;,&quot;excerpt&quot;:&quot;Přidat vybraný text&quot;,&quot;draft&quot;:&quot;Zkontrolovat a upravit úryvek&quot;,&quot;copy&quot;:&quot;Kopírovat úryvek&quot;,&quot;detail&quot;:&quot;Vyšší detail · 2600 px&quot;,&quot;image&quot;:&quot;PNG · jen aktuální stránka&quot;,&quot;approve&quot;:&quot;Výběr je zkontrolován. Kopie uchová jen viditelné pixely. Zmizí vyhledávání, text pro čtečky, odkazy, poznámky a přílohy.&quot;,&quot;blocked&quot;:&quot;Pouze kontrola. Složité nebo částečně zkontrolované soubory zde nelze exportovat. Ponechte si originál.&quot;,&quot;limits&quot;:&quot;Zjištění jsou přibližná. Světlé překryvy, skeny, staré verze a jiná skrytá data mohou uniknout. Bez OCR. Zkontrolujte také viditelnou stránku.&quot;,&quot;capacity&quot;:&quot;1 PDF · 100 stran · 64 MiB · 100 masek na stranu&quot;,&quot;aiNote&quot;:&quot;Volitelné nástroje čtou počty, kategorie a čísla stran, nastaví strany a rozlišení a zkontrolují schválené PDF. Obsah, schválení, kopírování a stažení řídíte vy.&quot;,&quot;demoTip&quot;:&quot;Na straně 1 porovnejte černé pole se získaným textem. Zkontrolujte autora a přílohu. Vytvořte a zkontrolujte kopii strany 2.&quot;,&quot;characters&quot;:&quot;Získané znaky&quot;,&quot;undoMask&quot;:&quot;Vrátit poslední masku&quot;,&quot;pick&quot;:&quot;Vyberte nástroj a táhněte nebo klepněte na dva rohy. Dalším klepnutím na nástroj povolíte posouvání.&quot;,&quot;back&quot;:&quot;Zpět na stránku&quot;,&quot;checklist&quot;:&quot;Co kontrolujeme&quot;,&quot;omitted&quot;:&quot;Náhled vynechává poznámky a odkazy. Před sdílením kopii zkontrolujte.&quot;}</template>
+<noscript>JavaScript</noscript>
+</template>
+<noscript>JavaScript</noscript></body></html>

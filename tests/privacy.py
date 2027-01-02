@@ -176,7 +176,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(404)
         data = file.read_bytes()
         csp = None
-        if "\n/" + path.split("/")[-1] + "\n  Content-Security-Policy:" in HEADERS:
+        if "\n/" + path.split("/")[-1] + "\n  Content-Security-Policy:" in HEADERS or path.split("/")[-1].startswith("anonymize-"):
             csp = CSP
             if not self.server.preview:
                 csp = CSP.replace("connect-src 'none'", "connect-src 'self'")

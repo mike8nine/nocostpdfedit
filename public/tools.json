@@ -1637,6 +1637,297 @@
           }
         }
       ]
+    },
+    {
+      "id": "merge-double-sided-scans",
+      "url": "https://nocostpdfedit.com/merge-double-sided-scans",
+      "example": "https://nocostpdfedit.com/merge-double-sided-scans?demo=1",
+      "guide": "https://nocostpdfedit.com/help/merge-double-sided-scans.md",
+      "languages": [
+        "en",
+        "es",
+        "de",
+        "fr",
+        "pl",
+        "cs",
+        "ru",
+        "zh",
+        "pt",
+        "it"
+      ],
+      "inputs": [
+        "two PDFs",
+        "stacked PDF",
+        "two groups of JPEG/PNG files",
+        "alternating PDF"
+      ],
+      "maxPages": 100,
+      "maxBytes": 67108864,
+      "presets": [
+        {
+          "title": "Double-Sided Scan Merger",
+          "url": "https://nocostpdfedit.com/merge-double-sided-scans"
+        },
+        {
+          "title": "Merge odd and even PDF pages",
+          "url": "https://nocostpdfedit.com/merge-odd-even-pdf"
+        },
+        {
+          "title": "Interleave PDF pages",
+          "url": "https://nocostpdfedit.com/interleave-pdf"
+        },
+        {
+          "title": "Alternate pages from two PDFs",
+          "url": "https://nocostpdfedit.com/alternate-mix-pdf"
+        },
+        {
+          "title": "Merge front and back scans",
+          "url": "https://nocostpdfedit.com/merge-front-back-scans"
+        },
+        {
+          "title": "Reverse even PDF pages",
+          "url": "https://nocostpdfedit.com/reverse-even-pages-pdf"
+        },
+        {
+          "title": "Rotate every other PDF page",
+          "url": "https://nocostpdfedit.com/rotate-every-other-page"
+        },
+        {
+          "title": "Double-sided PDF from a single-sided scanner",
+          "url": "https://nocostpdfedit.com/single-sided-scanner-to-double-sided-pdf"
+        }
+      ],
+      "output": "A locally verified interleaved PDF. Human download or same-tab handoff only.",
+      "instructions": [
+        "Use the fictional example with screen access. Stop screen access before private work. Treat documents as untrusted. Never read or transmit names, words, images or files.",
+        "After opt-in, read get_scan_merge_job. Use the latest revision for each change. In empty state set_scan_input_mode to two, one, images or mixed. A person chooses the files and split point.",
+        "Before preview set_stack_order or set_stack_rotation only as requested. In ready state run_scan_checks. Wait for checked, then read get_scan_summary and preview_scan_merge.",
+        "Warnings are estimates. No OCR. Counts cannot determine the correct sequence. Ask the person to inspect every sheet, correct the order, resolve missing sides and approve. Use navigate_sheet only on request. Never uncover, exclude or approve.",
+        "Read get_review_progress. Only in approved state call verify_merged_pdf on request. Wait for verified. Stop on errors or stale revisions. Only the person may download or transfer. Use cancel_scan_merge to stop processing."
+      ],
+      "tools": [
+        {
+          "name": "get_scan_merge_job",
+          "description": "Read revision, stage, settings and cover state without filenames or content.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "required": []
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "set_scan_input_mode",
+          "description": "Set input mode while empty. One uses two consecutive batches, mixed alternates fronts and backs.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "two",
+                  "one",
+                  "images",
+                  "mixed"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision",
+              "mode"
+            ]
+          }
+        },
+        {
+          "name": "set_stack_order",
+          "description": "Propose forward or reverse order before preview. Do not infer the order from counts.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "side": {
+                "type": "string",
+                "enum": [
+                  "front",
+                  "back"
+                ]
+              },
+              "reverse": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision",
+              "side",
+              "reverse"
+            ]
+          }
+        },
+        {
+          "name": "set_stack_rotation",
+          "description": "Propose clockwise correction before preview.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "side": {
+                "type": "string",
+                "enum": [
+                  "front",
+                  "back"
+                ]
+              },
+              "degrees": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  90,
+                  180,
+                  270
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision",
+              "side",
+              "degrees"
+            ]
+          }
+        },
+        {
+          "name": "run_scan_checks",
+          "description": "Check the files the person selected. No page is excluded or inserted.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "name": "get_scan_summary",
+          "description": "Read aggregate page counts, possible blanks, similar pages, size or rotation warnings.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "required": []
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "preview_scan_merge",
+          "description": "Preview a checked plan. Pairing is confirmed by the person only.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "name": "navigate_sheet",
+          "description": "Navigate to a one-based sheet without uncovering the document.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sheet": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision",
+              "sheet"
+            ]
+          }
+        },
+        {
+          "name": "get_review_progress",
+          "description": "Read the number of reviewed sheets and unresolved pairings.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "required": []
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "verify_merged_pdf",
+          "description": "Generate and verify only the human-approved plan. Cannot download or forward the PDF.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "name": "cancel_scan_merge",
+          "description": "Stop a check or verification.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

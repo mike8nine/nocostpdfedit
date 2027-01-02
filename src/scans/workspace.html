@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{headline}} · nocostpdfedit</title>
+<meta name="description" content="{{lead}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="help" href="{{guide}}">
+<link rel="alternate" type="text/markdown" href="{{guide}}.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v={{version}}">
+<link rel="stylesheet" href="/scan-tools/workspace.css?v={{version}}" id="scanCSS">
+<link rel="stylesheet" href="/batch/workspace.css?v={{version}}" media="not all" id="batchCSS">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v={{version}}" media="not all" id="privacyCSS">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v={{version}}" media="not all" id="textCSS">
+<script type="module" src="/scan-tools/app.js?v={{version}}"></script>
+</head>
+<body data-kind="{{kind}}">
+<header><nav class="wrap"><a class="brand" href="{{base}}/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/#tools">{{tools}}</a></div>
+</nav></header>
+<main id="scans" class="wrap">
+<div class="line between top"><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>{{private}}</div>
+<div class="line"><button id="cover" aria-pressed="false">{{hide}}</button><button id="clear">{{clear}}</button></div></div>
+<h1>{{headline}}</h1>
+<p class="lead">{{lead}}</p>
+<div class="line between" id="progress"><p id="status" role="status" aria-live="polite"></p><button id="cancel" hidden>{{cancel}}</button></div>
+<p class="notice" id="shield" hidden>{{observe}}</p>
+<div id="inside">
+<section class="panel setup" id="setup">
+ <div class="line between"><label class="line">{{mode}} <select id="mode" autocomplete="off">{{modes}}</select></label><button id="demo" disabled>{{demo}}</button></div>
+ <div id="slots">
+  {{slots}}
+ </div>
+ <div class="line" id="splitRow" hidden><label>{{split}} <input id="split" type="number" min="1" max="99" inputmode="numeric" placeholder="{{auto}}" autocomplete="off"></label><small>{{splitHint}}</small></div>
+ <div class="stacks">{{stackSettings}}</div>
+ <div id="illustration" aria-hidden="true"></div>
+ <p class="hint">{{orderHint}}</p>
+ <div class="line between footer"><span class="hint">{{capacity}}</span><button class="primary" id="start" disabled>{{preview}} →</button></div>
+</section>
+<section id="review" hidden>
+ <div id="summary" class="panel">
+  <div class="line between"><h2 id="totals"></h2><button id="reset">{{settings}}</button></div>
+  <div class="line" id="warnings"></div>
+  <p class="hint">{{reviewHint}}</p>
+  <p class="warning" id="missing" hidden>{{mismatch}}</p>
+  <p class="hint" id="omitted"></p>
+ </div>
+ <div class="work">
+  <section class="panel sheets">
+   <div class="line between"><h2>{{order}}</h2><div class="line"><button id="undo">{{undo}}</button><button id="redo">{{redo}}</button></div></div>
+   <div class="columns"><span>{{front}}</span><span>{{back}}</span></div>
+   <div id="pairs"></div>
+  </section>
+  <section class="panel focus">
+   <div class="line between"><label>{{sheet}} <select id="sheet" autocomplete="off"></select></label>
+    <div class="line"><button id="prev" aria-label="{{up}}">←</button><button id="next" aria-label="{{down}}">→</button></div>
+   </div>
+   <div id="large" class="stacks">{{previews}}</div>
+   <div class="line between editing"><button id="swap">⇄ {{swap}}</button><label class="check"><input type="checkbox" id="looked" autocomplete="off">{{reviewed}}</label></div>
+   <details class="editing"><summary>{{settings}}</summary><div class="stacks">{{bulk}}</div></details>
+   <div class="complete">
+    <p id="checks" class="hint"></p>
+    <label class="check"><input type="checkbox" id="approve" autocomplete="off">{{approve}}</label>
+    <button id="verify" class="primary full" disabled>{{verify}} →</button>
+    <div id="output" hidden>
+     <p class="notice" id="passed"></p>
+     <button id="checkCopy">{{preview}} · PDF</button>
+     <a id="download" class="primary button" download="double-sided.pdf" hidden>{{download}}</a>
+     <details>
+      <summary>{{continue}}</summary>
+      <p>{{moveNote}}</p>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off">{{consent}}</label>
+      <div class="line" id="targets"><button data-next="privacy">{{privacyTool}} →</button><button data-next="batch">{{batchTool}} →</button><button data-next="fit">{{fitTool}} →</button></div>
+     </details>
+    </div>
+   </div>
+  </section>
+ </div>
+</section>
+<dialog id="zoomBox">
+ <div class="line between"><strong id="zoomTitle"></strong><button id="close">{{close}}</button></div>
+ <div class="line" id="zoomControls"><button id="zprev" aria-label="{{up}}">←</button><select id="zpage" aria-label="{{page}}"></select><button id="znext" aria-label="{{down}}">→</button>
+ <label>{{zoom}} <select id="scale"><option>100%</option><option>150%</option><option>200%</option><option>300%</option></select></label></div>
+ <div id="scroll"><canvas id="zoomCanvas"></canvas></div>
+</dialog>
+</div>
+<details class="panel" id="assistant">
+ <summary>{{assistant}}</summary>
+ <p>{{observe}}</p><p>{{aiNote}}</p>
+ <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">{{enable}}</label>
+ <p role="status" id="aiStatus">{{off}}</p>
+ <div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{guide}}.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">{{commands}} ↗</a></div>
+</details>
+<section class="learn"><h2>{{how}}</h2><ol>{{steps}}</ol>
+<p>{{limits}} {{annotation}} {{safety}}</p><div class="line">{{related}}<a href="{{base}}/privacy">{{privacy}}</a></div></section>
+<template id="strings">{{strings}}</template>
+</main>
+{{views}}
+<noscript>JavaScript</noscript></body></html>

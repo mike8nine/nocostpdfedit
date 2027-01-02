@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>合并正反面扫描件 · nocostpdfedit</title>
+<meta name="description" content="配对扫描件的正反面，调整顺序并保存为一个 PDF。所有操作均在此标签页内进行。">
+<link rel="canonical" href="https://nocostpdfedit.com/zh/merge-front-back-scans">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/merge-front-back-scans">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/merge-front-back-scans">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/merge-front-back-scans">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/merge-front-back-scans">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/merge-front-back-scans">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/merge-front-back-scans">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/merge-front-back-scans">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/merge-front-back-scans">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/merge-front-back-scans">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/merge-front-back-scans">
+<link rel="help" href="/zh/help/merge-double-sided-scans">
+<link rel="alternate" type="text/markdown" href="/zh/help/merge-double-sided-scans.md">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=175e7273c3747205">
+<link rel="stylesheet" href="/scan-tools/workspace.css?v=175e7273c3747205" id="scanCSS">
+<link rel="stylesheet" href="/batch/workspace.css?v=175e7273c3747205" media="not all" id="batchCSS">
+<link rel="stylesheet" href="/privacy-check/workspace.css?v=175e7273c3747205" media="not all" id="privacyCSS">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=175e7273c3747205" media="not all" id="textCSS">
+<script type="module" src="/scan-tools/app.js?v=175e7273c3747205"></script>
+</head>
+<body data-kind="frontBack">
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/merge-double-sided-scans" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main id="scans" class="wrap">
+<div class="line between top"><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<div class="line"><button id="cover" aria-pressed="false">隐藏文件</button><button id="clear">全部清除</button></div></div>
+<h1>合并正反面扫描件</h1>
+<p class="lead">配对扫描件的正反面，调整顺序并保存为一个 PDF。所有操作均在此标签页内进行。</p>
+<div class="line between" id="progress"><p id="status" role="status" aria-live="polite"></p><button id="cancel" hidden>取消</button></div>
+<p class="notice" id="shield" hidden>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p>
+<div id="inside">
+<section class="panel setup" id="setup">
+ <div class="line between"><label class="line">模式 <select id="mode" autocomplete="off"><option value="two">两个 PDF</option><option value="one">一个 PDF，先正面后反面</option><option value="images">两组图片</option><option value="mixed">一个 PDF，正反面交替</option></select></label><button id="demo" disabled>试用示例</button></div>
+ <div id="slots">
+  <input type="file" id="input0" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong id="name0">正面</strong><span id="file0">选择 PDF</span></button><input type="file" id="input1" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong id="name1">反面</strong><span id="file1">选择 PDF</span></button>
+ </div>
+ <div class="line" id="splitRow" hidden><label>正面页数 <input id="split" type="number" min="1" max="99" inputmode="numeric" placeholder="自动" autocomplete="off"></label><small>输入第一张反面之前的正面页数。自动模式将总页数除以二并向上取整。</small></div>
+ <div class="stacks"><div class="stack"><strong>正面</strong><label class="check"><input id="reverse0" type="checkbox" autocomplete="off">倒序</label><label>旋转 <select id="rot0" autocomplete="off"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></div><div class="stack"><strong>反面</strong><label class="check"><input id="reverse1" type="checkbox" autocomplete="off">倒序</label><label>旋转 <select id="rot1" autocomplete="off"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label></div></div>
+ <div id="illustration" aria-hidden="true"></div>
+ <p class="hint">若最先扫描的是最后一张的反面，请将反面倒序。图示以三张纸为例。</p>
+ <div class="line between footer"><span class="hint">总计最多 100 页、64 MiB。支持 PDF 或 JPG / PNG。</span><button class="primary" id="start" disabled>预览 →</button></div>
+</section>
+<section id="review" hidden>
+ <div id="summary" class="panel">
+  <div class="line between"><h2 id="totals"></h2><button id="reset">分组设置</button></div>
+  <div class="line" id="warnings"></div>
+  <p class="hint">检查首尾及中间的每一对页面。拖动可互换，用箭头移动，点击可放大。</p>
+  <p class="warning" id="missing" hidden>如缺少一面，请在对应纸张处插入空白页或选择“跳过此面”。后续扫描件会下移。每张纸至少要有一个实际扫描面。</p>
+  <p class="hint" id="omitted"></p>
+ </div>
+ <div class="work">
+  <section class="panel sheets">
+   <div class="line between"><h2>页面顺序</h2><div class="line"><button id="undo">撤销</button><button id="redo">重做</button></div></div>
+   <div class="columns"><span>正面</span><span>反面</span></div>
+   <div id="pairs"></div>
+  </section>
+  <section class="panel focus">
+   <div class="line between"><label>纸张 <select id="sheet" autocomplete="off"></select></label>
+    <div class="line"><button id="prev" aria-label="上移">←</button><button id="next" aria-label="下移">→</button></div>
+   </div>
+   <div id="large" class="stacks"><div><h2>正面</h2><div class="sideView" id="view0"></div></div><div><h2>反面</h2><div class="sideView" id="view1"></div></div></div>
+   <div class="line between editing"><button id="swap">⇄ 交换正反面</button><label class="check"><input type="checkbox" id="looked" autocomplete="off">已检查</label></div>
+   <details class="editing"><summary>分组设置</summary><div class="stacks"><div class="line"><strong>正面</strong><button id="reverseBulk0">倒序</button><button id="rotateStackBulk0">旋转 90°</button></div><div class="line"><strong>反面</strong><button id="reverseBulk1">倒序</button><button id="rotateStackBulk1">旋转 90°</button></div></div></details>
+   <div class="complete">
+    <p id="checks" class="hint"></p>
+    <label class="check"><input type="checkbox" id="approve" autocomplete="off">我已检查页面顺序、旋转方向、空白页及跳过的页面。</label>
+    <button id="verify" class="primary full" disabled>创建并验证 PDF →</button>
+    <div id="output" hidden>
+     <p class="notice" id="passed"></p>
+     <button id="checkCopy">预览 · PDF</button>
+     <a id="download" class="primary button" download="double-sided.pdf" hidden>下载 PDF</a>
+     <details>
+      <summary>在其他私密工具中继续</summary>
+      <p>仅在此标签页内传递合并后的 PDF。合并工具将关闭并停用助手。请先保存副本。</p>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off">我已检查文件将包含的内容。</label>
+      <div class="line" id="targets"><button data-next="privacy">PDF 隐私检查器 →</button><button data-next="batch">批量遮盖 PDF 多页内容 →</button><button data-next="fit">合并为一个低于大小限制的 PDF →</button></div>
+     </details>
+    </div>
+   </div>
+  </section>
+ </div>
+</section>
+<dialog id="zoomBox">
+ <div class="line between"><strong id="zoomTitle"></strong><button id="close">关闭</button></div>
+ <div class="line" id="zoomControls"><button id="zprev" aria-label="上移">←</button><select id="zpage" aria-label="页"></select><button id="znext" aria-label="下移">→</button>
+ <label>缩放 <select id="scale"><option>100%</option><option>150%</option><option>200%</option><option>300%</option></select></label></div>
+ <div id="scroll"><canvas id="zoomCanvas"></canvas></div>
+</dialog>
+</div>
+<details class="panel" id="assistant">
+ <summary>使用 AI 助手</summary>
+ <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p>可选工具只返回设置、计数和进度。无法读取页面、选择文件、批准、下载或传递。</p>
+ <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">在此标签页启用助手工具</label>
+ <p role="status" id="aiStatus">助手工具已关闭。</p>
+ <div class="line"><a href="/zh/help/merge-double-sided-scans" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/help/merge-double-sided-scans.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a></div>
+</details>
+<section class="learn"><h2>使用方法</h2><ol><li>正面 + 反面 · 若最先扫描的是最后一张的反面，请将反面倒序。图示以三张纸为例。</li><li>预览 → 检查首尾及中间的每一对页面。拖动可互换，用箭头移动，点击可放大。</li><li>如缺少一面，请在对应纸张处插入空白页或选择“跳过此面”。后续扫描件会下移。每张纸至少要有一个实际扫描面。</li><li>我已检查页面顺序、旋转方向、空白页及跳过的页面。 → 创建并验证 PDF → 下载 PDF</li></ol>
+<p>不支持已签名、已加密或可填写表单的 PDF。书签和元数据可能会改变。本工具不会移除敏感信息。 不支持带批注或链接的 PDF。 提示仅供参考。无 OCR。验证会将已保存的页面与预览比较。只有您能确认阅读顺序。</p><div class="line"><a href="/zh/merge-double-sided-scans">双面扫描合并工具</a><a href="/zh/merge-odd-even-pdf">合并 PDF 奇偶页</a><a href="/zh/interleave-pdf">交错合并 PDF 页面</a><a href="/zh/alternate-mix-pdf">交替合并两个 PDF</a><a href="/zh/reverse-even-pages-pdf">倒排 PDF 偶数页</a><a href="/zh/rotate-every-other-page">隔页旋转 PDF</a><a href="/zh/single-sided-scanner-to-double-sided-pdf">用单面扫描仪制作双面 PDF</a><a href="/zh/privacy">隐私</a></div></section>
+<template id="strings">{&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载 PDF&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;rotate&quot;:&quot;旋转&quot;,&quot;close&quot;:&quot;关闭&quot;,&quot;up&quot;:&quot;上移&quot;,&quot;down&quot;:&quot;下移&quot;,&quot;order&quot;:&quot;页面顺序&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;building&quot;:&quot;正在合并页面…&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;cancelled&quot;:&quot;已取消。文件仍在这里。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;signed&quot;:&quot;已签名的 PDF。请单独保留签名原件。&quot;,&quot;form&quot;:&quot;交互式表单。请使用非交互式副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;large&quot;:&quot;图片过大，此设备无法处理。&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;limits&quot;:&quot;不支持已签名、已加密或可填写表单的 PDF。书签和元数据可能会改变。本工具不会移除敏感信息。&quot;,&quot;mode&quot;:&quot;模式&quot;,&quot;undo&quot;:&quot;撤销&quot;,&quot;redo&quot;:&quot;重做&quot;,&quot;hide&quot;:&quot;隐藏文件&quot;,&quot;show&quot;:&quot;显示文件&quot;,&quot;pages&quot;:&quot;页面&quot;,&quot;consent&quot;:&quot;我已检查文件将包含的内容。&quot;,&quot;reviewed&quot;:&quot;已检查&quot;,&quot;title&quot;:&quot;双面扫描合并工具&quot;,&quot;odd&quot;:&quot;合并 PDF 奇偶页&quot;,&quot;interleave&quot;:&quot;交错合并 PDF 页面&quot;,&quot;alternate&quot;:&quot;交替合并两个 PDF&quot;,&quot;frontBack&quot;:&quot;合并正反面扫描件&quot;,&quot;reverseEven&quot;:&quot;倒排 PDF 偶数页&quot;,&quot;turnEven&quot;:&quot;隔页旋转 PDF&quot;,&quot;simplex&quot;:&quot;用单面扫描仪制作双面 PDF&quot;,&quot;lead&quot;:&quot;配对扫描件的正反面，调整顺序并保存为一个 PDF。所有操作均在此标签页内进行。&quot;,&quot;two&quot;:&quot;两个 PDF&quot;,&quot;one&quot;:&quot;一个 PDF，先正面后反面&quot;,&quot;images&quot;:&quot;两组图片&quot;,&quot;mixed&quot;:&quot;一个 PDF，正反面交替&quot;,&quot;front&quot;:&quot;正面&quot;,&quot;back&quot;:&quot;反面&quot;,&quot;split&quot;:&quot;正面页数&quot;,&quot;splitHint&quot;:&quot;输入第一张反面之前的正面页数。自动模式将总页数除以二并向上取整。&quot;,&quot;auto&quot;:&quot;自动&quot;,&quot;reverse&quot;:&quot;倒序&quot;,&quot;orderHint&quot;:&quot;若最先扫描的是最后一张的反面，请将反面倒序。图示以三张纸为例。&quot;,&quot;capacity&quot;:&quot;总计最多 100 页、64 MiB。支持 PDF 或 JPG / PNG。&quot;,&quot;reviewHint&quot;:&quot;检查首尾及中间的每一对页面。拖动可互换，用箭头移动，点击可放大。&quot;,&quot;mismatch&quot;:&quot;如缺少一面，请在对应纸张处插入空白页或选择“跳过此面”。后续扫描件会下移。每张纸至少要有一个实际扫描面。&quot;,&quot;settings&quot;:&quot;分组设置&quot;,&quot;sheet&quot;:&quot;纸张&quot;,&quot;swap&quot;:&quot;交换正反面&quot;,&quot;blank&quot;:&quot;空白页&quot;,&quot;gap&quot;:&quot;跳过此面&quot;,&quot;exclude&quot;:&quot;排除&quot;,&quot;blankFlag&quot;:&quot;可能为空白&quot;,&quot;duplicate&quot;:&quot;可能重复&quot;,&quot;mixedSize&quot;:&quot;尺寸不同&quot;,&quot;turned&quot;:&quot;检查旋转方向&quot;,&quot;annotation&quot;:&quot;不支持带批注或链接的 PDF。&quot;,&quot;safety&quot;:&quot;提示仅供参考。无 OCR。验证会将已保存的页面与预览比较。只有您能确认阅读顺序。&quot;,&quot;imagesOnly&quot;:&quot;请选择 JPG 或 PNG 图片。&quot;,&quot;approve&quot;:&quot;我已检查页面顺序、旋转方向、空白页及跳过的页面。&quot;,&quot;verify&quot;:&quot;创建并验证 PDF&quot;,&quot;passed&quot;:&quot;已检查页数、尺寸、旋转方向和渲染预览。&quot;,&quot;continue&quot;:&quot;在其他私密工具中继续&quot;,&quot;moveNote&quot;:&quot;仅在此标签页内传递合并后的 PDF。合并工具将关闭并停用助手。请先保存副本。&quot;,&quot;aiNote&quot;:&quot;可选工具只返回设置、计数和进度。无法读取页面、选择文件、批准、下载或传递。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;oneFile&quot;:&quot;请一次选择一个 PDF。&quot;,&quot;choose&quot;:&quot;选择 PDF&quot;,&quot;preview&quot;:&quot;预览&quot;,&quot;batchTool&quot;:&quot;批量遮盖 PDF 多页内容&quot;,&quot;fitTool&quot;:&quot;合并为一个低于大小限制的 PDF&quot;,&quot;privacyTool&quot;:&quot;PDF 隐私检查器&quot;}</template>
+</main>
+<template id="view-fit">
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<h1>合并为一个低于大小限制的 PDF</h1>
+<p class="lead">按任意顺序组合 PDF 和照片。设置大小上限，保留重要页面的清晰度，下载前检查结果。</p>
+<div class="layout">
+<section class="panel source" id="drop" aria-labelledby="orderTitle">
+  <div class="line between"><h2 id="orderTitle">页面顺序</h2><button class="link" id="reset" hidden>全部清除</button></div>
+  <input type="file" id="picker" hidden multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+  <div id="empty">
+    <svg class="art" viewBox="0 0 156 87" aria-hidden="true">
+     <g transform="rotate(-16 50 58)"><rect x="17" y="13" width="56" height="63" rx="5"/><path d="M26 27h36v33H26z M26 55l13-14 8 8 6-5 9 12"/><circle cx="53" cy="35" r="3"/></g>
+     <g transform="rotate(13 108 56)"><rect x="82" y="13" width="56" height="63" rx="5"/><path d="M93 28h33 M93 36h26 M93 44h33 M93 52h15"/></g>
+     <rect x="50" y="5" width="58" height="76" rx="6"/><path d="M62 19h34 M62 26h20"/><rect class="stamp" x="61" y="37" width="36" height="25" rx="4"/><text x="79" y="54" text-anchor="middle">PDF</text>
+    </svg>
+    <p>将 PDF 和照片拖到这里</p><small>PDF · JPG · PNG · WebP</small>
+  </div>
+  <p id="demoLabel" class="notice" hidden>仅含示例文件，没有个人文档。</p>
+  <ol id="pages"></ol>
+  <div id="issues" role="alert"></div>
+  <div class="line buttons"><button class="primary" id="add" disabled>＋ 添加 PDF 或照片</button><button id="demo" disabled>试用示例</button></div>
+  <p id="info" class="hint" role="status">正在打开…</p>
+  <label class="check" id="scanLabel" hidden><input type="checkbox" id="scans">允许压缩仅含图片的 PDF 页面</label>
+</section>
+<aside class="panel side" aria-labelledby="limitTitle">
+  <h2 id="limitTitle">大小上限</h2>
+  <div class="target"><input id="amount" type="text" inputmode="decimal" value="2" autocomplete="off" aria-labelledby="limitTitle"><select id="unit" aria-label="单位"><option>KB</option><option selected>MB</option></select></div>
+  <div id="presets" class="line"><button>500 KB</button><button>1 MB</button><button>2 MB</button><button>5 MB</button></div>
+  <div id="cap" class="hint"></div>
+  <button class="primary full" id="fit" disabled>调整到上限以内 →</button>
+  <button class="full" id="cancel" hidden>取消</button>
+  <div role="status" id="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="result" hidden>
+    <div id="size"></div><meter id="meter" min="0" max="1" value="0" aria-label="大小上限"></meter>
+    <p id="balance"></p><p id="change" class="hint"></p>
+    <button id="review" class="full">对比小字</button>
+    <a class="primary full button" id="download" download="combined.pdf" hidden>下载 PDF</a>
+  </div>
+  <div class="footnote"><a id="presetLink" target="_blank" rel="noopener noreferrer">在新标签页中使用此上限 ↗</a></div>
+</aside>
+</div>
+<details id="assistant" class="panel">
+  <summary>使用 AI 助手</summary>
+  <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p class="hint">可选工具会向兼容的助手提供页面编号、类型、设置和文件大小。助手可以调整顺序和预览。您负责选择文件和下载结果。</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>在此标签页启用助手工具</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a>
+</details>
+<section class="learn">
+  <h2>如何合并文件并满足大小限制</h2>
+  <ol><li>设置大小上限。2 MB 等于 2,000,000 字节。PDF 必须小于这个数值。</li><li>添加文件，逐页检查并旋转照片。选择“保持清晰”可防止该页质量降低。</li><li>先尝试原始质量，再压缩允许的照片。可搜索的文字仍可搜索。扫描页压缩为可选项。</li><li>对比结果并下载副本。分享前请重新打开检查。符合大小限制不保证能被接收。</li></ol>
+  <p>不支持已签名、已加密或可填写表单的 PDF。书签和元数据可能会改变。本工具不会移除敏感信息。</p>
+  <div class="line"><a href="/zh/help/combine-pdf-under-limit" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/privacy" target="_blank" rel="noopener noreferrer">隐私 ↗</a></div>
+</section>
+</main>
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="line between"><h2 id="compareTitle">对比小字</h2><button id="close">关闭 ×</button></div>
+  <div class="line toolbar"><select id="which" aria-label="页"></select><label class="line">缩放 <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label></div>
+  <div class="line sliders"><label>水平 <input id="x" type="range" min="0" max="100" value="50"></label><label>垂直 <input id="y" type="range" min="0" max="100" value="50"></label></div>
+  <div class="pair"><figure><figcaption>原件</figcaption><canvas id="before"></canvas></figure><figure><figcaption>合并后的 PDF</figcaption><canvas id="after"></canvas></figure></div>
+  <p id="reviewStatus" role="status" class="hint"></p>
+</dialog>
+<template id="strings">{&quot;title&quot;:&quot;合并为一个低于大小限制的 PDF&quot;,&quot;lead&quot;:&quot;按任意顺序组合 PDF 和照片。设置大小上限，保留重要页面的清晰度，下载前检查结果。&quot;,&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;order&quot;:&quot;页面顺序&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;drop&quot;:&quot;将 PDF 和照片拖到这里&quot;,&quot;add&quot;:&quot;添加 PDF 或照片&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;limit&quot;:&quot;大小上限&quot;,&quot;unit&quot;:&quot;单位&quot;,&quot;fit&quot;:&quot;调整到上限以内&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载 PDF&quot;,&quot;compare&quot;:&quot;对比小字&quot;,&quot;reuse&quot;:&quot;在新标签页中使用此上限&quot;,&quot;close&quot;:&quot;关闭&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;after&quot;:&quot;合并后的 PDF&quot;,&quot;horizontal&quot;:&quot;水平&quot;,&quot;vertical&quot;:&quot;垂直&quot;,&quot;up&quot;:&quot;上移&quot;,&quot;down&quot;:&quot;下移&quot;,&quot;rotate&quot;:&quot;旋转&quot;,&quot;remove&quot;:&quot;移除文件&quot;,&quot;lock&quot;:&quot;保持清晰&quot;,&quot;photo&quot;:&quot;照片&quot;,&quot;searchable&quot;:&quot;可搜索的 PDF&quot;,&quot;scan&quot;:&quot;扫描页&quot;,&quot;scans&quot;:&quot;允许压缩仅含图片的 PDF 页面&quot;,&quot;pages&quot;:&quot;共 {0} 页 · 拖动或使用箭头调整顺序。× 会移除整个文件。&quot;,&quot;hint&quot;:&quot;每张照片一页。工作区无需上传、注册，也没有广告。&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;building&quot;:&quot;正在合并页面…&quot;,&quot;shrinking&quot;:&quot;正在压缩图片&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;fits&quot;:&quot;符合大小限制。请检查顺序和清晰度。&quot;,&quot;over&quot;:&quot;仍然过大。请检查受保护的页面，允许压缩可用的扫描页，或提高上限。&quot;,&quot;spare&quot;:&quot;剩余 {0}&quot;,&quot;excess&quot;:&quot;至少需要再减小 {0}&quot;,&quot;base&quot;:&quot;原始质量 · {0}。&quot;,&quot;reduced&quot;:&quot;已压缩的页面 · {0}&quot;,&quot;unchanged&quot;:&quot;保留了原始质量。&quot;,&quot;reviewHint&quot;:&quot;放大并移动滑块，对比日期、金额和小字。&quot;,&quot;badLimit&quot;:&quot;请输入大于零的整数个字节。&quot;,&quot;cancelled&quot;:&quot;已取消。文件仍在这里。&quot;,&quot;edited&quot;:&quot;操作已更改，预览已停止。请重新运行。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;signed&quot;:&quot;已签名的 PDF。请单独保留签名原件。&quot;,&quot;form&quot;:&quot;交互式表单。请使用非交互式副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;large&quot;:&quot;图片过大，此设备无法处理。&quot;,&quot;exclude&quot;:&quot;排除此文件&quot;,&quot;whole&quot;:&quot;移除整个 PDF（共 {0} 页）？&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;aiNote&quot;:&quot;可选工具会向兼容的助手提供页面编号、类型、设置和文件大小。助手可以调整顺序和预览。您负责选择文件和下载结果。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;demoTip&quot;:&quot;将 A 移到最前，保持 B 清晰，尝试将大小限制在 2 MB 以内。然后试试 1 MB。&quot;,&quot;how&quot;:&quot;如何合并文件并满足大小限制&quot;,&quot;step1&quot;:&quot;设置大小上限。2 MB 等于 2,000,000 字节。PDF 必须小于这个数值。&quot;,&quot;step2&quot;:&quot;添加文件，逐页检查并旋转照片。选择“保持清晰”可防止该页质量降低。&quot;,&quot;step3&quot;:&quot;先尝试原始质量，再压缩允许的照片。可搜索的文字仍可搜索。扫描页压缩为可选项。&quot;,&quot;step4&quot;:&quot;对比结果并下载副本。分享前请重新打开检查。符合大小限制不保证能被接收。&quot;,&quot;limits&quot;:&quot;不支持已签名、已加密或可填写表单的 PDF。书签和元数据可能会改变。本工具不会移除敏感信息。&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</template>
+<template id="view-batch">
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<div class="line between"><h1>批量遮盖 PDF 多页内容</h1><button id="clear" hidden>全部清除</button></div>
+<p class="lead" id="lead">框选一次即可遮盖重复内容，或在本地搜索匹配文字。在浏览器中逐页对比并检查导出副本。</p>
+<section class="layout" id="start">
+  <div class="panel" id="drop">
+    <input id="picker" type="file" accept=".pdf,application/pdf" hidden>
+    <svg viewBox="0 0 210 125" width="210" aria-hidden="true">
+      <g fill="#fff" stroke="#b5a99f" stroke-width="1.25">
+        <rect x="29" y="24" width="75" height="94" rx="6" transform="rotate(-17 62 70)"/>
+        <rect x="106" y="24" width="75" height="94" rx="6" transform="rotate(17 148 70)"/>
+        <rect x="64" y="8" width="82" height="105" rx="6" stroke="#837469"/>
+      </g>
+      <path d="M78 26h31M78 41h54M78 53h34M78 77h54M78 89h43" fill="none" stroke="#c6beb7" stroke-width="4" stroke-linecap="round"/>
+      <rect x="94" y="36" width="42" height="10" rx="2" fill="#171716"/>
+      <rect x="76" y="72" width="43" height="10" rx="2" fill="#171716"/>
+      <circle cx="148" cy="90" r="20" fill="#d4380d" stroke="#fff" stroke-width="3"/>
+      <path d="M139 90l6 6 12-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>把PDF文件拖到这里</h2>
+    <div class="line buttons"><button class="primary" id="open" disabled>打开PDF</button><button id="demo" disabled>试用示例</button></div>
+    <small>一次处理一个 PDF，最多 100 页、64 MiB 输入文件、32 个区域。大文件可能超出内存限制。</small>
+  </div>
+  <div class="panel intro"><h2>使用方法</h2><ol><li>拖出矩形框、点按两个对角，或在本地搜索文字。可重复固定标记，或审核并采用搜索匹配项。</li><li>对照原文逐一检查局部图像。调整错位的遮盖框，并检查未标记的页面。</li><li>创建纯图像副本。下载前，我们会重新打开副本并检查像素和隐藏数据。</li></ol></div>
+</section>
+<div id="session" hidden>
+  <p class="notice" id="sample" hidden>仅含示例文件，没有个人文档。 将 M1 重复到所有四页（第 3 页账号向右偏移），或用查找文字搜索“Alex Example”体验多处与错位匹配。</p>
+  <ol class="steps"><li id="s1">标记区域</li><li id="s2">逐页检查</li><li id="s3">验证副本</li></ol>
+</div>
+<p id="status" role="status" tabindex="-1">正在打开…</p>
+<div id="work" class="layout" hidden>
+  <section class="panel viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="页 −">←</button><select id="page" aria-label="页"></select><button id="next" aria-label="页 +">→</button></div>
+      <label class="line">缩放 <select id="zoom"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="desk" id="desk"><canvas id="paper" aria-label="页"></canvas></div>
+    <p class="hint" id="tip">拖动或点按两个对角来添加区域。选择右侧或下方的标记即可修改。</p>
+  </section>
+  <aside class="panel" id="edit">
+    <div class="line between"><h2>标记区域</h2><button id="undo" class="link">撤销（Ctrl+Z）</button></div>
+    <p id="count" class="hint"></p>
+    <div id="marks" class="line"></div>
+    <div class="line" id="editTools"><button id="redraw">在本页重画</button><button id="remove">从本页移除</button></div>
+    <details id="numbers">
+      <summary>位置和大小 (%)</summary>
+      <div class="coords"><label>X<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="x"></label><label>Y<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="y"></label><label>W ↔<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="w"></label><label>H ↕<input autocomplete="off" type="number" step="0.01" min="0" max="100" id="h"></label></div>
+      <div class="line"><button id="apply">更新本页</button><button id="create">＋ 涂黑框</button></div>
+    </details>
+    <fieldset id="findTools">
+      <legend>查找文字</legend>
+      <div class="line find-row">
+        <input id="query" type="text" placeholder="输入要在本地搜索的短语" aria-label="查找文字" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+        <button id="findBtn" type="button">查找</button>
+        <button id="findCancel" type="button" hidden>取消</button>
+      </div>
+      <div class="line find-opts">
+        <label class="check"><input type="checkbox" id="matchCase" autocomplete="off">区分大小写</label>
+        <label class="check"><input type="checkbox" id="wholeWord" autocomplete="off">全词匹配</label>
+      </div>
+      <p class="hint">搜索仅在此标签页本地运行。查询词不会联网，也不会暴露给助手工具。</p>
+      <p id="findSummary" class="hint" role="status"></p>
+      <div id="findAlerts"></div>
+      <div id="findActions" class="line find-actions" hidden>
+        <button id="findAll" type="button" class="link">全选</button>
+        <button id="findNoneBtn" type="button" class="link">取消全选</button>
+        <button id="findClear" type="button" class="link">清除搜索</button>
+      </div>
+      <div id="matches"></div>
+      <p id="findPending" class="find-note" tabindex="-1" hidden>检查前，请添加所选匹配项或取消选择。只有已添加的标记才会导出。</p>
+      <button id="addMatches" type="button" class="full" hidden></button>
+    </fieldset>
+    <fieldset id="repeatTools">
+      <legend>重复遮盖区域</legend>
+      <select id="mode" aria-label="重复遮盖区域"><option value="all">所有页</option><option value="odd">奇数页</option><option value="even">偶数页</option><option value="range">页码范围</option></select>
+      <input id="range" placeholder="2-5, 8" aria-label="页码范围" hidden autocomplete="off">
+      <label class="line">跳过<input id="except" placeholder="3, 5-7" autocomplete="off"></label>
+      <p class="hint">只添加缺少的标记。跳过的页面仍保留已有标记。</p>
+      <button id="repeat" class="full">重复遮盖区域</button>
+    </fieldset>
+    <button id="review" class="primary full">逐页检查 →</button>
+  </aside>
+  <aside class="panel" id="verified" hidden>
+    <h2>验证副本</h2>
+    <ul class="checks" id="report"></ul>
+    <p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p>
+    <label class="check"><input type="checkbox" id="final" autocomplete="off">我已检查副本，准备下载。</label>
+    <a class="button full primary" id="download" download="redacted-copy.pdf" hidden>下载 PDF</a>
+    <button class="full" id="revise">标记区域</button>
+  </aside>
+</div>
+<section id="inspection" class="panel" hidden>
+  <div class="line between"><h2>逐页检查</h2><button id="back">← 标记区域</button></div>
+  <p class="hint">检查所有遮盖框。打开完整页面查看其他出现位置。相同位置的内容可能不同。</p>
+  <div id="grid"></div>
+  <div class="line between"><button id="earlier">← 页</button><b id="progress"></b><button class="primary" id="approve">这些页面已检查 →</button></div>
+  <div id="confirm" hidden>
+    <label class="check"><input type="checkbox" id="consent" autocomplete="off">我同意将所有页面转为纯图像。副本将失去文本搜索、屏幕阅读器文本、链接、批注及附件。文件可能变大。</label>
+    <button class="primary full" id="prepare" disabled>创建并验证副本 →</button>
+  </div>
+</section>
+<button id="cancel" hidden>取消</button>
+<p class="footnote">不支持已签名、已加密、带图层或交互表单的 PDF。请保留原件。</p>
+<details id="assistant" class="panel">
+  <summary>使用 AI 助手</summary>
+  <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p class="hint">可选工具会分享页码、标记编号和检查结果。助手可重复已有标记。本地搜索、匹配审核、页面确认和下载均由您掌控。</p>
+  <label class="check"><input type="checkbox" id="optin" autocomplete="off" disabled>在此标签页启用助手工具</label>
+  <p id="support" role="status" class="hint"></p>
+  <a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a>
+</details>
+<footer class="line between"><a href="/zh/help/redact-multiple-pages" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/privacy" target="_blank" rel="noopener noreferrer">隐私 ↗</a></footer>
+</main>
+<template id="strings">{&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载 PDF&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;cancelled&quot;:&quot;已取消。文件仍在这里。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;signed&quot;:&quot;已签名的 PDF。请单独保留签名原件。&quot;,&quot;form&quot;:&quot;交互式表单。请使用非交互式副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;findPending&quot;:&quot;检查前，请添加所选匹配项或取消选择。只有已添加的标记才会导出。&quot;,&quot;findGrouped&quot;:&quot;此框同时覆盖 {0} 个匹配项。如需分别遮盖，请取消勾选并逐个画框。&quot;,&quot;findLimit&quot;:&quot;找到的区域超过 {0} 个，未添加任何标记。请搜索更长的短语或手动标记。&quot;,&quot;overlay&quot;:&quot;此 PDF 中的批注可能遮住了内容。请使用不含覆盖层的副本，以免露出隐藏信息。&quot;,&quot;title&quot;:&quot;批量遮盖 PDF 多页内容&quot;,&quot;lead&quot;:&quot;框选一次即可遮盖重复内容，或在本地搜索匹配文字。在浏览器中逐页对比并检查导出副本。&quot;,&quot;capacity&quot;:&quot;一次处理一个 PDF，最多 100 页、64 MiB 输入文件、32 个区域。大文件可能超出内存限制。&quot;,&quot;one&quot;:&quot;请一次选择一个 PDF。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;step1&quot;:&quot;拖出矩形框、点按两个对角，或在本地搜索文字。可重复固定标记，或审核并采用搜索匹配项。&quot;,&quot;step2&quot;:&quot;对照原文逐一检查局部图像。调整错位的遮盖框，并检查未标记的页面。&quot;,&quot;step3&quot;:&quot;创建纯图像副本。下载前，我们会重新打开副本并检查像素和隐藏数据。&quot;,&quot;mark&quot;:&quot;标记区域&quot;,&quot;review&quot;:&quot;逐页检查&quot;,&quot;check&quot;:&quot;验证副本&quot;,&quot;draw&quot;:&quot;拖动或点按两个对角来添加区域。选择右侧或下方的标记即可修改。&quot;,&quot;second&quot;:&quot;请选择对角。按 Esc 取消。&quot;,&quot;adjust&quot;:&quot;在本页重新框选。按 Esc 取消。&quot;,&quot;mismatch&quot;:&quot;页面布局不同。请重新框选或移除该标记。&quot;,&quot;edge&quot;:&quot;边缘附近有笔迹。请检查是否露出字符。&quot;,&quot;bounds&quot;:&quot;请在页面内完成框选或取消操作。&quot;,&quot;count&quot;:&quot;标记数 · {0}   /   页数 · {1}&quot;,&quot;redraw&quot;:&quot;在本页重画&quot;,&quot;remove&quot;:&quot;从本页移除&quot;,&quot;position&quot;:&quot;位置和大小&quot;,&quot;apply&quot;:&quot;更新本页&quot;,&quot;repeat&quot;:&quot;重复遮盖区域&quot;,&quot;all&quot;:&quot;所有页&quot;,&quot;odd&quot;:&quot;奇数页&quot;,&quot;even&quot;:&quot;偶数页&quot;,&quot;range&quot;:&quot;页码范围&quot;,&quot;except&quot;:&quot;跳过&quot;,&quot;keep&quot;:&quot;只添加缺少的标记。跳过的页面仍保留已有标记。&quot;,&quot;rangeError&quot;:&quot;请检查页码。示例 1-3, 5。&quot;,&quot;noChange&quot;:&quot;未选择新页面。&quot;,&quot;find&quot;:&quot;查找文字&quot;,&quot;findPlaceholder&quot;:&quot;输入要在本地搜索的短语&quot;,&quot;findAction&quot;:&quot;查找&quot;,&quot;matchCase&quot;:&quot;区分大小写&quot;,&quot;wholeWord&quot;:&quot;全词匹配&quot;,&quot;searching&quot;:&quot;正在搜索文字&quot;,&quot;findEmpty&quot;:&quot;请输入要搜索的词语或短语。&quot;,&quot;findSummary&quot;:&quot;已搜索 · {0} / {1} 页。匹配项 · {2}。&quot;,&quot;findNone&quot;:&quot;在 {0} / {1} 页中未找到可搜索的匹配项。零匹配不代表内容不存在。&quot;,&quot;findUnsearchable&quot;:&quot;以下页面没有文本层：{0}。请手动标记这些页面。&quot;,&quot;findImageNote&quot;:&quot;含图像或 OCR 文本层的页面仍可能包含无法搜到的文字。&quot;,&quot;findUnresolved&quot;:&quot;第 {0} 页存在无法自动定位的疑似匹配（跨行、跨栏或特殊排版）。请手动检查。&quot;,&quot;findBroad&quot;:&quot;覆盖完整文本段——请检查宽度并按需调整。&quot;,&quot;findCovered&quot;:&quot;已被 {0} 覆盖。现有标记保持不变。&quot;,&quot;findOverlap&quot;:&quot;与 {0} 重叠。现有标记保持不变。&quot;,&quot;findCapacity&quot;:&quot;需要 {0} 个新区域名额，当前仅剩 {1} 个（上限 32）。请取消勾选部分结果或手动标记。&quot;,&quot;findShow&quot;:&quot;查看&quot;,&quot;findAddOne&quot;:&quot;添加&quot;,&quot;findAddSelected&quot;:&quot;添加所选 ({0})&quot;,&quot;findSelectAll&quot;:&quot;全选&quot;,&quot;findSelectNone&quot;:&quot;取消全选&quot;,&quot;findClear&quot;:&quot;清除搜索&quot;,&quot;findAdded&quot;:&quot;已添加 {0} 个标记。可随时撤销或微调遮盖框。&quot;,&quot;findPrivacy&quot;:&quot;搜索仅在此标签页本地运行。查询词不会联网，也不会暴露给助手工具。&quot;,&quot;inspect&quot;:&quot;检查所有遮盖框。打开完整页面查看其他出现位置。相同位置的内容可能不同。&quot;,&quot;adjustPage&quot;:&quot;编辑本页&quot;,&quot;unmarked&quot;:&quot;未标记。本页内容将保持可见。&quot;,&quot;after&quot;:&quot;遮盖后&quot;,&quot;approve&quot;:&quot;这些页面已检查&quot;,&quot;loss&quot;:&quot;我同意将所有页面转为纯图像。副本将失去文本搜索、屏幕阅读器文本、链接、批注及附件。文件可能变大。&quot;,&quot;prepare&quot;:&quot;创建并验证副本&quot;,&quot;building&quot;:&quot;正在创建副本&quot;,&quot;passed&quot;:&quot;已重新打开的页数 · {0}。已检查的黑色区域 · {1}。&quot;,&quot;noText&quot;:&quot;未检测到文本层&quot;,&quot;noNotes&quot;:&quot;未检测到批注或附件&quot;,&quot;noMeta&quot;:&quot;未检测到源文件元数据&quot;,&quot;warning&quot;:&quot;请检查可见内容。自动检查可能无法发现所有遗漏。&quot;,&quot;final&quot;:&quot;我已检查副本，准备下载。&quot;,&quot;limits&quot;:&quot;不支持已签名、已加密、带图层或交互表单的 PDF。请保留原件。&quot;,&quot;demoTip&quot;:&quot;将 M1 重复到所有四页（第 3 页账号向右偏移），或用查找文字搜索“Alex Example”体验多处与错位匹配。&quot;,&quot;aiNote&quot;:&quot;可选工具会分享页码、标记编号和检查结果。助手可重复已有标记。本地搜索、匹配审核、页面确认和下载均由您掌控。&quot;,&quot;drop&quot;:&quot;把PDF文件拖到这里&quot;,&quot;open&quot;:&quot;打开PDF&quot;,&quot;undo&quot;:&quot;撤销（Ctrl+Z）&quot;,&quot;area&quot;:&quot;涂黑框&quot;}</template>
+<noscript>JavaScript is required for local processing.</noscript>
+</template>
+<template id="view-privacy">
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjQ3QjIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDQzODBEIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMjAgMTBoMTdsMTEgMTF2MzBhMyAzIDAgMCAxLTMgM0gyMGEzIDMgMCAwIDEtMy0zVjEzYTMgMyAwIDAgMSAzLTN6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTM3IDEwdjhhMyAzIDAgMCAwIDMgM2g4eiIgZmlsbD0iI0ZGQ0RCMCIvPjxyZWN0IHg9IjIzIiB5PSIxOSIgd2lkdGg9IjkiIGhlaWdodD0iMy42IiByeD0iMS44IiBmaWxsPSIjRjQ3QjIwIi8+PGVsbGlwc2UgY3g9IjMyLjUiIGN5PSIzOC41IiByeD0iNi42IiByeT0iOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDQzODBEIiBzdHJva2Utd2lkdGg9IjQuNiIvPjwvc3ZnPgo=" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/pdf-privacy-checker" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main class="wrap">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<div class="line between"><h1>PDF 隐私检查器</h1><button id="clear" hidden>全部清除</button></div>
+<p class="lead" id="lead">分享前先查看 PDF 可能泄露哪些信息。在浏览器中检查隐藏数据并创建私密副本。</p>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="cancel" hidden>取消</button>
+<div class="layout" id="start">
+  <section class="panel" id="drop">
+    <div id="empty">
+      <svg viewBox="0 0 300 160" aria-hidden="true" width="270">
+        <rect x="87" y="12" width="110" height="140" rx="6" fill="#eee7de" transform="rotate(-10 140 84)"/>
+        <rect x="104" y="6" width="110" height="141" rx="6" fill="white" stroke="#ad9d8b"/>
+        <path d="M119 24h43m-43 9h23" stroke="#16665c" stroke-width="4"/>
+        <path d="M119 54h80m-80 8h66m-66 32h59m-59 8h74m-74 8h65m-65 19h34" stroke="#c3bbb4" stroke-width="3"/>
+        <path d="M119 77h80" stroke="#362f2a" stroke-width="12"/>
+        <circle cx="181" cy="82" r="32" fill="#f3faf7" stroke="#146a60" stroke-width="5"/>
+        <path d="M204 105l27 27" stroke="#146a60" stroke-width="10" stroke-linecap="round"/>
+        <path d="M161 67h38m-38 27h39m-36 8h27" stroke="#c1d9d2" stroke-width="3"/>
+        <path d="M157 79h47" stroke="#372e2a" stroke-width="13"/>
+        <path d="M163 79h7m3 0h15m3 0h8" stroke="#ffae7e" stroke-width="5"/>
+      </svg>
+      <h2>把PDF文件拖到这里</h2>
+      <div class="line openActions"><button class="primary" id="choose" disabled>选择 PDF</button>
+      <button id="demo" disabled>试用示例</button></div>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden autocomplete="off">
+      <small>1 个 PDF · 100 页 · 64 MiB · 每页 100 处遮盖</small>
+    </div>
+  </section>
+  <aside class="panel" id="intro"><h2>检查项目</h2>
+    <ul><li>深色方框下可能有文字</li><li>元数据</li><li>备注和批注</li><li>链接</li><li>附件</li></ul><p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p>
+  </aside>
+</div>
+<div class="layout" id="work" hidden>
+  <section class="panel" id="viewer">
+    <div class="line between">
+      <div class="line"><button id="prev" aria-label="←">←</button><select id="page" aria-label="页"></select><button id="next" aria-label="→">→</button></div>
+      <label id="zoomWrap">缩放 <select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+    </div>
+    <div class="line" id="tabs">
+      <button id="visual">原件</button><button id="text">可提取文字</button><button id="info">隐藏信息</button>
+    </div>
+    <div id="view">
+      <div id="draw">
+        <div class="line"><button id="mask">标记区域</button><button id="trim">裁剪图片</button>
+          <button id="undo">↶ 撤销上次遮盖</button><button id="resetCrop">重置裁剪</button></div>
+        <p id="drawTip" class="hint">拖动或点按两个对角以添加不透明遮罩。切换到裁剪图片可裁去边缘。</p>
+      </div>
+      <p class="alert" id="pageAlert" hidden></p>
+      <div id="paper" data-zoom="1"><canvas id="canvas" aria-label="原件"></canvas></div>
+      <label id="reviewLabel" class="check" hidden><input type="checkbox" id="reviewed" autocomplete="off">我已检查本页的清晰度和隐私信息。</label>
+    </div>
+    <section id="words" hidden>
+      <p class="alert">原文可能显示被遮盖的信息。遮盖和裁剪不会改变此处文字，复制前请逐字核对。</p>
+      <textarea id="extracted" rows="10" dir="auto" readonly spellcheck="false" autocomplete="off" aria-label="可提取文字"></textarea>
+      <button id="addText">添加选中文字</button>
+      <label class="stack">检查和编辑摘录<textarea id="draft" rows="5" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+      <button id="copyText" disabled>复制摘录</button><span id="copied" role="status"></span>
+      <label class="check"><input type="checkbox" id="allowMove" autocomplete="off" disabled>我已核对摘录。请清除 PDF 并在此处仅打开摘录。</label>
+      <button id="moveText" disabled>为 AI 保护此文本 →</button>
+    </section>
+    <section id="properties" hidden><h2>隐藏信息</h2><p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p><div id="details"></div></section>
+  </section>
+  <aside>
+    <section class="panel" id="source">
+      <h2>隐私报告</h2>
+      <p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p>
+      <div id="findings"></div>
+      <p class="hint">深色遮盖检测仅供参考。浅色遮盖、扫描件、历史版本及其他隐藏信息可能被漏检。不进行 OCR，请同时核对可见页面。</p>
+      <button id="rescan" class="link">重新检查</button>
+    </section>
+    <section class="panel" id="output">
+      <h2>私密副本</h2>
+      <p id="blocked" class="alert" hidden>仅供检查。复杂或未完整检查的文件无法在此导出，请保留原件。</p>
+      <button id="back" class="full" hidden>← 返回页面</button>
+      <div id="options">
+        <p class="hint">预览省略备注和链接。分享前请检查重建的副本。</p>
+        <label class="stack">页码范围<input type="text" id="range" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="1-3, 5"></label>
+        <p class="hint" id="included"></p>
+        <label class="check"><input type="checkbox" id="detail" autocomplete="off">高清晰度 · 2600 像素</label>
+        <label class="check"><input type="checkbox" id="image" autocomplete="off">PNG · 仅当前页</label>
+        <label class="check"><input type="checkbox" id="agree" autocomplete="off">我已核对所选内容。副本只保留可见像素，搜索、无障碍文字、链接、备注和附件都将丢失。</label>
+        <button id="prepare" class="primary full" disabled>创建并验证副本 →</button>
+      </div>
+    </section>
+    <section class="panel" id="result" hidden>
+      <h2>逐页检查</h2><p id="proof" class="notice"></p>
+      <p class="hint">请检查可见内容。自动检查可能无法发现所有遗漏。</p><p id="reviews"></p>
+      <a class="button primary full" id="download" hidden></a>
+      <button id="edit" class="full">← 编辑本页</button>
+    </section>
+  </aside>
+</div>
+<details class="panel" id="assistant">
+  <summary>使用 AI 助手</summary>
+  <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p>可选工具可读取数量、类别和页码，设置页面和分辨率并检查经您批准的 PDF。内容、批准、复制和下载由您控制。</p>
+  <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">在此标签页启用助手工具</label>
+  <p role="status" id="aiStatus">助手工具已关闭。</p>
+  <div class="line"><a href="/zh/help/pdf-privacy-checker.md">Markdown</a><a href="/tools.json">工具定义</a></div>
+</details>
+<section class="learn">
+  <h2>使用方法</h2>
+  <ol><li>检查深色方框下是否仍有可选文字。橙色边框标出可能重叠的位置，请逐一与原文核对。</li><li>只分享必要内容。选择所需的页面、图片或文字，使用 AI 前先在本地核对。</li><li>将所选页面重建为图片。重新打开新 PDF，下载前检查隐藏数据。</li></ol>
+  <p>深色遮盖检测仅供参考。浅色遮盖、扫描件、历史版本及其他隐藏信息可能被漏检。不进行 OCR，请同时核对可见页面。</p>
+  <div class="line"><a href="/zh/check-pdf-redaction">检查 PDF 遮盖效果</a><a href="/zh/remove-pdf-metadata">删除 PDF 元数据</a><a href="/zh/prepare-pdf-for-ai">为 AI 准备 PDF</a><a href="/zh/what-can-ai-read-in-my-pdf">AI 能读取我的 PDF 中的哪些内容？</a><a href="/zh/extract-pdf-section">截取 PDF 局部内容</a><a href="/zh/sanitize-pdf">清理 PDF</a><a href="/zh/privacy">隐私</a></div>
+</section>
+</main>
+<main class="wrap" id="txApp" data-preset="title" hidden>
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>私密工作区 · 文本仅保留在此标签页中</div>
+ <div class="line"><button id="txHide" aria-pressed="false">隐藏文字</button><button id="txClear">全部清除</button></div>
+</div>
+<h1>AI 隐私文本匿名化工具</h1>
+<p class="lead">分享前请替换私人信息。将回复粘贴到此处，即可在本地还原完全匹配的占位符。</p>
+<p class="hint" id="txReminder">请保持此标签页打开。清空或刷新会丢失映射。 建议可能遗漏细节。上下文仍可能透露身份。</p>
+<div class="line txSteps"><span id="txStep1">1 · 原件</span><span id="txStep2">2 · 受保护的文本</span><span id="txStep3">3 · AI 回复</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>取消</button></div>
+<div id="txShield" class="panel" hidden><h2>隐藏文字</h2><p>仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">模式 <select id="txMode" autocomplete="off"><option value="tokens">可还原占位符</option><option value="erase">永久删除</option><option value="custom">自定义替换</option></select></label>
+   <div class="line"><a href="/zh/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">匿名化 PDF 文字 ↗</a><button id="txDemo">试用示例</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">邮箱</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">电话</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">支付卡</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">IP 地址</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">日期</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">金额</label></div>
+  <p class="hint">请手动选择姓名、公司和地址。示例已预选姓名。</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">原件</label></h2><button class="link" id="txEdit" hidden>编辑原文并重置匹配项</button></div>
+   <textarea id="txSource" rows="9" placeholder="粘贴或输入纯文本" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>检查文字 →</button>
+   <div id="txManual" hidden>
+    <p class="hint">在原文中选中文字，选择类别并添加。匹配区分大小写。</p>
+    <div class="line"><select id="txType" aria-label="类别"><option value="person">人员</option><option value="company">公司</option><option value="address">地址</option><option value="term">其他</option><option value="email">邮箱</option><option value="phone">电话</option><option value="iban">IBAN</option><option value="card">支付卡</option><option value="ip">IP 地址</option><option value="date">日期</option><option value="amount">金额</option></select>
+     <select id="txGroup" aria-label="新建分组" hidden></select>
+     <button id="txAdd">添加选区</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>所有完全匹配项</label><label class="check"><input type="checkbox" id="txWhole" checked>全词匹配</label></div>
+    <div class="line between"><h2>匹配项</h2><div class="line"><button id="txUndo" aria-label="撤销">↶ 撤销</button><button id="txRedo" aria-label="重做">↷ 重做</button></div></div>
+    <p class="hint">取消勾选可保留原文。点击值可定位。使用分组关联不同写法。</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>受保护的文本</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>在原文中选中文字，选择类别并添加。匹配区分大小写。</p><div id="txTokenHints"><p>仅复制已核对的文字。请 AI 不要更改方括号中的占位符。</p><p>将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">我已核对要分享的内容。</label>
+    <button class="primary full" id="txFinish" disabled>确认保护 →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">仅复制已核对的文字。请 AI 不要更改方括号中的占位符。</p>
+    <button id="txCopy" class="primary full">复制受保护文本</button>
+    <button id="txBack" class="full">← 编辑原文并重置匹配项</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">AI 回复</label></h2>
+   <p class="hint">将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">只还原完全匹配的占位符。请核对姓名、被移动的占位符和未处理的文字。</p>
+   <button class="full" id="txRestore" disabled>还原原始信息 →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">我已核对还原的信息。</label>
+    <button class="primary full" id="txCopyFinal" disabled>复制已还原文本</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>使用 AI 助手</summary>
+ <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p>可选工具可在输入前设置选项、运行检查并读取数量。只有您能确认、复制或还原。命令无法读取文本或映射。</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">在此标签页启用助手工具</label>
+ <p role="status" id="txAIStatus">助手工具已关闭。</p>
+ <div class="line"><a href="/zh/help/anonymize-text" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a></div>
+</details>
+<section class="learn"><h2>使用方法</h2><ol><li>请手动选择姓名、公司和地址。示例已预选姓名。</li><li>在原文中选中文字，选择类别并添加。匹配区分大小写。</li><li>仅复制已核对的文字。请 AI 不要更改方括号中的占位符。</li><li>将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。</li><li>只还原完全匹配的占位符。请核对姓名、被移动的占位符和未处理的文字。</li></ol>
+ <p>建议可能遗漏细节。上下文仍可能透露身份。 仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。</p>
+ <div class="line"><a href="/zh/remove-personal-information-from-text">移除文本中的个人信息</a><a href="/zh/anonymize-text-for-ai">为 AI 匿名化文本</a><a href="/zh/anonymize-text-for-chatgpt">为 ChatGPT 匿名化文本</a><a href="/zh/replace-names-in-text">替换文本中的姓名</a><a href="/zh/redact-text-online">在线遮盖文字</a><a href="/zh/remove-emails-and-phone-numbers">移除邮箱和电话号码</a><a href="/zh/anonymize-pdf-text">匿名化 PDF 文字</a><a href="/zh/restore-anonymized-text">还原原始信息</a><a href="/zh/privacy">隐私</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;私密工作区 · 文本仅保留在此标签页中&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;虚构示例，已预选部分信息。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;searching&quot;:&quot;正在搜索文字&quot;,&quot;wholeWord&quot;:&quot;全词匹配&quot;,&quot;title&quot;:&quot;AI 隐私文本匿名化工具&quot;,&quot;personal&quot;:&quot;移除文本中的个人信息&quot;,&quot;ai&quot;:&quot;为 AI 匿名化文本&quot;,&quot;chat&quot;:&quot;为 ChatGPT 匿名化文本&quot;,&quot;names&quot;:&quot;替换文本中的姓名&quot;,&quot;redact&quot;:&quot;在线遮盖文字&quot;,&quot;contacts&quot;:&quot;移除邮箱和电话号码&quot;,&quot;pdf&quot;:&quot;匿名化 PDF 文字&quot;,&quot;restore&quot;:&quot;还原原始信息&quot;,&quot;titleTip&quot;:&quot;分享前请替换私人信息。将回复粘贴到此处，即可在本地还原完全匹配的占位符。&quot;,&quot;personalTip&quot;:&quot;查找常见标识符并手动标记个人信息。复制前请核对删除结果。&quot;,&quot;aiTip&quot;:&quot;避免在提示词中包含姓名和联系方式。只分享已核对的文字。&quot;,&quot;chatTip&quot;:&quot;在本地准备提示词。要求 ChatGPT 原样保留每个占位符，然后将回复粘贴到这里。&quot;,&quot;namesTip&quot;:&quot;选择姓名并替换所有完全匹配项。同一人的不同称呼可分为一组，各自使用独立占位符。&quot;,&quot;redactTip&quot;:&quot;核对永久遮盖的内容，然后清除此标签页中的原文和操作记录。&quot;,&quot;contactsTip&quot;:&quot;核对建议的邮箱和电话。取消勾选想保留的项目。&quot;,&quot;pdfTip&quot;:&quot;打开下方的 PDF 隐私检查器。在其中核对摘录，选择在同一标签页中保护文字。&quot;,&quot;restoreTip&quot;:&quot;请使用保护原文时的标签页。新标签页无法还原之前的占位符。可先试用示例。&quot;,&quot;hide&quot;:&quot;隐藏文字&quot;,&quot;show&quot;:&quot;显示文字&quot;,&quot;screenHint&quot;:&quot;仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。&quot;,&quot;lifetime&quot;:&quot;请保持此标签页打开。清空或刷新会丢失映射。&quot;,&quot;limits&quot;:&quot;建议可能遗漏细节。上下文仍可能透露身份。&quot;,&quot;mode&quot;:&quot;模式&quot;,&quot;tokens&quot;:&quot;可还原占位符&quot;,&quot;erase&quot;:&quot;永久删除&quot;,&quot;custom&quot;:&quot;自定义替换&quot;,&quot;email&quot;:&quot;邮箱&quot;,&quot;phone&quot;:&quot;电话&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;支付卡&quot;,&quot;ip&quot;:&quot;IP 地址&quot;,&quot;date&quot;:&quot;日期&quot;,&quot;amount&quot;:&quot;金额&quot;,&quot;person&quot;:&quot;人员&quot;,&quot;company&quot;:&quot;公司&quot;,&quot;address&quot;:&quot;地址&quot;,&quot;term&quot;:&quot;其他&quot;,&quot;protected&quot;:&quot;受保护的文本&quot;,&quot;reply&quot;:&quot;AI 回复&quot;,&quot;paste&quot;:&quot;粘贴或输入纯文本&quot;,&quot;scan&quot;:&quot;检查文字&quot;,&quot;manual&quot;:&quot;请手动选择姓名、公司和地址。示例已预选姓名。&quot;,&quot;edit&quot;:&quot;编辑原文并重置匹配项&quot;,&quot;selectTip&quot;:&quot;在原文中选中文字，选择类别并添加。匹配区分大小写。&quot;,&quot;category&quot;:&quot;类别&quot;,&quot;group&quot;:&quot;新建分组&quot;,&quot;add&quot;:&quot;添加选区&quot;,&quot;all&quot;:&quot;所有完全匹配项&quot;,&quot;matches&quot;:&quot;匹配项&quot;,&quot;matchHint&quot;:&quot;取消勾选可保留原文。点击值可定位。使用分组关联不同写法。&quot;,&quot;undo&quot;:&quot;撤销&quot;,&quot;redo&quot;:&quot;重做&quot;,&quot;approve&quot;:&quot;我已核对要分享的内容。&quot;,&quot;finish&quot;:&quot;确认保护&quot;,&quot;eraseHint&quot;:&quot;确认后将清除原文及历史记录，无法还原。&quot;,&quot;customHint&quot;:&quot;为每个勾选的值输入替换内容。确认后将永久清除原文。&quot;,&quot;step2&quot;:&quot;仅复制已核对的文字。请 AI 不要更改方括号中的占位符。&quot;,&quot;step3&quot;:&quot;将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。&quot;,&quot;copy&quot;:&quot;复制受保护文本&quot;,&quot;copied&quot;:&quot;已复制&quot;,&quot;matched&quot;:&quot;完全匹配&quot;,&quot;missing&quot;:&quot;缺失&quot;,&quot;extra&quot;:&quot;额外重复&quot;,&quot;unknown&quot;:&quot;无法识别&quot;,&quot;integrity&quot;:&quot;只还原完全匹配的占位符。请核对姓名、被移动的占位符和未处理的文字。&quot;,&quot;final&quot;:&quot;我已核对还原的信息。&quot;,&quot;copyFinal&quot;:&quot;复制已还原文本&quot;,&quot;capacity&quot;:&quot;上限为 60,000 个字符、500 个匹配项和 120,000 个回复字符。请缩短文字或减少类别。&quot;,&quot;overlap&quot;:&quot;选区重叠。请选中完整匹配项或先撤销该匹配项。&quot;,&quot;aiNote&quot;:&quot;可选工具可在输入前设置选项、运行检查并读取数量。只有您能确认、复制或还原。命令无法读取文本或映射。&quot;,&quot;transfer&quot;:&quot;为 AI 保护此文本&quot;,&quot;transferNote&quot;:&quot;我已核对摘录。请清除 PDF 并在此处仅打开摘录。&quot;}</template>
+</main>
+
+<template id="strings">{&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载 PDF&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;checking&quot;:&quot;正在检查 PDF&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;mark&quot;:&quot;标记区域&quot;,&quot;remove&quot;:&quot;从本页移除&quot;,&quot;one&quot;:&quot;请一次选择一个 PDF。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;prepare&quot;:&quot;创建并验证副本&quot;,&quot;noMeta&quot;:&quot;未检测到源文件元数据&quot;,&quot;noNotes&quot;:&quot;未检测到批注或附件&quot;,&quot;noText&quot;:&quot;未检测到文本层&quot;,&quot;review&quot;:&quot;逐页检查&quot;,&quot;building&quot;:&quot;正在创建副本&quot;,&quot;adjustPage&quot;:&quot;编辑本页&quot;,&quot;range&quot;:&quot;页码范围&quot;,&quot;rangeError&quot;:&quot;请检查页码。示例 1-3, 5。&quot;,&quot;warning&quot;:&quot;请检查可见内容。自动检查可能无法发现所有遗漏。&quot;,&quot;draw&quot;:&quot;拖动或点按两个对角以添加不透明遮罩。切换到裁剪图片可裁去边缘。&quot;,&quot;cropMode&quot;:&quot;裁剪图片&quot;,&quot;cropReset&quot;:&quot;重置裁剪&quot;,&quot;cropTip&quot;:&quot;拖动或点按两个对角以设置裁剪区域。按 Esc 取消。&quot;,&quot;bounds&quot;:&quot;请在图像范围内完成矩形框选或取消。&quot;,&quot;second&quot;:&quot;请选择对角。按 Esc 取消。&quot;,&quot;checked&quot;:&quot;我已检查本页的清晰度和隐私信息。&quot;,&quot;transfer&quot;:&quot;为 AI 保护此文本&quot;,&quot;transferNote&quot;:&quot;我已核对摘录。请清除 PDF 并在此处仅打开摘录。&quot;,&quot;drop&quot;:&quot;把PDF文件拖到这里&quot;,&quot;title&quot;:&quot;PDF 隐私检查器&quot;,&quot;leaks&quot;:&quot;检查 PDF 遮盖效果&quot;,&quot;strip&quot;:&quot;删除 PDF 元数据&quot;,&quot;prepareAI&quot;:&quot;为 AI 准备 PDF&quot;,&quot;readAI&quot;:&quot;AI 能读取我的 PDF 中的哪些内容？&quot;,&quot;section&quot;:&quot;截取 PDF 局部内容&quot;,&quot;sanitize&quot;:&quot;清理 PDF&quot;,&quot;titleTip&quot;:&quot;分享前先查看 PDF 可能泄露哪些信息。在浏览器中检查隐藏数据并创建私密副本。&quot;,&quot;leaksTip&quot;:&quot;检查深色方框下是否仍有可选文字。橙色边框标出可能重叠的位置，请逐一与原文核对。&quot;,&quot;stripTip&quot;:&quot;查看作者和嵌入的信息。重新生成所选页面，去除原始元数据。&quot;,&quot;prepareAITip&quot;:&quot;只分享必要内容。选择所需的页面、图片或文字，使用 AI 前先在本地核对。&quot;,&quot;readAITip&quot;:&quot;对照提取的文字和可见页面。AI 工具也能读取图片，不同工具对文件的解读可能不同。&quot;,&quot;sectionTip&quot;:&quot;选择页面并画出裁剪区域。保存 PNG 前检查边缘，也可切换到 PDF。&quot;,&quot;sanitizeTip&quot;:&quot;将所选页面重建为图片。重新打开新 PDF，下载前检查隐藏数据。&quot;,&quot;choose&quot;:&quot;选择 PDF&quot;,&quot;report&quot;:&quot;隐私报告&quot;,&quot;info&quot;:&quot;隐藏信息&quot;,&quot;text&quot;:&quot;可提取文字&quot;,&quot;output&quot;:&quot;私密副本&quot;,&quot;again&quot;:&quot;重新检查&quot;,&quot;metadata&quot;:&quot;元数据&quot;,&quot;comments&quot;:&quot;备注和批注&quot;,&quot;links&quot;:&quot;链接&quot;,&quot;attachments&quot;:&quot;附件&quot;,&quot;covers&quot;:&quot;深色方框下可能有文字&quot;,&quot;images&quot;:&quot;含图片的页面&quot;,&quot;emptyText&quot;:&quot;未提取到文字&quot;,&quot;outside&quot;:&quot;裁剪或页面外内容&quot;,&quot;forms&quot;:&quot;表单字段&quot;,&quot;layers&quot;:&quot;图层&quot;,&quot;signed&quot;:&quot;签名迹象&quot;,&quot;overlay&quot;:&quot;复杂批注&quot;,&quot;actions&quot;:&quot;操作&quot;,&quot;partial&quot;:&quot;检查不完整&quot;,&quot;textWarning&quot;:&quot;原文可能显示被遮盖的信息。遮盖和裁剪不会改变此处文字，复制前请逐字核对。&quot;,&quot;excerpt&quot;:&quot;添加选中文字&quot;,&quot;draft&quot;:&quot;检查和编辑摘录&quot;,&quot;copy&quot;:&quot;复制摘录&quot;,&quot;detail&quot;:&quot;高清晰度 · 2600 像素&quot;,&quot;image&quot;:&quot;PNG · 仅当前页&quot;,&quot;approve&quot;:&quot;我已核对所选内容。副本只保留可见像素，搜索、无障碍文字、链接、备注和附件都将丢失。&quot;,&quot;blocked&quot;:&quot;仅供检查。复杂或未完整检查的文件无法在此导出，请保留原件。&quot;,&quot;limits&quot;:&quot;深色遮盖检测仅供参考。浅色遮盖、扫描件、历史版本及其他隐藏信息可能被漏检。不进行 OCR，请同时核对可见页面。&quot;,&quot;capacity&quot;:&quot;1 个 PDF · 100 页 · 64 MiB · 每页 100 处遮盖&quot;,&quot;aiNote&quot;:&quot;可选工具可读取数量、类别和页码，设置页面和分辨率并检查经您批准的 PDF。内容、批准、复制和下载由您控制。&quot;,&quot;demoTip&quot;:&quot;试试第 1 页。对照黑框和提取的文字。检查作者和附件，然后创建并检查第 2 页的副本。&quot;,&quot;characters&quot;:&quot;可提取字符数&quot;,&quot;undoMask&quot;:&quot;撤销上次遮盖&quot;,&quot;pick&quot;:&quot;选择工具后拖动或点按两个对角。再次点按当前工具即可滚动。&quot;,&quot;back&quot;:&quot;返回页面&quot;,&quot;checklist&quot;:&quot;检查项目&quot;,&quot;omitted&quot;:&quot;预览省略备注和链接。分享前请检查重建的副本。&quot;}</template>
+<noscript>JavaScript</noscript>
+</template>
+<noscript>JavaScript</noscript></body></html>
