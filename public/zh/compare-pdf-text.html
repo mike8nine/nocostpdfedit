@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>对比 PDF 文本 · nocostpdfedit</title>
+<meta name="description" content="仅对比可选文本。忽略图像变化。">
+<link rel="canonical" href="https://nocostpdfedit.com/zh/compare-pdf-text">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/compare-pdf-text">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/compare-pdf-text">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/compare-pdf-text">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/compare-pdf-text">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/compare-pdf-text">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/compare-pdf-text">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/compare-pdf-text">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/compare-pdf-text">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/compare-pdf-text">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/compare-pdf-text">
+<link rel="help" href="/zh/help/compare-pdf">
+<link rel="alternate" type="text/markdown" href="/zh/help/compare-pdf.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=c2c8d8609adc6ee7">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=c2c8d8609adc6ee7">
+<link rel="stylesheet" href="/comparison/workspace.css?v=c2c8d8609adc6ee7">
+<script type="module" src="/comparison/app.js?v=c2c8d8609adc6ee7"></script>
+</head>
+<body data-kind="textTitle">
+<header><nav class="wrap"><a class="brand" href="/zh/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/zh/help/compare-pdf" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/#tools">全部工具</a></div>
+</nav></header>
+<main id="compare" class="wrap">
+<div class="line between top"><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>隐私工作区 · 文件保留在此标签页</div>
+<div class="line"><button id="cover" aria-pressed="false">隐藏文件</button><button id="clear">全部清除</button></div></div>
+<h1>对比 PDF 文本</h1>
+<p class="lead">仅对比可选文本。忽略图像变化。</p>
+<div class="line between"><p id="status" role="status" aria-live="polite"></p><button id="cancel" hidden>取消</button></div>
+<p class="notice" id="shield" hidden>仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。</p>
+<div id="inside" translate="no">
+<section id="setup">
+ <div class="slots"><input type="file" id="input0" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong>原件</strong><span id="file0">选择 PDF</span></button><input type="file" id="input1" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong>修订版</strong><span id="file1">选择 PDF</span></button></div>
+ <div class="panel config">
+  <div class="line between">
+    <label class="line">模式 <select id="mode" autocomplete="off"><option value="complete">完整对比</option><option value="text">文本</option><option value="visual">图像</option><option value="numbers">数字</option></select></label>
+    <div class="line"><button id="demo">试用示例</button><button class="primary" id="start" disabled>对比 PDF →</button></div>
+  </div>
+  <div class="line">
+   <label class="check"><input type="checkbox" id="strict" autocomplete="off">包含空格和换行</label>
+   <label class="check"><input type="checkbox" id="detail" autocomplete="off">高清晰度 · 2200 像素</label>
+  </div>
+  <p class="hint" id="modeHint"></p>
+ </div>
+ <p class="hint">2 份 PDF · 每份最多 60 页、32 MiB。超限时请用较小的文件。 对比可能漏掉变化。不提供 OCR、隐藏数据检查或签名验证。</p>
+ <p class="hint">原文可能显示被遮盖的信息。遮盖和裁剪不会改变此处文字，复制前请逐字核对。</p>
+</section>
+<section id="results" hidden>
+ <div class="line between">
+  <div class="line"><h2 id="count"></h2><span id="reviewCount"></span></div>
+  <button id="reset">重新检查</button>
+ </div>
+ <div class="line" id="filters"><button data-filter="all">所有页</button><button data-filter="numbers">数字</button><button data-filter="dates">日期</button><button data-filter="text">文本</button><button data-filter="visual">图像</button><button data-filter="pages">页面</button><button data-filter="uncertain">需人工检查</button><button data-filter="pending">待检查</button></div>
+ <p class="hint" id="warning"></p>
+ <div class="board">
+  <section class="panel rail">
+    <div class="line between"><strong id="current"></strong>
+    <div class="line"><button id="prev" title="上一处变化" aria-label="上一处变化">↑</button><button id="next" title="下一处变化" aria-label="下一处变化">↓</button></div></div>
+    <div id="list"></div>
+  </section>
+  <section class="panel viewer">
+   <div class="line between bar">
+    <label class="line">页 <select id="pairs"></select></label>
+    <div class="line"><select id="view" aria-label="视图"><option value="side">并排</option><option value="overlayView">叠加</option><option value="blink">交替显示</option><option value="original">原件</option><option value="revised">修订版</option></select>
+    <select id="zoom" aria-label="缩放"><option>100%</option><option>150%</option><option>200%</option><option>300%</option></select></div>
+   </div>
+   <div id="info"></div>
+   <div class="line between controls">
+    <label class="check"><input id="reviewed" type="checkbox" autocomplete="off">已检查</label>
+    <button id="follow">下一处变化 →</button>
+   </div>
+   <div id="stage" data-view="side" data-zoom="100">
+    <figure><figcaption id="cap0"></figcaption><div id="pan0" class="pan" tabindex="0" aria-label="原件"><canvas id="canvas0"></canvas></div></figure>
+    <figure><figcaption id="cap1"></figcaption><div id="pan1" class="pan" tabindex="0" aria-label="修订版"><canvas id="canvas1"></canvas></div></figure>
+   </div>
+   <label class="line" id="mix" hidden>叠加 <input id="opacity" type="range" min="0" max="100" value="50"></label>
+   <p class="hint">J / K · 下一处 / 上一处</p>
+   <details id="manual"><summary>配对页面</summary>
+    <p>选择相应页码，缺页时选择横线。更新会交换受影响的页面并重置检查进度。</p>
+    <div class="line"><label>原件 <select id="left"></select></label><label>修订版 <select id="right"></select></label><button id="pair">更新本页</button></div>
+   </details>
+  </section>
+ </div>
+ <div class="extras">
+  <details class="panel" id="exportBox"><summary>导出报告</summary>
+   <p>筛选不限制报告范围。PDF 包含整页图像。文本可能显示被遮盖的字词。只有计数报告省略内容。</p>
+   <label class="line"><select id="format" aria-label="导出报告"><option value="counts">仅计数 · TXT</option><option value="pdf">全部页面对 · PDF</option><option value="current">当前页面对 · PDF</option><option value="txt">TXT</option><option value="md">Markdown</option></select></label>
+   <label class="check"><input id="reportOK" type="checkbox" autocomplete="off">我已检查文件将包含的内容。</label>
+   <button id="prepare" disabled>创建并验证副本</button>
+   <a class="button primary" id="save" hidden>下载</a>
+  </details>
+  <details class="panel" id="excerpt"><summary>为 AI 保护此文本</summary>
+   <p>原文可能显示被遮盖的信息。遮盖和裁剪不会改变此处文字，复制前请逐字核对。</p>
+   <label>检查和编辑摘录<textarea id="draft" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+   <label class="check"><input id="allowMove" type="checkbox" autocomplete="off">我已核对所选内容。清除对比并在此标签页中继续。</label>
+   <button id="move" disabled>为 AI 保护此文本 →</button>
+  </details>
+  <details class="panel"><summary>手绘签名</summary>
+   <p>选择本页的版本，在 PDF 上绘制并另存副本。仅支持未签名、未旋转的静态页面。添加可见标记。</p>
+   <select id="target" aria-label="手绘签名"><option value="1">修订版</option><option value="0">原件</option></select>
+   <label class="check"><input type="checkbox" id="signOK" autocomplete="off">我已核对所选内容。清除对比并在此标签页中继续。</label>
+   <button id="sign" disabled>手绘签名 →</button>
+  </details>
+ </div>
+</section>
+<section id="signing" class="panel" hidden>
+ <h2>手绘签名</h2><p id="signPage"></p><p>选择本页的版本，在 PDF 上绘制并另存副本。仅支持未签名、未旋转的静态页面。添加可见标记。</p>
+ <div class="line"><button id="erase">清除笔迹</button><label class="check"><input type="checkbox" id="inkOK" autocomplete="off">我已检查文件将包含的内容。</label>
+ <button id="makeCopy" disabled>创建并验证副本</button><a class="button primary" id="copy" hidden>下载</a></div>
+ <div id="paper"><canvas id="paperBase"></canvas><canvas id="ink" aria-label="手绘签名"></canvas></div>
+</section>
+</div>
+<details class="panel" id="assistant">
+ <summary>使用 AI 助手</summary>
+ <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p>可选工具可在选择文件前设置选项，开始对比，读取计数并浏览结果。只有你可以选择文件、审核、传递和下载。命令不会返回文档内容。</p>
+ <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">在此标签页启用助手工具</label>
+ <p role="status" id="aiStatus">助手工具已关闭。</p>
+ <div class="line"><a href="/zh/help/compare-pdf" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/help/compare-pdf.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a></div>
+</details>
+<section class="learn"><h2>使用方法</h2>
+<ol><li>原件 + 修订版 → 对比 PDF</li><li>检查文本和页面图像。同一处变化可能同时出现在两个列表中。</li><li>选择相应页码，缺页时选择横线。更新会交换受影响的页面并重置检查进度。</li><li>J / K · 下一处 / 上一处</li><li>筛选不限制报告范围。PDF 包含整页图像。文本可能显示被遮盖的字词。只有计数报告省略内容。</li></ol>
+<p>高亮可能覆盖整行。请核对两份原件，包括没有结果的页面。 对比可能漏掉变化。不提供 OCR、隐藏数据检查或签名验证。</p><div class="line"><a href="/zh/compare-pdf">私密 PDF 对比</a><a href="/zh/compare-pdf-without-uploading">无需上传即可对比 PDF</a><a href="/zh/compare-contracts">对比两份合同</a><a href="/zh/compare-pdf-before-signing">签名前对比</a><a href="/zh/pdf-diff">PDF 差异</a><a href="/zh/compare-pdf-side-by-side">并排对比 PDF</a><a href="/zh/overlay-pdf">叠加两份 PDF</a><a href="/zh/compare-pdf-numbers">对比 PDF 中的数字</a><a href="/zh/compare-scanned-pdfs">对比扫描版 PDF</a><a href="/zh/privacy">隐私</a></div></section>
+<template id="strings">{&quot;private&quot;:&quot;隐私工作区 · 文件保留在此标签页&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;download&quot;:&quot;下载&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;page&quot;:&quot;页&quot;,&quot;zoom&quot;:&quot;缩放&quot;,&quot;scan&quot;:&quot;扫描页&quot;,&quot;loading&quot;:&quot;正在打开…&quot;,&quot;cancelled&quot;:&quot;已取消。文件仍在这里。&quot;,&quot;failure&quot;:&quot;无法验证 PDF。请尝试较小的文件或其他文档。&quot;,&quot;startup&quot;:&quot;无法加载工作区。请刷新页面。&quot;,&quot;invalid&quot;:&quot;无法打开文件。&quot;,&quot;encrypted&quot;:&quot;PDF 受密码保护。请使用已解锁的副本。&quot;,&quot;signed&quot;:&quot;已签名的 PDF。请单独保留签名原件。&quot;,&quot;form&quot;:&quot;交互式表单。请使用非交互式副本。&quot;,&quot;unsupported&quot;:&quot;不支持此文件或嵌入内容。&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;仅含示例文件，没有个人文档。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;one&quot;:&quot;请一次选择一个 PDF。&quot;,&quot;apply&quot;:&quot;更新本页&quot;,&quot;all&quot;:&quot;所有页&quot;,&quot;prepare&quot;:&quot;创建并验证副本&quot;,&quot;building&quot;:&quot;正在创建副本&quot;,&quot;position&quot;:&quot;位置和大小&quot;,&quot;choose&quot;:&quot;选择 PDF&quot;,&quot;overlay&quot;:&quot;复杂批注&quot;,&quot;partial&quot;:&quot;检查不完整&quot;,&quot;again&quot;:&quot;重新检查&quot;,&quot;draft&quot;:&quot;检查和编辑摘录&quot;,&quot;textWarning&quot;:&quot;原文可能显示被遮盖的信息。遮盖和裁剪不会改变此处文字，复制前请逐字核对。&quot;,&quot;transfer&quot;:&quot;为 AI 保护此文本&quot;,&quot;detail&quot;:&quot;高清晰度 · 2200 像素&quot;,&quot;screenHint&quot;:&quot;仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。&quot;,&quot;mode&quot;:&quot;模式&quot;,&quot;every&quot;:&quot;全部&quot;,&quot;title&quot;:&quot;私密 PDF 对比&quot;,&quot;privateTitle&quot;:&quot;无需上传即可对比 PDF&quot;,&quot;contract&quot;:&quot;对比两份合同&quot;,&quot;beforeSign&quot;:&quot;签名前对比&quot;,&quot;diff&quot;:&quot;PDF 差异&quot;,&quot;textTitle&quot;:&quot;对比 PDF 文本&quot;,&quot;sideTitle&quot;:&quot;并排对比 PDF&quot;,&quot;overlayTitle&quot;:&quot;叠加两份 PDF&quot;,&quot;numbersTitle&quot;:&quot;对比 PDF 中的数字&quot;,&quot;scanTitle&quot;:&quot;对比扫描版 PDF&quot;,&quot;lead&quot;:&quot;选择两个版本，在此标签页中并排核对文本、数字和页面图像。&quot;,&quot;compare&quot;:&quot;对比 PDF&quot;,&quot;revised&quot;:&quot;修订版&quot;,&quot;hide&quot;:&quot;隐藏文件&quot;,&quot;show&quot;:&quot;显示文件&quot;,&quot;complete&quot;:&quot;完整对比&quot;,&quot;text&quot;:&quot;文本&quot;,&quot;visual&quot;:&quot;图像&quot;,&quot;numbers&quot;:&quot;数字&quot;,&quot;dates&quot;:&quot;日期&quot;,&quot;pages&quot;:&quot;页面&quot;,&quot;uncertain&quot;:&quot;需人工检查&quot;,&quot;pending&quot;:&quot;待检查&quot;,&quot;total&quot;:&quot;结果&quot;,&quot;reviewed&quot;:&quot;已检查&quot;,&quot;added&quot;:&quot;新增页面&quot;,&quot;removed&quot;:&quot;删除页面&quot;,&quot;moved&quot;:&quot;移动页面&quot;,&quot;size&quot;:&quot;页面尺寸变化&quot;,&quot;previous&quot;:&quot;上一处变化&quot;,&quot;next&quot;:&quot;下一处变化&quot;,&quot;view&quot;:&quot;视图&quot;,&quot;side&quot;:&quot;并排&quot;,&quot;overlayView&quot;:&quot;叠加&quot;,&quot;blink&quot;:&quot;交替显示&quot;,&quot;pairing&quot;:&quot;配对页面&quot;,&quot;strict&quot;:&quot;包含空格和换行&quot;,&quot;keys&quot;:&quot;J / K · 下一处 / 上一处&quot;,&quot;zero&quot;:&quot;此视图中没有结果。请同时检查页面。&quot;,&quot;export&quot;:&quot;导出报告&quot;,&quot;counts&quot;:&quot;仅计数 · TXT&quot;,&quot;current&quot;:&quot;当前页面对 · PDF&quot;,&quot;pdf&quot;:&quot;全部页面对 · PDF&quot;,&quot;consent&quot;:&quot;我已检查文件将包含的内容。&quot;,&quot;passed&quot;:&quot;文件已就绪&quot;,&quot;sign&quot;:&quot;手绘签名&quot;,&quot;confirmMove&quot;:&quot;我已核对所选内容。清除对比并在此标签页中继续。&quot;,&quot;undo&quot;:&quot;清除笔迹&quot;,&quot;completeHint&quot;:&quot;检查文本和页面图像。同一处变化可能同时出现在两个列表中。&quot;,&quot;textHint&quot;:&quot;仅对比可选文本。忽略图像变化。&quot;,&quot;visualHint&quot;:&quot;仅对比渲染后的页面。请仔细检查扫描件、对齐和浅色标记。&quot;,&quot;numbersHint&quot;:&quot;优先检查数字和日期。其他结果仍可见。&quot;,&quot;limits&quot;:&quot;对比可能漏掉变化。不提供 OCR、隐藏数据检查或签名验证。&quot;,&quot;caution&quot;:&quot;高亮可能覆盖整行。请核对两份原件，包括没有结果的页面。&quot;,&quot;capacity&quot;:&quot;2 份 PDF · 每份最多 60 页、32 MiB。超限时请用较小的文件。&quot;,&quot;pairHint&quot;:&quot;选择相应页码，缺页时选择横线。更新会交换受影响的页面并重置检查进度。&quot;,&quot;reportHint&quot;:&quot;筛选不限制报告范围。PDF 包含整页图像。文本可能显示被遮盖的字词。只有计数报告省略内容。&quot;,&quot;signHint&quot;:&quot;选择本页的版本，在 PDF 上绘制并另存副本。仅支持未签名、未旋转的静态页面。添加可见标记。&quot;,&quot;aiNote&quot;:&quot;可选工具可在选择文件前设置选项，开始对比，读取计数并浏览结果。只有你可以选择文件、审核、传递和下载。命令不会返回文档内容。&quot;,&quot;original&quot;:&quot;原件&quot;}</template>
+</main>
+<main class="wrap" id="txApp" data-preset="title" hidden>
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>私密工作区 · 文本仅保留在此标签页中</div>
+ <div class="line"><button id="txHide" aria-pressed="false">隐藏文字</button><button id="txClear">全部清除</button></div>
+</div>
+<h1>AI 隐私文本匿名化工具</h1>
+<p class="lead">分享前请替换私人信息。将回复粘贴到此处，即可在本地还原完全匹配的占位符。</p>
+<p class="hint" id="txReminder">请保持此标签页打开。清空或刷新会丢失映射。 建议可能遗漏细节。上下文仍可能透露身份。</p>
+<div class="line txSteps"><span id="txStep1">1 · 原件</span><span id="txStep2">2 · 受保护的文本</span><span id="txStep3">3 · AI 回复</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>取消</button></div>
+<div id="txShield" class="panel" hidden><h2>隐藏文字</h2><p>仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">模式 <select id="txMode" autocomplete="off"><option value="tokens">可还原占位符</option><option value="erase">永久删除</option><option value="custom">自定义替换</option></select></label>
+   <div class="line"><a href="/zh/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">匿名化 PDF 文字 ↗</a><button id="txDemo">试用示例</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">邮箱</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">电话</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">支付卡</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">IP 地址</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">日期</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">金额</label></div>
+  <p class="hint">请手动选择姓名、公司和地址。示例已预选姓名。</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">原件</label></h2><button class="link" id="txEdit" hidden>编辑原文并重置匹配项</button></div>
+   <textarea id="txSource" rows="9" placeholder="粘贴或输入纯文本" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>检查文字 →</button>
+   <div id="txManual" hidden>
+    <p class="hint">在原文中选中文字，选择类别并添加。匹配区分大小写。</p>
+    <div class="line"><select id="txType" aria-label="类别"><option value="person">人员</option><option value="company">公司</option><option value="address">地址</option><option value="term">其他</option><option value="email">邮箱</option><option value="phone">电话</option><option value="iban">IBAN</option><option value="card">支付卡</option><option value="ip">IP 地址</option><option value="date">日期</option><option value="amount">金额</option></select>
+     <select id="txGroup" aria-label="新建分组" hidden></select>
+     <button id="txAdd">添加选区</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>所有完全匹配项</label><label class="check"><input type="checkbox" id="txWhole" checked>全词匹配</label></div>
+    <div class="line between"><h2>匹配项</h2><div class="line"><button id="txUndo" aria-label="撤销">↶ 撤销</button><button id="txRedo" aria-label="重做">↷ 重做</button></div></div>
+    <p class="hint">取消勾选可保留原文。点击值可定位。使用分组关联不同写法。</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>受保护的文本</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>在原文中选中文字，选择类别并添加。匹配区分大小写。</p><div id="txTokenHints"><p>仅复制已核对的文字。请 AI 不要更改方括号中的占位符。</p><p>将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">我已核对要分享的内容。</label>
+    <button class="primary full" id="txFinish" disabled>确认保护 →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">仅复制已核对的文字。请 AI 不要更改方括号中的占位符。</p>
+    <button id="txCopy" class="primary full">复制受保护文本</button>
+    <button id="txBack" class="full">← 编辑原文并重置匹配项</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">AI 回复</label></h2>
+   <p class="hint">将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">只还原完全匹配的占位符。请核对姓名、被移动的占位符和未处理的文字。</p>
+   <button class="full" id="txRestore" disabled>还原原始信息 →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">我已核对还原的信息。</label>
+    <button class="primary full" id="txCopyFinal" disabled>复制已还原文本</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>使用 AI 助手</summary>
+ <p>可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。</p><p>可选工具可在输入前设置选项、运行检查并读取数量。只有您能确认、复制或还原。命令无法读取文本或映射。</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">在此标签页启用助手工具</label>
+ <p role="status" id="txAIStatus">助手工具已关闭。</p>
+ <div class="line"><a href="/zh/help/anonymize-text" target="_blank" rel="noopener noreferrer">快速指南 ↗</a><a href="/zh/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">工具定义 ↗</a></div>
+</details>
+<section class="learn"><h2>使用方法</h2><ol><li>请手动选择姓名、公司和地址。示例已预选姓名。</li><li>在原文中选中文字，选择类别并添加。匹配区分大小写。</li><li>仅复制已核对的文字。请 AI 不要更改方括号中的占位符。</li><li>将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。</li><li>只还原完全匹配的占位符。请核对姓名、被移动的占位符和未处理的文字。</li></ol>
+ <p>建议可能遗漏细节。上下文仍可能透露身份。 仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。</p>
+ <div class="line"><a href="/zh/remove-personal-information-from-text">移除文本中的个人信息</a><a href="/zh/anonymize-text-for-ai">为 AI 匿名化文本</a><a href="/zh/anonymize-text-for-chatgpt">为 ChatGPT 匿名化文本</a><a href="/zh/replace-names-in-text">替换文本中的姓名</a><a href="/zh/redact-text-online">在线遮盖文字</a><a href="/zh/remove-emails-and-phone-numbers">移除邮箱和电话号码</a><a href="/zh/anonymize-pdf-text">匿名化 PDF 文字</a><a href="/zh/restore-anonymized-text">还原原始信息</a><a href="/zh/privacy">隐私</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;私密工作区 · 文本仅保留在此标签页中&quot;,&quot;help&quot;:&quot;快速指南&quot;,&quot;tools&quot;:&quot;全部工具&quot;,&quot;privacy&quot;:&quot;隐私&quot;,&quot;clear&quot;:&quot;全部清除&quot;,&quot;demo&quot;:&quot;试用示例&quot;,&quot;cancel&quot;:&quot;取消&quot;,&quot;before&quot;:&quot;原件&quot;,&quot;assistant&quot;:&quot;使用 AI 助手&quot;,&quot;observe&quot;:&quot;可访问浏览器或屏幕的助手可能看到隐私信息。请先使用示例，在关闭助手访问权限后再用新标签页打开个人文件。&quot;,&quot;enable&quot;:&quot;在此标签页启用助手工具&quot;,&quot;on&quot;:&quot;助手工具已启用，更改会显示在这里。&quot;,&quot;off&quot;:&quot;助手工具已关闭。&quot;,&quot;fallback&quot;:&quot;此浏览器不支持直接调用工具。请使用普通控件。&quot;,&quot;commands&quot;:&quot;工具定义&quot;,&quot;exampleNote&quot;:&quot;虚构示例，已预选部分信息。&quot;,&quot;how&quot;:&quot;使用方法&quot;,&quot;searching&quot;:&quot;正在搜索文字&quot;,&quot;wholeWord&quot;:&quot;全词匹配&quot;,&quot;title&quot;:&quot;AI 隐私文本匿名化工具&quot;,&quot;personal&quot;:&quot;移除文本中的个人信息&quot;,&quot;ai&quot;:&quot;为 AI 匿名化文本&quot;,&quot;chat&quot;:&quot;为 ChatGPT 匿名化文本&quot;,&quot;names&quot;:&quot;替换文本中的姓名&quot;,&quot;redact&quot;:&quot;在线遮盖文字&quot;,&quot;contacts&quot;:&quot;移除邮箱和电话号码&quot;,&quot;pdf&quot;:&quot;匿名化 PDF 文字&quot;,&quot;restore&quot;:&quot;还原原始信息&quot;,&quot;titleTip&quot;:&quot;分享前请替换私人信息。将回复粘贴到此处，即可在本地还原完全匹配的占位符。&quot;,&quot;personalTip&quot;:&quot;查找常见标识符并手动标记个人信息。复制前请核对删除结果。&quot;,&quot;aiTip&quot;:&quot;避免在提示词中包含姓名和联系方式。只分享已核对的文字。&quot;,&quot;chatTip&quot;:&quot;在本地准备提示词。要求 ChatGPT 原样保留每个占位符，然后将回复粘贴到这里。&quot;,&quot;namesTip&quot;:&quot;选择姓名并替换所有完全匹配项。同一人的不同称呼可分为一组，各自使用独立占位符。&quot;,&quot;redactTip&quot;:&quot;核对永久遮盖的内容，然后清除此标签页中的原文和操作记录。&quot;,&quot;contactsTip&quot;:&quot;核对建议的邮箱和电话。取消勾选想保留的项目。&quot;,&quot;pdfTip&quot;:&quot;打开下方的 PDF 隐私检查器。在其中核对摘录，选择在同一标签页中保护文字。&quot;,&quot;restoreTip&quot;:&quot;请使用保护原文时的标签页。新标签页无法还原之前的占位符。可先试用示例。&quot;,&quot;hide&quot;:&quot;隐藏文字&quot;,&quot;show&quot;:&quot;显示文字&quot;,&quot;screenHint&quot;:&quot;仅遮挡屏幕。输入私人文字前，请暂停屏幕访问。&quot;,&quot;lifetime&quot;:&quot;请保持此标签页打开。清空或刷新会丢失映射。&quot;,&quot;limits&quot;:&quot;建议可能遗漏细节。上下文仍可能透露身份。&quot;,&quot;mode&quot;:&quot;模式&quot;,&quot;tokens&quot;:&quot;可还原占位符&quot;,&quot;erase&quot;:&quot;永久删除&quot;,&quot;custom&quot;:&quot;自定义替换&quot;,&quot;email&quot;:&quot;邮箱&quot;,&quot;phone&quot;:&quot;电话&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;支付卡&quot;,&quot;ip&quot;:&quot;IP 地址&quot;,&quot;date&quot;:&quot;日期&quot;,&quot;amount&quot;:&quot;金额&quot;,&quot;person&quot;:&quot;人员&quot;,&quot;company&quot;:&quot;公司&quot;,&quot;address&quot;:&quot;地址&quot;,&quot;term&quot;:&quot;其他&quot;,&quot;protected&quot;:&quot;受保护的文本&quot;,&quot;reply&quot;:&quot;AI 回复&quot;,&quot;paste&quot;:&quot;粘贴或输入纯文本&quot;,&quot;scan&quot;:&quot;检查文字&quot;,&quot;manual&quot;:&quot;请手动选择姓名、公司和地址。示例已预选姓名。&quot;,&quot;edit&quot;:&quot;编辑原文并重置匹配项&quot;,&quot;selectTip&quot;:&quot;在原文中选中文字，选择类别并添加。匹配区分大小写。&quot;,&quot;category&quot;:&quot;类别&quot;,&quot;group&quot;:&quot;新建分组&quot;,&quot;add&quot;:&quot;添加选区&quot;,&quot;all&quot;:&quot;所有完全匹配项&quot;,&quot;matches&quot;:&quot;匹配项&quot;,&quot;matchHint&quot;:&quot;取消勾选可保留原文。点击值可定位。使用分组关联不同写法。&quot;,&quot;undo&quot;:&quot;撤销&quot;,&quot;redo&quot;:&quot;重做&quot;,&quot;approve&quot;:&quot;我已核对要分享的内容。&quot;,&quot;finish&quot;:&quot;确认保护&quot;,&quot;eraseHint&quot;:&quot;确认后将清除原文及历史记录，无法还原。&quot;,&quot;customHint&quot;:&quot;为每个勾选的值输入替换内容。确认后将永久清除原文。&quot;,&quot;step2&quot;:&quot;仅复制已核对的文字。请 AI 不要更改方括号中的占位符。&quot;,&quot;step3&quot;:&quot;将回复粘贴到此标签页。还原前请核对遗漏、重复或更改的占位符。&quot;,&quot;copy&quot;:&quot;复制受保护文本&quot;,&quot;copied&quot;:&quot;已复制&quot;,&quot;matched&quot;:&quot;完全匹配&quot;,&quot;missing&quot;:&quot;缺失&quot;,&quot;extra&quot;:&quot;额外重复&quot;,&quot;unknown&quot;:&quot;无法识别&quot;,&quot;integrity&quot;:&quot;只还原完全匹配的占位符。请核对姓名、被移动的占位符和未处理的文字。&quot;,&quot;final&quot;:&quot;我已核对还原的信息。&quot;,&quot;copyFinal&quot;:&quot;复制已还原文本&quot;,&quot;capacity&quot;:&quot;上限为 60,000 个字符、500 个匹配项和 120,000 个回复字符。请缩短文字或减少类别。&quot;,&quot;overlap&quot;:&quot;选区重叠。请选中完整匹配项或先撤销该匹配项。&quot;,&quot;aiNote&quot;:&quot;可选工具可在输入前设置选项、运行检查并读取数量。只有您能确认、复制或还原。命令无法读取文本或映射。&quot;,&quot;transfer&quot;:&quot;为 AI 保护此文本&quot;,&quot;transferNote&quot;:&quot;我已核对摘录。请清除 PDF 并在此处仅打开摘录。&quot;}</template>
+</main>
+
+<noscript>JavaScript</noscript></body></html>

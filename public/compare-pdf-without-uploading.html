@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Compare PDFs without uploading · nocostpdfedit</title>
+<meta name="description" content="Choose two versions to see what changed. Check wording, figures and page images side by side, right in this tab.">
+<link rel="canonical" href="https://nocostpdfedit.com/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="en" href="https://nocostpdfedit.com/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="es" href="https://nocostpdfedit.com/es/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="de" href="https://nocostpdfedit.com/de/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="fr" href="https://nocostpdfedit.com/fr/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="pl" href="https://nocostpdfedit.com/pl/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="cs" href="https://nocostpdfedit.com/cs/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="ru" href="https://nocostpdfedit.com/ru/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="zh-Hans" href="https://nocostpdfedit.com/zh/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="pt-BR" href="https://nocostpdfedit.com/pt/compare-pdf-without-uploading">
+<link rel="alternate" hreflang="it" href="https://nocostpdfedit.com/it/compare-pdf-without-uploading">
+<link rel="help" href="/help/compare-pdf">
+<link rel="alternate" type="text/markdown" href="/help/compare-pdf.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v=c2c8d8609adc6ee7">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v=c2c8d8609adc6ee7">
+<link rel="stylesheet" href="/comparison/workspace.css?v=c2c8d8609adc6ee7">
+<script type="module" src="/comparison/app.js?v=c2c8d8609adc6ee7"></script>
+</head>
+<body data-kind="privateTitle">
+<header><nav class="wrap"><a class="brand" href="/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="/help/compare-pdf" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/#tools">All tools</a></div>
+</nav></header>
+<main id="compare" class="wrap">
+<div class="line between top"><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Private workspace · Files stay in this tab</div>
+<div class="line"><button id="cover" aria-pressed="false">Hide files</button><button id="clear">Clear all</button></div></div>
+<h1>Compare PDFs without uploading</h1>
+<p class="lead">Choose two versions to see what changed. Check wording, figures and page images side by side, right in this tab.</p>
+<div class="line between"><p id="status" role="status" aria-live="polite"></p><button id="cancel" hidden>Cancel</button></div>
+<p class="notice" id="shield" hidden>Screen cover only. Pause screen access before entering private text.</p>
+<div id="inside" translate="no">
+<section id="setup">
+ <div class="slots"><input type="file" id="input0" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong>Original</strong><span id="file0">Choose PDF</span></button><input type="file" id="input1" accept="application/pdf,.pdf" hidden><button disabled class="slot" id="slot1"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="12" width="36" height="46" rx="4" opacity=".34"/><path d="M22 5h20l13 13v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/><path d="M42 5v13h13M26 27h20M26 34h14M26 41h17" fill="none"/></svg><strong>Revised</strong><span id="file1">Choose PDF</span></button></div>
+ <div class="panel config">
+  <div class="line between">
+    <label class="line">Mode <select id="mode" autocomplete="off"><option value="complete">Complete comparison</option><option value="text">Text</option><option value="visual">Visual</option><option value="numbers">Numbers</option></select></label>
+    <div class="line"><button id="demo">Try an example</button><button class="primary" id="start" disabled>Compare PDFs →</button></div>
+  </div>
+  <div class="line">
+   <label class="check"><input type="checkbox" id="strict" autocomplete="off">Include spacing and line breaks</label>
+   <label class="check"><input type="checkbox" id="detail" autocomplete="off">Higher detail · 2200 px</label>
+  </div>
+  <p class="hint" id="modeHint"></p>
+ </div>
+ <p class="hint">2 PDFs · 60 pages and 32 MiB each. Try smaller files if a limit is reached. Comparisons can miss changes. No OCR, hidden data checks or signature validation.</p>
+ <p class="hint">Original text can reveal covered details. Masks and crops do not change this text. Review every word before copying.</p>
+</section>
+<section id="results" hidden>
+ <div class="line between">
+  <div class="line"><h2 id="count"></h2><span id="reviewCount"></span></div>
+  <button id="reset">Run checks again</button>
+ </div>
+ <div class="line" id="filters"><button data-filter="all">All pages</button><button data-filter="numbers">Numbers</button><button data-filter="dates">Dates</button><button data-filter="text">Text</button><button data-filter="visual">Visual</button><button data-filter="pages">Pages</button><button data-filter="uncertain">Check manually</button><button data-filter="pending">Pending</button></div>
+ <p class="hint" id="warning"></p>
+ <div class="board">
+  <section class="panel rail">
+    <div class="line between"><strong id="current"></strong>
+    <div class="line"><button id="prev" title="Previous change" aria-label="Previous change">↑</button><button id="next" title="Next change" aria-label="Next change">↓</button></div></div>
+    <div id="list"></div>
+  </section>
+  <section class="panel viewer">
+   <div class="line between bar">
+    <label class="line">Page <select id="pairs"></select></label>
+    <div class="line"><select id="view" aria-label="View"><option value="side">Side by side</option><option value="overlayView">Overlay</option><option value="blink">Blink</option><option value="original">Original</option><option value="revised">Revised</option></select>
+    <select id="zoom" aria-label="Zoom"><option>100%</option><option>150%</option><option>200%</option><option>300%</option></select></div>
+   </div>
+   <div id="info"></div>
+   <div class="line between controls">
+    <label class="check"><input id="reviewed" type="checkbox" autocomplete="off">Reviewed</label>
+    <button id="follow">Next change →</button>
+   </div>
+   <div id="stage" data-view="side" data-zoom="100">
+    <figure><figcaption id="cap0"></figcaption><div id="pan0" class="pan" tabindex="0" aria-label="Original"><canvas id="canvas0"></canvas></div></figure>
+    <figure><figcaption id="cap1"></figcaption><div id="pan1" class="pan" tabindex="0" aria-label="Revised"><canvas id="canvas1"></canvas></div></figure>
+   </div>
+   <label class="line" id="mix" hidden>Overlay <input id="opacity" type="range" min="0" max="100" value="50"></label>
+   <p class="hint">J / K · Next / previous change</p>
+   <details id="manual"><summary>Pair pages</summary>
+    <p>Select matching page numbers or a dash for a missing page. Updating swaps displaced pages and resets review.</p>
+    <div class="line"><label>Original <select id="left"></select></label><label>Revised <select id="right"></select></label><button id="pair">Update here</button></div>
+   </details>
+  </section>
+ </div>
+ <div class="extras">
+  <details class="panel" id="exportBox"><summary>Export report</summary>
+   <p>Filters do not limit reports. PDF includes full page images. Text reports can include covered words. Only counts omit content.</p>
+   <label class="line"><select id="format" aria-label="Export report"><option value="counts">Counts only · TXT</option><option value="pdf">All pairs · PDF</option><option value="current">Current pair · PDF</option><option value="txt">TXT</option><option value="md">Markdown</option></select></label>
+   <label class="check"><input id="reportOK" type="checkbox" autocomplete="off">I reviewed what the file will contain.</label>
+   <button id="prepare" disabled>Create and check copy</button>
+   <a class="button primary" id="save" hidden>Download</a>
+  </details>
+  <details class="panel" id="excerpt"><summary>Protect this text for AI</summary>
+   <p>Original text can reveal covered details. Masks and crops do not change this text. Review every word before copying.</p>
+   <label>Review and edit your excerpt<textarea id="draft" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+   <label class="check"><input id="allowMove" type="checkbox" autocomplete="off">I checked my selection. Clear the comparison and continue in this tab.</label>
+   <button id="move" disabled>Protect this text for AI →</button>
+  </details>
+  <details class="panel"><summary>Draw a signature</summary>
+   <p>Choose the version on this page and draw on the PDF. Save a separate copy. Static, unsigned, unrotated pages only. This adds a visible mark.</p>
+   <select id="target" aria-label="Draw a signature"><option value="1">Revised</option><option value="0">Original</option></select>
+   <label class="check"><input type="checkbox" id="signOK" autocomplete="off">I checked my selection. Clear the comparison and continue in this tab.</label>
+   <button id="sign" disabled>Draw a signature →</button>
+  </details>
+ </div>
+</section>
+<section id="signing" class="panel" hidden>
+ <h2>Draw a signature</h2><p id="signPage"></p><p>Choose the version on this page and draw on the PDF. Save a separate copy. Static, unsigned, unrotated pages only. This adds a visible mark.</p>
+ <div class="line"><button id="erase">Clear drawing</button><label class="check"><input type="checkbox" id="inkOK" autocomplete="off">I reviewed what the file will contain.</label>
+ <button id="makeCopy" disabled>Create and check copy</button><a class="button primary" id="copy" hidden>Download</a></div>
+ <div id="paper"><canvas id="paperBase"></canvas><canvas id="ink" aria-label="Draw a signature"></canvas></div>
+</section>
+</div>
+<details class="panel" id="assistant">
+ <summary>Using an AI assistant</summary>
+ <p>An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.</p><p>Optional tools can set options before file selection, start a comparison, read counts and navigate findings. Only you select files, review, transfer and download. Commands never return document content.</p>
+ <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">Enable assistant tools for this tab</label>
+ <p role="status" id="aiStatus">Assistant tools are off.</p>
+ <div class="line"><a href="/help/compare-pdf" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/help/compare-pdf.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Tool definitions ↗</a></div>
+</details>
+<section class="learn"><h2>How it works</h2>
+<ol><li>Original + Revised → Compare PDFs</li><li>Check text and page images. A single edit can appear in both lists.</li><li>Select matching page numbers or a dash for a missing page. Updating swaps displaced pages and resets review.</li><li>J / K · Next / previous change</li><li>Filters do not limit reports. PDF includes full page images. Text reports can include covered words. Only counts omit content.</li></ol>
+<p>Highlights can cover a whole line. Verify both originals, including pages with no findings. Comparisons can miss changes. No OCR, hidden data checks or signature validation.</p><div class="line"><a href="/compare-pdf">Private PDF Compare</a><a href="/compare-contracts">Compare two contracts</a><a href="/compare-pdf-before-signing">Compare before signing</a><a href="/pdf-diff">PDF diff</a><a href="/compare-pdf-text">Compare PDF text</a><a href="/compare-pdf-side-by-side">Compare PDFs side by side</a><a href="/overlay-pdf">Overlay two PDFs</a><a href="/compare-pdf-numbers">Compare numbers in PDFs</a><a href="/compare-scanned-pdfs">Compare scanned PDFs</a><a href="/privacy">Privacy</a></div></section>
+<template id="strings">{&quot;private&quot;:&quot;Private workspace · Files stay in this tab&quot;,&quot;help&quot;:&quot;Quick guide&quot;,&quot;tools&quot;:&quot;All tools&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;clear&quot;:&quot;Clear all&quot;,&quot;demo&quot;:&quot;Try an example&quot;,&quot;cancel&quot;:&quot;Cancel&quot;,&quot;download&quot;:&quot;Download&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;page&quot;:&quot;Page&quot;,&quot;zoom&quot;:&quot;Zoom&quot;,&quot;scan&quot;:&quot;Scanned page&quot;,&quot;loading&quot;:&quot;Opening…&quot;,&quot;cancelled&quot;:&quot;Cancelled. Your files are still here.&quot;,&quot;failure&quot;:&quot;Could not verify the PDF. Try smaller files or another document.&quot;,&quot;startup&quot;:&quot;Could not load the workspace. Reload the page.&quot;,&quot;invalid&quot;:&quot;This file could not be opened.&quot;,&quot;encrypted&quot;:&quot;Password-protected PDF. Choose an unlocked copy.&quot;,&quot;signed&quot;:&quot;Signed PDF. Keep the signed original separate.&quot;,&quot;form&quot;:&quot;Interactive form. Choose a non-interactive copy.&quot;,&quot;unsupported&quot;:&quot;Unsupported file or embedded content.&quot;,&quot;assistant&quot;:&quot;Using an AI assistant&quot;,&quot;observe&quot;:&quot;An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.&quot;,&quot;enable&quot;:&quot;Enable assistant tools for this tab&quot;,&quot;on&quot;:&quot;Assistant tools enabled. Changes appear here.&quot;,&quot;off&quot;:&quot;Assistant tools are off.&quot;,&quot;fallback&quot;:&quot;This browser does not support direct tools. Use the regular controls.&quot;,&quot;commands&quot;:&quot;Tool definitions&quot;,&quot;exampleNote&quot;:&quot;Example files only. No personal documents.&quot;,&quot;how&quot;:&quot;How it works&quot;,&quot;one&quot;:&quot;Choose one PDF at a time.&quot;,&quot;apply&quot;:&quot;Update here&quot;,&quot;all&quot;:&quot;All pages&quot;,&quot;prepare&quot;:&quot;Create and check copy&quot;,&quot;building&quot;:&quot;Creating copy&quot;,&quot;position&quot;:&quot;Position and size&quot;,&quot;choose&quot;:&quot;Choose PDF&quot;,&quot;overlay&quot;:&quot;Complex annotations&quot;,&quot;partial&quot;:&quot;Incomplete inspection&quot;,&quot;again&quot;:&quot;Run checks again&quot;,&quot;draft&quot;:&quot;Review and edit your excerpt&quot;,&quot;textWarning&quot;:&quot;Original text can reveal covered details. Masks and crops do not change this text. Review every word before copying.&quot;,&quot;transfer&quot;:&quot;Protect this text for AI&quot;,&quot;detail&quot;:&quot;Higher detail · 2200 px&quot;,&quot;screenHint&quot;:&quot;Screen cover only. Pause screen access before entering private text.&quot;,&quot;mode&quot;:&quot;Mode&quot;,&quot;every&quot;:&quot;All&quot;,&quot;title&quot;:&quot;Private PDF Compare&quot;,&quot;privateTitle&quot;:&quot;Compare PDFs without uploading&quot;,&quot;contract&quot;:&quot;Compare two contracts&quot;,&quot;beforeSign&quot;:&quot;Compare before signing&quot;,&quot;diff&quot;:&quot;PDF diff&quot;,&quot;textTitle&quot;:&quot;Compare PDF text&quot;,&quot;sideTitle&quot;:&quot;Compare PDFs side by side&quot;,&quot;overlayTitle&quot;:&quot;Overlay two PDFs&quot;,&quot;numbersTitle&quot;:&quot;Compare numbers in PDFs&quot;,&quot;scanTitle&quot;:&quot;Compare scanned PDFs&quot;,&quot;lead&quot;:&quot;Choose two versions to see what changed. Check wording, figures and page images side by side, right in this tab.&quot;,&quot;compare&quot;:&quot;Compare PDFs&quot;,&quot;revised&quot;:&quot;Revised&quot;,&quot;hide&quot;:&quot;Hide files&quot;,&quot;show&quot;:&quot;Show files&quot;,&quot;complete&quot;:&quot;Complete comparison&quot;,&quot;text&quot;:&quot;Text&quot;,&quot;visual&quot;:&quot;Visual&quot;,&quot;numbers&quot;:&quot;Numbers&quot;,&quot;dates&quot;:&quot;Dates&quot;,&quot;pages&quot;:&quot;Pages&quot;,&quot;uncertain&quot;:&quot;Check manually&quot;,&quot;pending&quot;:&quot;Pending&quot;,&quot;total&quot;:&quot;Findings&quot;,&quot;reviewed&quot;:&quot;Reviewed&quot;,&quot;added&quot;:&quot;Page added&quot;,&quot;removed&quot;:&quot;Page removed&quot;,&quot;moved&quot;:&quot;Page moved&quot;,&quot;size&quot;:&quot;Page size changed&quot;,&quot;previous&quot;:&quot;Previous change&quot;,&quot;next&quot;:&quot;Next change&quot;,&quot;view&quot;:&quot;View&quot;,&quot;side&quot;:&quot;Side by side&quot;,&quot;overlayView&quot;:&quot;Overlay&quot;,&quot;blink&quot;:&quot;Blink&quot;,&quot;pairing&quot;:&quot;Pair pages&quot;,&quot;strict&quot;:&quot;Include spacing and line breaks&quot;,&quot;keys&quot;:&quot;J / K · Next / previous change&quot;,&quot;zero&quot;:&quot;No findings in this view. Check the pages too.&quot;,&quot;export&quot;:&quot;Export report&quot;,&quot;counts&quot;:&quot;Counts only · TXT&quot;,&quot;current&quot;:&quot;Current pair · PDF&quot;,&quot;pdf&quot;:&quot;All pairs · PDF&quot;,&quot;consent&quot;:&quot;I reviewed what the file will contain.&quot;,&quot;passed&quot;:&quot;File ready&quot;,&quot;sign&quot;:&quot;Draw a signature&quot;,&quot;confirmMove&quot;:&quot;I checked my selection. Clear the comparison and continue in this tab.&quot;,&quot;undo&quot;:&quot;Clear drawing&quot;,&quot;completeHint&quot;:&quot;Check text and page images. A single edit can appear in both lists.&quot;,&quot;textHint&quot;:&quot;Selectable text only. Image changes are excluded.&quot;,&quot;visualHint&quot;:&quot;Rendered pages only. Review scans, alignment and faint marks closely.&quot;,&quot;numbersHint&quot;:&quot;Check numbers and dates first. Other findings remain visible.&quot;,&quot;limits&quot;:&quot;Comparisons can miss changes. No OCR, hidden data checks or signature validation.&quot;,&quot;caution&quot;:&quot;Highlights can cover a whole line. Verify both originals, including pages with no findings.&quot;,&quot;capacity&quot;:&quot;2 PDFs · 60 pages and 32 MiB each. Try smaller files if a limit is reached.&quot;,&quot;pairHint&quot;:&quot;Select matching page numbers or a dash for a missing page. Updating swaps displaced pages and resets review.&quot;,&quot;reportHint&quot;:&quot;Filters do not limit reports. PDF includes full page images. Text reports can include covered words. Only counts omit content.&quot;,&quot;signHint&quot;:&quot;Choose the version on this page and draw on the PDF. Save a separate copy. Static, unsigned, unrotated pages only. This adds a visible mark.&quot;,&quot;aiNote&quot;:&quot;Optional tools can set options before file selection, start a comparison, read counts and navigate findings. Only you select files, review, transfer and download. Commands never return document content.&quot;,&quot;original&quot;:&quot;Original&quot;}</template>
+</main>
+<main class="wrap" id="txApp" data-preset="title" hidden>
+<div class="line between txTop">
+ <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>Private workspace · Text stays in this tab</div>
+ <div class="line"><button id="txHide" aria-pressed="false">Hide text</button><button id="txClear">Clear all</button></div>
+</div>
+<h1>Private AI Text Anonymizer</h1>
+<p class="lead">Replace private details before sharing. Paste a reply here to restore exact placeholders locally.</p>
+<p class="hint" id="txReminder">Keep this tab open. Clearing or reloading loses the mapping. Suggestions can miss details. Context may still identify people.</p>
+<div class="line txSteps"><span id="txStep1">1 · Original</span><span id="txStep2">2 · Protected text</span><span id="txStep3">3 · AI reply</span></div>
+<div class="line"><span id="txMessage" role="status" aria-live="polite"></span><button id="txCancel" hidden>Cancel</button></div>
+<div id="txShield" class="panel" hidden><h2>Hide text</h2><p>Screen cover only. Pause screen access before entering private text.</p><p id="txStats"></p></div>
+<div id="txPrivate">
+ <div id="txSetup" class="panel">
+  <div class="line between"><label class="line">Mode <select id="txMode" autocomplete="off"><option value="tokens">Reversible placeholders</option><option value="erase">Permanent removal</option><option value="custom">Custom replacements</option></select></label>
+   <div class="line"><a href="/what-can-ai-read-in-my-pdf" target="_blank" rel="noopener noreferrer" id="txPdf">Anonymize PDF text ↗</a><button id="txDemo">Try an example</button></div>
+  </div>
+  <div class="line txChips" id="txCategories"><label class="check"><input type="checkbox" autocomplete="off" id="txCemail">Email</label><label class="check"><input type="checkbox" autocomplete="off" id="txCphone">Phone</label><label class="check"><input type="checkbox" autocomplete="off" id="txCiban">IBAN</label><label class="check"><input type="checkbox" autocomplete="off" id="txCcard">Payment card</label><label class="check"><input type="checkbox" autocomplete="off" id="txCip">IP address</label><label class="check"><input type="checkbox" autocomplete="off" id="txCdate">Date</label><label class="check"><input type="checkbox" autocomplete="off" id="txCamount">Amount</label></div>
+  <p class="hint">Select names, companies and addresses manually. The example includes preselected names.</p>
+ </div>
+ <div id="txPair" class="txGrid">
+  <section class="panel" id="txSourcePanel">
+   <div class="line between"><h2><label for="txSource">Original</label></h2><button class="link" id="txEdit" hidden>Edit original and reset matches</button></div>
+   <textarea id="txSource" rows="9" placeholder="Paste or type plain text here" dir="auto" translate="no" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+   <p class="hint" id="txSize"></p>
+   <button id="txScan" class="primary full" disabled>Check text →</button>
+   <div id="txManual" hidden>
+    <p class="hint">Select text in the original, choose a category and add it. Matching is case-sensitive.</p>
+    <div class="line"><select id="txType" aria-label="Category"><option value="person">Person</option><option value="company">Company</option><option value="address">Address</option><option value="term">Other</option><option value="email">Email</option><option value="phone">Phone</option><option value="iban">IBAN</option><option value="card">Payment card</option><option value="ip">IP address</option><option value="date">Date</option><option value="amount">Amount</option></select>
+     <select id="txGroup" aria-label="New group" hidden></select>
+     <button id="txAdd">Add selection</button></div>
+    <div class="line"><label class="check"><input type="checkbox" id="txAll" checked>All exact matches</label><label class="check"><input type="checkbox" id="txWhole" checked>Whole word</label></div>
+    <div class="line between"><h2>Matches</h2><div class="line"><button id="txUndo" aria-label="Undo">↶ Undo</button><button id="txRedo" aria-label="Redo">↷ Redo</button></div></div>
+    <p class="hint">Uncheck to keep a match. Click a value to locate it. Use a group to link variants.</p>
+    <div id="txHits"></div>
+   </div>
+  </section>
+  <section class="panel" id="txPreview">
+   <h2>Protected text</h2>
+   <div class="txPaper" id="txOutput" dir="auto" translate="no"></div>
+   <div id="txHint"><p>Select text in the original, choose a category and add it. Matching is case-sensitive.</p><div id="txTokenHints"><p>Copy only reviewed text. Ask AI to keep the bracketed tokens unchanged.</p><p>Paste the reply in this tab. Review missing, repeated or changed tokens before restoring.</p></div></div>
+   <div id="txReview" hidden>
+    <p id="txCount" class="hint"></p><p id="txCaution" class="txCaution"></p>
+    <label class="check"><input type="checkbox" id="txApprove" autocomplete="off">I reviewed what will be shared.</label>
+    <button class="primary full" id="txFinish" disabled>Confirm protection →</button>
+   </div>
+   <div id="txReady" hidden>
+    <p class="hint" id="txShareTip">Copy only reviewed text. Ask AI to keep the bracketed tokens unchanged.</p>
+    <button id="txCopy" class="primary full">Copy protected text</button>
+    <button id="txBack" class="full">← Edit original and reset matches</button>
+   </div>
+  </section>
+  <section class="panel" id="txReturn" hidden>
+   <h2><label for="txResponse">AI reply</label></h2>
+   <p class="hint">Paste the reply in this tab. Review missing, repeated or changed tokens before restoring.</p>
+   <textarea rows="7" dir="auto" id="txResponse" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+   <p id="txAudit" role="status"></p>
+   <p class="hint">Only exact tokens are restored. Check for changed names, moved tokens and unresolved text.</p>
+   <button class="full" id="txRestore" disabled>Restore original details →</button>
+   <div id="txRestoredPanel" hidden>
+    <div class="txPaper" id="txRestored" dir="auto" translate="no"></div>
+    <label class="check"><input type="checkbox" id="txFinal" autocomplete="off">I checked the restored details.</label>
+    <button class="primary full" id="txCopyFinal" disabled>Copy restored text</button>
+   </div>
+  </section>
+ </div>
+</div>
+<details class="panel" id="txAssistant">
+ <summary>Using an AI assistant</summary>
+ <p>An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.</p><p>Optional tools can configure empty workspaces, run checks and read counts. Only you can approve, copy or restore. No text or mappings go through these commands.</p>
+ <label class="check"><input type="checkbox" id="txEnable" disabled autocomplete="off">Enable assistant tools for this tab</label>
+ <p role="status" id="txAIStatus">Assistant tools are off.</p>
+ <div class="line"><a href="/help/anonymize-text" target="_blank" rel="noopener noreferrer">Quick guide ↗</a><a href="/help/anonymize-text.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">Tool definitions ↗</a></div>
+</details>
+<section class="learn"><h2>How it works</h2><ol><li>Select names, companies and addresses manually. The example includes preselected names.</li><li>Select text in the original, choose a category and add it. Matching is case-sensitive.</li><li>Copy only reviewed text. Ask AI to keep the bracketed tokens unchanged.</li><li>Paste the reply in this tab. Review missing, repeated or changed tokens before restoring.</li><li>Only exact tokens are restored. Check for changed names, moved tokens and unresolved text.</li></ol>
+ <p>Suggestions can miss details. Context may still identify people. Screen cover only. Pause screen access before entering private text.</p>
+ <div class="line"><a href="/remove-personal-information-from-text">Remove personal information from text</a><a href="/anonymize-text-for-ai">Anonymize text for AI</a><a href="/anonymize-text-for-chatgpt">Anonymize text for ChatGPT</a><a href="/replace-names-in-text">Replace names in text</a><a href="/redact-text-online">Redact text online</a><a href="/remove-emails-and-phone-numbers">Remove emails and phone numbers</a><a href="/anonymize-pdf-text">Anonymize PDF text</a><a href="/restore-anonymized-text">Restore original details</a><a href="/privacy">Privacy</a></div>
+</section>
+<template id="txStrings">{&quot;private&quot;:&quot;Private workspace · Text stays in this tab&quot;,&quot;help&quot;:&quot;Quick guide&quot;,&quot;tools&quot;:&quot;All tools&quot;,&quot;privacy&quot;:&quot;Privacy&quot;,&quot;clear&quot;:&quot;Clear all&quot;,&quot;demo&quot;:&quot;Try an example&quot;,&quot;cancel&quot;:&quot;Cancel&quot;,&quot;before&quot;:&quot;Original&quot;,&quot;assistant&quot;:&quot;Using an AI assistant&quot;,&quot;observe&quot;:&quot;An assistant with browser or screen access may see private content. Practise on the example, end assistant access, then open your own files in a fresh tab.&quot;,&quot;enable&quot;:&quot;Enable assistant tools for this tab&quot;,&quot;on&quot;:&quot;Assistant tools enabled. Changes appear here.&quot;,&quot;off&quot;:&quot;Assistant tools are off.&quot;,&quot;fallback&quot;:&quot;This browser does not support direct tools. Use the regular controls.&quot;,&quot;commands&quot;:&quot;Tool definitions&quot;,&quot;exampleNote&quot;:&quot;Fictional example with preselected details.&quot;,&quot;how&quot;:&quot;How it works&quot;,&quot;searching&quot;:&quot;Searching text&quot;,&quot;wholeWord&quot;:&quot;Whole word&quot;,&quot;title&quot;:&quot;Private AI Text Anonymizer&quot;,&quot;personal&quot;:&quot;Remove personal information from text&quot;,&quot;ai&quot;:&quot;Anonymize text for AI&quot;,&quot;chat&quot;:&quot;Anonymize text for ChatGPT&quot;,&quot;names&quot;:&quot;Replace names in text&quot;,&quot;redact&quot;:&quot;Redact text online&quot;,&quot;contacts&quot;:&quot;Remove emails and phone numbers&quot;,&quot;pdf&quot;:&quot;Anonymize PDF text&quot;,&quot;restore&quot;:&quot;Restore original details&quot;,&quot;titleTip&quot;:&quot;Replace private details before sharing. Paste a reply here to restore exact placeholders locally.&quot;,&quot;personalTip&quot;:&quot;Find common identifiers and mark personal details by hand. Review the removal before copying.&quot;,&quot;aiTip&quot;:&quot;Keep names and contact details out of your prompt. Share only the text you review.&quot;,&quot;chatTip&quot;:&quot;Prepare your prompt locally. Ask ChatGPT to keep every placeholder unchanged, then paste its reply here.&quot;,&quot;namesTip&quot;:&quot;Select a name and replace exact matches. Link spelling variants to one person while keeping distinct tokens.&quot;,&quot;redactTip&quot;:&quot;Review permanent redactions, then discard the source and undo history in this tab.&quot;,&quot;contactsTip&quot;:&quot;Check suggested email and phone matches. Uncheck any you want to keep.&quot;,&quot;pdfTip&quot;:&quot;Open the PDF Privacy Checker below. Review a text excerpt there and choose to protect it in the same tab.&quot;,&quot;restoreTip&quot;:&quot;Use the tab where you protected the text. A new tab cannot restore old tokens. Try the example to practise.&quot;,&quot;hide&quot;:&quot;Hide text&quot;,&quot;show&quot;:&quot;Show text&quot;,&quot;screenHint&quot;:&quot;Screen cover only. Pause screen access before entering private text.&quot;,&quot;lifetime&quot;:&quot;Keep this tab open. Clearing or reloading loses the mapping.&quot;,&quot;limits&quot;:&quot;Suggestions can miss details. Context may still identify people.&quot;,&quot;mode&quot;:&quot;Mode&quot;,&quot;tokens&quot;:&quot;Reversible placeholders&quot;,&quot;erase&quot;:&quot;Permanent removal&quot;,&quot;custom&quot;:&quot;Custom replacements&quot;,&quot;email&quot;:&quot;Email&quot;,&quot;phone&quot;:&quot;Phone&quot;,&quot;iban&quot;:&quot;IBAN&quot;,&quot;card&quot;:&quot;Payment card&quot;,&quot;ip&quot;:&quot;IP address&quot;,&quot;date&quot;:&quot;Date&quot;,&quot;amount&quot;:&quot;Amount&quot;,&quot;person&quot;:&quot;Person&quot;,&quot;company&quot;:&quot;Company&quot;,&quot;address&quot;:&quot;Address&quot;,&quot;term&quot;:&quot;Other&quot;,&quot;protected&quot;:&quot;Protected text&quot;,&quot;reply&quot;:&quot;AI reply&quot;,&quot;paste&quot;:&quot;Paste or type plain text here&quot;,&quot;scan&quot;:&quot;Check text&quot;,&quot;manual&quot;:&quot;Select names, companies and addresses manually. The example includes preselected names.&quot;,&quot;edit&quot;:&quot;Edit original and reset matches&quot;,&quot;selectTip&quot;:&quot;Select text in the original, choose a category and add it. Matching is case-sensitive.&quot;,&quot;category&quot;:&quot;Category&quot;,&quot;group&quot;:&quot;New group&quot;,&quot;add&quot;:&quot;Add selection&quot;,&quot;all&quot;:&quot;All exact matches&quot;,&quot;matches&quot;:&quot;Matches&quot;,&quot;matchHint&quot;:&quot;Uncheck to keep a match. Click a value to locate it. Use a group to link variants.&quot;,&quot;undo&quot;:&quot;Undo&quot;,&quot;redo&quot;:&quot;Redo&quot;,&quot;approve&quot;:&quot;I reviewed what will be shared.&quot;,&quot;finish&quot;:&quot;Confirm protection&quot;,&quot;eraseHint&quot;:&quot;Confirming discards this original and its history. No restoration.&quot;,&quot;customHint&quot;:&quot;Enter a replacement for each checked value. Confirmation discards the original. No restoration.&quot;,&quot;step2&quot;:&quot;Copy only reviewed text. Ask AI to keep the bracketed tokens unchanged.&quot;,&quot;step3&quot;:&quot;Paste the reply in this tab. Review missing, repeated or changed tokens before restoring.&quot;,&quot;copy&quot;:&quot;Copy protected text&quot;,&quot;copied&quot;:&quot;Copied&quot;,&quot;matched&quot;:&quot;Exact matches&quot;,&quot;missing&quot;:&quot;Missing&quot;,&quot;extra&quot;:&quot;Extra copies&quot;,&quot;unknown&quot;:&quot;Unrecognized&quot;,&quot;integrity&quot;:&quot;Only exact tokens are restored. Check for changed names, moved tokens and unresolved text.&quot;,&quot;final&quot;:&quot;I checked the restored details.&quot;,&quot;copyFinal&quot;:&quot;Copy restored text&quot;,&quot;capacity&quot;:&quot;Use up to 60,000 characters, 500 matches and 120,000 reply characters. Try a shorter passage or fewer categories.&quot;,&quot;overlap&quot;:&quot;Overlapping selection. Select the entire match or undo it first.&quot;,&quot;aiNote&quot;:&quot;Optional tools can configure empty workspaces, run checks and read counts. Only you can approve, copy or restore. No text or mappings go through these commands.&quot;,&quot;transfer&quot;:&quot;Protect this text for AI&quot;,&quot;transferNote&quot;:&quot;I reviewed the excerpt. Clear this PDF and open only the excerpt here.&quot;}</template>
+</main>
+
+<noscript>JavaScript</noscript></body></html>

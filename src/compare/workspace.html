@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{headline}} · nocostpdfedit</title>
+<meta name="description" content="{{lead}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="help" href="{{guide}}">
+<link rel="alternate" type="text/markdown" href="{{guide}}.md">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/fit/workspace.css?v={{version}}">
+<link rel="stylesheet" href="/anonymizer/workspace.css?v={{version}}">
+<link rel="stylesheet" href="/comparison/workspace.css?v={{version}}">
+<script type="module" src="/comparison/app.js?v={{version}}"></script>
+</head>
+<body data-kind="{{kind}}">
+<header><nav class="wrap"><a class="brand" href="{{base}}/"><img src="/favicon.svg" height="31" width="31" alt="">nocost<b>pdf</b>edit</a>
+<div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{base}}/#tools">{{tools}}</a></div>
+</nav></header>
+<main id="compare" class="wrap">
+<div class="line between top"><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6Z M8 12l3 3 5-6"/></svg>{{private}}</div>
+<div class="line"><button id="cover" aria-pressed="false">{{hide}}</button><button id="clear">{{clear}}</button></div></div>
+<h1>{{headline}}</h1>
+<p class="lead">{{lead}}</p>
+<div class="line between"><p id="status" role="status" aria-live="polite"></p><button id="cancel" hidden>{{cancel}}</button></div>
+<p class="notice" id="shield" hidden>{{screenHint}}</p>
+<div id="inside" translate="no">
+<section id="setup">
+ <div class="slots">{{slots}}</div>
+ <div class="panel config">
+  <div class="line between">
+    <label class="line">{{mode}} <select id="mode" autocomplete="off">{{modes}}</select></label>
+    <div class="line"><button id="demo">{{demo}}</button><button class="primary" id="start" disabled>{{compare}} →</button></div>
+  </div>
+  <div class="line">
+   <label class="check"><input type="checkbox" id="strict" autocomplete="off">{{strict}}</label>
+   <label class="check"><input type="checkbox" id="detail" autocomplete="off">{{detail}}</label>
+  </div>
+  <p class="hint" id="modeHint"></p>
+ </div>
+ <p class="hint">{{capacity}} {{limits}}</p>
+ <p class="hint">{{textWarning}}</p>
+</section>
+<section id="results" hidden>
+ <div class="line between">
+  <div class="line"><h2 id="count"></h2><span id="reviewCount"></span></div>
+  <button id="reset">{{again}}</button>
+ </div>
+ <div class="line" id="filters">{{filters}}</div>
+ <p class="hint" id="warning"></p>
+ <div class="board">
+  <section class="panel rail">
+    <div class="line between"><strong id="current"></strong>
+    <div class="line"><button id="prev" title="{{previous}}" aria-label="{{previous}}">↑</button><button id="next" title="{{next}}" aria-label="{{next}}">↓</button></div></div>
+    <div id="list"></div>
+  </section>
+  <section class="panel viewer">
+   <div class="line between bar">
+    <label class="line">{{page}} <select id="pairs"></select></label>
+    <div class="line"><select id="view" aria-label="{{view}}">{{views}}</select>
+    <select id="zoom" aria-label="{{zoom}}"><option>100%</option><option>150%</option><option>200%</option><option>300%</option></select></div>
+   </div>
+   <div id="info"></div>
+   <div class="line between controls">
+    <label class="check"><input id="reviewed" type="checkbox" autocomplete="off">{{reviewed}}</label>
+    <button id="follow">{{next}} →</button>
+   </div>
+   <div id="stage" data-view="side" data-zoom="100">
+    <figure><figcaption id="cap0"></figcaption><div id="pan0" class="pan" tabindex="0" aria-label="{{before}}"><canvas id="canvas0"></canvas></div></figure>
+    <figure><figcaption id="cap1"></figcaption><div id="pan1" class="pan" tabindex="0" aria-label="{{revised}}"><canvas id="canvas1"></canvas></div></figure>
+   </div>
+   <label class="line" id="mix" hidden>{{overlayView}} <input id="opacity" type="range" min="0" max="100" value="50"></label>
+   <p class="hint">{{keys}}</p>
+   <details id="manual"><summary>{{pairing}}</summary>
+    <p>{{pairHint}}</p>
+    <div class="line"><label>{{before}} <select id="left"></select></label><label>{{revised}} <select id="right"></select></label><button id="pair">{{apply}}</button></div>
+   </details>
+  </section>
+ </div>
+ <div class="extras">
+  <details class="panel" id="exportBox"><summary>{{export}}</summary>
+   <p>{{reportHint}}</p>
+   <label class="line"><select id="format" aria-label="{{export}}">{{formats}}</select></label>
+   <label class="check"><input id="reportOK" type="checkbox" autocomplete="off">{{consent}}</label>
+   <button id="prepare" disabled>{{prepare}}</button>
+   <a class="button primary" id="save" hidden>{{download}}</a>
+  </details>
+  <details class="panel" id="excerpt"><summary>{{transfer}}</summary>
+   <p>{{textWarning}}</p>
+   <label>{{draft}}<textarea id="draft" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+   <label class="check"><input id="allowMove" type="checkbox" autocomplete="off">{{confirmMove}}</label>
+   <button id="move" disabled>{{transfer}} →</button>
+  </details>
+  <details class="panel"><summary>{{sign}}</summary>
+   <p>{{signHint}}</p>
+   <select id="target" aria-label="{{sign}}"><option value="1">{{revised}}</option><option value="0">{{before}}</option></select>
+   <label class="check"><input type="checkbox" id="signOK" autocomplete="off">{{confirmMove}}</label>
+   <button id="sign" disabled>{{sign}} →</button>
+  </details>
+ </div>
+</section>
+<section id="signing" class="panel" hidden>
+ <h2>{{sign}}</h2><p id="signPage"></p><p>{{signHint}}</p>
+ <div class="line"><button id="erase">{{undo}}</button><label class="check"><input type="checkbox" id="inkOK" autocomplete="off">{{consent}}</label>
+ <button id="makeCopy" disabled>{{prepare}}</button><a class="button primary" id="copy" hidden>{{download}}</a></div>
+ <div id="paper"><canvas id="paperBase"></canvas><canvas id="ink" aria-label="{{sign}}"></canvas></div>
+</section>
+</div>
+<details class="panel" id="assistant">
+ <summary>{{assistant}}</summary>
+ <p>{{observe}}</p><p>{{aiNote}}</p>
+ <label class="check"><input type="checkbox" id="enable" disabled autocomplete="off">{{enable}}</label>
+ <p role="status" id="aiStatus">{{off}}</p>
+ <div class="line"><a href="{{guide}}" target="_blank" rel="noopener noreferrer">{{help}} ↗</a><a href="{{guide}}.md" target="_blank" rel="noopener noreferrer">Markdown ↗</a><a href="/tools.json" target="_blank" rel="noopener noreferrer">{{commands}} ↗</a></div>
+</details>
+<section class="learn"><h2>{{how}}</h2>
+<ol>{{steps}}</ol>
+<p>{{caution}} {{limits}}</p><div class="line">{{related}}<a href="{{base}}/privacy">{{privacy}}</a></div></section>
+<template id="strings">{{strings}}</template>
+</main>
+{{textPanel}}
+<noscript>JavaScript</noscript></body></html>

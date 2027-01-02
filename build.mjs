@@ -19,6 +19,7 @@ import { buildShots, slug as shotsSlug } from "./src/shots/build.mjs";
 import { buildSheet, slug as sheetSlug } from "./src/sheet/build.mjs";
 import { buildLabels, slug as labelsSlug } from "./src/labels/build.mjs";
 import { buildPrivacy, slug as privacyCheckSlug } from "./src/privacy/build.mjs";
+import { buildCompare, slug as compareSlug } from "./src/compare/build.mjs";
 import { buildText, slug as textSlug } from "./src/text/build.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -59,6 +60,7 @@ const sheetText=buildSheet({...workspace,json,fitText,batchText,shotsText});
 const labelsText=buildLabels({...workspace,json,fitText,batchText,shotsText,sheetText});
 const textTool=buildText({...workspace,json,fitText,batchText});
 const privacyCheckText=buildPrivacy({...workspace,json,fitText,batchText,shotsText,sheetText,textTool});
+const compareText=buildCompare({...workspace,json,fitText,batchText,textTool,privacyCheckText});
 out("tools.json",JSON.stringify({version:1,tools:catalog},null,2)+"\n");
 // Google's own snippet, in the <head> of every page. Empty until ads.client is set.
 const adHead = cfg.ads.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${cfg.ads.client}" crossorigin="anonymous"></script>\n` : "";
@@ -87,6 +89,7 @@ function buildLanguage({ code, site: S, js, editor, base, dir }) {
   const labelsLink = `<p style="margin-top:16px"><a class="btn" href="${to(labelsSlug)}">${esc(labelsText[code].title)} →</a></p>`;
   const privacyCheckLink = `<p style="margin-top:16px"><a class="btn" href="${to(privacyCheckSlug)}">${esc(privacyCheckText[code].title)} →</a></p>`;
   const textLink = `<p style="margin-top:16px"><a class="btn" href="${to(textSlug)}">${esc(textTool.texts[code].title)} →</a></p>`;
+  const compareLink = `<p style="margin-top:16px"><a class="btn" href="${to(compareSlug)}">${esc(compareText[code].title)} →</a></p>`;
 
   for (const t of TOOLS) {
     const x = T(t.slug);
@@ -236,7 +239,7 @@ ${SPRITE}
     <ul class="cards">
       ${MAIN.map(t => `<li><a class="tool" href="${to(t.slug)}"><span class="tool-top"><span class="ic">${icon(t.icon)}</span><span class="kind">${tx(U.tag[TAG[t.group]])}</span></span><span><b>${tx(T(t.slug).name)}</b><span class="txt">${tx(T(t.slug).short)}</span></span></a></li>`).join("")}
     </ul>
-    ${fitLink}${batchLink}${shotsLink}${sheetLink}${labelsLink}${privacyCheckLink}${textLink}
+    ${fitLink}${batchLink}${shotsLink}${sheetLink}${labelsLink}${privacyCheckLink}${textLink}${compareLink}
     <h2 class="jobs-h">${tx(U.popularJobs)}</h2>
     ${chips(JOBS)}
     <h2 class="jobs-h">${tx(H.docsH)}</h2>
@@ -309,7 +312,7 @@ ${SPRITE}
   <div class="cols">
     <div>
       <div class="tool-head"><nav class="tag" aria-label="${tx(U.youAreHere)}"><a href="${base}/">${tx(U.home)}</a> / ${t.landing ? `<a href="${to(t.parent)}">${tx(T(t.parent).name)}</a> / ` : ""}${tx(x.name)}</nav><h1>${tx(x.h1)}</h1><p>${tx(x.lead)}</p></div>
-      ${workArea}${["merge-pdf","compress-pdf","jpg-to-pdf"].includes(t.slug) ? fitLink : ""}${t.handoff==="redact" ? batchLink : ""}${["pdf-to-jpg","pdf-to-png","jpg-to-pdf","png-to-pdf","redact-pdf"].includes(t.slug) ? shotsLink : ""}${["merge-pdf","jpg-to-pdf","png-to-pdf","watermark-id-copy"].includes(t.slug) ? sheetLink : ""}${["rotate-pdf","extract-pdf-pages","split-pdf"].includes(t.slug) ? labelsLink : ""}${["redact-pdf","extract-pdf-pages","edit-pdf","ocr-pdf"].includes(t.slug) ? privacyCheckLink : ""}${["redact-pdf","redact-bank-statement","ocr-pdf"].includes(t.slug) ? textLink : ""}
+      ${workArea}${["merge-pdf","compress-pdf","jpg-to-pdf"].includes(t.slug) ? fitLink : ""}${t.handoff==="redact" ? batchLink : ""}${["pdf-to-jpg","pdf-to-png","jpg-to-pdf","png-to-pdf","redact-pdf"].includes(t.slug) ? shotsLink : ""}${["merge-pdf","jpg-to-pdf","png-to-pdf","watermark-id-copy"].includes(t.slug) ? sheetLink : ""}${["rotate-pdf","extract-pdf-pages","split-pdf"].includes(t.slug) ? labelsLink : ""}${["redact-pdf","extract-pdf-pages","edit-pdf","ocr-pdf"].includes(t.slug) ? privacyCheckLink : ""}${["redact-pdf","redact-bank-statement","ocr-pdf"].includes(t.slug) ? textLink : ""}${["sign-pdf","edit-pdf","merge-pdf","redact-pdf"].includes(t.slug) ? compareLink : ""}
       ${ad("inline", "ad-inline", adLabel)}
       <section class="prose">
         <h2>${tx(x.how)}</h2>
@@ -395,6 +398,7 @@ out("robots.txt", `User-agent: *\nAllow: /\n\n# AI assistants and AI search may 
 ${E.home.glance.map(([k, v]) => `- ${f(k)}: ${f(v)}`).join("\n")}
 
 ## Tools (one address for each job)
+- [${compareText.en.title}](${u(compareSlug)}) — Compare original and revised PDFs locally. Review page pairs, wording and visible changes. [Guide](${u("help/"+compareSlug+".md")}) · [Example](${u(compareSlug+"?demo=1")}) · [WebMCP tools](${u("tools.json")})
 - [${textTool.texts.en.title}](${u(textSlug)}) — Protect selected text locally. Keep this tab open to restore exact placeholders. [Guide](${u("help/"+textSlug+".md")}) · [Example](${u(textSlug+"?demo=1")}) · [WebMCP tools](${u("tools.json")})
 - [${privacyCheckText.en.title}](${u(privacyCheckSlug)}) — Check what a PDF can reveal and review selected pages or excerpts before sharing. [Guide](${u("help/"+privacyCheckSlug+".md")}) · [Example](${u(privacyCheckSlug+"?demo=1")}) · [WebMCP tools](${u("tools.json")})
 - [${labelsText.en.title}](${u(labelsSlug)}) — Prepare private PDF labels for 4 × 6 inch or 100 × 150 mm rolls. People choose crops, export mode and review. [Guide](${u("help/"+labelsSlug+".md")}) · [Example](${u("batch-shipping-label-cropper?demo=1")}) · [WebMCP tools](${u("tools.json")})
